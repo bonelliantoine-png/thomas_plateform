@@ -2,7 +2,7 @@
 
 Moteur pur, sans dépendance, en scripts classiques (pas de modules ES) qui exposent `window.Monde`.
 Il se charge dans le navigateur, y compris en `file://`, et sous Node grâce à `node.js`.
-Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (84 tests, fixtures puis données réelles si `monde/data/check.js` passe). N domaines : `readData` lit tous les fichiers de domaine de `monde/data` (musique, trail, plantes).
+Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (85 tests, fixtures puis données réelles si `monde/data/check.js` passe). N domaines : `readData` lit tous les fichiers de domaine de `monde/data` (musique, trail, plantes).
 
 ## Chargement
 

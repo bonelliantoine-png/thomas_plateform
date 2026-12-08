@@ -12,9 +12,9 @@ Un jeu web où son monde grandit avec ce que l'on vit pour de vrai, et qui montr
 Tests :
 
 ```
-node monde/engine/test.js          # moteur : 84 tests (fixtures puis données réelles)
+node monde/engine/test.js          # moteur : 85 tests (fixtures puis données réelles)
 node monde/data/check.js           # validateur des données (3 domaines)
-node monde/app/e2e.js              # bout en bout Playwright : 30 étapes, 375 et 1440 px, page publiée simulée, mesure de fluidité
+node monde/app/e2e.js              # bout en bout Playwright : 34 étapes (dont chiffres cohérents et étiquettes sans recouvrement), 375 et 1440 px, page publiée simulée, mesure de fluidité
 node monde/app/e2e.js --shots /chemin/captures [--hd]
 node monde/engine/bundle.js        # régénère engine/data.bundle.js quand monde/data change
 node monde/da/src/build.js         # régénère les maquettes de la DA après une retouche du kit ou du peintre A
@@ -23,7 +23,7 @@ node monde/da/src/build.js         # régénère les maquettes de la DA après u
 ## Parcours de démonstration conseillé (10 minutes)
 
 1. **Arrivée (2 min)**. « Commencer », choisir un animal, déclarer trois à six expériences passées dans les domaines qui parlent à la personne, dont une longue (un mois ou plus) racontée en trois réponses courtes. Regarder le monde apparaître : l'île natale et son village, puis les trois îles qui émergent de la mer de nuages, la jauge et sa phrase.
-2. **La brume (2 min)**. Toucher un « ? » sur le rivage : indice, taille, ressources réelles. Toucher le brouillard ou le grand chiffre « ≈ 4 960 territoires dans le brouillard ». Chercher « bouture », « synthé » ou « alimentation » avec la loupe : un territoire éclairé, une silhouette, ou « des territoires répondent sous le brouillard ».
+2. **La brume (2 min)**. Toucher un « ? » sur le rivage : indice, taille, ressources réelles. Toucher le brouillard ou le grand chiffre « ≈ … niches dans le brouillard ». Chercher « bouture », « synthé » ou « alimentation » avec la loupe : un territoire éclairé, une silhouette, ou « des territoires répondent sous le brouillard ».
 3. **Un défi (2 min)**. Dans une fiche, « Relever le défi » : quiz avec explication à chaque réponse, ou un mini-jeu (taper le tempo, préparer son sac, associer plantes et lumière). Réussir, puis « Voir mon monde grandir » : le territoire s'éclaire, des silhouettes sortent de la brume, la jauge dit ce qui a changé.
 4. **Vivre (2 min)**. Sur une quête réelle, « Je l'ai vécu » : plaisir, utilité, une preuve (dossard ou lien). Puis « Simuler un QR d'hôte » ou « Demander » une attestation à un habitant fictif de niveau supérieur. Le village pousse un élément, l'objet signature change de stade au passage de niveau, une salle s'ouvre.
 5. **Les autres (2 min)**. Onglet Salles : entrer dans la salle ouverte, toucher un habitant (fictif, signalé), « Visiter son monde ». Onglet Pour toi : les propositions 55 / 35 / 10 et leurs filtres. Onglet Moi : « Ce qu'il te manque » pour le niveau suivant.
