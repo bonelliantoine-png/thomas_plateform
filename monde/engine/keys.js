@@ -828,7 +828,13 @@
       var ok = a.bpm && [a.bpm, a.bpm * 2, a.bpm / 2].some(function (b) { return (!lo || b >= lo) && (!hi || b <= hi); });
       if (!ok) r.push(a.bpm ? 'Tempo ' + a.bpm + ' hors de ' + (lo || '…') + ' à ' + (hi || '…') : 'Tempo non détecté');
     }
-    return { ok: !r.length, reasons: r };
+    // sonie visée (mastering) : estimation grossière par RMS, sans pondération K : avertissement seulement
+    var warnings = [];
+    if (cr.targetLufs != null && a.rms > 0) {
+      var est = 20 * Math.log10(a.rms) - 0.691;
+      if (Math.abs(est - cr.targetLufs) > 3) warnings.push('Sonie estimée ' + est.toFixed(1) + ' LUFS (approximation), cible ' + cr.targetLufs);
+    }
+    return { ok: !r.length, reasons: r, warnings: warnings };
   }
 
   /* Faire sur un nœud. artifact selon node.make.type :
@@ -848,7 +854,7 @@
         : Array.isArray(artifact.gpx) ? mergeGPX(artifact.gpx.map(function (g) { return analyzeGPX(g, opts); })) : analyzeGPX(artifact.gpx || artifact.text, opts);
       res = checkGPX(a, cr, opts && opts.now); summary = a.ok ? { km: a.km, dplus: a.dplus, date: a.date, durationS: a.durationS, night: a.night } : null;
     } else if (type === 'audio' || type === 'mix') {
-      res = checkAudio(artifact.analysis, cr); summary = artifact.analysis ? { seconds: Math.round(artifact.analysis.seconds), bpm: artifact.analysis.bpm } : null;
+      res = checkAudio(artifact.analysis, cr); summary = artifact.analysis ? { seconds: Math.round(artifact.analysis.seconds), bpm: artifact.analysis.bpm, warnings: res.warnings } : null;
     } else if (type === 'sequencer') {
       res = checkPattern(artifact.pattern, cr); res.reasons = res.reasons || []; summary = res.pattern ? { pattern: patternString(res.pattern), hits: res.hits } : null;
     } else if (type === 'plan') {
