@@ -930,7 +930,10 @@
    "building": {
     "name": "Étang calme",
     "desc": "Un étang où des sons semblent flotter."
-   }
+   },
+   "bridges": [
+    "b-ambient-terrarium"
+   ]
   },
   {
    "id": "musique-dnb-jungle",
@@ -5662,7 +5665,8 @@
     "desc": "Un jardin dont les fleurs jouent des notes différentes."
    },
    "bridges": [
-    "b-trace-sonore"
+    "b-trace-sonore",
+    "b-sonification-arrosage"
    ]
   },
   {
@@ -6089,7 +6093,8 @@
     "desc": "Un local avec affiches et enceintes."
    },
    "bridges": [
-    "b-collectifs-run-crews"
+    "b-collectifs-run-crews",
+    "b-collectifs-bourses"
    ]
   },
   {

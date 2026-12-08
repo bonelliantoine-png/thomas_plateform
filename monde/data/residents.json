@@ -11,7 +11,8 @@
    "mood": "Je cale mes mixes sur ma cadence du dimanche matin et ça change tout.",
    "levels": {
     "musique": 3,
-    "trail": 1
+    "trail": 1,
+    "plantes": 2
    },
    "keys": [
     {
@@ -73,6 +74,26 @@
      "node": "trail-courir",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-arrosage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-arrosage",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -103,13 +124,21 @@
      "long": false,
      "pleasure": 3,
      "utility": 2
+    },
+    {
+     "title": "Atelier : Soigner ses plantes",
+     "node": "plantes-soigner",
+     "long": false,
+     "pleasure": 3,
+     "utility": 3
     }
    ],
    "wishes": [
     "musique-dj-vinyle",
     "trail-courir-allures",
     "musique-dj-set",
-    "musique-genres"
+    "musique-genres",
+    "plantes-multiplier-boutures"
    ],
    "canTeach": [
     "musique-ecouter",
@@ -125,7 +154,8 @@
    "district": "Paris 10e",
    "mood": "Je passe mes soirées à brancher des câbles dans un ordre que personne n'a jamais essayé.",
    "levels": {
-    "musique": 5
+    "musique": 5,
+    "plantes": 1
    },
    "keys": [
     {
@@ -207,6 +237,21 @@
      "node": "musique-radio",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-lumiere",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-terrarium",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -244,11 +289,19 @@
      "long": false,
      "pleasure": 3,
      "utility": 1
+    },
+    {
+     "title": "Atelier : Terrariums",
+     "node": "plantes-composer-terrarium",
+     "long": false,
+     "pleasure": 4,
+     "utility": 1
     }
    ],
    "wishes": [
     "musique-french-touch",
-    "musique-son-bases"
+    "musique-son-bases",
+    "plantes-composer-kokedama"
    ],
    "canTeach": [
     "musique-generative",
@@ -265,7 +318,8 @@
    "district": "Paris 5e",
    "mood": "Je prépare une pièce pour quatre haut-parleurs et un ruisseau.",
    "levels": {
-    "musique": 5
+    "musique": 5,
+    "plantes": 5
    },
    "keys": [
     {
@@ -347,6 +401,76 @@
      "node": "musique-synthese-sous",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-hybridation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-hybridation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "transmettre",
+     "trust": "certifie"
     }
    ],
    "experiences": [
@@ -384,6 +508,13 @@
      "long": false,
      "pleasure": 1,
      "utility": 3
+    },
+    {
+     "title": "Une saison complète : Aroïdées rares et panachées",
+     "node": "plantes-collection-aroides-rares",
+     "long": true,
+     "pleasure": 5,
+     "utility": 3
     }
    ],
    "wishes": [
@@ -395,7 +526,8 @@
    "canTeach": [
     "musique-lutherie-diy",
     "musique-modulaire",
-    "musique-generative"
+    "musique-generative",
+    "plantes-collection-aroides-rares"
    ]
   },
   {
@@ -408,7 +540,8 @@
    "mood": "J'apprends à lire une carte avant de partir enregistrer des sons en altitude.",
    "levels": {
     "musique": 5,
-    "trail": 2
+    "trail": 2,
+    "plantes": 3
    },
    "keys": [
     {
@@ -520,6 +653,46 @@
      "node": "trail-terrain-montagne",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-terrarium",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-design",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-terrarium",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-terrarium",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -543,18 +716,34 @@
      "long": false,
      "pleasure": 5,
      "utility": 5
+    },
+    {
+     "title": "Cours : Bonsaï d'intérieur",
+     "node": "plantes-composer-bonsai",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Atelier : Terrariums",
+     "node": "plantes-composer-terrarium",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
     }
    ],
    "wishes": [
     "musique-son-bases",
     "trail-securite-secours",
-    "trail-securite-carte"
+    "trail-securite-carte",
+    "plantes-composer-bonsai-formation"
    ],
    "canTeach": [
     "musique-synthese-granulaire",
     "musique-prog-sonore",
     "musique-generative",
-    "trail-terrain-cotes"
+    "trail-terrain-cotes",
+    "plantes-composer-terrarium"
    ]
   },
   {
@@ -567,7 +756,8 @@
    "mood": "Je rêve d'un sommet que je n'ai jamais vu et d'un synthé que je n'ai jamais touché.",
    "levels": {
     "musique": 2,
-    "trail": 5
+    "trail": 5,
+    "plantes": 2
    },
    "keys": [
     {
@@ -679,6 +869,26 @@
      "node": "trail-securite",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-identifier",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-identifier",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-identifier",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -701,6 +911,13 @@
      "node": "trail-terrain-montagne",
      "long": false,
      "pleasure": 3,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Identifier et nommer",
+     "node": "plantes-botanique-identifier",
+     "long": false,
+     "pleasure": 5,
      "utility": 3
     }
    ],
@@ -861,7 +1078,8 @@
    "mood": "Je mixe jusqu'au matin puis je file courir aux Buttes-Chaumont.",
    "levels": {
     "musique": 4,
-    "trail": 2
+    "trail": 2,
+    "plantes": 1
    },
    "keys": [
     {
@@ -948,6 +1166,21 @@
      "node": "trail-courir-fractionne",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-arrosage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-rempoter",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -971,6 +1204,13 @@
      "long": false,
      "pleasure": 3,
      "utility": 5
+    },
+    {
+     "title": "Atelier : Rempoter",
+     "node": "plantes-substrat-rempoter",
+     "long": false,
+     "pleasure": 2,
+     "utility": 4
     }
    ],
    "wishes": [
@@ -995,7 +1235,8 @@
    "district": "Paris 3e",
    "mood": "Je cherche le bon enchaînement pour mon premier set de deux heures.",
    "levels": {
-    "musique": 4
+    "musique": 4,
+    "plantes": 4
    },
    "keys": [
     {
@@ -1057,6 +1298,61 @@
      "node": "musique-beat-rythme",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-terrarium",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-design",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-composer-design",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -1080,17 +1376,33 @@
      "long": false,
      "pleasure": 1,
      "utility": 4
+    },
+    {
+     "title": "Une saison complète : Tailler et former un bonsaï",
+     "node": "plantes-composer-bonsai-formation",
+     "long": true,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Cours : Bonsaï d'intérieur",
+     "node": "plantes-composer-bonsai",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
     }
    ],
    "wishes": [
     "musique-live",
     "musique-daw",
-    "musique-mixer"
+    "musique-mixer",
+    "plantes-collection-aroides-rares"
    ],
    "canTeach": [
     "musique-radio",
     "musique-collectifs",
-    "musique-dj-set"
+    "musique-dj-set",
+    "plantes-composer-bonsai"
    ]
   },
   {
@@ -1103,7 +1415,8 @@
    "mood": "Entre un label à monter et un trail de quarante kilomètres, je ne m'ennuie pas.",
    "levels": {
     "musique": 4,
-    "trail": 3
+    "trail": 3,
+    "plantes": 3
    },
    "keys": [
     {
@@ -1225,6 +1538,46 @@
      "node": "trail-courir",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-division",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-marcottage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-division",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-division",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -1255,18 +1608,34 @@
      "long": false,
      "pleasure": 4,
      "utility": 4
+    },
+    {
+     "title": "Une saison complète : Boutures de tige et de feuille",
+     "node": "plantes-multiplier-boutures",
+     "long": true,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Division et rejets",
+     "node": "plantes-multiplier-division",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
     }
    ],
    "wishes": [
     "musique-mastering",
-    "trail-courses-itra"
+    "trail-courses-itra",
+    "plantes-multiplier-semis"
    ],
    "canTeach": [
     "musique-live",
     "musique-genres",
     "musique-machines",
     "trail-courses-10km",
-    "trail-courir-allures"
+    "trail-courir-allures",
+    "plantes-multiplier-boutures"
    ]
   },
   {
@@ -1419,7 +1788,8 @@
    "mood": "Je range mon gilet et je sors enfin les vinyles de mon père.",
    "levels": {
     "musique": 2,
-    "trail": 4
+    "trail": 4,
+    "plantes": 4
    },
    "keys": [
     {
@@ -1516,6 +1886,56 @@
      "node": "trail-courir-allures",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-semihydro",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides",
+     "type": "vivre",
+     "trust": "etaye"
     }
    ],
    "experiences": [
@@ -1546,18 +1966,34 @@
      "long": false,
      "pleasure": 5,
      "utility": 2
+    },
+    {
+     "title": "Événement : Orchidées",
+     "node": "plantes-collection-orchidees",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Un mois d'immersion : Plantes carnivores",
+     "node": "plantes-collection-carnivores",
+     "long": true,
+     "pleasure": 4,
+     "utility": 2
     }
    ],
    "wishes": [
     "musique-dj-harmonique",
     "musique-dj-vinyle",
-    "trail-courir-30min"
+    "trail-courir-30min",
+    "plantes-collection-aroides-rares"
    ],
    "canTeach": [
     "musique-histoire-origines",
     "trail-materiel-crantees",
     "trail-courir-fractionne",
-    "trail-preparer-periodisation"
+    "trail-preparer-periodisation",
+    "plantes-collection-orchidees"
    ]
   },
   {
@@ -1569,7 +2005,8 @@
    "district": "Paris 16e",
    "mood": "J'accompagne les débutants du club tous les samedis et j'apprends autant qu'eux.",
    "levels": {
-    "trail": 4
+    "trail": 4,
+    "plantes": 5
    },
    "keys": [
     {
@@ -1636,6 +2073,76 @@
      "node": "trail-aliment-hydratation",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-diagnostic-bio",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-ppfd",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-ppfd",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-bonsai-formation",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-substrat-epiphytes",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "transmettre",
+     "trust": "certifie"
     }
    ],
    "experiences": [
@@ -1673,6 +2180,13 @@
      "long": true,
      "pleasure": 2,
      "utility": 3
+    },
+    {
+     "title": "Une saison complète : Animer une bourse aux plantes",
+     "node": "plantes-botanique-bourses-animer",
+     "long": true,
+     "pleasure": 4,
+     "utility": 4
     }
    ],
    "wishes": [
@@ -1684,7 +2198,8 @@
    "canTeach": [
     "trail-securite-meteo",
     "trail-communaute-encadrer",
-    "trail-aliment-hydratation"
+    "trail-aliment-hydratation",
+    "plantes-botanique-bourses-animer"
    ]
   },
   {
@@ -1697,7 +2212,8 @@
    "mood": "Je cours avec un casque et une playlist que je refais chaque semaine.",
    "levels": {
     "musique": 3,
-    "trail": 2
+    "trail": 2,
+    "plantes": 1
    },
    "keys": [
     {
@@ -1784,6 +2300,26 @@
      "node": "trail-courir-fractionne",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-lumiere",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-pots",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-identifier",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-identifier",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -1800,12 +2336,20 @@
      "long": false,
      "pleasure": 4,
      "utility": 2
+    },
+    {
+     "title": "Sortie : Identifier et nommer",
+     "node": "plantes-botanique-identifier",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
     }
    ],
    "wishes": [
     "musique-ecoute-critique",
     "musique-beat-rythme",
-    "musique-genres"
+    "musique-genres",
+    "plantes-collection-succulentes"
    ],
    "canTeach": [
     "musique-techno-sous",
@@ -1822,7 +2366,8 @@
    "district": "Paris 13e",
    "mood": "J'ai découvert la jungle cette année et je ne peux plus m'arrêter.",
    "levels": {
-    "musique": 3
+    "musique": 3,
+    "plantes": 3
    },
    "keys": [
     {
@@ -1879,6 +2424,41 @@
      "node": "musique-ecouter",
      "type": "vivre",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-humidite",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-engrais",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-diagnostic-ravageurs",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-humidite",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-diagnostic-ravageurs",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-humidite",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-diagnostic-ravageurs",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -1895,12 +2475,27 @@
      "long": true,
      "pleasure": 3,
      "utility": 1
+    },
+    {
+     "title": "Sortie : Humidité et température",
+     "node": "plantes-soigner-humidite",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Ravageurs",
+     "node": "plantes-diagnostic-ravageurs",
+     "long": false,
+     "pleasure": 2,
+     "utility": 4
     }
    ],
    "wishes": [
     "musique-ecoute-critique",
     "musique-techno",
-    "musique-ambient"
+    "musique-ambient",
+    "plantes-diagnostic-maladies"
    ],
    "canTeach": [
     "musique-genres",
@@ -1917,7 +2512,8 @@
    "mood": "Je veux comprendre pourquoi un kick à cent soixante-quinze me fait avancer.",
    "levels": {
     "musique": 3,
-    "trail": 3
+    "trail": 3,
+    "plantes": 2
    },
    "keys": [
     {
@@ -2009,6 +2605,26 @@
      "node": "trail-communaute-runclub",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-rempoter",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-rempoter",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-substrat-rempoter",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -2039,13 +2655,21 @@
      "long": false,
      "pleasure": 4,
      "utility": 1
+    },
+    {
+     "title": "Atelier : Rempoter",
+     "node": "plantes-substrat-rempoter",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
     }
    ],
    "wishes": [
     "musique-house",
     "musique-techno",
     "musique-dj-bases",
-    "musique-ambient"
+    "musique-ambient",
+    "plantes-substrat-melanges"
    ],
    "canTeach": [
     "musique-genres",
@@ -2272,7 +2896,8 @@
    "district": "Paris 6e",
    "mood": "Après trente ans de classique, je découvre ce que les machines savent chanter.",
    "levels": {
-    "musique": 2
+    "musique": 2,
+    "plantes": 4
    },
    "keys": [
     {
@@ -2294,6 +2919,56 @@
      "node": "musique-house",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-histoire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-histoire",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "vivre",
+     "trust": "etaye"
     }
    ],
    "experiences": [
@@ -2310,16 +2985,39 @@
      "long": false,
      "pleasure": 1,
      "utility": 1
+    },
+    {
+     "title": "Sortie : Histoire des plantes d'intérieur",
+     "node": "plantes-botanique-histoire",
+     "long": false,
+     "pleasure": 4,
+     "utility": 2
+    },
+    {
+     "title": "Événement : Bourses et trocs de plantes",
+     "node": "plantes-botanique-bourses",
+     "long": false,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Orchidées",
+     "node": "plantes-collection-orchidees",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
     }
    ],
    "wishes": [
     "musique-culture",
     "musique-histoire-origines",
     "musique-french-touch",
-    "musique-ecouter"
+    "musique-ecouter",
+    "plantes-botanique-bourses-animer"
    ],
    "canTeach": [
-    "musique-ambient"
+    "musique-ambient",
+    "plantes-botanique-histoire"
    ]
   },
   {
@@ -2396,7 +3094,8 @@
    "mood": "Je marche en montagne pour écouter ce que le silence a à dire.",
    "levels": {
     "musique": 2,
-    "trail": 3
+    "trail": 3,
+    "plantes": 3
    },
    "keys": [
     {
@@ -2463,6 +3162,41 @@
      "node": "trail-courses",
      "type": "savoir",
      "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-succulentes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-orchidees",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-succulentes",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-carnivores",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-succulentes",
+     "type": "vivre",
+     "trust": "declare"
     }
    ],
    "experiences": [
@@ -2493,16 +3227,32 @@
      "long": false,
      "pleasure": 5,
      "utility": 5
+    },
+    {
+     "title": "Événement : Cactus et succulentes",
+     "node": "plantes-collection-succulentes",
+     "long": false,
+     "pleasure": 4,
+     "utility": 2
+    },
+    {
+     "title": "Un mois d'immersion : Plantes carnivores",
+     "node": "plantes-collection-carnivores",
+     "long": true,
+     "pleasure": 5,
+     "utility": 2
     }
    ],
    "wishes": [
     "trail-terrain-descente-technique",
-    "musique-techno-sous"
+    "musique-techno-sous",
+    "plantes-collection-orchidees"
    ],
    "canTeach": [
     "musique-ambient",
     "trail-terrain-descente",
-    "trail-terrain-foret"
+    "trail-terrain-foret",
+    "plantes-collection-carnivores"
    ]
   },
   {
@@ -3202,6 +3952,412 @@
     "trail-courses-10km"
    ],
    "canTeach": []
+  },
+  {
+   "id": "r-leonie",
+   "fictional": true,
+   "name": "Léonie",
+   "animal": "raie manta",
+   "age": 23,
+   "district": "Paris 5e",
+   "mood": "J'ai un pothos et je viens de comprendre pourquoi il boude ma fenêtre côté nord.",
+   "levels": {
+    "plantes": 1
+   },
+   "keys": [
+    {
+     "node": "plantes-soigner",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-lumiere",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner-arrosage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-soigner",
+     "type": "vivre",
+     "trust": "declare"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Atelier : Soigner ses plantes",
+     "node": "plantes-soigner",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Lumière et exposition",
+     "node": "plantes-soigner-lumiere",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "plantes-substrat-rempoter",
+    "plantes-composer-terrarium"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-anouk",
+   "fictional": true,
+   "name": "Anouk",
+   "animal": "ourse",
+   "age": 41,
+   "district": "Paris 12e",
+   "mood": "Je fais enraciner mes boutures dans des pots de confiture et je les offre à tout le palier.",
+   "levels": {
+    "plantes": 2
+   },
+   "keys": [
+    {
+     "node": "plantes-multiplier",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "vivre",
+     "trust": "declare"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Atelier : Boutures de tige et de feuille",
+     "node": "plantes-multiplier-boutures",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Multiplier ses plantes",
+     "node": "plantes-multiplier",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "plantes-botanique-bourses",
+    "plantes-multiplier-marcottage"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-basile",
+   "fictional": true,
+   "name": "Basile",
+   "animal": "renard",
+   "age": 29,
+   "district": "Paris 11e",
+   "mood": "Je tiens un cahier de trocs et je connais le prénom de chaque bouture.",
+   "levels": {
+    "plantes": 3
+   },
+   "keys": [
+    {
+     "node": "plantes-botanique-communautes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-boutures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-communautes",
+     "type": "vivre",
+     "trust": "declare"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Événement : Bourses et trocs de plantes",
+     "node": "plantes-botanique-bourses",
+     "long": false,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Atelier : Boutures de tige et de feuille",
+     "node": "plantes-multiplier-boutures",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Session en ligne : Communautés et jardins botaniques",
+     "node": "plantes-botanique-communautes",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "plantes-botanique-bourses-animer",
+    "plantes-collection-aroides"
+   ],
+   "canTeach": [
+    "plantes-botanique-bourses"
+   ]
+  },
+  {
+   "id": "r-gabin",
+   "fictional": true,
+   "name": "Gabin",
+   "animal": "bouquetin",
+   "age": 66,
+   "district": "Paris 14e",
+   "mood": "Mon placard à lampes pousse plus de basilic que mon balcon.",
+   "levels": {
+    "plantes": 4
+   },
+   "keys": [
+    {
+     "node": "plantes-autrement",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-hydro",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-led",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-semihydro",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-ppfd",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-histoire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-led",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-semihydro",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-ppfd",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-led",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-autrement-semihydro",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-histoire",
+     "type": "vivre",
+     "trust": "certifie"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Culture sous lampe LED",
+     "node": "plantes-autrement-led",
+     "long": true,
+     "pleasure": 4,
+     "utility": 5
+    },
+    {
+     "title": "Session en ligne : Semi-hydro (LECA, pon)",
+     "node": "plantes-autrement-semihydro",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Histoire des plantes d'intérieur",
+     "node": "plantes-botanique-histoire",
+     "long": false,
+     "pleasure": 4,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "plantes-multiplier-hybridation"
+   ],
+   "canTeach": [
+    "plantes-autrement-led"
+   ]
+  },
+  {
+   "id": "r-mathilde",
+   "fictional": true,
+   "name": "Mathilde",
+   "animal": "loutre",
+   "age": 38,
+   "district": "Paris 15e",
+   "mood": "J'organise les bourses de mon quartier et je garde une boîte de graines pour les espèces menacées.",
+   "levels": {
+    "plantes": 5
+   },
+   "keys": [
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-invitro",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-hybridation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-invitro",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-hybridation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-botanique-bourses-animer",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-collection-conservation",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "plantes-composer-paludarium",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-collection-aroides-rares",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "plantes-multiplier-invitro",
+     "type": "transmettre",
+     "trust": "certifie"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Animer une bourse aux plantes",
+     "node": "plantes-botanique-bourses-animer",
+     "long": true,
+     "pleasure": 5,
+     "utility": 4
+    },
+    {
+     "title": "Un mois d'immersion : Substrats d'épiphytes",
+     "node": "plantes-substrat-epiphytes",
+     "long": true,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Conservation d'espèces",
+     "node": "plantes-collection-conservation",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "plantes-collection-aroides-rares"
+   ],
+   "canTeach": [
+    "plantes-botanique-bourses-animer",
+    "plantes-multiplier-invitro"
+   ]
   }
  ]
 }

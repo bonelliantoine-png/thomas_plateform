@@ -68,5 +68,54 @@
   "b": "trail-preparer-periodisation",
   "title": "Construire un set comme une saison",
   "desc": "Une montée, un plateau, un relâchement : apprends à doser l'intensité d'un set avec la logique d'un plan d'entraînement."
+ },
+ {
+  "id": "b-sonification-arrosage",
+  "a": "musique-generative",
+  "b": "plantes-soigner-arrosage",
+  "title": "Faire chanter l'humidité de son terreau",
+  "desc": "Relie un capteur d'humidité à un patch génératif : plus le substrat sèche, plus la mélodie se raréfie, et tu entends le moment d'arroser."
+ },
+ {
+  "id": "b-ambient-terrarium",
+  "a": "musique-ambient",
+  "b": "plantes-composer-terrarium",
+  "title": "Une bande-son pour son terrarium",
+  "desc": "Compose une nappe ambient d'une minute, sans kick et sans hâte, pour accompagner la lente condensation d'un bocal fermé."
+ },
+ {
+  "id": "b-collectifs-bourses",
+  "a": "musique-collectifs",
+  "b": "plantes-botanique-bourses",
+  "title": "Des collectifs qui font circuler",
+  "desc": "Un collectif de fêtes et un troc de plantes partagent l'envie de faire circuler : observe comment l'un annonce, accueille et fixe ses règles."
+ },
+ {
+  "id": "b-foret-herboriser",
+  "a": "trail-terrain-foret",
+  "b": "plantes-botanique-identifier",
+  "title": "Herboriser en lisière de forêt",
+  "desc": "Marche ou cours en lisière, arrête-toi pour photographier trois feuilles, puis identifie-les le soir avec une application et une flore."
+ },
+ {
+  "id": "b-montagne-succulentes",
+  "a": "trail-terrain-montagne",
+  "b": "plantes-collection-succulentes",
+  "title": "Les succulentes d'altitude",
+  "desc": "Joubarbes, orpins et saxifrages poussent sur les rochers au-dessus des alpages : repère-les en montée et compare-les aux succulentes de ta fenêtre."
+ },
+ {
+  "id": "b-benevoles-bourses",
+  "a": "trail-communaute-benevole",
+  "b": "plantes-botanique-bourses-animer",
+  "title": "Le bénévolat qui fait vivre un événement",
+  "desc": "Un ravitaillement de course et une bourse aux plantes reposent sur les mêmes mains : tables, accueil, règles et sourire."
+ },
+ {
+  "id": "b-meteo-hivernage",
+  "a": "trail-securite-meteo",
+  "b": "plantes-soigner-saisons",
+  "title": "Lire le ciel pour son sac et pour ses plantes",
+  "desc": "Le bulletin météo décide de ta tenue en montagne, et la baisse de lumière de décembre décide de l'arrosage de tes plantes : apprends à lire les deux."
  }
 ]

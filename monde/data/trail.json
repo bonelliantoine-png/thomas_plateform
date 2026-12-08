@@ -1161,7 +1161,8 @@
     "desc": "Une cabane de bois où l'on dépose son sac."
    },
    "bridges": [
-    "b-festivals-nature"
+    "b-festivals-nature",
+    "b-foret-herboriser"
    ]
   },
   {
@@ -1841,7 +1842,8 @@
     "desc": "Un chalet de bois à 1800 mètres."
    },
    "bridges": [
-    "b-field-recording-montagne"
+    "b-field-recording-montagne",
+    "b-montagne-succulentes"
    ]
   },
   {
@@ -5370,7 +5372,10 @@
    "building": {
     "name": "Station météo",
     "desc": "Un petit baromètre et une girouette."
-   }
+   },
+   "bridges": [
+    "b-meteo-hivernage"
+   ]
   },
   {
    "id": "trail-securite-secours",
@@ -7348,7 +7353,10 @@
    "building": {
     "name": "Tonnelle d'orga",
     "desc": "Une tonnelle avec cartes et talkies."
-   }
+   },
+   "bridges": [
+    "b-benevoles-bourses"
+   ]
   },
   {
    "id": "trail-communaute-encadrer",
