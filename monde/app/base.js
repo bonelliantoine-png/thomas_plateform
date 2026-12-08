@@ -271,6 +271,7 @@
     var before = A.view();
     A.state = r.state; A.invalidate(); A.save();
     if (o.silent) { A.refresh(); return Promise.resolve(r); }
+    if (o.defer) { r.play = function (more) { var ev = r.events.concat.apply(r.events, (more || []).map(function (x) { return x.events || []; })); return A.anim.play({ events: ev }, { before: before, action: action, node: o.node || action.node }); }; r.before = before; return Promise.resolve(r); }
     return A.anim.play(r, { before: before, action: action, node: o.node || action.node, back: o.back }).then(function () { return r; });
   };
   // Rafraîchit ce qui est visible (après une action ou un rechargement)
@@ -286,4 +287,24 @@
     var sub = A.$('#brand-sub'); if (sub) sub.textContent = (n ? n + ' · ' : an ? an + ' · ' : '') + lv;
   };
   A.domains = function () { return M.core.domainIds(A.world); };
+  // Accessoire des données → objet dessiné du kit (par mots-clés), sinon null
+  var ITEM_WORDS = [['frontale', 'frontale'], ['baton', 'batons'], ['flasque', 'flasque'], ['gourde', 'flasque'], ['casque', 'casque'], ['ecouteur', 'ecouteurs'], ['synth', 'synthe'], ['boite-a-rythme', 'rythmes'], ['eurorack', 'eurorack'], ['module', 'eurorack'],
+    ['chaussure', 'crantees'], ['gilet', 'gilet'], ['dossard', 'gilet'], ['cape', 'cape'], ['arrosoir', 'arrosoir'], ['brumisateur', 'arrosoir'], ['secateur', 'tablier'], ['tablier', 'tablier'], ['chapeau', 'chapeau'], ['terrarium', 'terrarium'], ['bouture', 'bouture'], ['pot', 'bouture'], ['serre', 'hotte'], ['enceinte', 'enceinte']];
+  A.itemFor = function (item) {
+    if (!item) return null; var s = A.slug(item.name || '');
+    for (var i = 0; i < ITEM_WORDS.length; i++) if (s.indexOf(ITEM_WORDS[i][0]) >= 0 && K.ITEMS[ITEM_WORDS[i][1]] && K.ITEMS[ITEM_WORDS[i][1]].slot === item.slot) return ITEM_WORDS[i][1];
+    return null;
+  };
+  A.itemIco = function (item) { var id = A.itemFor(item); return id ? K.itemIcon(id) : '<svg class="mk-item-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8"/></svg>'; };
+  A.avatarSlots = function () { var s = A.state && A.state.profile && A.state.profile.slots; return s || {}; };
+  // Téléchargement : capacité downloads de claude.ai si présente, sinon lien local (file://)
+  A.download = function (filename, text) {
+    var cl = window.claude;
+    var local = function () {
+      try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); return Promise.resolve(true); }
+      catch (e) { return Promise.resolve(false); }
+    };
+    if (cl && typeof cl.use === 'function') return Promise.resolve(cl.use('downloads')).then(function (d) { return d ? d.save({ filename: filename, data: text }).then(function () { return true; }, function () { return false; }) : local(); }, local);
+    return local();
+  };
 })();

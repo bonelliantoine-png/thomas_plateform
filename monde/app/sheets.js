@@ -103,7 +103,7 @@
 
     // ce que la clé débloquera
     var un = [];
-    if (n.item) un.push('<li>' + K.itemIcon(A.itemFor(n.item)) + '<span><b>Accessoire · ' + esc(K.SLOT_LABELS[n.item.slot] || n.item.slot) + '</b>' + esc(n.item.name) + (n.item.desc ? '<small>' + esc(n.item.desc) + '</small>' : '') + '<small>avec une clé Vivre ou Faire</small></span></li>');
+    if (n.item) un.push('<li>' + A.itemIco(n.item) + '<span><b>Accessoire · ' + esc(K.SLOT_LABELS[n.item.slot] || n.item.slot) + '</b>' + esc(n.item.name) + (n.item.desc ? '<small>' + esc(n.item.desc) + '</small>' : '') + '<small>avec une clé Vivre ou Faire</small></span></li>');
     if (n.building) un.push('<li><svg class="mini-v" viewBox="-30 -50 60 56" aria-hidden="true">' + K.village({ kind: 'utilite', level: 2, domain: d }) + '</svg><span><b>Élément de village</b>' + esc(n.building.name) + (n.building.desc ? '<small>' + esc(n.building.desc) + '</small>' : '') + '<small>coloré par ton plaisir, construit par ton utilité</small></span></li>');
     var reveal = n.children.filter(function (c) { return v.zones[c] === 'unconscious'; }).length + (A.world.bridgesByNode[id] || []).filter(function (b) { var oth = b.a === id ? b.b : b.a; return v.zones[oth] === 'unconscious'; }).length;
     if (!known && reveal) un.push('<li><span class="mini-fog">' + A.zsw('fog') + '</span><span><b>Le brouillard recule</b>' + A.plural(reveal, 'territoire voisin sort', 'territoires voisins sortent') + ' de la brume.</span></li>');

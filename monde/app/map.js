@@ -72,7 +72,7 @@
   }
   function fogSvg(id) {
     var z = A.view().zones[id], p = L.np[id];
-    return K.cell({ id: id, x: p.p[0], y: p.p[1], zone: zoneKit(z), domain: p.d, fogR: 54 + p.tier * 7, seed: p.seed, part: 'fog' });
+    return K.cell({ id: id, x: p.p[0], y: p.p[1], zone: zoneKit(z), domain: p.d, fogR: 40 + p.tier * 6, seed: p.seed, part: 'fog' });
   }
   function decorate(el) {
     var id = el.getAttribute('data-id'), z = A.view().zones[id], n = A.world.nodes[id];
@@ -146,8 +146,8 @@
         var a = L.np[b.a], c = L.np[b.b]; if (!a || !c) return;
         var mx = (a.p[0] + c.p[0]) / 2, my = (a.p[1] + c.p[1]) / 2 - Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]) * 0.22, dd = 'M' + f(a.p[0]) + ' ' + f(a.p[1] - 22) + 'Q' + f(mx) + ' ' + f(my) + ' ' + f(c.p[0]) + ' ' + f(c.p[1] - 22);
         var midx = 0.25 * a.p[0] + 0.5 * mx + 0.25 * c.p[0], midy = 0.25 * (a.p[1] - 22) + 0.5 * my + 0.25 * (c.p[1] - 22);
-        out += '<g class="bridge" data-bridge="' + esc(b.id) + '"><path d="' + dd + '" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"/>' +
-          '<path class="bridge-dash" d="' + dd + '" fill="none" stroke="#e5a400" stroke-width="2.6" stroke-dasharray="2 9" stroke-linecap="round"/>' +
+        out += '<g class="bridge" data-bridge="' + esc(b.id) + '"><path d="' + dd + '" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>' +
+          '<path class="bridge-dash" d="' + dd + '" fill="none" stroke="#d49a00" stroke-opacity=".75" stroke-width="2" stroke-dasharray="1.5 8" stroke-linecap="round"/>' +
           '<g transform="translate(' + f(midx) + ' ' + f(midy) + ')"><g class="mk-ms"><circle r="9" fill="#fff8e0" stroke="#e5a400" stroke-width="2"/><path d="M-4 1Q0 -5 4 1" fill="none" stroke="#b07a00" stroke-width="1.6" stroke-linecap="round"/></g></g></g>';
       });
     });
@@ -193,7 +193,7 @@
     var v = A.view(), out = [], b = worldBox();
     out.push(K.sea({ x: b.x0 - 400, y: b.y0 - 600, w: b.x1 - b.x0 + 800, h: b.y1 - b.y0 + 1200, seed: 3 }));
     L.far.forEach(function (g) { out.push(K.island(g, { domain: 'inconnu', far: true })); });
-    L.isl.forEach(function (i) { out.push(K.island(L.geo[i.id], { domain: i.domain })); });
+    L.isl.forEach(function (i) { out.push('<g class="isl" data-isl="' + i.id + '">' + K.island(L.geo[i.id], { domain: i.domain }) + '</g>'); });
     out.push('<g id="depth">' + depthPaths() + '</g>');
     out.push('<g id="roomsb">' + roomsSvg() + '</g>');
     out.push('<g id="village">' + villageSvg() + '</g>');
@@ -264,7 +264,7 @@
     cam.style.transform = 'translate(' + f(S.cam.tx) + 'px,' + f(S.cam.ty) + 'px) scale(' + S.cam.s.toFixed(4) + ')';
     var ms = Math.max(1, Math.min(1.9, (DA.msBase || 0.62) / S.cam.s));
     if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.min(ms, 1.5).toFixed(3)); cam.style.setProperty('--ms3', Math.min(ms, 1.35).toFixed(3)); }
-    svg.classList.toggle('lod-far', S.cam.s < (DA.lodScale || 1.8) * S.fit / 0.55 * 0.55 && S.cam.s < S.fit * 1.9);
+    svg.classList.toggle('lod-far', S.cam.s < S.fit * 1.7);
   }
   function bounds() {
     var xs = [], ys = [];
@@ -274,16 +274,21 @@
     });
     return [Math.min.apply(null, xs) - 20, Math.min.apply(null, ys) - 40, Math.max.apply(null, xs) + 20, Math.max.apply(null, ys) + 60];
   }
-  MP.fit = function (fly) {
+  MP.fit = function (fly, o) {
     if (!svg) return;
     var W = svg.clientWidth, H = svg.clientHeight, b = bounds(), g = $('#gauge'), top = (g ? g.offsetHeight + g.offsetTop : 100) + 10, bot = W < 700 ? 20 : 30;
     var s = Math.min(W / (b[2] - b[0]), (H - top - bot) / (b[3] - b[1]));
     S.fit = s; S.cam.s = s;
     S.cam.tx = (W - (b[2] - b[0]) * s) / 2 - b[0] * s;
     S.cam.ty = top + ((H - top - bot) - (b[3] - b[1]) * s) / 2 - b[1] * s;
+    // téléphone en portrait : le monde est large, on part d'un cadrage plus serré sur l'île natale et l'île du milieu
+    if (W < 600 && H > W && !o) {
+      var mid = K.project(0, L.byId.home.cy - 330, 30); S.cam.s = s * 1.75;
+      S.cam.tx = W / 2 - mid[0] * S.cam.s; S.cam.ty = top + (H - top - bot) * 0.5 - mid[1] * S.cam.s;
+    }
     applyCam(fly);
   };
-  function clampS(s) { return Math.max(S.fit * 0.55, Math.min(S.fit * 7, s)); }
+  function clampS(s) { return Math.max(S.fit * 0.8, Math.min(S.fit * 7, s)); }
   function zoomAt(k, cx, cy, fly) {
     var s = clampS(S.cam.s * k), r = s / S.cam.s;
     S.cam.tx = cx - (cx - S.cam.tx) * r; S.cam.ty = cy - (cy - S.cam.ty) * r; S.cam.s = s; applyCam(fly);
@@ -353,7 +358,7 @@
       if (m) { S.cam.tx += m[0]; S.cam.ty += m[1]; applyCam(true); e.preventDefault(); }
       if (e.key === '+' || e.key === '=') { zoomAt(1.3, svg.clientWidth / 2, svg.clientHeight / 2, true); e.preventDefault(); }
       if (e.key === '-' || e.key === '_') { zoomAt(1 / 1.3, svg.clientWidth / 2, svg.clientHeight / 2, true); e.preventDefault(); }
-      if (e.key === '0') { MP.fit(true); e.preventDefault(); }
+      if (e.key === '0') { MP.fit(true, true); e.preventDefault(); }
     });
   }
   function tapAt(p, target) {
@@ -442,6 +447,43 @@
     A.sheets.node(id);
   };
 
+
+  /* Village rapproché et monde d'un voisin (rendus hors carte, mêmes pièces) */
+  MP.vpos = function (x, y) { if (!L) MP.layout(); return vpos(x, y); };
+  MP.homeGeo = function () { if (!L) MP.layout(); return L.geo.home; };
+  MP.homeBox = function () {
+    if (!L) MP.layout();
+    var xs = [], ys = []; L.geo.home.rings[0].forEach(function (q) { var p = K.project(q[0], q[1], 0); xs.push(p[0]); ys.push(p[1]); });
+    var x0 = Math.min.apply(null, xs) - 16, y0 = Math.min.apply(null, ys) - 70, x1 = Math.max.apply(null, xs) + 16, y1 = Math.max.apply(null, ys) + 24;
+    return [f(x0), f(y0), f(x1 - x0), f(y1 - y0)];
+  };
+  MP.miniWorld = function (view, state, animal) {
+    if (!L) MP.layout();
+    var out = [], xs = [], ys = [];
+    L.isl.forEach(function (i) {
+      out.push(K.island(L.geo[i.id], { domain: i.domain }));
+      L.geo[i.id].rings[0].forEach(function (q) { var p = K.project(q[0], q[1], 0); xs.push(p[0]); ys.push(p[1]); });
+      var pk = K.project(L.geo[i.id].peak[0], L.geo[i.id].peak[1], K.tierZ(i.tiers) + 50); ys.push(pk[1]);
+    });
+    var marks = [];
+    Object.keys(L.np).forEach(function (id) {
+      var z = view.zones[id], p = L.np[id]; if (z === 'unconscious') return;
+      var keys = null; if (z === 'known') { keys = {}; (state.keys || []).forEach(function (k) { if (k.node === id) keys[k.type] = k.trust; }); }
+      marks.push({ y: p.p[1], s: '<g transform="translate(' + f(p.p[0]) + ' ' + f(p.p[1]) + ') scale(1.5)">' + K.node({ zone: z === 'known' ? 'known' : 'conscious', domain: p.d, keys: keys, size: z === 'known' ? 0 : A.world.nodes[id].size }) + '</g>' });
+    });
+    var placed = MP.villagePlaced(view, state), ap = vpos(30, 44);
+    placed.forEach(function (q) { marks.push({ y: q.p[1], s: '<g transform="translate(' + f(q.p[0]) + ' ' + f(q.p[1]) + ') scale(1.3)">' + MP.elementSvg(q.e) + '</g>' }); });
+    var hp = vpos(-8, 18); marks.push({ y: hp[1], s: '<g transform="translate(' + f(hp[0]) + ' ' + f(hp[1]) + ') scale(1.3)">' + K.village({ kind: 'utilite', level: 2, domain: 'home' }) + '</g>' });
+    marks.push({ y: ap[1] + 0.1, s: '<g transform="translate(' + f(ap[0] - 26) + ' ' + f(ap[1] - 62) + ') scale(.27)">' + K.avatar({ animal: animal, stages: view.levels, bare: true }) + '</g>' });
+    out.push(marks.sort(function (a, b) { return a.y - b.y; }).map(function (m) { return m.s; }).join(''));
+    L.isl.forEach(function (i) {
+      var p = K.project(i.cx, i.cy + i.ry + 46, 0);
+      out.push(K.label(i.id === 'home' ? 'Son village' : A.island(i.id) + (view.levels[i.id] ? ' · niveau ' + view.levels[i.id] : ''), { x: p[0], y: p[1], size: 30, cls: 'mk-label-island' }));
+    });
+    var x0 = Math.min.apply(null, xs) - 30, y0 = Math.min.apply(null, ys) - 30, x1 = Math.max.apply(null, xs) + 30, y1 = Math.max.apply(null, ys) + 90;
+    return '<svg class="mini-world" viewBox="' + [f(x0), f(y0), f(x1 - x0), f(y1 - y0)].join(' ') + '" role="img" aria-label="Le monde de cet habitant : ses îles, ses territoires connus et son village">' + out.join('') + '</svg>';
+  };
+
   /* ───────────────────────── écran ───────────────────────── */
   A.screens.map = {
     render: function () {
@@ -456,7 +498,7 @@
         bindGestures();
         $('#zin').onclick = function () { zoomAt(1.35, svg.clientWidth / 2, svg.clientHeight / 2, true); };
         $('#zout').onclick = function () { zoomAt(1 / 1.35, svg.clientWidth / 2, svg.clientHeight / 2, true); };
-        $('#zfit').onclick = function () { MP.fit(true); };
+        $('#zfit').onclick = function () { MP.fit(true, true); };
         var inp = $('#search-in');
         inp.addEventListener('input', function () { renderResults(MP.search(inp.value), inp.value); });
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var r = MP.search(inp.value); if (r.length) { MP.closeSearch(); MP.goto(r[0].id); } } if (e.key === 'Escape') { e.stopPropagation(); MP.closeSearch(); } });
