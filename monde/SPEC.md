@@ -1,7 +1,7 @@
 # Monde des possibles · spécification commune du proto (étapes 1 à 3)
 
 Source de vérité pour les agents DA, contenu et moteur. Plan d'ensemble : `docs/plan-proto-monde.html`.
-Décisions d'Antoine (8 déc. 2026) : DA « archipel », avatars animaux, ressources et quêtes **réelles et vérifiées**, confiance en trois états, un seul monde pour les deux domaines (musique électronique, trail), 5 paliers jouables, habitants fictifs signalés, mobile d'abord, restitution des expériences longues en trois questions courtes, plaisir et utilité visibles à travers le monde, son discret, nom de travail « Monde des possibles ».
+Décisions d'Antoine (8 déc. 2026) : DA « archipel », **direction A · Diorama** retenue (peintre A du kit), avatars animaux, ressources et quêtes **réelles et vérifiées**, confiance en trois états, un seul monde pour les deux domaines (musique électronique, trail), 5 paliers jouables, habitants fictifs signalés, mobile d'abord, restitution des expériences longues en trois questions courtes, plaisir et utilité visibles à travers le monde, son discret, nom de travail « Monde des possibles ».
 
 ## 1. Intention
 
@@ -115,3 +115,11 @@ Fonctions attendues : chargement et indexation des domaines ; zones de connaissa
 ## 8. DA (étape 1)
 
 Dossier `monde/da/`. Archipel : île natale avec village, une île par domaine émergeant du brouillard, montée vers les sommets = profondeur, salles = bâtiments. Les trois zones de connaissance doivent se lire au premier coup d'œil, et la masse opaque doit **donner une sensation d'étendue**. Avatars animaux modulaires (6 emplacements : tête, mains, dos, pieds, compagnon, aura), objets signatures en 5 stades pour les deux domaines. Couleurs des clés : bleu Savoir, vert Faire, jaune Vivre, rose Transmettre. Mobile d'abord.
+
+## 9. Ajouts du 8 déc. 2026 (étape 4)
+
+- **Troisième domaine : plantes d'intérieur, au sens large** (id `plantes`, fichier `monde/data/plantes.json`, île « L'île des feuillages ») : entretien, lumière et arrosage, substrats et rempotage, boutures et multiplication, diagnostic et soins, terrariums et kokedama, bonsaï d'intérieur, plantes rares et collection, hydroponie et culture sous lampe, design végétal, botanique et identification, communautés et bourses aux plantes.
+- Nouveaux mini-jeux Savoir : `light-match` (associer plantes et expositions : `params.pairs` `[{plant, exposure}]`, `params.exposures`, réussite 75 %) et `plant-diagnose` (symptômes vers cause : `params.cases` `[{symptoms, choices, answer, explain}]`, réussite 75 %).
+- Nouvelle clé Faire `photo-series` : série de photos datées d'une même plante ou bouture sur une durée minimale (`criteria` : `{ minPhotos, minDays }`), vérifiée par les dates des fichiers (EXIF si présent, sinon date de modification), étayée.
+- Les ponts (`bridges.json`) relient deux nœuds de domaines différents quelconques (`a` et `b`), plus seulement musique et trail.
+- Le jeu doit gérer N domaines de façon générique (îles disposées autour de l'île natale).

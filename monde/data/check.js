@@ -1,9 +1,9 @@
 /* Validateur des données du proto « Monde des possibles ». Usage : node monde/data/check.js [musique|trail ...] */
 'use strict';
 const fs = require('fs'), path = require('path');
-const want = process.argv.slice(2).length ? process.argv.slice(2) : ['musique', 'trail'];
-const GAMES = 'tap-tempo waveform filter-sweep genre-match step-sequencer pace-estimate pack-bag fuel-plan contour-read plan-builder'.split(' ');
-const MAKE = 'gpx audio sequencer mix plan photo'.split(' ');
+const want = process.argv.slice(2).length ? process.argv.slice(2) : ['musique', 'trail', 'plantes'].filter(d => fs.existsSync(path.join(__dirname, d + '.json')));
+const GAMES = 'tap-tempo waveform filter-sweep genre-match step-sequencer pace-estimate pack-bag fuel-plan contour-read plan-builder light-match plant-diagnose'.split(' ');
+const MAKE = 'gpx audio sequencer mix plan photo photo-series'.split(' ');
 const KINDS = 'atelier cours sortie course club evenement stage enligne'.split(' ');
 const SLOTS = 'tete mains dos pieds compagnon aura'.split(' ');
 let errs = [], warns = [];
