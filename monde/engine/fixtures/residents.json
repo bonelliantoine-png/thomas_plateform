@@ -1,0 +1,21 @@
+{ "residents": [
+  { "id": "r-lea", "fictional": true, "name": "Léa", "animal": "loutre", "quartier": "Paris 11e", "levels": { "musique": 3, "trail": 1 },
+    "keys": [ { "node": "musique-house", "type": "savoir", "trust": "certifie" }, { "node": "musique-produire", "type": "faire", "trust": "etaye" } ],
+    "wishes": ["synthese", "production"], "experiences": [ { "node": "musique-produire", "title": "Atelier production", "pleasure": 5, "utility": 4, "trust": "certifie" }, { "node": "trail-courir", "title": "Run club du canal", "pleasure": 3, "utility": 4, "trust": "declare" } ],
+    "mood": "Je câble mon premier patch ce week-end." },
+  { "id": "r-malik", "fictional": true, "name": "Malik", "animal": "bouquetin", "quartier": "Paris 20e", "levels": { "trail": 4, "musique": 1 },
+    "wishes": ["ultra", "montagne"], "experiences": [ { "node": "trail-30km", "title": "Trail de Chevreuse", "pleasure": 4, "utility": 5, "trust": "certifie" }, { "node": "trail-montagne", "title": "Une saison à Chamonix", "long": true, "months": 4, "pleasure": 5, "utility": 5, "trust": "certifie" }, { "node": "trail-nuit", "title": "Nocturne", "pleasure": 4, "utility": 3, "trust": "etaye" } ],
+    "mood": "Je vise mon premier 80 km." },
+  { "id": "r-ines", "fictional": true, "name": "Inès", "animal": "chouette", "quartier": "Paris 10e", "levels": { "trail": 2 },
+    "wishes": ["nature", "endurance"], "experiences": [ { "node": "trail-foret", "title": "Trail de Rambouillet", "pleasure": 5, "utility": 3, "trust": "etaye" }, { "node": "trail-runclub", "title": "Club du jeudi", "pleasure": 4, "utility": 4, "trust": "declare" } ],
+    "mood": "Mes premières racines." },
+  { "id": "r-paul", "fictional": true, "prenom": "Paul", "animal": "renard", "arrondissement": "Paris 13e", "niveaux": { "trail": 3, "musique": 2 },
+    "envies": ["cadence", "musique"], "experiences": [ { "node": "trail-playlist", "title": "Séance cadence", "pleasure": 5, "utility": 4, "trust": "certifie" } ],
+    "humeur": "Ma playlist est à 172 BPM." },
+  { "id": "r-sana", "fictional": true, "name": "Sana", "animal": "raie manta", "quartier": "Pantin", "levels": { "musique": 5 },
+    "wishes": ["modulaire"], "experiences": [ { "node": "musique-modulaire", "title": "Trois ans en collectif modulaire", "long": true, "months": 36, "pleasure": 5, "utility": 5, "trust": "certifie" } ],
+    "mood": "Je prépare un live audiovisuel." },
+  { "id": "r-theo", "fictional": true, "name": "Théo", "animal": "ourse", "quartier": "Paris 11e", "levels": { "trail": 3 },
+    "wishes": ["nutrition"], "experiences": [ { "node": "trail-nutrition", "title": "Atelier nutrition", "pleasure": 3, "utility": 5, "trust": "certifie" } ],
+    "mood": "J'apprends à manger en courant." }
+] }

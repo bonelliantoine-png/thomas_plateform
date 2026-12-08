@@ -1,0 +1,257 @@
+{
+  "domain": {
+    "id": "trail", "name": "Trail", "island": "L'île des crêtes",
+    "signature": [
+      { "stage": 1, "name": "Chaussures de running", "desc": "Une paire usée sur le bitume." },
+      { "stage": 2, "name": "Chaussures de trail crantées et flasque", "desc": "Les crampons accrochent la boue." },
+      { "stage": 3, "name": "Gilet de course et dossard", "desc": "Le premier dossard épinglé." },
+      { "stage": 4, "name": "Frontale et bâtons", "desc": "Pour la nuit et les pentes." },
+      { "stage": 5, "name": "Cape de nuit et dossard de finisher d'ultra", "desc": "Un ultra au bout des jambes." }
+    ],
+    "rooms": [
+      { "tier": 1, "name": "Le parc", "desc": "On s'échauffe autour du kiosque.", "props": ["banc", "fontaine"] },
+      { "tier": 2, "name": "Le sentier de forêt", "desc": "Racines et feuilles mortes.", "props": ["balise", "souche"] },
+      { "tier": 3, "name": "Le ravito", "desc": "Tables de pâtes de fruits.", "props": ["table", "gobelets"] },
+      { "tier": 4, "name": "Le refuge", "desc": "Poêle et cartes au mur.", "props": ["poêle", "carte IGN"] },
+      { "tier": 5, "name": "Le col de nuit", "desc": "Les frontales serpentent.", "props": ["cairn", "étoiles"] }
+    ]
+  },
+  "nodes": [
+    { "id": "trail-courir", "name": "Courir 30 minutes", "parent": null, "depth": 1, "tier": 1, "branch": "courir",
+      "desc": "Tenir trente minutes en aisance respiratoire.", "hint": "Tout commence par un souffle régulier.", "size": 6,
+      "skills": ["Courir en aisance"], "tags": ["debutant", "endurance"],
+      "discover": { "type": "video", "title": "Débuter la course", "url": "https://example.org/courir", "source": "Fixture", "minutes": 4, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Allure d'aisance respiratoire ?", "choices": ["On peut parler", "On halète", "On sprinte"], "answer": 0, "explain": "On doit pouvoir tenir une conversation." },
+        { "q": "Fréquence pour progresser au début ?", "choices": ["1 fois par mois", "3 fois par semaine", "Tous les jours 2 h"], "answer": 1, "explain": "La régularité prime." },
+        { "q": "Que faire si on s'essouffle ?", "choices": ["Accélérer", "Marcher un peu", "S'arrêter net"], "answer": 1, "explain": "Alterner marche et course." },
+        { "q": "Combien de temps pour tenir 30 min ?", "choices": ["2 jours", "Quelques semaines", "Deux ans"], "answer": 1, "explain": "Quelques semaines suffisent souvent." },
+        { "q": "L'échauffement sert à ?", "choices": ["Rien", "Préparer le corps", "Se fatiguer"], "answer": 1, "explain": "Il prépare muscles et cœur." }
+      ] } },
+      "make": { "type": "gpx", "label": "Une sortie de 4 km", "criteria": { "minKm": 4 } },
+      "live": { "quests": [ { "id": "q-trail-courir-1", "title": "Sortie du run club du canal", "kind": "club", "where": "Paris 10e", "org": "Run club du canal", "url": "https://example.org/rc", "price": "gratuit", "mode": "groupe", "minLevel": 0, "verified": false, "note": "fixture" } ] },
+      "item": { "slot": "pieds", "name": "Chaussettes techniques", "desc": "Sans couture." },
+      "building": { "name": "Fontaine du parc", "desc": "Point d'eau du quartier." }
+    },
+    { "id": "trail-runclub", "name": "Rejoindre un run club", "parent": "trail-courir", "depth": 2, "tier": 1, "branch": "courir",
+      "desc": "Courir en groupe une fois par semaine.", "hint": "Certains se retrouvent le jeudi soir.", "size": 4,
+      "tags": ["groupe", "social"],
+      "discover": { "type": "article", "title": "Pourquoi un club", "url": "https://example.org/club", "source": "Fixture", "minutes": 3, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Un run club est souvent ?", "choices": ["Payant et sélectif", "Gratuit et ouvert", "Réservé aux pros"], "answer": 1, "explain": "La plupart sont gratuits." },
+        { "q": "On y court ?", "choices": ["Seul", "En groupe", "Sur tapis"], "answer": 1, "explain": "En groupe." },
+        { "q": "Le rythme est fixé par ?", "choices": ["Les plus rapides", "Des groupes d'allure", "Le hasard"], "answer": 1, "explain": "Des groupes d'allure." },
+        { "q": "Un club FFA délivre ?", "choices": ["Une licence", "Un diplôme", "Un permis"], "answer": 0, "explain": "Une licence." }
+      ] } },
+      "live": { "quests": [ { "id": "q-trail-runclub-1", "title": "Séance découverte d'un club FFA", "kind": "club", "where": "Paris 12e", "org": "Club fixture", "url": "https://example.org/ffa", "price": "0 €", "mode": "groupe", "minLevel": 0, "verified": false } ] },
+      "building": { "name": "Kiosque du club", "desc": "Point de rendez-vous." }
+    },
+    { "id": "trail-chaussures", "name": "Choisir ses chaussures", "parent": "trail-courir", "depth": 2, "tier": 1, "branch": "materiel",
+      "desc": "Drop, amorti et crampons.", "hint": "Quelques millimètres changent tout.", "size": 5,
+      "tags": ["materiel"],
+      "discover": { "type": "video", "title": "Le drop expliqué", "url": "https://example.org/drop", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Le drop mesure ?", "choices": ["Le poids", "L'écart talon avant-pied", "La couleur"], "answer": 1, "explain": "Écart de hauteur." },
+        { "q": "Des crampons servent à ?", "choices": ["Accrocher en terrain gras", "Aller vite sur route", "Rien"], "answer": 0, "explain": "Accroche." },
+        { "q": "Durée de vie typique ?", "choices": ["50 km", "600 à 1000 km", "10 000 km"], "answer": 1, "explain": "Ordre de grandeur." },
+        { "q": "Essayer ses chaussures plutôt ?", "choices": ["Le matin", "En fin de journée", "Peu importe"], "answer": 1, "explain": "Le pied gonfle." },
+        { "q": "Un amorti fort convient ?", "choices": ["Aux longues distances", "Au sprint", "À la natation"], "answer": 0, "explain": "Confort sur la durée." }
+      ] } },
+      "make": { "type": "photo", "label": "Photo de ta paire", "criteria": {} },
+      "live": { "quests": [ { "id": "q-trail-chaussures-1", "title": "Analyse de foulée en boutique", "kind": "atelier", "where": "Paris 15e", "org": "Boutique fixture", "url": "https://example.org/foulee", "price": "gratuit", "mode": "solo", "minLevel": 0, "verified": false } ] },
+      "item": { "slot": "pieds", "name": "Chaussures crantées", "desc": "Pour la boue." }
+    },
+    { "id": "trail-randonnee", "name": "Première randonnée", "parent": null, "depth": 1, "tier": 1, "branch": "nature",
+      "desc": "Marcher une demi-journée en forêt.", "hint": "Le chemin balisé mène plus loin qu'on croit.", "size": 8,
+      "tags": ["nature", "debutant"],
+      "discover": { "type": "video", "title": "Préparer une rando", "url": "https://example.org/rando", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Un balisage GR est ?", "choices": ["Blanc et rouge", "Bleu", "Vert"], "answer": 0, "explain": "Blanc et rouge." },
+        { "q": "Combien d'eau pour 3 h ?", "choices": ["0,2 L", "1 à 1,5 L", "5 L"], "answer": 1, "explain": "Selon la chaleur." },
+        { "q": "Avant de partir on consulte ?", "choices": ["La météo", "L'horoscope", "Rien"], "answer": 0, "explain": "La météo." },
+        { "q": "Vitesse de marche moyenne ?", "choices": ["1 km/h", "4 km/h", "12 km/h"], "answer": 1, "explain": "Environ 4 km/h." }
+      ] } },
+      "make": { "type": "gpx", "label": "Une boucle de 8 km", "criteria": { "minKm": 8 } },
+      "live": { "quests": [ { "id": "q-trail-rando-1", "title": "Randonnée accompagnée en forêt de Fontainebleau", "kind": "sortie", "where": "Fontainebleau (77)", "org": "Association fixture", "url": "https://example.org/fbleau", "price": "5 €", "mode": "groupe", "minLevel": 0, "verified": false } ] },
+      "building": { "name": "Cabane du randonneur", "desc": "Un abri de bois." }
+    },
+    { "id": "trail-foret", "name": "Trail en forêt 15 km", "parent": "trail-randonnee", "depth": 2, "tier": 2, "branch": "nature",
+      "desc": "Courir 15 km sur sentiers.", "hint": "Les racines se lisent avec les pieds.", "size": 10,
+      "tags": ["nature", "endurance"],
+      "discover": { "type": "video", "title": "Premier trail", "url": "https://example.org/foret", "source": "Fixture", "minutes": 7, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "pace-estimate", "params": {
+        "rounds": [ { "km": 15, "dplus": 300, "flatPaceMin": 6 }, { "km": 10, "dplus": 100, "flatPaceMin": 5.5 }, { "km": 21, "dplus": 600, "flatPaceMin": 6.5 } ],
+        "tolerancePct": 15, "dplusPerKm": 100 } } },
+      "make": { "type": "gpx", "label": "Un trail de 12 km", "criteria": { "minKm": 12, "minDplus": 150 } },
+      "live": { "quests": [ { "id": "q-trail-foret-1", "title": "Trail des fixtures 15 km", "kind": "course", "where": "Rambouillet (78)", "org": "Comité fixture", "url": "https://example.org/rambo", "price": "18 €", "mode": "solo", "minLevel": 1, "verified": false } ] },
+      "building": { "name": "Sentier balisé", "desc": "Un chemin qui traverse le quartier." }
+    },
+    { "id": "trail-playlist", "name": "Courir au tempo", "parent": "trail-courir", "depth": 2, "tier": 2, "branch": "courir",
+      "desc": "Caler sa foulée sur le BPM d'une playlist.", "hint": "Ta cadence a un tempo.", "size": 3,
+      "tags": ["musique", "cadence"],
+      "discover": { "type": "article", "title": "Cadence et musique", "url": "https://example.org/cadence", "source": "Fixture", "minutes": 4, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "tap-tempo", "params": { "bpm": 170, "tolerance": 4, "minTaps": 8 } } },
+      "make": { "type": "audio", "label": "Un morceau à ta cadence", "criteria": { "minSeconds": 30, "bpmMin": 160, "bpmMax": 185 } },
+      "live": { "quests": [ { "id": "q-trail-playlist-1", "title": "Séance cadence au stade", "kind": "cours", "where": "Paris 13e", "org": "Coach fixture diplômé", "url": "https://example.org/cadence-cours", "price": "15 €", "mode": "groupe", "minLevel": 1, "verified": false } ] },
+      "item": { "slot": "tete", "name": "Écouteurs à conduction", "desc": "On entend le sentier." },
+      "bridges": ["musique-techno"]
+    },
+    { "id": "trail-cotes", "name": "Courir les côtes", "parent": "trail-runclub", "depth": 3, "tier": 2, "branch": "courir",
+      "desc": "Monter en petites foulées, descendre souple.", "hint": "Une pente cache une technique.", "size": 4,
+      "tags": ["denivele"],
+      "discover": { "type": "video", "title": "Technique en côte", "url": "https://example.org/cotes", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "contour-read", "params": {
+        "rounds": [ { "q": "Courbes serrées signifient ?", "choices": ["Pente forte", "Plat", "Lac"], "answer": 0 },
+                    { "q": "5 courbes à 10 m d'équidistance : dénivelé ?", "value": 50, "tolerance": 0 },
+                    { "q": "Le sommet est ?", "choices": ["Au centre des courbes fermées", "Au bord", "Nulle part"], "answer": 0 },
+                    { "q": "Équidistance standard IGN 1:25 000 ?", "choices": ["5 m", "10 m", "50 m"], "answer": 1 },
+                    { "q": "12 courbes à 5 m : dénivelé ?", "value": 60, "tolerance": 0 } ] } } },
+      "make": { "type": "gpx", "label": "Une séance de côtes", "criteria": { "minKm": 5, "minDplus": 200 } },
+      "live": { "quests": [ { "id": "q-trail-cotes-1", "title": "Séance de côtes à Belleville", "kind": "club", "where": "Paris 20e", "org": "Run club fixture", "url": "https://example.org/belleville", "price": "gratuit", "mode": "groupe", "minLevel": 1, "verified": false } ] }
+    },
+    { "id": "trail-sac", "name": "Sac et flasques", "parent": "trail-foret", "depth": 3, "tier": 2, "branch": "materiel",
+      "desc": "Porter eau et matériel obligatoire.", "hint": "Le règlement impose une liste.", "size": 4,
+      "tags": ["materiel", "securite"],
+      "discover": { "type": "article", "title": "Le matériel obligatoire", "url": "https://example.org/sac", "source": "Fixture", "minutes": 4, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "pack-bag", "params": {
+        "items": [ { "id": "frontale", "name": "Frontale", "need": "required", "weight": 90 },
+                   { "id": "couverture", "name": "Couverture de survie", "need": "required", "weight": 60 },
+                   { "id": "eau", "name": "Réserve d'eau 1 L", "need": "required", "weight": 1050 },
+                   { "id": "sifflet", "name": "Sifflet", "need": "required", "weight": 10 },
+                   { "id": "veste", "name": "Veste imperméable", "need": "optional", "weight": 250 },
+                   { "id": "jean", "name": "Jean de rechange", "need": "wrong", "weight": 700 },
+                   { "id": "enceinte", "name": "Enceinte portable", "need": "wrong", "weight": 400 } ],
+        "maxWeight": 2000 } } },
+      "make": { "type": "photo", "label": "Photo de ton sac prêt", "criteria": {} },
+      "live": { "quests": [ { "id": "q-trail-sac-1", "title": "Atelier matériel au magasin", "kind": "atelier", "where": "Paris 6e", "org": "Magasin fixture", "url": "https://example.org/materiel", "price": "gratuit", "mode": "solo", "minLevel": 1, "verified": false } ] },
+      "item": { "slot": "dos", "name": "Sac de trail 5 L", "desc": "Avec deux flasques." }
+    },
+    { "id": "trail-plan", "name": "Plan d'entraînement", "parent": "trail-cotes", "depth": 4, "tier": 3, "branch": "preparer",
+      "desc": "Organiser ses semaines vers un objectif.", "hint": "Une semaine sur quatre, on lève le pied.", "size": 7,
+      "tags": ["preparation"],
+      "discover": { "type": "article", "title": "Construire un plan", "url": "https://example.org/plan", "source": "Fixture", "minutes": 8, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "plan-builder", "params": { "weeks": 8, "sessionsPerWeek": [3, 5], "maxIncreasePct": 10, "recoveryEvery": 4, "recoveryDropPct": 20, "longRunMaxPct": 50 } } },
+      "make": { "type": "plan", "label": "Ton plan de 8 semaines", "criteria": { "weeks": 8, "sessionsPerWeek": [3, 5], "maxIncreasePct": 10, "recoveryEvery": 4 } },
+      "live": { "quests": [ { "id": "q-trail-plan-1", "title": "Bilan avec un coach diplômé", "kind": "cours", "where": "Paris 14e", "org": "Coach fixture", "url": "https://example.org/coach", "price": "45 €", "mode": "solo", "minLevel": 2, "verified": false } ] }
+    },
+    { "id": "trail-nutrition", "name": "Nutrition d'effort", "parent": "trail-plan", "depth": 5, "tier": 3, "branch": "preparer",
+      "desc": "Manger et boire pendant l'effort.", "hint": "Le mur des 30 km se négocie en grammes.", "size": 6,
+      "tags": ["preparation", "nutrition"],
+      "discover": { "type": "video", "title": "Glucides à l'effort", "url": "https://example.org/glucides", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "fuel-plan", "params": {
+        "hours": 4, "carbsPerHour": [60, 90], "waterMlPerHour": [400, 800], "sodiumMgPerHour": [300, 700],
+        "foods": [ { "id": "gel", "name": "Gel", "carbs": 25, "water": 0, "sodium": 50 },
+                   { "id": "boisson", "name": "Boisson d'effort 500 mL", "carbs": 30, "water": 500, "sodium": 400 },
+                   { "id": "eau", "name": "Eau 500 mL", "carbs": 0, "water": 500, "sodium": 0 },
+                   { "id": "pate", "name": "Pâte de fruits", "carbs": 20, "water": 0, "sodium": 10 } ] } } },
+      "live": { "quests": [ { "id": "q-trail-nutri-1", "title": "Atelier nutrition d'effort", "kind": "atelier", "where": "Paris 11e", "org": "Diététicienne fixture", "url": "https://example.org/nutri", "price": "30 €", "mode": "groupe", "minLevel": 2, "verified": false } ] }
+    },
+    { "id": "trail-30km", "name": "Trail de 30 km", "parent": "trail-foret", "depth": 3, "tier": 3, "branch": "nature",
+      "desc": "Boucler une course de 30 km.", "hint": "Au-delà de la vingtaine, la tête court aussi.", "size": 9,
+      "tags": ["course", "endurance"],
+      "discover": { "type": "video", "title": "Gérer un 30 km", "url": "https://example.org/30", "source": "Fixture", "minutes": 9, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Partir trop vite provoque ?", "choices": ["Un coup de mou", "Une victoire", "Rien"], "answer": 0, "explain": "On le paie." },
+        { "q": "On marche en côte raide ?", "choices": ["Jamais", "Oui, souvent", "Seulement en descente"], "answer": 1, "explain": "La marche active économise." },
+        { "q": "Ravitaillement liquide ?", "choices": ["Toutes les 15 à 20 min", "Une fois à la fin", "Jamais"], "answer": 0, "explain": "Boire souvent." },
+        { "q": "Récupération après 30 km ?", "choices": ["Le lendemain fractionné", "Quelques jours légers", "Un mois sans bouger"], "answer": 1, "explain": "Quelques jours." },
+        { "q": "Le dossard se porte ?", "choices": ["Devant, visible", "Dans le sac", "Dans le dos caché"], "answer": 0, "explain": "Visible." }
+      ] } },
+      "make": { "type": "gpx", "label": "Ta trace de 28 km", "criteria": { "minKm": 28, "minDplus": 400 } },
+      "live": { "quests": [ { "id": "q-trail-30-1", "title": "Trail fixture 30 km", "kind": "course", "where": "Chevreuse (78)", "org": "Organisateur fixture", "url": "https://example.org/chevreuse", "price": "35 €", "mode": "solo", "minLevel": 2, "verified": false },
+                            { "id": "q-trail-30-2", "title": "Sortie longue du club", "kind": "sortie", "where": "Meudon (92)", "org": "Club fixture", "url": "https://example.org/meudon", "price": "gratuit", "mode": "groupe", "minLevel": 2, "verified": false } ] },
+      "item": { "slot": "dos", "name": "Gilet de course", "desc": "Avec dossard." },
+      "building": { "name": "Arche d'arrivée", "desc": "Une arche gonflable." }
+    },
+    { "id": "trail-carte", "name": "Lire une carte", "parent": "trail-randonnee", "depth": 2, "tier": 3, "branch": "nature",
+      "desc": "S'orienter avec une carte IGN.", "hint": "Les lignes brunes racontent le relief.", "size": 5,
+      "tags": ["orientation"],
+      "discover": { "type": "video", "title": "Lire les courbes", "url": "https://example.org/carte", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "contour-read", "params": {} } },
+      "make": { "type": "gpx", "label": "Un itinéraire hors balisage", "criteria": { "minKm": 10 } },
+      "live": { "quests": [ { "id": "q-trail-carte-1", "title": "Initiation à la lecture de carte", "kind": "atelier", "where": "Paris 5e", "org": "Club d'orientation fixture", "url": "https://example.org/orient", "price": "10 €", "mode": "groupe", "minLevel": 1, "verified": false } ] }
+    },
+    { "id": "trail-montagne", "name": "Montagne et dénivelé", "parent": "trail-30km", "depth": 4, "tier": 4, "branch": "montagne",
+      "desc": "Enchaîner 1500 m de montée.", "hint": "Là-haut, l'air change la course.", "size": 14,
+      "tags": ["montagne", "denivele"],
+      "discover": { "type": "video", "title": "Courir en montagne", "url": "https://example.org/montagne", "source": "Fixture", "minutes": 10, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Les bâtons servent surtout ?", "choices": ["En montée raide", "Sur route", "Au sprint"], "answer": 0, "explain": "Ils soulagent en montée." },
+        { "q": "La température baisse d'environ ?", "choices": ["0,6 °C par 100 m", "5 °C par 100 m", "Rien"], "answer": 0, "explain": "Gradient moyen." },
+        { "q": "Un orage en crête : ?", "choices": ["On reste", "On redescend", "On court plus vite"], "answer": 1, "explain": "On quitte la crête." },
+        { "q": "Vitesse ascensionnelle d'un coureur moyen ?", "choices": ["100 m/h", "600 à 800 m/h", "3000 m/h"], "answer": 1, "explain": "Ordre de grandeur." }
+      ] } },
+      "make": { "type": "gpx", "label": "Une sortie de 1200 m D+", "criteria": { "minKm": 15, "minDplus": 1200 } },
+      "live": { "quests": [ { "id": "q-trail-mont-1", "title": "Stage montagne encadré", "kind": "stage", "where": "Chamonix (74)", "org": "Guide fixture", "url": "https://example.org/chamonix", "price": "320 €", "mode": "groupe", "minLevel": 3, "verified": false } ] },
+      "building": { "name": "Refuge", "desc": "Un refuge de pierre." }
+    },
+    { "id": "trail-nuit", "name": "Course de nuit", "parent": "trail-30km", "depth": 4, "tier": 4, "branch": "montagne",
+      "desc": "Courir à la frontale.", "hint": "La forêt n'a pas le même visage après 22 h.", "size": 5,
+      "tags": ["nuit"],
+      "discover": { "type": "video", "title": "Trail de nuit", "url": "https://example.org/nuit", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "pace-estimate", "params": { "rounds": [ { "km": 12, "dplus": 300, "flatPaceMin": 7 }, { "km": 20, "dplus": 800, "flatPaceMin": 7.5 } ] } } },
+      "make": { "type": "gpx", "label": "Une sortie nocturne", "criteria": { "minKm": 8, "night": true } },
+      "live": { "quests": [ { "id": "q-trail-nuit-1", "title": "Trail nocturne fixture", "kind": "course", "where": "Fontainebleau (77)", "org": "Organisateur fixture", "url": "https://example.org/nocturne", "price": "25 €", "mode": "solo", "minLevel": 3, "verified": false } ] },
+      "item": { "slot": "tete", "name": "Frontale", "desc": "400 lumens." }
+    },
+    { "id": "trail-orientation", "name": "Course d'orientation", "parent": "trail-carte", "depth": 3, "tier": 4, "branch": "nature",
+      "desc": "Trouver des balises avec carte et boussole.", "hint": "Les balises orange se cachent.", "size": 8,
+      "tags": ["orientation"],
+      "discover": { "type": "video", "title": "La CO", "url": "https://example.org/co", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Une balise de CO est ?", "choices": ["Orange et blanche", "Verte", "Invisible"], "answer": 0, "explain": "Orange et blanche." },
+        { "q": "La boussole indique ?", "choices": ["Le nord magnétique", "Le sud", "L'altitude"], "answer": 0, "explain": "Nord magnétique." },
+        { "q": "Échelle courante en CO ?", "choices": ["1:10 000", "1:1 000 000", "1:100"], "answer": 0, "explain": "1:10 000 ou 1:15 000." },
+        { "q": "Un poste se valide avec ?", "choices": ["Une puce", "Un selfie", "Rien"], "answer": 0, "explain": "Une puce électronique." }
+      ] } },
+      "live": { "quests": [ { "id": "q-trail-co-1", "title": "Course d'orientation en forêt", "kind": "course", "where": "Saint-Germain-en-Laye (78)", "org": "Club CO fixture", "url": "https://example.org/co-course", "price": "8 €", "mode": "solo", "minLevel": 2, "verified": false } ] },
+      "item": { "slot": "mains", "name": "Boussole", "desc": "Plaque transparente." }
+    },
+    { "id": "trail-descente", "name": "Descente technique", "parent": "trail-montagne", "depth": 5, "tier": 4, "branch": "montagne",
+      "desc": "Descendre vite sans se blesser.", "hint": "Les meilleurs regardent trois pas devant.", "size": 4,
+      "tags": ["technique", "montagne"],
+      "discover": { "type": "video", "title": "Descendre", "url": "https://example.org/descente", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "En descente on regarde ?", "choices": ["Ses pieds", "Quelques mètres devant", "Le ciel"], "answer": 1, "explain": "Anticiper." },
+        { "q": "La foulée doit être ?", "choices": ["Courte et rapide", "Longue", "Sautée"], "answer": 0, "explain": "Courte." },
+        { "q": "Les bras servent à ?", "choices": ["L'équilibre", "Rien", "Freiner"], "answer": 0, "explain": "Équilibre." },
+        { "q": "Muscles sollicités ?", "choices": ["Quadriceps en excentrique", "Biceps", "Mollets seulement"], "answer": 0, "explain": "Excentrique." }
+      ] } },
+      "live": { "quests": [ { "id": "q-trail-desc-1", "title": "Stage descente", "kind": "stage", "where": "Annecy (74)", "org": "Coach fixture", "url": "https://example.org/annecy", "price": "90 €", "mode": "groupe", "minLevel": 3, "verified": false } ] }
+    },
+    { "id": "trail-ultra", "name": "Premier ultra", "parent": "trail-montagne", "depth": 5, "tier": 5, "branch": "montagne",
+      "desc": "Plus de 80 km d'une traite.", "hint": "Certains courent deux nuits.", "size": 18,
+      "tags": ["ultra", "montagne"],
+      "discover": { "type": "video", "title": "Ultra-trail", "url": "https://example.org/ultra", "source": "Fixture", "minutes": 12, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Un ultra commence à ?", "choices": ["42 km", "Au-delà du marathon", "10 km"], "answer": 1, "explain": "Au-delà du marathon." },
+        { "q": "Les points ITRA mesurent ?", "choices": ["La difficulté", "Le prix", "La météo"], "answer": 0, "explain": "Difficulté." },
+        { "q": "Barrière horaire ?", "choices": ["Heure limite de passage", "Un portail", "Une douane"], "answer": 0, "explain": "Heure limite." },
+        { "q": "Sommeil sur ultra long ?", "choices": ["Micro-siestes", "8 h", "Jamais"], "answer": 0, "explain": "Micro-siestes." }
+      ] } },
+      "make": { "type": "gpx", "label": "Ta trace d'ultra", "criteria": { "minKm": 80, "minDplus": 3000 } },
+      "live": { "quests": [ { "id": "q-trail-ultra-1", "title": "Ultra fixture 80 km", "kind": "course", "where": "Chamonix (74)", "org": "Organisateur fixture", "url": "https://example.org/ultra-course", "price": "150 €", "mode": "solo", "minLevel": 4, "verified": false } ] },
+      "item": { "slot": "aura", "name": "Aura de finisher", "desc": "Une lueur d'aube." },
+      "building": { "name": "Cairn géant", "desc": "Un monument de pierres." }
+    },
+    { "id": "trail-skyrunning", "name": "Skyrunning", "parent": "trail-montagne", "depth": 5, "tier": 5, "branch": "montagne",
+      "desc": "Courir au-dessus de 2000 m.", "hint": "Là où les chemins deviennent des arêtes.", "size": 7,
+      "tags": ["montagne", "technique"],
+      "discover": { "type": "video", "title": "Skyrunning", "url": "https://example.org/sky", "source": "Fixture", "minutes": 8, "lang": "en", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Altitude typique ?", "choices": ["Au-dessus de 2000 m", "Niveau de la mer", "Sous terre"], "answer": 0, "explain": "Haute montagne." },
+        { "q": "Pente maximale ?", "choices": ["Jusqu'à 40 % et plus", "2 %", "0 %"], "answer": 0, "explain": "Très raide." },
+        { "q": "Fédération internationale ?", "choices": ["ISF", "FIFA", "UCI"], "answer": 0, "explain": "International Skyrunning Federation." },
+        { "q": "Équipement clé ?", "choices": ["Chaussures accrocheuses", "Rollers", "Palmes"], "answer": 0, "explain": "Accroche." }
+      ] } },
+      "live": { "quests": [ { "id": "q-trail-sky-1", "title": "Course verticale fixture", "kind": "course", "where": "Zermatt", "org": "Organisateur fixture", "url": "https://example.org/sky-course", "price": "80 CHF", "mode": "solo", "minLevel": 4, "verified": false } ] }
+    },
+    { "id": "trail-autonomie", "name": "Traversée en autonomie", "parent": "trail-nuit", "depth": 5, "tier": 5, "branch": "montagne",
+      "desc": "Plusieurs jours en portant tout.", "hint": "Le sac devient une maison.", "size": 6,
+      "tags": ["autonomie", "montagne"],
+      "discover": { "type": "article", "title": "Fastpacking", "url": "https://example.org/fastpacking", "source": "Fixture", "minutes": 9, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "fuel-plan", "params": { "hours": 10, "carbsPerHour": [50, 80], "waterMlPerHour": [300, 700] } } },
+      "live": { "quests": [ { "id": "q-trail-auto-1", "title": "Traversée entre pairs", "kind": "sortie", "where": "Vercors", "org": "Sortie entre pairs", "price": "gratuit", "mode": "groupe", "minLevel": 4, "verified": false, "note": "Sortie entre pairs, pas d'encadrement." } ] }
+    }
+  ]
+}

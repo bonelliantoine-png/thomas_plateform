@@ -1,0 +1,5 @@
+{ "bridges": [
+  { "id": "pont-tempo", "from": "trail-playlist", "to": "musique-techno", "text": "Courir au bon tempo : une playlist au BPM de ta foulée." },
+  { "id": "pont-field", "from": "musique-fieldrec", "to": "trail-montagne", "text": "Enregistrer les sons d'un sentier de montagne pour en faire une nappe." },
+  { "id": "pont-nuit", "from": "trail-nuit", "to": "musique-ambient", "text": "Une course de nuit, une nappe ambient dans les oreilles." }
+] }

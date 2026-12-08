@@ -1,0 +1,119 @@
+{
+  "domain": {
+    "id": "musique", "name": "Musique électronique", "island": "L'île des fréquences",
+    "signature": [
+      { "stage": 1, "name": "Écouteurs filaires", "desc": "Le premier son." },
+      { "stage": 2, "name": "Casque de DJ autour du cou", "desc": "Prêt à mixer." },
+      { "stage": 3, "name": "Petit synthé sous le bras", "desc": "Des boutons partout." },
+      { "stage": 4, "name": "Boîte à rythmes qui clignote", "desc": "Seize pas lumineux." },
+      { "stage": 5, "name": "Module Eurorack dorsal", "desc": "Câbles lumineux." }
+    ],
+    "rooms": [
+      { "tier": 1, "name": "Le bar d'écoute", "desc": "Vinyles au mur.", "props": ["platine vinyle"] },
+      { "tier": 2, "name": "La cabine", "desc": "Deux platines.", "props": ["contrôleur"] },
+      { "tier": 3, "name": "Le studio", "desc": "Murs capitonnés.", "props": ["enceintes"] },
+      { "tier": 4, "name": "Le labo", "desc": "Machines en rang.", "props": ["boîte à rythmes"] },
+      { "tier": 5, "name": "Le vaisseau modulaire", "desc": "Câbles partout.", "props": ["rack Eurorack"] }
+    ]
+  },
+  "nodes": [
+    { "id": "musique-ecouter", "name": "Écouter les grands genres", "parent": null, "depth": 1, "tier": 1, "branch": "ecouter",
+      "desc": "House, techno, ambient.", "hint": "Chaque genre a son battement.", "size": 12, "tags": ["ecoute"],
+      "discover": { "type": "video", "title": "Histoire des genres", "url": "https://example.org/genres", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "genre-match", "params": {
+        "rounds": [ { "genre": "house", "bpm": 124 }, { "genre": "techno", "bpm": 132 }, { "genre": "ambient" }, { "genre": "drum-and-bass", "bpm": 174 }, { "genre": "house", "bpm": 122 } ],
+        "choices": ["house", "techno", "ambient", "drum-and-bass"] } } },
+      "live": { "quests": [ { "id": "q-mus-ecouter-1", "title": "Écoute au disquaire", "kind": "evenement", "where": "Paris 11e", "org": "Disquaire fixture", "url": "https://example.org/disquaire", "price": "gratuit", "mode": "solo", "minLevel": 0, "verified": false } ] },
+      "item": { "slot": "tete", "name": "Écouteurs filaires", "desc": "Blancs." }
+    },
+    { "id": "musique-house", "name": "House", "parent": "musique-ecouter", "depth": 2, "tier": 1, "branch": "ecouter",
+      "desc": "Née à Chicago au milieu des années 1980.", "hint": "Un kick sur chaque temps.", "size": 15, "tags": ["ecoute", "danse"],
+      "discover": { "type": "video", "title": "La house", "url": "https://example.org/house", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Ville d'origine ?", "choices": ["Chicago", "Berlin", "Lyon"], "answer": 0, "explain": "Chicago." },
+        { "q": "Tempo typique ?", "choices": ["90", "120 à 128", "174"], "answer": 1, "explain": "120 à 128 BPM." },
+        { "q": "Le club Warehouse a donné ?", "choices": ["Son nom à la house", "Un label", "Rien"], "answer": 0, "explain": "Le nom." },
+        { "q": "Le kick tombe ?", "choices": ["Sur chaque temps", "Jamais", "Au hasard"], "answer": 0, "explain": "Four on the floor." },
+        { "q": "Un DJ house célèbre ?", "choices": ["Frankie Knuckles", "Mozart", "Edith Piaf"], "answer": 0, "explain": "Frankie Knuckles." }
+      ] } },
+      "live": { "quests": [ { "id": "q-mus-house-1", "title": "Soirée house en club", "kind": "evenement", "where": "Paris 18e", "org": "Club fixture", "url": "https://example.org/club-house", "price": "15 €", "mode": "groupe", "minLevel": 0, "verified": false } ] },
+      "building": { "name": "Petit club", "desc": "Une enseigne au néon." }
+    },
+    { "id": "musique-techno", "name": "Techno", "parent": "musique-ecouter", "depth": 2, "tier": 1, "branch": "ecouter",
+      "desc": "Née à Detroit.", "hint": "Des machines qui rêvent de villes.", "size": 18, "tags": ["ecoute", "danse"],
+      "discover": { "type": "video", "title": "La techno", "url": "https://example.org/techno", "source": "Fixture", "minutes": 5, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "tap-tempo", "params": { "bpm": 130, "tolerance": 3, "minTaps": 8 } } },
+      "make": { "type": "audio", "label": "Une boucle techno de 30 secondes", "criteria": { "minSeconds": 30, "bpmMin": 125, "bpmMax": 140 } },
+      "live": { "quests": [ { "id": "q-mus-techno-1", "title": "Nuit techno", "kind": "evenement", "where": "Pantin (93)", "org": "Collectif fixture", "url": "https://example.org/techno-nuit", "price": "20 €", "mode": "groupe", "minLevel": 0, "verified": false } ] },
+      "bridges": ["trail-playlist"]
+    },
+    { "id": "musique-ambient", "name": "Ambient", "parent": "musique-ecouter", "depth": 2, "tier": 2, "branch": "ecouter",
+      "desc": "Une musique d'atmosphère.", "hint": "Une nappe qui ne s'arrête jamais.", "size": 14, "tags": ["ecoute", "calme"],
+      "discover": { "type": "video", "title": "Ambient", "url": "https://example.org/ambient", "source": "Fixture", "minutes": 4, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "waveform", "params": { "rounds": [ { "wave": "sine", "freq": 220 }, { "wave": "square", "freq": 220 }, { "wave": "sawtooth", "freq": 110 }, { "wave": "triangle", "freq": 330 }, { "wave": "sine", "freq": 440 } ] } } },
+      "make": { "type": "audio", "label": "Une nappe d'une minute", "criteria": { "minSeconds": 60 } },
+      "live": { "quests": [ { "id": "q-mus-ambient-1", "title": "Concert ambient allongé", "kind": "evenement", "where": "Paris 19e", "org": "Lieu fixture", "url": "https://example.org/allonge", "price": "12 €", "mode": "solo", "minLevel": 1, "verified": false } ] }
+    },
+    { "id": "musique-mixer", "name": "Mixer", "parent": null, "depth": 1, "tier": 2, "branch": "mixer",
+      "desc": "Enchaîner deux morceaux.", "hint": "Deux disques, un seul battement.", "size": 10, "tags": ["dj"],
+      "discover": { "type": "video", "title": "Premier mix", "url": "https://example.org/mix", "source": "Fixture", "minutes": 7, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Le beatmatching aligne ?", "choices": ["Les tempos", "Les couleurs", "Les titres"], "answer": 0, "explain": "Les tempos." },
+        { "q": "Le crossfader sert à ?", "choices": ["Passer d'une platine à l'autre", "Monter le son", "Rien"], "answer": 0, "explain": "Transition." },
+        { "q": "Un cue point est ?", "choices": ["Un repère", "Une piste", "Un câble"], "answer": 0, "explain": "Un repère." },
+        { "q": "L'égaliseur coupe ?", "choices": ["Des fréquences", "Le courant", "Le tempo"], "answer": 0, "explain": "Des fréquences." }
+      ] } },
+      "make": { "type": "mix", "label": "Un mix de 20 minutes", "criteria": { "minMinutes": 20 } },
+      "live": { "quests": [ { "id": "q-mus-mix-1", "title": "Cours de DJ", "kind": "cours", "where": "Paris 10e", "org": "École fixture", "url": "https://example.org/dj", "price": "40 €", "mode": "groupe", "minLevel": 1, "verified": false } ] },
+      "item": { "slot": "mains", "name": "Casque de DJ", "desc": "Autour du cou." }
+    },
+    { "id": "musique-produire", "name": "Produire un premier beat", "parent": null, "depth": 1, "tier": 2, "branch": "produire",
+      "desc": "Programmer un motif de batterie.", "hint": "Seize cases et tout un monde.", "size": 16, "tags": ["production"],
+      "discover": { "type": "video", "title": "Premier beat", "url": "https://example.org/beat", "source": "Fixture", "minutes": 8, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "step-sequencer", "params": {
+        "target": { "bpm": 124, "steps": 16, "tracks": [ { "sound": "kick", "steps": "x...x...x...x..." }, { "sound": "hat", "steps": "..x...x...x...x." } ] }, "maxErrors": 1 } } },
+      "make": { "type": "sequencer", "label": "Ton motif au séquenceur", "criteria": { "minTracks": 2, "minHits": 8, "requireSounds": ["kick"] } },
+      "live": { "quests": [ { "id": "q-mus-prod-1", "title": "Atelier production", "kind": "atelier", "where": "Paris 20e", "org": "Atelier fixture", "url": "https://example.org/prod", "price": "35 €", "mode": "groupe", "minLevel": 1, "verified": false } ] },
+      "building": { "name": "Home studio", "desc": "Une fenêtre éclairée." }
+    },
+    { "id": "musique-synthese", "name": "Synthèse soustractive", "parent": "musique-produire", "depth": 2, "tier": 3, "branch": "produire",
+      "desc": "Oscillateur, filtre, enveloppe.", "hint": "On sculpte en retirant.", "size": 11, "tags": ["synthese"],
+      "discover": { "type": "video", "title": "Synthèse", "url": "https://example.org/synth", "source": "Fixture", "minutes": 10, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "filter-sweep", "params": { "rounds": [ { "targetHz": 500, "type": "lowpass" }, { "targetHz": 2000, "type": "lowpass" }, { "targetHz": 1000, "type": "lowpass" } ], "toleranceOct": 0.5 } } },
+      "make": { "type": "audio", "label": "Un son de synthé", "criteria": { "minSeconds": 10 } },
+      "live": { "quests": [ { "id": "q-mus-synth-1", "title": "Atelier synthé", "kind": "atelier", "where": "Montreuil (93)", "org": "Atelier fixture", "url": "https://example.org/synth-atelier", "price": "50 €", "mode": "groupe", "minLevel": 2, "verified": false } ] },
+      "item": { "slot": "mains", "name": "Petit synthé", "desc": "Sous le bras." }
+    },
+    { "id": "musique-fieldrec", "name": "Field recording", "parent": "musique-synthese", "depth": 3, "tier": 3, "branch": "produire",
+      "desc": "Enregistrer les sons du dehors.", "hint": "Un sentier a une voix.", "size": 6, "tags": ["nature", "son"],
+      "discover": { "type": "video", "title": "Field recording", "url": "https://example.org/field", "source": "Fixture", "minutes": 6, "lang": "fr", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "minigame", "game": "waveform", "params": {} } },
+      "make": { "type": "audio", "label": "Un enregistrement de 2 minutes", "criteria": { "minSeconds": 120 } },
+      "live": { "quests": [ { "id": "q-mus-field-1", "title": "Balade sonore", "kind": "sortie", "where": "Bois de Vincennes", "org": "Collectif fixture", "url": "https://example.org/balade", "price": "gratuit", "mode": "groupe", "minLevel": 1, "verified": false } ] },
+      "bridges": ["trail-montagne"]
+    },
+    { "id": "musique-fm", "name": "Synthèse FM", "parent": "musique-synthese", "depth": 3, "tier": 4, "branch": "produire",
+      "desc": "Moduler une fréquence par une autre.", "hint": "Des cloches nées de deux sinus.", "size": 7, "tags": ["synthese"],
+      "discover": { "type": "video", "title": "FM", "url": "https://example.org/fm", "source": "Fixture", "minutes": 9, "lang": "en", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "FM signifie ?", "choices": ["Modulation de fréquence", "Filtre moyen", "Fréquence maximale"], "answer": 0, "explain": "Frequency modulation." },
+        { "q": "Synthé FM célèbre ?", "choices": ["Yamaha DX7", "Minimoog", "Kazoo"], "answer": 0, "explain": "DX7." },
+        { "q": "Opérateur ?", "choices": ["Un oscillateur", "Un câble", "Un DJ"], "answer": 0, "explain": "Oscillateur." },
+        { "q": "Inventeur ?", "choices": ["John Chowning", "Bob Moog", "Daft Punk"], "answer": 0, "explain": "Chowning." }
+      ] } },
+      "live": { "quests": [] }
+    },
+    { "id": "musique-modulaire", "name": "Synthèse modulaire", "parent": "musique-fm", "depth": 4, "tier": 5, "branch": "produire",
+      "desc": "Câbler ses propres circuits.", "hint": "Quinze passionnés s'y retrouvent.", "size": 20, "tags": ["synthese", "geek"],
+      "discover": { "type": "video", "title": "Eurorack", "url": "https://example.org/euro", "source": "Fixture", "minutes": 11, "lang": "en", "verified": false },
+      "deepen": { "resources": [], "challenge": { "type": "quiz", "questions": [
+        { "q": "Format modulaire courant ?", "choices": ["Eurorack", "USB", "VHS"], "answer": 0, "explain": "Eurorack." },
+        { "q": "CV signifie ?", "choices": ["Control voltage", "Curriculum vitae", "Cheval vapeur"], "answer": 0, "explain": "Tension de contrôle." },
+        { "q": "Un VCO est ?", "choices": ["Un oscillateur", "Un filtre", "Un ampli"], "answer": 0, "explain": "Oscillateur." },
+        { "q": "On relie les modules par ?", "choices": ["Des câbles patch", "Du Wi-Fi", "De la colle"], "answer": 0, "explain": "Câbles." }
+      ] } },
+      "live": { "quests": [ { "id": "q-mus-mod-1", "title": "Rencontre modulaire", "kind": "evenement", "where": "Paris 11e", "org": "Collectif fixture", "url": "https://example.org/modular", "price": "gratuit", "mode": "groupe", "minLevel": 3, "verified": false } ] },
+      "item": { "slot": "dos", "name": "Rack Eurorack", "desc": "Câbles lumineux." }
+    }
+  ]
+}
