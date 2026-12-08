@@ -208,12 +208,12 @@
     mesange: { slot: 'compagnon', domain: 'trail', name: 'Mésange des sentiers' },
     ondes: { slot: 'aura', domain: 'musique', name: 'Aura d’ondes' },
     lucioles: { slot: 'aura', domain: 'trail', name: 'Aura de lucioles' },
-    bouture: { slot: 'mains', domain: 'plantes', name: 'Bouture en pot' },
-    arrosoir: { slot: 'mains', domain: 'plantes', name: 'Arrosoir de cuivre' },
+    bouture: { slot: 'mains', domain: 'plantes', name: 'Petit pothos en pot' },
+    arrosoir: { slot: 'mains', domain: 'plantes', name: 'Arrosoir à long bec' },
     tablier: { slot: 'dos', domain: 'plantes', name: 'Tablier et sécateur' },
     chapeau: { slot: 'tete', domain: 'plantes', name: 'Chapeau de paille' },
-    terrarium: { slot: 'mains', domain: 'plantes', name: 'Terrarium lumineux' },
-    hotte: { slot: 'dos', domain: 'plantes', name: 'Hotte de serre' },
+    terrarium: { slot: 'mains', domain: 'plantes', name: 'Terrarium portatif' },
+    hotte: { slot: 'dos', domain: 'plantes', name: 'Serre dorsale miniature' },
     coccinelle: { slot: 'compagnon', domain: 'plantes', name: 'Coccinelle' },
     pollen: { slot: 'aura', domain: 'plantes', name: 'Aura de feuilles' }
   };
@@ -233,11 +233,11 @@
       { stage: 5, name: 'Cape de nuit et dossard de finisher', slots: { pieds: 'crantees', tete: 'frontale', mains: 'batons', dos: 'cape' } }
     ],
     plantes: [
-      { stage: 1, name: 'Bouture en pot', slots: { mains: 'bouture' } },
-      { stage: 2, name: 'Arrosoir de cuivre', slots: { mains: 'arrosoir' } },
-      { stage: 3, name: 'Tablier et sécateur', slots: { mains: 'arrosoir', dos: 'tablier' } },
-      { stage: 4, name: 'Terrarium lumineux et chapeau de paille', slots: { tete: 'chapeau', mains: 'terrarium', dos: 'tablier' } },
-      { stage: 5, name: 'Hotte de serre', slots: { tete: 'chapeau', mains: 'terrarium', dos: 'hotte' } }
+      { stage: 1, name: 'Petit pothos en pot', slots: { mains: 'bouture' } },
+      { stage: 2, name: 'Brumisateur et arrosoir à long bec', slots: { mains: 'arrosoir' } },
+      { stage: 3, name: 'Sécateur et boutures', slots: { mains: 'arrosoir', dos: 'tablier' } },
+      { stage: 4, name: 'Terrarium portatif', slots: { mains: 'terrarium', dos: 'tablier' } },
+      { stage: 5, name: 'Serre dorsale miniature', slots: { tete: 'chapeau', mains: 'terrarium', dos: 'hotte' } }
     ]
   };
   // Objet principal de chaque stade (vignettes) et objets annexes (compagnon, aura) débloqués par stade
@@ -579,11 +579,11 @@
           ell(100, 153, 7, 3, 'solid', '#c9d7d3'), cir(108, 166, 2.2, 'emit', '#fff3b0', { cls: 'mk-twinkle' })];
         break;
       case 'hotte':
-        L.back = [pth('M54 104L146 104L140 200L60 200Z', 'solid', '#b98e6a'), pth('M60 120L140 120M62 140L138 140M63 160L137 160M64 180L136 180', 'line', '#8a6a4a', { sw: 1.4 }),
-          pth('M56 106C50 80 66 64 78 70C72 82 70 94 74 106Z', 'solid', '#7cc35a'), pth('M86 104C80 70 96 52 108 58C100 74 98 90 102 104Z', 'solid', '#93d26b'),
-          pth('M112 104C112 76 132 66 142 74C130 82 124 94 126 104Z', 'solid', '#6fbf5a'), pth('M138 104C150 92 166 98 166 108C156 106 148 106 140 110Z', 'solid', '#7cc35a'),
-          cir(96, 76, 4, 'solid', '#ff9ec9'), cir(132, 88, 3.4, 'solid', '#ffd36e')];
-        L.torso = [pth('M80 140L86 204', 'line', '#6e4f36', { sw: 5 }), pth('M120 140L114 204', 'line', '#6e4f36', { sw: 5 })];
+        L.back = [pth('M52 202V118L100 84L148 118V202Z', 'solid', '#e3f4ef'), pth('M52 118L100 84L148 118M76 202V101M100 202V84M124 202V101M52 160H148', 'line', '#c7a24a', { sw: 2.2 }),
+          pth('M60 200C56 176 66 160 80 156C76 172 76 186 80 200Z', 'solid', '#6cc46a'), pth('M84 200C80 170 92 146 106 140C100 160 98 180 102 200Z', 'solid', '#4f9a52'),
+          pth('M110 200C112 176 126 162 140 162C132 176 128 188 128 200Z', 'solid', '#93d26b'), pth('M96 132C88 120 92 106 100 102C104 112 104 122 100 132Z', 'solid', '#6cc46a'),
+          cir(92, 150, 3.4, 'solid', '#ff8fb0'), cir(126, 176, 3, 'solid', '#ffd36e'), cir(100, 96, 3, 'emit', '#fff3b0', { cls: 'mk-twinkle' })];
+        L.torso = [pth('M80 140L86 204', 'line', '#8a6a3a', { sw: 5 }), pth('M120 140L114 204', 'line', '#8a6a3a', { sw: 5 })];
         break;
       case 'coccinelle':
         L.front = [grp({ transform: 'translate(172 214)' }, [grp({ cls: 'mk-hop' }, [
@@ -1158,7 +1158,7 @@
     var vb = { ecouteurs: '40 92 120 104', casque: '48 112 104 60', synthe: '50 132 100 64', rythmes: '48 134 104 66', eurorack: '20 96 160 132', running: '60 196 80 40',
       crantees: '60 196 80 42', flasque: '24 140 64 58', gilet: '60 134 80 72', frontale: '46 40 108 50', batons: '30 156 140 84', cape: '22 128 156 110',
       enceinte: '150 182 40 48', mesange: '148 190 44 40', ondes: '16 120 168 124', lucioles: '10 30 180 210',
-      bouture: '80 140 40 56', arrosoir: '22 136 62 66', tablier: '70 136 60 72', chapeau: '34 30 132 46', terrarium: '70 140 60 52', hotte: '44 50 126 152', coccinelle: '156 200 32 30', pollen: '10 26 182 166' }[id] || '0 0 200 240';
+      bouture: '80 140 40 56', arrosoir: '22 136 62 66', tablier: '70 136 60 72', chapeau: '34 30 132 46', terrarium: '70 140 60 52', hotte: '46 78 108 128', coccinelle: '156 200 32 30', pollen: '10 26 182 166' }[id] || '0 0 200 240';
     return '<svg class="mk-item-ico" viewBox="' + vb + '" aria-hidden="true">' + Painter.paint(prims, { depth: 'avatar' }) + '</svg>';
   };
   // Scènes de salles supplémentaires : K.ROOM_SCENES['domaine-palier'] = function (prim, rng) → { prims, spots } (voir rooms.js)

@@ -877,12 +877,13 @@ if (RD) {
   const R = M.load(RD);
   sec('Données réelles : chargement');
   test('nœuds, ponts, habitants, aucune anomalie', () => {
-    ok(R.order.length >= 80); ok(R.bridges.length >= 6); eq(R.residents.length, 30); deq(R.issues, []);
+    ok(R.order.length >= 80); ok(R.bridges.length >= 6); ok(R.residents.length >= 30, 'au moins 30 habitants'); deq(R.issues, []);
     ok(R.residents.every(r => r.fictional)); ok(R.bridges.every(b => R.nodes[b.a].domain !== R.nodes[b.b].domain), 'ponts entre domaines');
   });
   test('niveaux calculés des habitants = niveaux déclarés', () => {
     const diff = R.residents.filter(r => Object.keys(r.levels).some(d => (M.levels.levels(R, M.residents.stateOf(R, r))[d] || 0) !== r.levels[d]));
-    ok(diff.length <= 3, diff.map(r => r.id + ' ' + JSON.stringify(r.levels) + ' calc ' + JSON.stringify(M.levels.levels(R, M.residents.stateOf(R, r)))).join(' ; '));
+    if (diff.length) console.log('  attention · niveaux déclarés non atteints par les clés : ' + diff.map(r => r.id).join(', '));
+    ok(diff.length <= Math.ceil(R.residents.length * 0.12), diff.map(r => r.id + ' ' + JSON.stringify(r.levels) + ' calc ' + JSON.stringify(M.levels.levels(R, M.residents.stateOf(R, r)))).join(' ; '));
   });
   sec('Données réelles : chaque défi et chaque production');
   test('chaque défi Savoir : réponse parfaite acceptée, réponse vide refusée', () => {

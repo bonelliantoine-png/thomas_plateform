@@ -214,7 +214,9 @@
     var nm = d.name.charAt(0).toLowerCase() + d.name.slice(1);
     if (d.article) return d.article + nm;
     if (/^[aeiouyéèh]/i.test(nm)) return "de l'" + nm;
-    return (/e$/.test(nm.split(' ')[0]) ? 'de la ' : 'du ') + nm;
+    var w0 = nm.split(' ')[0];
+    if (/s$/.test(w0)) return 'des ' + nm;
+    return (/e$/.test(w0) ? 'de la ' : 'du ') + nm;
   }
 
   /* Chargement réseau (http) avec repli sur window.MondeData (bundle généré par bundle.js pour file://) */
