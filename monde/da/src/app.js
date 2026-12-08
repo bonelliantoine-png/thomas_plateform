@@ -247,7 +247,7 @@
     var sorted = NODES.slice().sort(function (a, b) { return a.p[1] - b.p[1]; });
     L.push('<g id="cells-fog">' + sorted.map(function (n) { return K.cell({ id: n.id, x: n.p[0], y: n.p[1], zone: n.zone, domain: n.d, fogR: 62 + n.tier * 7, seed: n.seed, part: 'fog' }); }).join('') + '</g>');
     var clear = [{ x: 600, y: 1150, r: 300 }, { x: 850, y: 900, r: 200 }, { x: 385, y: 640, r: 190 }, { x: 620, y: 900, r: 200 }];
-    var CLR = [[600, 1130, 430, 300], [385, 640, 320, 225], [850, 900, 320, 225], [620, 880, 320, 270]];
+    var CLR = [[600, 1130, 430, 300], [385, 640, 320, 225], [850, 900, 320, 225], [620, 880, 320, 270], [270, 990, 230, 170]];
     var puffs = K.fogField({
       x0: -1100, y0: -900, x1: 2200, y1: 1900, step: DA.fogStep || 130, seed: 12, clear: clear,
       dense: function (x, y) {
