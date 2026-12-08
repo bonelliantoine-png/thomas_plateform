@@ -39,7 +39,7 @@
     var done = M.core.keysOf(A.state, { node: n.id, type: 'vivre' }).some(function (k) { return k.quest === q.id; });
     return '<div class="quest' + (done ? ' done' : '') + '"><div class="quest-t"><b>' + esc(q.title) + '</b><small>' + meta + '</small>' +
       (q.minLevel > 1 ? '<small>À partir du niveau ' + q.minLevel + (q.minLevel > lvl + 1 ? ' · un peu tôt pour toi' : '') + '</small>' : '') +
-      (q.verified ? '<small class="ok-t">quête réelle vérifiée</small>' : q.note ? '<small>' + esc(q.note) + '</small>' : '') + '</div>' +
+      (q.verified ? '<small class="ok-t">quête réelle vérifiée</small>' : '') + (q.note ? '<small>' + esc(q.note) + '</small>' : '') + '</div>' +
       '<div class="quest-a">' + (q.url ? '<a class="btn btn-s" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">Voir le site</a>' : '') +
       (done ? '<span class="pill ok">' + A.ICO.check + 'vécue</span>' : '<button class="btn btn-s btn-p" data-live="' + esc(q.id) + '">Je l’ai vécu</button>') + '</div></div>';
   }

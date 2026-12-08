@@ -2,7 +2,7 @@
 
 Moteur pur, sans dépendance, en scripts classiques (pas de modules ES) qui exposent `window.Monde`.
 Il se charge dans le navigateur, y compris en `file://`, et sous Node grâce à `node.js`.
-Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (75 tests, fixtures puis données réelles si `monde/data/check.js` passe).
+Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (84 tests, fixtures puis données réelles si `monde/data/check.js` passe). N domaines : `readData` lit tous les fichiers de domaine de `monde/data` (musique, trail, plantes).
 
 ## Chargement
 
@@ -108,9 +108,11 @@ Chaque jeu expose `params`, `result`, `rule` (textes), `normalize` (formes des d
 | `pack-bag` | `{ picked: [id] }` | tous les obligatoires, aucun inutile, poids ≤ `maxWeight` |
 | `fuel-plan` | `{ slots: [{ minute, items }], waterMlPerHour, planB }` | fourchettes g/h, mL/h, mg/h et règles reconnues (première heure, intervalle, salé, varier, plan B, chaud) |
 | `contour-read` | `{ answers }` (tableau ou objet par id) | 75 % ou `passIfCorrect` ; modes `slope-compare` et `shapes` (`contourGrid(formula)` pour dessiner) |
+| `light-match` | `{ answers: [exposition par plante] }` ou `{ matches: { plante: exposition } }` | 75 % des paires, sans accents ni casse ; `pairs` `[{ plant, exposure, why }]`, `exposures` |
+| `plant-diagnose` | `{ answers: [indice ou texte du choix] }` | 75 % des cas ; `cases` `[{ symptoms, choices, answer, explain }]` |
 | `plan-builder` | `{ plan: { weeks: [{ days: [type \| { type, km, minutes } \| null] }] } }` | toutes les contraintes reconnues (`countPerWeek`, `minRestDays`, `noConsecutive`, `deloadEvery`, `maxIncreasePct`, `taper`, `lastLongRunWeeksBefore`, `keepIntensityTaper`…) |
 
-Faire (`Monde.keys.faire`) : `gpx` `{ gpx: texte | [textes] }` (`minKm`, `minElevationGain`, `maxAgeMonths`, `minDurationMin`, `night`, `multiDay` ; contrôles de cohérence : 10 points, horodatage, vitesse moyenne ≤ 25 km/h, pas de saut > 60 km/h) ; `audio` et `mix` `{ analysis }` issu de `analyzeAudio(file)` (`minSeconds`, `bpmMin`/`bpmMax`, `expectedBpmRange`, tempo admis à l'octave près ; `targetLufs` : avertissement seulement) ; `sequencer` `{ pattern }` (`tracks`, `kickHits`…, `minTracks`, `minHits`) ; `plan` `{ plan }` (semaines, `mustInclude` cochés dans `include` ou cités dans `text`, `perHour`, `days`) ; `photo` `{ photo: { name } }`.
+Faire (`Monde.keys.faire`) : `gpx` `{ gpx: texte | [textes] }` (`minKm`, `minElevationGain`, `maxAgeMonths`, `minDurationMin`, `night`, `multiDay` ; contrôles de cohérence : 10 points, horodatage, vitesse moyenne ≤ 25 km/h, pas de saut > 60 km/h) ; `audio` et `mix` `{ analysis }` issu de `analyzeAudio(file)` (`minSeconds`, `bpmMin`/`bpmMax`, `expectedBpmRange`, tempo admis à l'octave près ; `targetLufs` : avertissement seulement) ; `sequencer` `{ pattern }` (`tracks`, `kickHits`…, `minTracks`, `minHits`) ; `plan` `{ plan }` (semaines, `mustInclude` cochés dans `include` ou cités dans `text`, `perHour`, `days`) ; `photo` `{ photo: { name } }` ; `photo-series` `{ photos: [{ name, date, source }] }` (`minPhotos` 3, `minDays` 7, dates distinctes, pas dans le futur ; `exifDate(octets)` lit DateTimeOriginal sans dépendance, `readPhotoDates(fichiers)` prend l'EXIF puis la date du fichier).
 
 Analyse audio : `analyzeAudio(file)` décode avec Web Audio (repli : durée via `<audio>`), `analyzePCM(samples, sampleRate)` estime le tempo par autocorrélation du flux d'attaque (pas de 5 ms, 60 à 200 BPM, préférence douce vers 120, correction d'octave, confiance < 0,8 → pas de tempo).
 

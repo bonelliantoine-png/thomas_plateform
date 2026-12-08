@@ -47,8 +47,9 @@
     // 1. clés gagnées et confiance
     var chips = gains.map(function (e) { return K.keyChip(e.key.type, { got: e.key.counts !== false, trust: e.key.trust }); }).concat(ups.map(function (e) { return K.keyChip(e.key.type, { got: true, trust: e.to }); }));
     if (chips.length) step(function () {
-      var nd = o.node && A.world.nodes[o.node];
-      A.toast('<div class="toast-k">' + (gains.length ? (gains.length > 1 ? 'Clés obtenues' : 'Clé obtenue') : 'Confiance renforcée') + '</div>' + (nd ? '<div class="toast-t">' + esc(nd.name) + '</div>' : '') + '<div class="chips">' + chips.join('') + '</div>', { ms: 4200 });
+      var nd = o.node && A.world.nodes[o.node], known = nd && A.view().zones[nd.id] === 'known';
+      A.toast('<div class="toast-k">' + (gains.length ? (gains.length > 1 ? 'Clés obtenues' : 'Clé obtenue') : 'Confiance renforcée') + '</div>' + (known ? '<div class="toast-t">' + esc(nd.name) + '</div>' : '') + '<div class="chips">' + chips.join('') + '</div>' +
+        (nd ? '<div class="row"><button class="btn btn-s" data-act="back">Revoir le territoire</button></div>' : ''), { ms: 9000, actions: { back: function () { A.show('map'); A.sheets.node(nd.id); } } });
     }, 300);
     // 2. territoires éclairés
     unl.slice(0, 3).forEach(function (e, i) {
@@ -108,9 +109,6 @@
     return chain.then(function () {
       AN.busy = false;
       A.refresh();
-      if (o.node && A.world.nodes[o.node] && (unl.length || gains.length)) {
-        A.toast('<div class="toast-k">' + esc(A.island(A.world.nodes[o.node].domain)) + '</div><div class="toast-t">' + esc(A.view().zones[o.node] === 'known' ? A.world.nodes[o.node].name : 'Territoire') + '</div><div class="row"><button class="btn btn-s" data-act="back">Revoir le territoire</button></div>', { ms: 6000, actions: { back: function () { A.show('map'); A.sheets.node(o.node); } } });
-      }
     });
   }
 })();

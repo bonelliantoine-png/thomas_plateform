@@ -48,9 +48,9 @@
     render: function () {
       var el = $('#sc-village'), v = A.view(), L = A.map.layout && A.mapL ? A.mapL() : null;
       var geo = A.map.homeGeo(), placed = A.map.villagePlaced(), hp = A.map.vpos(-8, 18), ap = A.map.vpos(30, 44);
-      var items = placed.map(function (q) { return { y: q.p[1], s: '<g class="vil" data-v="' + q.e.id + '" tabindex="0" role="button" aria-label="' + esc(q.e.name) + '" transform="translate(' + f(q.p[0]) + ' ' + f(q.p[1]) + ')">' + A.map.elementSvg(q.e) + '</g>' }; });
-      items.push({ y: hp[1], s: '<g transform="translate(' + f(hp[0]) + ' ' + f(hp[1]) + ')">' + K.village({ kind: 'utilite', level: 2, domain: 'home' }) + '</g>' });
-      items.push({ y: ap[1] + 0.1, s: '<g transform="translate(' + f(ap[0] - 22) + ' ' + f(ap[1] - 52) + ') scale(.22)">' + K.avatar({ animal: A.state.profile.animal, stages: v.levels, slots: A.avatarSlots(), bare: true }) + '</g>' });
+      var items = placed.map(function (q) { return { y: q.p[1], s: '<g class="vil" data-v="' + q.e.id + '" tabindex="0" role="button" aria-label="' + esc(q.e.name) + '" transform="translate(' + f(q.p[0]) + ' ' + f(q.p[1]) + ') scale(1.45)">' + A.map.elementSvg(q.e) + '</g>' }; });
+      items.push({ y: hp[1], s: '<g transform="translate(' + f(hp[0]) + ' ' + f(hp[1]) + ') scale(1.45)">' + K.village({ kind: 'utilite', level: 2, domain: 'home' }) + '</g>' });
+      items.push({ y: ap[1] + 0.1, s: '<g transform="translate(' + f(ap[0] - 30) + ' ' + f(ap[1] - 70) + ') scale(.3)">' + K.avatar({ animal: A.state.profile.animal, stages: v.levels, slots: A.avatarSlots(), bare: true }) + '</g>' });
       var b = A.map.homeBox();
       var all = []; A.domains().forEach(function (d) { v.village[d].elements.forEach(function (e) { all.push(e); }); });
       el.innerHTML = '<div class="scr">' + head('Ton île natale', 'Ton village', 'Chaque élément vient d’une expérience vécue ou d’une production : le plaisir colore et fait pousser, l’utilité construit, une expérience longue érige un monument.') +

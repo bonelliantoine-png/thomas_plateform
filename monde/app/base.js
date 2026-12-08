@@ -171,7 +171,7 @@
     var tm = setTimeout(kill, o.ms || 4200);
     t.addEventListener('click', function (e) { if (e.target.closest('button')) return; clearTimeout(tm); kill(); });
     A.$$('button[data-act]', t).forEach(function (b) { b.onclick = function () { clearTimeout(tm); kill(); if (o.actions && o.actions[b.getAttribute('data-act')]) o.actions[b.getAttribute('data-act')](); }; });
-    while (box.children.length > 3) box.removeChild(box.firstChild);
+    while (box.children.length > (window.innerWidth < 600 ? 2 : 3)) box.removeChild(box.firstChild);
     return t;
   };
 

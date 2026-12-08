@@ -273,9 +273,10 @@
       clearTimeout(rasterT);
       rasterT = setTimeout(function () { S.rasterS = S.cam.s; camw.style.willChange = 'auto'; requestAnimationFrame(function () { camw.style.willChange = 'transform'; }); }, fly ? 1000 : 220);
     }
-    var ms = Math.max(1, Math.min(1.9, (DA.msBase || 0.62) / S.cam.s));
-    if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.min(ms, 1.5).toFixed(3)); cam.style.setProperty('--ms3', Math.min(ms, 1.35).toFixed(3)); }
-    svg.classList.toggle('lod-far', S.cam.s < S.fit * 1.7);
+    // marqueurs et étiquettes à taille écran presque constante, à tous les zooms ; le village grandit quand on s'approche
+    var ms = Math.max(0.5, Math.min(svg.clientWidth < 600 ? 1.9 : 2.6, 1.05 / S.cam.s));
+    if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.max(0.55, Math.min(ms, 1.5)).toFixed(3)); cam.style.setProperty('--ms3', Math.max(1, Math.min(ms, 1.35)).toFixed(3)); }
+    svg.classList.toggle('lod-far', S.cam.s < 0.78);
   }
   function bounds() {
     var xs = [], ys = [];
@@ -311,7 +312,7 @@
     S.cam.ty = (W < 900 && A.sheetOpen() ? H * 0.28 : H * 0.55) - p[1] * S.cam.s;
     applyCam(fly !== false);
   };
-  MP.flyToNode = function (id, zoom) { var p = L.np[id]; if (p) MP.flyTo(p.p, zoom || 2.6); };
+  MP.flyToNode = function (id, zoom) { var p = L.np[id]; if (p) MP.flyTo(p.p, (zoom || 2.6) * (svg && svg.clientWidth >= 900 ? 0.7 : 1)); };
   MP.flyToVillage = function () { var p = vpos(0, 10); MP.flyTo([p[0], p[1] - 20], 3); };
   MP.toScreen = function (p) { return [p[0] * S.cam.s + S.cam.tx, p[1] * S.cam.s + S.cam.ty]; };
   MP.select = function (id) { MP.unselect(); var el = $('.mk-cell-marker[data-id="' + id + '"]', cam); if (el) el.classList.add('sel'); S.sel = id; };
@@ -432,7 +433,16 @@
       });
       if (sc > 0) out.push({ id: id, sc: sc + (v.zones[id] === 'known' ? 1 : v.zones[id] === 'conscious' ? 0.5 : 0), zone: v.zones[id] });
     });
-    return out.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 8);
+    // sous le brouillard, une seule réponse par île : on mesure, on ne dévoile pas
+    out.sort(function (a, b) { return b.sc - a.sc; });
+    var fogBy = {}, res = [];
+    out.forEach(function (r) {
+      if (r.zone !== 'unconscious') { res.push(r); return; }
+      var d = A.world.nodes[r.id].domain;
+      if (fogBy[d]) { fogBy[d].count++; return; }
+      fogBy[d] = r; r.count = 1; res.push(r);
+    });
+    return res.slice(0, 8);
   };
   MP.openSearch = function () {
     var box = $('#search'); if (!box) return;
@@ -446,7 +456,7 @@
     if (!q || A.slug(q).length < 2) { ul.innerHTML = '<p class="search-hint">Un mot suffit : « alimentation », « synthé », « bouture ».</p>'; return; }
     if (!res.length) { ul.innerHTML = '<p class="search-hint">Rien ne répond à « ' + esc(q) + ' » pour l’instant. Le brouillard garde d’autres mots.</p>'; return; }
     ul.innerHTML = res.map(function (r) {
-      var n = A.world.nodes[r.id], label = r.zone === 'known' ? esc(n.name) : r.zone === 'conscious' ? '? · ' + esc(n.hint || 'un territoire dans la brume') : 'Quelque chose répond sous le brouillard';
+      var n = A.world.nodes[r.id], label = r.zone === 'known' ? esc(n.name) : r.zone === 'conscious' ? '? · ' + esc(n.hint || 'un territoire dans la brume') : (r.count > 1 ? r.count + ' territoires répondent' : 'Quelque chose répond') + ' sous le brouillard';
       return '<li><button class="sres" data-id="' + r.id + '">' + zsw(r.zone === 'known' ? 'known' : r.zone === 'conscious' ? 'brume' : 'fog') + '<span><b>' + label + '</b><small>' + esc(A.island(n.domain)) + ' · palier ' + n.tier + '</small></span></button></li>';
     }).join('');
     $$('.sres', ul).forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-id'); MP.closeSearch(); MP.goto(id); }; });
