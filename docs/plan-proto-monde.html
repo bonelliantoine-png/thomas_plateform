@@ -126,7 +126,7 @@ svg text{font-family:var(--f-mono)}
 <div class="bar">
   <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="crumb">cordes / <b>proto monde des possibles</b></div>
-  <div class="state"><i class="dot"></i><span>Plan à valider · 8 déc. 2026</span></div>
+  <div class="state"><i class="dot" style="background:var(--int)"></i><span>v0.2 · validé · étapes 1 à 3 en cours</span></div>
 </div>
 <div class="wrap">
 <nav class="toc" aria-label="Sommaire">
@@ -150,7 +150,7 @@ svg text{font-family:var(--f-mono)}
   <p class="lede">Restructuration de votre discussion du 8 décembre et proposition de plan pour un prototype web jouable sur deux domaines : la musique électronique et le trail.</p>
 
   <div class="meta">
-    <div><span><i></i>Statut</span><b>Proposition</b><small>12 décisions en fin de page</small></div>
+    <div><span><i></i>Statut</span><b>v0.2 validée</b><small>décisions prises le 8 déc.</small></div>
     <div><span><i style="background:var(--int)"></i>Domaines</span><b>2</b><small>musique électronique · trail</small></div>
     <div><span><i style="background:var(--sent)"></i>Profondeur</span><b>5 paliers</b><small>≈ 45 nœuds par domaine</small></div>
     <div><span><i style="background:var(--wait)"></i>Nom</span><b>Monde des possibles</b><small>nom de travail</small></div>
@@ -165,7 +165,7 @@ svg text{font-family:var(--f-mono)}
     <div class="card"><div class="k"><i style="background:var(--int)"></i>valeur 2</div><h4>Faire découvrir</h4><p>Révéler des niches auxquelles on n'aurait jamais pensé, cohérentes avec son profil, accessibles et désirables.</p></div>
     <div class="card"><div class="k"><i style="background:var(--wait)"></i>valeur 3</div><h4>Rendre visible</h4><p>Voir son évolution, s'inspirer de ses proches, de Paris, de profils proches du sien, et de leurs petits mondes.</p></div>
   </div>
-  <p><b>L'idée forte.</b> Votre remarque sur l'effet Dunning-Kruger change tout : on ne voit la profondeur d'un domaine qu'après en avoir acquis un certain niveau. Le débutant voit un petit monde entouré d'inconnu, l'initié voit les sous-niches (ambient, synthèse modulaire, ultra de nuit). Le jeu peut rendre cette expérience littérale : <b>le brouillard recule à mesure qu'on vit des choses</b>, et chaque palier atteint ouvre des lieux où l'on croise les personnes du même palier.</p>
+  <p><b>L'idée forte (corrigée en v0.2).</b> On ne sait pas ce qu'on ignore. Le jeu doit faire <b>mesurer l'étendue de son ignorance</b> et en faire un moteur de curiosité. La carte distingue trois zones : ce que je connais (en clair), ce que je sais ignorer (dans la brume, des silhouettes nommées), et ce que j'ignore ignorer (un brouillard opaque dont on ne voit que la masse et la taille). Apprendre fait reculer la brume, et révèle souvent que l'inconnu est plus vaste qu'on ne le croyait. Chaque palier atteint ouvre aussi des lieux où l'on croise les personnes du même palier.</p>
   <p><b>Le sens, pour ne pas copier un jeu vidéo.</b> Le monde n'est pas un trophée : c'est la représentation de sa vision du monde et de son champ des possibles. Ce qu'on a créé jusque-là, et ce qu'on devine au loin.</p>
   <div class="note rec"><div class="nl">Proposition de plan</div><p>Un proto web jouable sur deux domaines, en six étapes : décisions, direction artistique, contenu des deux arbres, moteur de règles, rendu jouable, puis test avec 6 à 8 personnes. L'objectif est de tester une seule chose : <b>est-ce que creuser un domaine et voir son monde grandir donne envie d'aller vivre l'expérience pour de vrai ?</b></p></div>
 </section>
@@ -225,7 +225,8 @@ svg text{font-family:var(--f-mono)}
       </svg>
     </div>
   </div>
-  <p>Les marches 2 et 3 se valident sur l'honneur : on ne contrôle pas qu'une vidéo a été vue, et ce n'est pas grave, elles ne font que préparer. Seule la marche 4, vivre, fait vraiment grandir le monde et monter le niveau. C'est votre idée : « à la fin, tu leur montres les trucs de niveau 3 ».</p>
+  <p><b>Ce que débloque chaque expérience.</b> Trois choses à la fois : le <b>personnage</b> grandit (son objet signature et ses accessoires), le <b>village</b> se complète (un élément par nœud vécu, coloré par le plaisir, construit par l'utilité), et une <b>partie de la carte</b> de l'univers se dévoile.</p>
+  <p><b>Comment on monte de niveau sans pouvoir tout contrôler.</b> Les expériences réelles déclarées comptent, mais seules elles plafonnent au niveau 2. Au-delà, il faut des clés vérifiables : des défis réussis dans l'app, des productions analysées par l'app (une trace GPX, un son produit), des expériences étayées ou certifiées par un hôte ou un pair. Voir la règle R3.</p>
 </section>
 
 <section id="s4">
@@ -236,15 +237,27 @@ svg text{font-family:var(--f-mono)}
     <thead><tr><th>#</th><th>Règle</th><th>Pourquoi</th></tr></thead>
     <tbody>
       <tr><td><b>R1</b></td><td class="t"><b>Trois marches par nœud.</b> Découvrir (≈ 3 min), approfondir (≈ 20 min), vivre (une expérience réelle). Les deux premières allument le nœud, la troisième l'ancre dans le monde.</td><td>Apprendre en ligne prépare, vivre transforme.</td></tr>
-      <tr><td><b>R2</b></td><td class="t"><b>Révélation de l'horizon.</b> Vivre un nœud révèle ses enfants en clair et ses petits-enfants en silhouettes « ? ». Au-delà, brouillard, sauf une ou deux « lueurs » choisies par le moteur pour intriguer.</td><td>L'effet Dunning-Kruger rendu visible : plus on sait, plus on voit loin.</td></tr>
-      <tr><td><b>R3</b></td><td class="t"><b>Niveau de domaine de 0 à 5</b>, calculé à partir des nœuds vécus, de la profondeur atteinte et des expériences longues. Chaque palier ouvre une salle.</td><td>Réutilise l'échelle déjà adoptée et la règle « le niveau n anime le niveau n-1 » pour demain.</td></tr>
+      <tr><td><b>R2</b></td><td class="t"><b>Trois zones et jauge d'ignorance.</b> Connu (clair), inconnu conscient (brume, silhouettes nommées avec un indice), inconnu inconscient (brouillard opaque dont seule la taille se voit). Une clé sur un nœud le rend connu, ses enfants passent dans la brume, le nombre de ses petits-enfants s'affiche. Une ou deux lueurs percent le brouillard. Une jauge par domaine : « Tu connais 12 territoires sur environ 180, 31 se devinent dans la brume ».</td><td>Mesurer l'étendue de son ignorance, et en faire un moteur de curiosité.</td></tr>
+      <tr><td><b>R3</b></td><td class="t"><b>Quatre clés pour monter de niveau.</b> Savoir (défi ou mini-jeu réussi dans l'app), Faire (production analysée par l'app : trace GPX, son, motif, mix), Vivre (expérience réelle, déclarée, étayée ou certifiée), Transmettre (aider le niveau juste en dessous). Chaque niveau de 1 à 5 exige un panier de clés ; sans preuve, plafond au niveau 2. Chaque palier ouvre une salle.</td><td>On ne peut pas contrôler les expériences réelles, mais on peut contrôler le savoir et la production, et faire certifier le reste.</td></tr>
       <tr><td><b>R4</b></td><td class="t"><b>Le monde traduit le vécu.</b> Chaque nœud vécu pose un élément dans le quartier du domaine. La note de plaisir colore et fait pousser la végétation, la note d'utilité construit les bâtiments. Une expérience longue érige un monument. Les éléments s'améliorent avec le niveau.</td><td>Le monde a un sens : il montre ce qui a compté, pas ce qui a été accumulé.</td></tr>
       <tr><td><b>R5</b></td><td class="t"><b>Avatar modulaire.</b> Une base (animal ou personnage), six emplacements (tête, mains, dos, pieds, compagnon, aura). Chaque domaine donne un objet signature en 5 stades.</td><td>Le couteau qui devient de plus en plus stylé.</td></tr>
-      <tr><td><b>R6</b></td><td class="t"><b>Confiance en trois états.</b> Déclaré, étayé (photo, lien Strava, billet, dossard), certifié (hôte, organisateur, pair). Au-delà du niveau 3, au moins une expérience étayée est nécessaire. L'état se voit sur le profil des autres. Pas de sanction, de la transparence.</td><td>Mentir un peu reste possible, beaucoup mentir se voit.</td></tr>
+      <tr><td><b>R6</b></td><td class="t"><b>Confiance en trois états.</b> Déclaré, étayé (photo, billet, dossard, lien de résultats), certifié (QR code de l'hôte, de l'organisateur ou du lieu, attestation d'un joueur de niveau supérieur). Niveau 3 : une expérience étayée. Niveau 4 : une certifiée. Niveau 5 : deux certifiées. L'état se voit sur le profil des autres. Pas de sanction, de la transparence.</td><td>Mentir un peu reste possible, beaucoup mentir se voit.</td></tr>
       <tr><td><b>R7</b></td><td class="t"><b>Rien ne s'achète, rien ne se farme.</b> Aucune monnaie, aucun classement global. Des comparaisons seulement entre proches ou dans une salle.</td><td>Leçon de l'Atlas : les ligues en petit groupe valent mieux que le classement mondial.</td></tr>
-      <tr><td><b>R8</b></td><td class="t"><b>Cohérent, voisin, surprise.</b> Les propositions mélangent 70 % de cohérent (profil, niveau, envies, contraintes), 20 % de branches voisines, 10 % de ponts surprenants entre domaines.</td><td>Ne pas perdre les gens dans un domaine qui ne leur parle pas, tout en stimulant la curiosité.</td></tr>
+      <tr><td><b>R8</b></td><td class="t"><b>Cohérent, voisin, surprise.</b> Les propositions mélangent 55 % de cohérent (profil, niveau, envies, contraintes), 35 % de branches voisines, 10 % de ponts surprenants entre domaines.</td><td>Ne pas perdre les gens dans un domaine qui ne leur parle pas, tout en stimulant la curiosité.</td></tr>
     </tbody>
   </table></div>
+  <h3>Panier de clés par niveau</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Niveau</th><th>Savoir</th><th>Faire</th><th>Vivre</th><th>Transmettre</th><th>Confiance exigée</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 Je découvre</b></td><td>1</td><td>0</td><td>0</td><td>0</td><td>3 nœuds connus</td></tr>
+      <tr><td><b>2 Bases acquises</b></td><td>2</td><td>1</td><td>1</td><td>0</td><td>déclaratif accepté</td></tr>
+      <tr><td><b>3 Je consolide</b></td><td>3</td><td>2</td><td>2</td><td>0</td><td>1 expérience étayée</td></tr>
+      <tr><td><b>4 Je maîtrise</b></td><td>4</td><td>3</td><td>3</td><td>0</td><td>1 expérience certifiée</td></tr>
+      <tr><td><b>5 Référent</b></td><td>5</td><td>4</td><td>4</td><td>1</td><td>2 expériences certifiées</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les seuils sont des constantes du moteur, à ajuster après le test. Les clés comptent sur des nœuds du palier juste en dessous ou plus profonds.</p>
   <div class="fig">
     <div class="fh">Règle R2 <span>ce que voit une personne de niveau 2 en trail</span></div>
     <div class="fb">
@@ -254,26 +267,26 @@ svg text{font-family:var(--f-mono)}
           <text x="100" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 1-2</text>
           <rect x="40" y="70" width="120" height="34" rx="5" fill="#13161d" stroke="#4dffb5"/><text x="100" y="91" text-anchor="middle" fill="#f2f4f8">Courir 30 min</text>
           <rect x="40" y="130" width="120" height="34" rx="5" fill="#13161d" stroke="#4dffb5"/><text x="100" y="151" text-anchor="middle" fill="#f2f4f8">Trail forêt 15 km</text>
-          <text x="100" y="200" text-anchor="middle" fill="#4dffb5">vécus</text>
+          <text x="100" y="200" text-anchor="middle" fill="#4dffb5">connu</text>
 
           <rect x="240" y="20" width="200" height="210" rx="6" fill="#13161d" stroke="#1d2029"/>
           <text x="340" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 3</text>
           <rect x="260" y="62" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="81" text-anchor="middle" fill="#f2f4f8">Plan d'entraînement</text>
           <rect x="260" y="102" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="121" text-anchor="middle" fill="#f2f4f8">Nutrition d'effort</text>
           <rect x="260" y="142" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="161" text-anchor="middle" fill="#f2f4f8">Trail 30 km</text>
-          <text x="340" y="200" text-anchor="middle" fill="#5ee7ff">visibles</text>
+          <text x="340" y="200" text-anchor="middle" fill="#5ee7ff">connu, à approfondir</text>
 
           <rect x="500" y="20" width="180" height="210" rx="6" fill="#0e1015" stroke="#1d2029"/>
           <text x="590" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 4</text>
           <rect x="520" y="70" width="140" height="30" rx="5" fill="none" stroke="#2b2f3b" stroke-dasharray="4 3"/><text x="590" y="89" text-anchor="middle" fill="#7c8394">? · silhouette</text>
           <rect x="520" y="115" width="140" height="30" rx="5" fill="none" stroke="#2b2f3b" stroke-dasharray="4 3"/><text x="590" y="134" text-anchor="middle" fill="#7c8394">? · silhouette</text>
-          <text x="590" y="200" text-anchor="middle" fill="#7c8394">devinés</text>
+          <text x="590" y="200" text-anchor="middle" fill="#7c8394">inconnu conscient</text>
 
           <rect x="740" y="20" width="140" height="210" rx="6" fill="#0a0b0f" stroke="#1d2029"/>
           <text x="810" y="42" text-anchor="middle" fill="#5d6477">PROFONDEUR 5</text>
           <circle cx="810" cy="110" r="5" fill="#e6dcb4"/><text x="810" y="132" text-anchor="middle" fill="#e6dcb4">lueur</text>
           <text x="810" y="150" text-anchor="middle" fill="#7c8394">« sortie alpiniste »</text>
-          <text x="810" y="200" text-anchor="middle" fill="#5d6477">brouillard</text>
+          <text x="810" y="200" text-anchor="middle" fill="#5d6477">inconnu inconscient</text><text x="810" y="216" text-anchor="middle" fill="#5d6477">≈ 120 territoires</text>
         </g>
         <g stroke="#2b2f3b" fill="none"><path d="M160 87 L260 77"/><path d="M160 147 L260 117"/><path d="M160 147 L260 157"/><path d="M420 157 L520 85"/><path d="M420 117 L520 130"/></g>
       </svg>
@@ -426,7 +439,8 @@ svg text{font-family:var(--f-mono)}
 <section id="s12">
   <div class="lab">12 · décisions</div>
   <h2>Décisions à prendre avant de lancer</h2>
-  <p>Mes recommandations sont en vert. Les quatre premières bloquent le démarrage.</p>
+  <div class="note rec"><div class="nl">Décisions prises le 8 déc.</div><p>Recommandations retenues : archipel, animaux, ressources et quêtes réelles et vérifiées, trois états de confiance, un seul monde, cinq paliers, habitants fictifs signalés, mobile d'abord, restitution en trois questions, plaisir et utilité visibles à travers le monde, son discret, nom de travail « Monde des possibles ». Corrections : mesure de l'ignorance, quatre clés pour monter de niveau, pondération 55 / 35 / 10. Étapes 1 à 3 lancées.</p></div>
+  <p>Pour mémoire, les options étudiées (recommandations en vert) :</p>
   <div class="q"><div class="qn">Q1 · bloquant</div><h4>Quelle direction artistique tester ?</h4><div class="opts"><span class="pill p-int"><i></i>Archipel</span><span class="pill p-acc"><i></i>Village cosy</span><span class="pill p-acc"><i></i>Carnet d'explorateur</span><span class="pill p-acc"><i></i>Les trois en maquette</span></div><p>Je recommande l'archipel, et sinon les trois en mini-maquettes jouables avant de choisir.</p></div>
   <div class="q"><div class="qn">Q2 · bloquant</div><h4>Quel avatar ?</h4><div class="opts"><span class="pill p-int"><i></i>Animaux à choisir</span><span class="pill p-acc"><i></i>Personnages fictifs</span><span class="pill p-acc"><i></i>Au choix de la personne</span></div><p>Les animaux sont plus attachants et plus simples à rendre modulaires.</p></div>
   <div class="q"><div class="qn">Q3 · bloquant</div><h4>Ressources et quêtes réelles ou fictives ?</h4><div class="opts"><span class="pill p-int"><i></i>Réelles et vérifiées</span><span class="pill p-acc"><i></i>Fictives mais crédibles</span><span class="pill p-acc"><i></i>Mixte</span></div><p>Des vidéos, articles, run clubs, courses et ateliers parisiens réels rendent le test bien plus parlant. Cela demande une vérification lien par lien.</p></div>
@@ -439,7 +453,7 @@ svg text{font-family:var(--f-mono)}
   <div class="q"><div class="qn">Q10</div><h4>Plaisir et utilité : visibles par les autres ?</h4><div class="opts"><span class="pill p-int"><i></i>Visibles à travers le monde seulement</span><span class="pill p-acc"><i></i>Notes affichées</span><span class="pill p-acc"><i></i>Privées</span></div></div>
   <div class="q"><div class="qn">Q11</div><h4>Du son dans le proto ?</h4><div class="opts"><span class="pill p-int"><i></i>Oui, discret</span><span class="pill p-acc"><i></i>Non</span></div><p>Pour un domaine musical, un monde qui sonne différemment selon le niveau marquerait les esprits.</p></div>
   <div class="q"><div class="qn">Q12</div><h4>Le nom de travail</h4><div class="opts"><span class="pill p-acc"><i></i>Monde des possibles</span><span class="pill p-acc"><i></i>Horizon</span><span class="pill p-acc"><i></i>Archipel</span><span class="pill p-acc"><i></i>Cordes</span></div></div>
-  <p class="foot">Synthèse de la discussion du 8 déc. 2026 · plan v0.1 · préparé pour Antoine et son associé · s'appuie sur l'étude des niches v2, l'échelle de maîtrise en 5 paliers et le prototype Cordes V2.</p>
+  <p class="foot">Synthèse de la discussion du 8 déc. 2026 · plan v0.2 · spécification détaillée dans monde/SPEC.md · préparé pour Antoine et son associé · s'appuie sur l'étude des niches v2, l'échelle de maîtrise en 5 paliers et le prototype Cordes V2.</p>
 </section>
 </main>
 </div>
