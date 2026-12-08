@@ -4,7 +4,7 @@
  * Règles :
  * - connu : au moins une clé valide sur le nœud (une Vivre déclarée suffit) ;
  * - inconnu conscient : racines du domaine (le rivage de l'île), enfants d'un nœud connu,
- *   ancêtres d'un nœud connu, lueurs ;
+ *   ancêtres d'un nœud connu, autre extrémité d'un pont partant d'un nœud connu, lueurs ;
  * - inconnu inconscient : le reste. Pour un nœud connu, le nombre de ses petits-enfants opaques s'affiche.
  * Mesure de l'ignorance :
  * - jauge du § 2 : connu / (connu + conscient + inconscient), en nœuds et pondérée par size ;
@@ -40,6 +40,8 @@
       var n = world.nodes[id]; if (!n) return;
       n.children.forEach(function (c) { if (z[c] !== 'known') z[c] = 'conscious'; });
       n.ancestors.forEach(function (a) { if (z[a] !== 'known') z[a] = 'conscious'; });
+      // un pont part d'un territoire connu : l'autre rive se devine dans la brume
+      (world.bridgesByNode[id] || []).forEach(function (b) { var o = b.a === id ? b.b : b.a; if (z[o] !== 'known') z[o] = 'conscious'; });
     });
     Object.keys(known).forEach(function (id) { if (z[id]) z[id] = 'known'; });
     return z;

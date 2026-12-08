@@ -190,8 +190,8 @@
     var weeksWanted = num(P.weeks);
     function res(id, rule, ok) { results.push({ id: id, rule: rule, ok: !!ok }); if (!ok) reasons.push(rule); }
     if (weeksWanted) res('semaines', weeksWanted + ' semaines attendues', W.length >= weeksWanted);
-    var taperC = null;
-    planConstraints(P).forEach(function (c) {
+    var CS = planConstraints(P), taperC = (CS.filter(function (c) { return c.check.type === 'taper'; })[0] || {}).check || null;
+    CS.forEach(function (c) {
       var k = c.check, ok = true, i;
       switch (k.type) {
         case 'countPerWeek': {
@@ -225,7 +225,6 @@
           break;
         }
         case 'taper': {
-          taperC = k;
           var tw = k.weeks || 2, base = vol.slice(Math.max(0, vol.length - tw - 4), vol.length - tw), norm = base.length ? Math.max.apply(null, base) : 0;
           ok = vol.length > tw && norm > 0 && vol.slice(-tw).every(function (v) { var p = 100 * v / norm; return p >= k.volumePct[0] - 0.5 && p <= k.volumePct[1] + 0.5; });
           break;
@@ -309,7 +308,7 @@
       label: 'Taper le tempo',
       params: { rounds: '[{ bpm (alias targetBpm), tolerance (4), minTaps (8), label }] ou bpm, tolerance, minTaps à plat', allowOctave: 'accepter le double ou la moitié (false)' },
       result: { taps: 'horodatages en ms (une manche)', rounds: 'ou [{ taps }] par manche' },
-      rule: 'Tempo = 60000 / médiane des intervalles (écarts de plus de 30 % écartés) ; une manche est réussie si |tempo - cible| ≤ tolérance avec au moins minTaps frappes ; seuil sur les manches.',
+      rule: 'Tempo = 60000 / moyenne des intervalles (ceux à plus de 30 % de la médiane écartés) ; une manche est réussie si |tempo - cible| ≤ tolérance avec au moins minTaps frappes ; seuil sur les manches.',
       normalize: function (P) {
         var rs = Array.isArray(P.rounds) ? P.rounds : P.bpm || P.targetBpm ? [{ bpm: P.bpm || P.targetBpm, tolerance: P.tolerance, minTaps: P.minTaps }] : null;
         if (rs) P.rounds = rs.map(function (r) { return { bpm: Number(r.bpm || r.targetBpm), tolerance: Number(r.tolerance || P.tolerance) || 4, minTaps: Number(r.minTaps || P.minTaps) || 8, label: r.label || '' }; });
@@ -543,7 +542,7 @@
     if (taps.length < (minTaps || 8)) return null;
     var iv = []; for (var i = 1; i < taps.length; i++) iv.push(taps[i] - taps[i - 1]);
     var med = median(iv), kept = iv.filter(function (x) { return Math.abs(x - med) <= 0.3 * med; });
-    return kept.length ? 60000 / median(kept) : null;
+    return kept.length ? 60000 / (kept.reduce(function (a, x) { return a + x; }, 0) / kept.length) : null;
   }
   function expectedPace(q, per) { return q.answerMin != null ? Number(q.answerMin) : ((Number(q.km) || 0) + (Number(q.dplus) || 0) / (per || 100)) * (Number(q.flatPaceMin) || 6); }
   function median(a) { if (!a.length) return NaN; var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
@@ -683,8 +682,22 @@
       ok: true, name: p.name, points: P.length, km: Math.round(km * 100) / 100, dplus: Math.round(eg.gain), dminus: Math.round(eg.loss),
       eleMin: eg.min, eleMax: eg.max, start: start, date: start !== null ? new Date(start).toISOString().slice(0, 10) : null,
       durationS: dur, avgKmh: avg !== null ? Math.round(avg * 10) / 10 : null, maxKmh: Math.round(maxKmh),
-      night: times.length > 0 && nightPts / times.length >= 0.25, issues: issues, coherent: !issues.length
+      night: times.length > 0 && nightPts / times.length >= 0.25, issues: issues, coherent: !issues.length,
+      days: times.map(function (t) { return new Date(t + tz * 60000).toISOString().slice(0, 10); }).filter(function (d, i, a) { return a.indexOf(d) === i; }).length || 1
     };
+  }
+  // Plusieurs traces (étapes d'une traversée) : distances et dénivelés additionnés, jours comptés
+  function mergeGPX(list) {
+    var bad = list.filter(function (a) { return !a.ok; })[0];
+    if (bad) return bad;
+    list = list.slice().sort(function (a, b) { return (a.start || 0) - (b.start || 0); });
+    var m = { ok: true, name: list.map(function (a) { return a.name; }).filter(Boolean).join(' · '), points: 0, km: 0, dplus: 0, dminus: 0, issues: [], days: 0, night: false };
+    var dates = {};
+    list.forEach(function (a) { m.points += a.points; m.km += a.km; m.dplus += a.dplus; m.dminus += a.dminus; m.issues = m.issues.concat(a.issues); m.night = m.night || a.night; dates[a.date] = true; });
+    m.km = Math.round(m.km * 100) / 100; m.days = Object.keys(dates).length;
+    m.start = list[0].start; m.date = list[0].date; m.durationS = list.reduce(function (s, a) { return s + (a.durationS || 0); }, 0);
+    m.coherent = !m.issues.length; m.stages = list.length;
+    return m;
   }
   // Critères : minKm, minDplus, maxAgeDays (365), minMinutes, night ; synonymes tolérés
   function gpxCriteria(c) {
@@ -694,7 +707,8 @@
       minDplus: num(c.minDplus, c.minElevation, c.minGain, c.dplus, c.minDPlus, c.minElevationGain),
       maxAgeDays: num(c.maxAgeDays, c.maxAgeMonths != null ? c.maxAgeMonths * 30.5 : null) || GPX.MAX_AGE_DAYS,
       minMinutes: num(c.minMinutes, c.minDurationMin, c.minDuration),
-      night: !!(c.night || c.nocturne)
+      night: !!(c.night || c.nocturne),
+      multiDay: !!(c.multiDay || c.plusieursJours)
     };
   }
   function num() { for (var i = 0; i < arguments.length; i++) if (arguments[i] != null && Number.isFinite(Number(arguments[i]))) return Number(arguments[i]); return null; }
@@ -712,6 +726,7 @@
     }
     if (c.minMinutes && (a.durationS || 0) / 60 < c.minMinutes) r.push('Durée trop courte');
     if (c.night && !a.night) r.push('La trace n\'est pas nocturne');
+    if (c.multiDay && !((a.days || 1) >= 2 || (a.durationS || 0) >= 20 * 3600)) r.push('Une traversée sur plusieurs jours est attendue');
     return { ok: !r.length, reasons: r };
   }
 
@@ -829,7 +844,8 @@
     artifact = artifact || {};
     var type = n.make.type, cr = n.make.criteria || {}, res, summary;
     if (type === 'gpx') {
-      var a = artifact.analysis && artifact.analysis.km !== undefined ? artifact.analysis : analyzeGPX(artifact.gpx || artifact.text, opts);
+      var a = artifact.analysis && artifact.analysis.km !== undefined ? artifact.analysis
+        : Array.isArray(artifact.gpx) ? mergeGPX(artifact.gpx.map(function (g) { return analyzeGPX(g, opts); })) : analyzeGPX(artifact.gpx || artifact.text, opts);
       res = checkGPX(a, cr, opts && opts.now); summary = a.ok ? { km: a.km, dplus: a.dplus, date: a.date, durationS: a.durationS, night: a.night } : null;
     } else if (type === 'audio' || type === 'mix') {
       res = checkAudio(artifact.analysis, cr); summary = artifact.analysis ? { seconds: Math.round(artifact.analysis.seconds), bpm: artifact.analysis.bpm } : null;
@@ -1100,7 +1116,7 @@
     grant: grant, findKey: findKey, upgradeTrust: upgradeTrust,
     gradeQuiz: gradeQuiz, gameParams: gameParams, checkGame: checkGame, savoir: savoir,
     validatePattern: validatePattern, patternString: patternString, parsePatternString: parsePatternString, patternDiff: patternDiff, checkPattern: checkPattern,
-    checkPlan: checkPlan, evaluatePlan: evaluatePlan, planConstraints: planConstraints, contourGrid: contourGrid, tapBpm: tapBpm, passRatio: passRatio, parseGPX: parseGPX, analyzeGPX: analyzeGPX, checkGPX: checkGPX, gpxCriteria: gpxCriteria, haversine: haversine, elevationGain: elevationGain,
+    checkPlan: checkPlan, evaluatePlan: evaluatePlan, planConstraints: planConstraints, contourGrid: contourGrid, tapBpm: tapBpm, passRatio: passRatio, parseGPX: parseGPX, analyzeGPX: analyzeGPX, mergeGPX: mergeGPX, checkGPX: checkGPX, gpxCriteria: gpxCriteria, haversine: haversine, elevationGain: elevationGain,
     analyzePCM: analyzePCM, analyzeAudio: analyzeAudio, checkAudio: checkAudio, faire: faire,
     vivre: vivre, addProof: addProof, validProof: validProof, setRestitution: setRestitution,
     sha256: sha256, hmac: hmac, utf8: utf8, b64url: b64url, unb64url: unb64url, hex: hex,

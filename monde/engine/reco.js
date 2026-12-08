@@ -22,7 +22,8 @@
   function priceOf(q) {
     var p = String((q && q.price) || ''), s = U.slug(p);
     if (/^gratuit|prix-libre|^0-?(eur|€)?$/.test(s) || /^gratuit/.test(s)) return 0;
-    var m = /(\d+(?:[.,]\d+)?)\s*(€|eur|euros?|chf)/i.exec(p) || /^(\d+(?:[.,]\d+)?)$/.exec(p.trim());
+    // fourchette « 40 à 60 € » : borne basse ; sinon le premier montant suivi d'une devise
+    var m = /(\d+(?:[.,]\d+)?)\s*(?:à|-|et)\s*\d+(?:[.,]\d+)?\s*(€|eur|euros?|chf)/i.exec(p) || /(\d+(?:[.,]\d+)?)\s*(€|eur|euros?|chf)/i.exec(p) || /^(\d+(?:[.,]\d+)?)$/.exec(p.trim());
     return m ? Number(m[1].replace(',', '.')) : null;   // null : prix inconnu (« selon le club »)
   }
   function modeOf(q) {
@@ -121,12 +122,19 @@
     return bits.length ? ' ' + bits.join(', ') + '.' : '';
   }
 
-  /* Tirage d'une catégorie selon le mélange (exposé pour les tests de proportions) */
-  function drawCategory(r, mix) {
+  /* Catégorie d'un tirage. La suite est à faible discrépance (nombre d'or, départ tiré avec la graine) :
+   * déterministe, et les proportions 55/35/10 sont tenues même sur une courte liste. */
+  var PHI = 0.6180339887498949;
+  function categoryAt(x, mix) {
     mix = mix || MIX;
-    var x = r();
     return x < mix.coherent ? 'coherent' : x < mix.coherent + mix.voisin ? 'voisin' : 'surprise';
   }
+  function categories(seed, n, mix) {
+    var x0 = U.rng(U.mix('categories', seed))(), out = [];
+    for (var i = 0; i < n; i++) out.push(categoryAt((x0 + i * PHI) % 1, mix));
+    return out;
+  }
+  function drawCategory(r, mix) { return categoryAt(r(), mix); }
 
   /* recommend(world, state, { count, seed, kind: 'node'|'quest'|'mixed', domain, budgetMax, where, mode, mix })
    * → [ { kind, category, fallback, node, quest?, label, zone, score, why } ] */
@@ -134,7 +142,7 @@
     opts = opts || {};
     var count = opts.count || 6, kind = opts.kind || 'node';
     var f = { budgetMax: opts.budgetMax !== undefined ? opts.budgetMax : state.profile.budgetMax, where: opts.where || state.profile.where || 'any', mode: opts.mode || state.profile.mode || 'any' };
-    var r = U.rng(opts.seed != null ? opts.seed : U.mix(state.seed, 'reco', state.keys.length));
+    var seed = opts.seed != null ? opts.seed : U.mix(state.seed, 'reco', state.keys.length), r = U.rng(seed), cats = categories(seed, count, opts.mix);
     var cand = candidates(world, state, opts), pools = {};
     var done = {};
     state.keys.forEach(function (k) { if (k.type === 'vivre' && k.quest) done[k.quest] = true; });
@@ -152,7 +160,7 @@
     });
     var out = [];
     for (var i = 0; i < count; i++) {
-      var cat = drawCategory(r, opts.mix), used = cat, fb = false;
+      var cat = cats[i], used = cat, fb = false;
       if (!pools[cat].length) { used = ORDER.filter(function (c) { return pools[c].length; })[0]; fb = true; }
       if (!used) break;
       var pool = pools[used], j = U.weightedPick(r, pool, function (x) { return x.c.score + (x.q && x.q.verified ? 0.5 : 0); });
@@ -167,5 +175,5 @@
     return out;
   }
 
-  M.reco = { MIX: MIX, CONST: CONST, priceOf: priceOf, modeOf: modeOf, placeOf: placeOf, questPasses: questPasses, candidates: candidates, drawCategory: drawCategory, recommend: recommend, branchName: branchName };
+  M.reco = { MIX: MIX, CONST: CONST, priceOf: priceOf, modeOf: modeOf, placeOf: placeOf, questPasses: questPasses, candidates: candidates, drawCategory: drawCategory, categories: categories, categoryAt: categoryAt, recommend: recommend, branchName: branchName };
 })(typeof window !== 'undefined' ? window : globalThis);
