@@ -1,0 +1,6462 @@
+{
+ "domain": {
+  "id": "musique",
+  "name": "Musique électronique",
+  "island": "L'île des fréquences",
+  "signature": [
+   {
+    "stage": 1,
+    "name": "Écouteurs filaires",
+    "desc": "Un casque de base et une curiosité : le point de départ de toute oreille qui apprend à écouter."
+   },
+   {
+    "stage": 2,
+    "name": "Casque de DJ",
+    "desc": "Un casque rabattable, un écouteur sur l'oreille : on mixe, on prépare la suite, on commence à dialoguer avec la salle."
+   },
+   {
+    "stage": 3,
+    "name": "Petit synthé",
+    "desc": "Un petit synthétiseur qu'on porte en bandoulière : on sculpte des sons, on échantillonne, on joue."
+   },
+   {
+    "stage": 4,
+    "name": "Boîte à rythmes",
+    "desc": "Une machine à pads au côté : rythmes, séquences et mixage maîtrisés, un style qui commence à se reconnaître."
+   },
+   {
+    "stage": 5,
+    "name": "Module Eurorack dorsal",
+    "desc": "Un rack modulaire dans le dos, câbles et diodes clignotantes : le référent qui invente ses propres instruments."
+   }
+  ],
+  "rooms": [
+   {
+    "tier": 1,
+    "name": "Le bar d'écoute",
+    "desc": "Un petit bar sous la plage, avec une platine vinyle et des fauteuils bas. On y écoute des albums entiers, on y échange des noms de disques.",
+    "props": [
+     "platine vinyle",
+     "caisses de disques",
+     "fauteuils bas",
+     "étagère de pochettes",
+     "lampe tamisée"
+    ]
+   },
+   {
+    "tier": 2,
+    "name": "La cabine",
+    "desc": "Une cabine de DJ avec deux platines, un mixeur et une petite piste : on y apprend à caler deux morceaux.",
+    "props": [
+     "deux platines",
+     "table de mixage",
+     "casque de DJ",
+     "flight-case",
+     "boule à facettes"
+    ]
+   },
+   {
+    "tier": 3,
+    "name": "Le studio",
+    "desc": "Un studio avec écrans, enceintes de proximité, claviers et sampler : on y fabrique ses premiers morceaux et ses sons.",
+    "props": [
+     "enceintes de monitoring",
+     "clavier maître",
+     "sampler",
+     "écran de DAW",
+     "panneaux acoustiques"
+    ]
+   },
+   {
+    "tier": 4,
+    "name": "Le labo",
+    "desc": "Un laboratoire de sons : machines, boîtes à rythmes, patches de code, micros et recherche sonore.",
+    "props": [
+     "boîtes à rythmes",
+     "tableau de patches",
+     "micros à condensateur",
+     "oscilloscope",
+     "pédales d'effets"
+    ]
+   },
+   {
+    "tier": 5,
+    "name": "Le vaisseau modulaire",
+    "desc": "Un vaisseau tapissé de racks Eurorack, de câbles, de projections et de sons qui se génèrent seuls.",
+    "props": [
+     "racks Eurorack",
+     "câbles de patch",
+     "projecteur de visuels",
+     "établi de soudure",
+     "nappes génératives"
+    ]
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "musique-ecouter",
+   "name": "Écouter la musique électronique",
+   "parent": null,
+   "depth": 1,
+   "tier": 1,
+   "branch": "ecouter",
+   "desc": "Prendre le temps d'écouter des morceaux entiers, au casque ou sur de bonnes enceintes, pour entendre ce que la musique électronique fait vraiment.",
+   "hint": "Derrière les rythmes réguliers se cache un monde de textures. Qu'entends-tu quand tu fermes les yeux sur un seul morceau ?",
+   "size": 40,
+   "skills": [
+    "Écouter un morceau en entier",
+    "Repérer kick, basse et nappes",
+    "Tenir un carnet d'écoute"
+   ],
+   "tags": [
+    "ecoute",
+    "decouverte"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Qu'est-ce que la musique électronique ?",
+    "url": "https://www.imusic-school.com/blog/fr/encyclopedie/genres-musicaux/electronique/",
+    "source": "iMusic School",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Une brève histoire des musiques électroniques",
+      "url": "https://neospheres.org/minimal/histelec.htm",
+      "source": "Néosphères",
+      "minutes": 12,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "podcast",
+      "title": "Une histoire de la musique électronique",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-deuxieme-invite/une-histoire-de-la-musique-electronique-2988533",
+      "source": "France Culture · Le Deuxième invité",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'appelle-t-on le « kick » dans un morceau de club ?",
+       "choices": [
+        "La grosse caisse électronique",
+        "Un effet de réverbération",
+        "La voix principale",
+        "Le dernier accord"
+       ],
+       "answer": 0,
+       "explain": "Le kick est le son de grosse caisse qui marque les temps, souvent quatre fois par mesure en house et en techno."
+      },
+      {
+       "q": "Quel est l'intérêt d'écouter un morceau au casque fermé ?",
+       "choices": [
+        "Entendre davantage de détails dans les graves et les aigus",
+        "Rendre le morceau plus fort",
+        "Supprimer la basse",
+        "Éviter de choisir un morceau"
+       ],
+       "answer": 0,
+       "explain": "Un bon casque révèle les textures, la spatialisation et les basses qu'une petite enceinte masque."
+      },
+      {
+       "q": "Quel élément donne la pulsation dans la plupart des musiques de danse ?",
+       "choices": [
+        "La régularité du battement du kick",
+        "Le volume de la voix",
+        "La longueur du titre",
+        "Le nom du label"
+       ],
+       "answer": 0,
+       "explain": "La pulsation constante permet de danser et de mixer deux morceaux ensemble."
+      },
+      {
+       "q": "La musique électronique est surtout faite avec…",
+       "choices": [
+        "Des instruments électroniques et des ordinateurs",
+        "Uniquement des guitares acoustiques",
+        "Seulement des voix a cappella",
+        "Des orchestres symphoniques"
+       ],
+       "answer": 0,
+       "explain": "Synthétiseurs, boîtes à rythmes, échantillonneurs et logiciels en sont les outils habituels."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-ecouter-station",
+      "title": "Soirée ou apéro à La Station, Gare des Mines",
+      "kind": "club",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     },
+     {
+      "id": "q-ecouter-presences",
+      "title": "Festival Présences électronique (INA grm)",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Écouteurs filaires",
+    "desc": "Les premiers écouteurs, point de départ de toute oreille curieuse."
+   },
+   "building": {
+    "name": "Banc d'écoute",
+    "desc": "Un banc face à la mer où l'on écoute un album en entier."
+   },
+   "bridges": [
+    "trail-playlist-bpm"
+   ]
+  },
+  {
+   "id": "musique-genres",
+   "name": "Les grandes familles",
+   "parent": "musique-ecouter",
+   "depth": 2,
+   "tier": 1,
+   "branch": "ecouter",
+   "desc": "Cartographier les genres majeurs : house, techno, ambient, breakbeat, trance, electro, dub.",
+   "hint": "Des centaines d'étiquettes se cachent sous le mot « électro ». Quelques familles suffisent pour s'y retrouver.",
+   "size": 120,
+   "skills": [
+    "Distinguer house, techno et ambient",
+    "Estimer un BPM à l'oreille",
+    "Situer un genre dans l'histoire"
+   ],
+   "tags": [
+    "genres",
+    "ecoute"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Qu'est-ce que la musique électronique ?",
+    "url": "https://www.imusic-school.com/blog/fr/encyclopedie/genres-musicaux/electronique/",
+    "source": "iMusic School",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "From Detroit to Berlin and More, the Techno Subgenres You Need To Hear",
+      "url": "https://www.soundoflife.com/blogs/mixtape/techno-subgenres",
+      "source": "Sound of Life",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Une brève histoire des musiques électroniques",
+      "url": "https://neospheres.org/minimal/histelec.htm",
+      "source": "Néosphères",
+      "minutes": 12,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "minigame",
+     "game": "genre-match",
+     "params": {
+      "pairs": [
+       {
+        "description": "Grosse caisse sur chaque temps, basse chaleureuse, voix soul, né dans les clubs de Chicago",
+        "genre": "House"
+       },
+       {
+        "description": "Machines froides et répétitives, né à Detroit, 125 à 140 BPM",
+        "genre": "Techno"
+       },
+       {
+        "description": "Nappes longues sans pulsation fixe, musique « aussi ignorable qu'intéressante »",
+        "genre": "Ambient"
+       },
+       {
+        "description": "Breaks de batterie coupés, très rapides (160 à 180 BPM), basses profondes",
+        "genre": "Jungle et drum and bass"
+       },
+       {
+        "description": "Montées émotionnelles, arpèges planants, 130 à 145 BPM",
+        "genre": "Trance"
+       },
+       {
+        "description": "Écho et réverbération sur des accords étouffés, héritage jamaïcain",
+        "genre": "Dub techno"
+       }
+      ],
+      "distractors": [
+       "Reggaeton",
+       "Bossa nova",
+       "Rock progressif"
+      ],
+      "rounds": 6,
+      "passScore": 5
+     },
+     "intro": "Associe chaque description à son genre."
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-genres-disquaire",
+      "title": "Soirée Techno Import vinyl only et passage à la boutique",
+      "kind": "sortie",
+      "where": "Paris 11e (boutique) et Paris 13e (Bateau Phare)",
+      "org": "Techno Import",
+      "url": "https://shotgun.live/fr/events/techno-import-vinyl-only",
+      "price": "Voir la billetterie",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Disquaire parisien (rue des Taillandiers, Paris 11e). La page vérifiée est celle de la soirée vinyl only."
+     },
+     {
+      "id": "q-genres-radio",
+      "title": "Écouter Radio Campus Paris et noter trois genres inconnus",
+      "kind": "enligne",
+      "where": "En ligne (93.9 FM à Paris)",
+      "org": "Radio Campus Paris (93.9 FM)",
+      "url": "https://www.radiocampusparis.org/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Radio associative locale, émissions musicales variées."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Carnet de genres",
+    "desc": "Un carnet accroché à la ceinture où noter chaque genre découvert."
+   },
+   "building": {
+    "name": "Carte des genres",
+    "desc": "Un panneau sur la place du village avec les grandes familles."
+   }
+  },
+  {
+   "id": "musique-ecoute-critique",
+   "name": "Écoute analytique",
+   "parent": "musique-ecouter",
+   "depth": 2,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Apprendre à décomposer un morceau : structure, couches, spatialisation, choix de sons.",
+   "hint": "Un même morceau s'écoute à dix niveaux. Certains entendent le grain d'un hi-hat, d'autres toute une architecture.",
+   "size": 15,
+   "skills": [
+    "Repérer les sections d'un morceau",
+    "Isoler la ligne de basse",
+    "Décrire le grain d'un son"
+   ],
+   "tags": [
+    "ecoute",
+    "analyse"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "The playground : beats, basslines, accords, mélodies",
+    "url": "https://learningmusic.ableton.com/the-playground.html",
+    "source": "Ableton · Learning Music",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "Learning Music : créer beats, mélodies et harmonies dans le navigateur",
+      "url": "https://learningmusic.ableton.com/fr/",
+      "source": "Ableton · Learning Music",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce qu'un « breakdown » ?",
+       "choices": [
+        "Un passage où le rythme se retire pour relancer la tension",
+        "La fin définitive du morceau",
+        "Un défaut de fabrication du disque",
+        "Un type de basse"
+       ],
+       "answer": 0,
+       "explain": "Le breakdown retire la grosse caisse pour mieux la faire revenir ensuite."
+      },
+      {
+       "q": "Que signifie « stéréo » ?",
+       "choices": [
+        "Le son est réparti entre gauche et droite",
+        "Le son est en mono",
+        "Le morceau est à 140 BPM",
+        "Le morceau est sans basse"
+       ],
+       "answer": 0,
+       "explain": "La stéréo place des éléments dans l'espace gauche-droite."
+      },
+      {
+       "q": "Que fait une ligne de basse dans un morceau de danse ?",
+       "choices": [
+        "Elle donne le fondement harmonique et le groove",
+        "Elle remplace la voix",
+        "Elle sert de bruit de fond",
+        "Elle est toujours silencieuse"
+       ],
+       "answer": 0,
+       "explain": "La basse relie le rythme et l'harmonie."
+      },
+      {
+       "q": "Une phrase de 16 temps correspond à…",
+       "choices": [
+        "4 mesures à 4 temps",
+        "2 mesures à 4 temps",
+        "16 mesures",
+        "Une seule mesure"
+       ],
+       "answer": 0,
+       "explain": "16 temps divisés par 4 temps par mesure font 4 mesures."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-analyse-station",
+      "title": "Écoute collective et discussion à La Station, Gare des Mines",
+      "kind": "sortie",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif qui accueille concerts, apéros et ateliers ; vérifier le programme du jour."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque d'écoute fermé",
+    "desc": "Un casque qui isole des bruits extérieurs."
+   },
+   "building": {
+    "name": "Salle d'analyse",
+    "desc": "Une petite pièce avec tableau, pour disséquer un morceau."
+   }
+  },
+  {
+   "id": "musique-house",
+   "name": "House",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Né à Chicago au début des années 1980, le house repose sur un battement à quatre temps régulier et des lignes de basse dansantes.",
+   "hint": "Un club sans nom, un DJ et un mot : « house ». Ce son, venu de Chicago, a fait danser la planète.",
+   "size": 45,
+   "skills": [
+    "Reconnaître un 4/4",
+    "Distinguer deep, tech et acid house",
+    "Citer trois pionniers"
+   ],
+   "tags": [
+    "house",
+    "club"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "I Was There When House Took Over the World",
+    "url": "https://www.youtube.com/watch?v=9Rah1F1zq1k",
+    "source": "YouTube · DVNFLX",
+    "minutes": 36,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Frankie Knuckles & The Origins Of House",
+      "url": "https://www.youtube.com/watch?v=L7JHqtMuuAI",
+      "source": "YouTube · Defected",
+      "minutes": 20,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "French house",
+      "url": "https://en.wikipedia.org/wiki/French_house",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Dans quelle ville est né le house ?",
+       "choices": [
+        "Chicago",
+        "Berlin",
+        "Londres",
+        "Paris"
+       ],
+       "answer": 0,
+       "explain": "Frankie Knuckles et le club The Warehouse sont à l'origine du nom."
+      },
+      {
+       "q": "Quel est un tempo typique du house ?",
+       "choices": [
+        "118 à 130 BPM",
+        "60 à 80 BPM",
+        "160 à 180 BPM",
+        "200 BPM"
+       ],
+       "answer": 0,
+       "explain": "La plupart des morceaux house se situent entre 118 et 130 battements par minute."
+      },
+      {
+       "q": "Quelle machine Roland a donné son son à l'acid house ?",
+       "choices": [
+        "La TB-303",
+        "Le piano électrique Rhodes",
+        "La TR-808",
+        "Le vocodeur"
+       ],
+       "answer": 0,
+       "explain": "La TB-303, détournée par Phuture, produit la basse « acide » qui couine."
+      },
+      {
+       "q": "Qu'est-ce qu'un « four on the floor » ?",
+       "choices": [
+        "Un kick sur chaque temps de la mesure",
+        "Quatre voix en harmonie",
+        "Un morceau de quatre minutes",
+        "Une danse"
+       ],
+       "answer": 0,
+       "explain": "Le kick tombe sur les quatre temps de chaque mesure."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif house : kick sur chaque temps, clap sur les temps 2 et 4",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "clap",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "clapHits": [
+      4,
+      12
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-house-rex",
+      "title": "Une nuit au Rex Club",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Variable selon la soirée",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Club historique de la house et de la techno à Paris, sous le Grand Rex. Ouvert du mercredi au samedi."
+     },
+     {
+      "id": "q-house-techno-import",
+      "title": "Chercher du house chez un disquaire",
+      "kind": "sortie",
+      "where": "Paris 11e (boutique) et Paris 13e (Bateau Phare)",
+      "org": "Techno Import",
+      "url": "https://shotgun.live/fr/events/techno-import-vinyl-only",
+      "price": "Voir la billetterie",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Disquaire parisien (rue des Taillandiers, Paris 11e). La page vérifiée est celle de la soirée vinyl only."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Bracelet 4/4",
+    "desc": "Un bracelet qui bat sur chaque temps."
+   },
+   "building": {
+    "name": "Pavé de danse",
+    "desc": "Un carré lumineux où l'on danse sur quatre temps."
+   }
+  },
+  {
+   "id": "musique-techno",
+   "name": "Techno",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "La techno est née à Detroit au milieu des années 1980. Elle est faite de répétition, de timbres synthétiques et de rythmes mécaniques.",
+   "hint": "Trois lycéens, des machines, une ville industrielle. Ce qu'ils ont inventé a engendré des dizaines de sous-mondes.",
+   "size": 45,
+   "skills": [
+    "Reconnaître un rythme techno",
+    "Citer la Belleville Three",
+    "Situer Detroit et Berlin"
+   ],
+   "tags": [
+    "techno",
+    "detroit"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Underground Resistance, Submerge, and the Detroit Way",
+    "url": "https://articles.roland.com/the-detroit-way/",
+    "source": "Roland Articles",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Juan Atkins, Godfather of Techno, in 6 Crucial Records",
+      "url": "https://pitchfork.com/story/juan-atkins-godfather-of-techno-in-6-crucial-records/",
+      "source": "Pitchfork",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Underground Resistance, Submerge, Techno and the Detroit Way",
+      "url": "https://www.youtube.com/watch?v=5ErxKvL_zzU",
+      "source": "YouTube · Roland",
+      "minutes": 20,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel trio est surnommé « Belleville Three » ?",
+       "choices": [
+        "Juan Atkins, Derrick May et Kevin Saunderson",
+        "Daft Punk, Air et Cassius",
+        "Kraftwerk, Moroder et Eno",
+        "Jeff Mills, Richie Hawtin et Carl Cox"
+       ],
+       "answer": 0,
+       "explain": "Trois amis du lycée de Belleville, fondateurs de la techno de Detroit."
+      },
+      {
+       "q": "Quel collectif de Detroit a prôné l'anonymat et la résistance ?",
+       "choices": [
+        "Underground Resistance",
+        "Daft Punk",
+        "Orbital",
+        "Chemical Brothers"
+       ],
+       "answer": 0,
+       "explain": "Underground Resistance, fondé par Mike Banks et Jeff Mills, place le message avant la célébrité."
+      },
+      {
+       "q": "Quel est un tempo courant de la techno ?",
+       "choices": [
+        "125 à 140 BPM",
+        "60 à 80 BPM",
+        "170 à 180 BPM",
+        "Variable sans pulsation"
+       ],
+       "answer": 0,
+       "explain": "La techno de club se situe souvent entre 125 et 140 BPM."
+      },
+      {
+       "q": "Quel label Detroit est lié à Juan Atkins ?",
+       "choices": [
+        "Metroplex",
+        "Warp",
+        "Motown",
+        "Trax"
+       ],
+       "answer": 0,
+       "explain": "Metroplex a sorti les premiers disques de Juan Atkins et Model 500."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif techno à 16 pas : kick sur chaque temps, hi-hat sur les contretemps",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "hatHits": [
+      2,
+      6,
+      10,
+      14
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-techno-peacock",
+      "title": "Peacock Society, festival des cultures électroniques",
+      "kind": "evenement",
+      "where": "Paris et Île-de-France",
+      "org": "Peacock Society",
+      "url": "https://peacocksociety.fr/?lang=en",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Festival créé en 2013."
+     },
+     {
+      "id": "q-techno-tech-noire",
+      "title": "Soirées Tech Noire (Replicant Events)",
+      "kind": "club",
+      "where": "Paris",
+      "org": "Replicant Events",
+      "url": "https://ra.co/promoters/134104",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Soirée queer et inclusive, programmation alternative, depuis 2016."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Sac à dos de vinyles",
+    "desc": "Un sac avec des disques de Detroit."
+   },
+   "building": {
+    "name": "Usine reconvertie",
+    "desc": "Un ancien atelier devenu salle de répétition."
+   }
+  },
+  {
+   "id": "musique-ambient",
+   "name": "Ambient et drone",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Musique d'atmosphère sans rythme obligatoire. Brian Eno en a fixé l'idée avec Music for Airports en 1978.",
+   "hint": "Une musique qui se laisse oublier, mais change l'air d'une pièce. Certains disent qu'elle éloigne le stress.",
+   "size": 25,
+   "skills": [
+    "Reconnaître une nappe",
+    "Décrire une texture",
+    "Écouter sans attendre un rythme"
+   ],
+   "tags": [
+    "ambient",
+    "calme"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Ambient 1: Music for Airports",
+    "url": "https://en.wikipedia.org/wiki/Ambient_1:_Music_for_Airports",
+    "source": "Wikipedia",
+    "minutes": 10,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Brian Eno, Ambient 1 : Music for Airports (album complet)",
+      "url": "https://www.youtube.com/playlist?list=PL4mbw3LEmSEm66dvZcoxOBo5d4S5d4Ma8",
+      "source": "YouTube",
+      "minutes": 48,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qui a popularisé le terme « ambient » avec Music for Airports ?",
+       "choices": [
+        "Brian Eno",
+        "Giorgio Moroder",
+        "Jean-Michel Jarre",
+        "Aphex Twin"
+       ],
+       "answer": 0,
+       "explain": "Music for Airports (1978) est l'album fondateur du genre."
+      },
+      {
+       "q": "Selon Eno, la musique ambient doit être…",
+       "choices": [
+        "Aussi ignorable qu'intéressante",
+        "Très rythmée",
+        "Très forte",
+        "Toujours chantée"
+       ],
+       "answer": 0,
+       "explain": "Elle crée une atmosphère sans exiger toute l'attention."
+      },
+      {
+       "q": "Un drone est…",
+       "choices": [
+        "Un son tenu sur la durée",
+        "Une percussion rapide",
+        "Un chant a cappella",
+        "Un solo de guitare"
+       ],
+       "answer": 0,
+       "explain": "Le drone installe une note longue qui évolue peu."
+      },
+      {
+       "q": "Quel effet est très utilisé pour créer de l'espace ?",
+       "choices": [
+        "La réverbération",
+        "L'overdrive",
+        "Le gate",
+        "Le bitcrusher"
+       ],
+       "answer": 0,
+       "explain": "La réverbération simule l'espace et prolonge les sons."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une nappe ambient d'au moins une minute, sans kick",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-ambient-presences",
+      "title": "Écoute immersive à l'Acousmonium (Présences électronique)",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Halo de brume",
+    "desc": "Un brouillard doux autour du personnage."
+   },
+   "building": {
+    "name": "Étang calme",
+    "desc": "Un étang où des sons semblent flotter."
+   }
+  },
+  {
+   "id": "musique-dnb-jungle",
+   "name": "Jungle et drum and bass",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Breaks de batterie très rapides et basses profondes nées dans l'Angleterre du début des années 1990.",
+   "hint": "Six secondes de batterie de 1969 ont servi de colonne vertébrale à tout un genre.",
+   "size": 30,
+   "skills": [
+    "Reconnaître l'Amen break",
+    "Compter à 170 BPM",
+    "Distinguer jungle et drum and bass"
+   ],
+   "tags": [
+    "breakbeat",
+    "dnb"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "The History of the Amen Break",
+    "url": "https://www.youtube.com/watch?v=FFKMtv8tU0U",
+    "source": "YouTube · Mixmag",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "The Amen Break : an analysis of the most important sample in history",
+      "url": "https://www.youtube.com/watch?v=0L8ugmv3Qns",
+      "source": "YouTube · Drum Patterns Explained",
+      "minutes": 20,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "The Amen break explained",
+      "url": "https://d-n-b.co.uk/read/history/amen-break-explained",
+      "source": "D-N-B.co.uk",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel morceau contient l'Amen break ?",
+       "choices": [
+        "« Amen, Brother » des Winstons (1969)",
+        "« Billie Jean »",
+        "« Autobahn »",
+        "« Around the World »"
+       ],
+       "answer": 0,
+       "explain": "Gregory Coleman y joue ce break de batterie, sample parmi les plus utilisés."
+      },
+      {
+       "q": "Quel est un tempo typique du drum and bass ?",
+       "choices": [
+        "Environ 170 BPM",
+        "Environ 90 BPM",
+        "Environ 60 BPM",
+        "Environ 120 BPM"
+       ],
+       "answer": 0,
+       "explain": "Le drum and bass tourne autour de 170 à 175 BPM."
+      },
+      {
+       "q": "Le jungle est apparu surtout…",
+       "choices": [
+        "Au Royaume-Uni, début des années 1990",
+        "En Allemagne, années 1970",
+        "Au Japon, années 2000",
+        "Aux États-Unis, années 1950"
+       ],
+       "answer": 0,
+       "explain": "Il est né dans la culture rave et sound system britannique."
+      },
+      {
+       "q": "Que signifie « chopper » un break ?",
+       "choices": [
+        "Le couper en tranches et le réarranger",
+        "Le jouer à l'envers uniquement",
+        "Le supprimer",
+        "L'enregistrer en direct"
+       ],
+       "answer": 0,
+       "explain": "Le découpage crée de nouveaux rythmes à partir d'un sample."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Reproduire un motif break à 16 pas : kick sur 0 et 10, snare sur 4 et 12",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "snare",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      10
+     ],
+     "snareHits": [
+      4,
+      12
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-dnb-rinse",
+      "title": "Écouter Rinse France en direct",
+      "kind": "enligne",
+      "where": "En ligne (studio à Paris)",
+      "org": "Rinse France",
+      "url": "https://www.scenesradio.com/rinse-france",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Radio de musique de club parisienne."
+     }
+    ]
+   },
+   "item": {
+    "slot": "pieds",
+    "name": "Baskets rapides",
+    "desc": "Des chaussures pour tenir 170 BPM."
+   },
+   "building": {
+    "name": "Sound system",
+    "desc": "Un mur d'enceintes à l'entrée du village."
+   }
+  },
+  {
+   "id": "musique-techno-sous",
+   "name": "Sous-mondes de la techno",
+   "parent": "musique-techno",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Dub techno, acid, hard groove, industrielle, minimale : la techno se fragmente en dizaines de styles.",
+   "hint": "Chaque boîte a sa couleur. Dans l'une, tout est écho. Dans l'autre, tout est frappé.",
+   "size": 35,
+   "skills": [
+    "Reconnaître acid, dub et hard techno",
+    "Nommer un artiste par sous-genre",
+    "Écouter les différences de timbre"
+   ],
+   "tags": [
+    "techno",
+    "sous-genres"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Techno Subgenres You Need to Know",
+    "url": "https://6amgroup.com/articles/guides-techno/techno-subgenres-you-need-to-know-2024",
+    "source": "6AM Group",
+    "minutes": 8,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "From Detroit to Berlin and More, the Techno Subgenres You Need To Hear",
+      "url": "https://www.soundoflife.com/blogs/mixtape/techno-subgenres",
+      "source": "Sound of Life",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel élément marque l'acid techno ?",
+       "choices": [
+        "La basse TB-303 qui couine",
+        "Un piano acoustique",
+        "Une guitare électrique",
+        "Un quatuor à cordes"
+       ],
+       "answer": 0,
+       "explain": "La TB-303 passée dans un filtre à résonance donne le son acid."
+      },
+      {
+       "q": "Que caractérise la dub techno ?",
+       "choices": [
+        "Delays et réverbérations sur des accords étouffés",
+        "Des voix a cappella",
+        "Un tempo de 180 BPM",
+        "Un son très sec"
+       ],
+       "answer": 0,
+       "explain": "L'héritage dub donne un son profond et spatial."
+      },
+      {
+       "q": "La hard techno est…",
+       "choices": [
+        "Plus rapide, plus agressive",
+        "Plus lente et calme",
+        "Sans rythme",
+        "Uniquement acoustique"
+       ],
+       "answer": 0,
+       "explain": "Rythmes frappés, synthés saturés, tempo élevé."
+      },
+      {
+       "q": "Le mot « sous-genre » signifie…",
+       "choices": [
+        "Une branche plus précise d'un genre",
+        "Un morceau de mauvaise qualité",
+        "Un instrument",
+        "Un type de club"
+       ],
+       "answer": 0,
+       "explain": "Les sous-genres affinent les familles : acid, dub, minimal, etc."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle acid de 30 secondes (basse filtrée avec résonance)",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-techno-sous-peacock",
+      "title": "Repérer trois sous-genres dans la programmation d'un festival électronique",
+      "kind": "evenement",
+      "where": "Paris et Île-de-France",
+      "org": "Peacock Society",
+      "url": "https://peacocksociety.fr/?lang=en",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Festival créé en 2013."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Gants de production",
+    "desc": "Des gants troués pour tourner les boutons."
+   },
+   "building": {
+    "name": "Mur de sous-genres",
+    "desc": "Un mur de flyers regroupés par style."
+   }
+  },
+  {
+   "id": "musique-sortir",
+   "name": "Sortir et danser",
+   "parent": null,
+   "depth": 1,
+   "tier": 1,
+   "branch": "sortir",
+   "desc": "Aller au club, en soirée ou en festival pour vivre la musique en vrai : son, foule, nuit.",
+   "hint": "La même musique n'a pas le même effet dans un salon et dans un club. Qui t'a déjà fait danser jusqu'au matin ?",
+   "size": 25,
+   "skills": [
+    "Choisir une soirée",
+    "Préparer sa sortie",
+    "Rester en sécurité"
+   ],
+   "tags": [
+    "sortie",
+    "nuit"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Risques auditifs en concert et en boîte de nuit",
+    "url": "https://montetasoiree.com/boite-a-outils/agir-en-prevention/risques-auditifs/",
+    "source": "Monte ta soirée",
+    "minutes": 5,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Techno+ et Technopol face à la stigmatisation des rave-parties",
+      "url": "https://technoplus.org/actualites/628-rave-party-technopol-et-techno-denoncent-la-stigmatisation/",
+      "source": "Techno+",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Que faut-il toujours emporter pour protéger son audition en soirée ?",
+       "choices": [
+        "Des bouchons d'oreilles",
+        "Des lunettes",
+        "Un casque de moto",
+        "Un parapluie"
+       ],
+       "answer": 0,
+       "explain": "Les bouchons filtrants réduisent le volume sans abîmer le son."
+      },
+      {
+       "q": "Pourquoi boire de l'eau en soirée ?",
+       "choices": [
+        "Pour éviter la déshydratation",
+        "Pour augmenter le volume",
+        "Pour mieux entendre les basses",
+        "Parce que c'est obligatoire"
+       ],
+       "answer": 0,
+       "explain": "Danser longtemps fait transpirer et déshydrate."
+      },
+      {
+       "q": "Que signifie « réduction des risques » en milieu festif ?",
+       "choices": [
+        "Informer et équiper pour limiter les dommages",
+        "Interdire la fête",
+        "Augmenter les prix",
+        "Supprimer la musique"
+       ],
+       "answer": 0,
+       "explain": "Des associations comme Technopol informent sur les risques liés à la fête."
+      },
+      {
+       "q": "Quel est un bon réflexe pour rentrer en sécurité ?",
+       "choices": [
+        "Prévoir un trajet avec des amis avant de sortir",
+        "Improviser à 5 h du matin",
+        "Rester seul dans une rue isolée",
+        "Prendre le volant fatigué"
+       ],
+       "answer": 0,
+       "explain": "Anticiper le retour fait partie de la sortie."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-sortir-rex",
+      "title": "Une nuit au Rex Club",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Variable selon la soirée",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Club historique de la house et de la techno à Paris, sous le Grand Rex. Ouvert du mercredi au samedi."
+     },
+     {
+      "id": "q-sortir-station",
+      "title": "Soirée ou apéro à La Station, Gare des Mines",
+      "kind": "club",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     }
+    ]
+   },
+   "item": {
+    "slot": "pieds",
+    "name": "Baskets de danse",
+    "desc": "Des chaussures qui aiment le sol de club."
+   },
+   "building": {
+    "name": "Enseigne de club",
+    "desc": "Une enseigne lumineuse devant la maison."
+   }
+  },
+  {
+   "id": "musique-clubs",
+   "name": "Clubs et soirées",
+   "parent": "musique-sortir",
+   "depth": 2,
+   "tier": 1,
+   "branch": "sortir",
+   "desc": "Découvrir les lieux et les soirées : clubs historiques, scènes alternatives, collectifs, afters.",
+   "hint": "Chaque lieu a son son, sa porte et sa manière d'accueillir. Certains ne se trouvent que par bouche-à-oreille.",
+   "size": 30,
+   "skills": [
+    "Lire une programmation",
+    "Choisir un lieu selon l'ambiance",
+    "Connaître les codes d'entrée"
+   ],
+   "tags": [
+    "club",
+    "paris"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Risques auditifs en concert et en boîte de nuit",
+    "url": "https://montetasoiree.com/boite-a-outils/agir-en-prevention/risques-auditifs/",
+    "source": "Monte ta soirée",
+    "minutes": 5,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Techno+ et Technopol face à la stigmatisation des rave-parties",
+      "url": "https://technoplus.org/actualites/628-rave-party-technopol-et-techno-denoncent-la-stigmatisation/",
+      "source": "Techno+",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce qu'une soirée « line-up » ?",
+       "choices": [
+        "La liste des artistes qui jouent",
+        "Le prix de l'entrée",
+        "Une file d'attente",
+        "Le nom du club"
+       ],
+       "answer": 0,
+       "explain": "Le line-up donne l'ordre et les noms des DJ et live."
+      },
+      {
+       "q": "Comment trouver les prochaines soirées à Paris ?",
+       "choices": [
+        "Via la billetterie et les pages des clubs et collectifs",
+        "En attendant dans la rue",
+        "Par courrier postal",
+        "Il n'existe aucun moyen"
+       ],
+       "answer": 0,
+       "explain": "Billetteries, newsletters et réseaux sociaux annoncent les dates."
+      },
+      {
+       "q": "Que veut dire « b2b » dans une affiche ?",
+       "choices": [
+        "Back to back, deux DJ jouent ensemble",
+        "Business to business",
+        "Bass to bass",
+        "Birthday to birthday"
+       ],
+       "answer": 0,
+       "explain": "Deux DJ alternent morceau par morceau."
+      },
+      {
+       "q": "Pourquoi certains lieux limitent le nombre de personnes ?",
+       "choices": [
+        "Sécurité, confort et acoustique",
+        "Pour augmenter le bruit",
+        "Pour interdire la musique",
+        "Pour supprimer le bar"
+       ],
+       "answer": 0,
+       "explain": "La jauge protège les personnes et la qualité du son."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Photographier un billet ou une affiche d'une soirée électronique",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-clubs-rex",
+      "title": "Une nuit au Rex Club",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Variable selon la soirée",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Club historique de la house et de la techno à Paris, sous le Grand Rex. Ouvert du mercredi au samedi."
+     },
+     {
+      "id": "q-clubs-tech-noire",
+      "title": "Soirées Tech Noire (Replicant Events)",
+      "kind": "club",
+      "where": "Paris",
+      "org": "Replicant Events",
+      "url": "https://ra.co/promoters/134104",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Soirée queer et inclusive, programmation alternative, depuis 2016."
+     },
+     {
+      "id": "q-clubs-station",
+      "title": "Soirée ou apéro à La Station, Gare des Mines",
+      "kind": "club",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Bracelet de lumière",
+    "desc": "Un bracelet qui brille dans le noir."
+   },
+   "building": {
+    "name": "Club miniature",
+    "desc": "Une petite piste de danse sur la plage."
+   }
+  },
+  {
+   "id": "musique-soirees-risques",
+   "name": "Nuit, audition et réduction des risques",
+   "parent": "musique-clubs",
+   "depth": 3,
+   "tier": 2,
+   "branch": "sortir",
+   "desc": "Protéger son audition, sa santé et son consentement : connaître les bons gestes et les structures d'aide.",
+   "hint": "Les meilleurs fêtards ont toujours un sac avec quelques objets discrets. Lesquels ?",
+   "size": 12,
+   "skills": [
+    "Utiliser des bouchons filtrants",
+    "Connaître les dispositifs d'aide en soirée",
+    "Reconnaître un acouphène"
+   ],
+   "tags": [
+    "sante",
+    "prevention"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Ear We Are : campagne de prévention des risques auditifs",
+    "url": "https://earweare.org/",
+    "source": "Ear We Are",
+    "minutes": 6,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Nos oreilles, on y tient : prévention auditive lors d'événements festifs",
+      "url": "https://association-nationale-audition.org/nos-oreilles-on-y-tient/",
+      "source": "Association Nationale de l'Audition",
+      "minutes": 5,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "SAFER : l'application contre le harcèlement et les violences sexuelles en fête",
+      "url": "https://www.technopol.net/news/safer-la-nouvelle-application-contre-le-harcelement-et-les-violences-sexuelles/",
+      "source": "Technopol",
+      "minutes": 5,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel niveau sonore moyen maximal est fixé en France dans les lieux musicaux amplifiés (sur 15 minutes) ?",
+       "choices": [
+        "102 dB(A)",
+        "85 dB(A)",
+        "120 dB(A)",
+        "60 dB(A)"
+       ],
+       "answer": 0,
+       "explain": "Un décret de 2017 limite à 102 dB(A) en moyenne sur 15 minutes et 118 dB(C) en crête."
+      },
+      {
+       "q": "Que faire si les oreilles sifflent après une soirée ?",
+       "choices": [
+        "Se reposer au calme et consulter si cela persiste",
+        "Retourner devant les enceintes",
+        "Augmenter le volume du casque",
+        "Ne rien faire jamais"
+       ],
+       "answer": 0,
+       "explain": "Les acouphènes prolongés demandent un avis médical."
+      },
+      {
+       "q": "À quoi servent les bouchons filtrants ?",
+       "choices": [
+        "À réduire le volume sans déformer le son",
+        "À supprimer toute musique",
+        "À augmenter les basses",
+        "À cacher le DJ"
+       ],
+       "answer": 0,
+       "explain": "Ils atténuent uniformément les fréquences."
+      },
+      {
+       "q": "Quel dispositif Technopol a lancé pour lutter contre le harcèlement en fête ?",
+       "choices": [
+        "L'application Safer",
+        "Un système de billets gratuits",
+        "Un nouveau club",
+        "Une marque de bouchons"
+       ],
+       "answer": 0,
+       "explain": "Safer est un dispositif contre les violences et harcèlements en milieu festif."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Photographier tes bouchons d'oreilles ou ton kit de sortie",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-risques-technopol",
+      "title": "Défiler à la Techno Parade",
+      "kind": "evenement",
+      "where": "Paris",
+      "org": "Technopol",
+      "url": "https://www.technopol.net/techno-parade/",
+      "price": "Gratuit",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Manifestation gratuite fondée en 1998 par l'association Technopol, qui agit aussi en prévention et réduction des risques."
+     },
+     {
+      "id": "q-risques-earweare",
+      "title": "Faire le point sur ses habitudes d'écoute avec Ear We Are",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Ear We Are",
+      "url": "https://earweare.org/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": true
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Bouchons d'oreilles filtrants",
+    "desc": "Deux petits cylindres discrets, mais précieux."
+   },
+   "building": {
+    "name": "Poste de secours",
+    "desc": "Une tente avec eau et bouchons gratuits."
+   }
+  },
+  {
+   "id": "musique-free-party",
+   "name": "Warehouses, free parties et rave",
+   "parent": "musique-clubs",
+   "depth": 3,
+   "tier": 3,
+   "branch": "sortir",
+   "desc": "Les fêtes hors des clubs : lieux détournés, sound systems et teknivals. Elles ont leur histoire et leurs règles légales.",
+   "hint": "Un camion, des enceintes empilées, un lieu qu'on découvre à la dernière heure. Une culture entière vit là.",
+   "size": 20,
+   "skills": [
+    "Comprendre la culture sound system",
+    "Connaître le cadre légal",
+    "Distinguer fête déclarée et clandestine"
+   ],
+   "tags": [
+    "rave",
+    "culture"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Spiral Tribe : la techno en liberté",
+    "url": "https://lucydelic.fr/spiral-tribe-la-techno-en-liberte/",
+    "source": "Lucydelic",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Spiral Tribe",
+      "url": "https://en.wikipedia.org/wiki/Spiral_Tribe",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Techno+ et Technopol face à la stigmatisation des rave-parties",
+      "url": "https://technoplus.org/actualites/628-rave-party-technopol-et-techno-denoncent-la-stigmatisation/",
+      "source": "Techno+",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel collectif a marqué les free parties britanniques dans les années 1990 ?",
+       "choices": [
+        "Spiral Tribe",
+        "Kraftwerk",
+        "Groove Armada",
+        "Air"
+       ],
+       "answer": 0,
+       "explain": "Spiral Tribe a organisé des fêtes libres au Royaume-Uni puis en Europe."
+      },
+      {
+       "q": "À partir de quel nombre de participants attendus une rave doit-elle être déclarée en préfecture en France ?",
+       "choices": [
+        "500",
+        "50",
+        "5 000",
+        "Aucun seuil"
+       ],
+       "answer": 0,
+       "explain": "Un décret de 2002 impose la déclaration au-delà de 500 personnes."
+      },
+      {
+       "q": "Qu'est-ce qu'un « sound system » ?",
+       "choices": [
+        "Un collectif qui possède et installe un mur d'enceintes",
+        "Une chaîne hi-fi de salon",
+        "Un logiciel de mixage",
+        "Un label de vinyles"
+       ],
+       "answer": 0,
+       "explain": "Le terme vient de la culture jamaïcaine, reprise par les free parties."
+      },
+      {
+       "q": "Pourquoi une fête illégale peut-elle être risquée ?",
+       "choices": [
+        "Absence de secours, de limite sonore et de sécurité",
+        "Parce que la musique est toujours trop calme",
+        "Parce que les DJ sont absents",
+        "Parce qu'il n'y a pas de basses"
+       ],
+       "answer": 0,
+       "explain": "Sans cadre, les risques sanitaires augmentent."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-free-party-technoparade",
+      "title": "Défiler à la Techno Parade, version légale et publique de la culture rave",
+      "kind": "evenement",
+      "where": "Paris",
+      "org": "Technopol",
+      "url": "https://www.technopol.net/techno-parade/",
+      "price": "Gratuit",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Manifestation gratuite fondée en 1998 par l'association Technopol, qui agit aussi en prévention et réduction des risques."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Bannière de sound system",
+    "desc": "Un étendard en tissu à accrocher dans le dos."
+   },
+   "building": {
+    "name": "Mur d'enceintes",
+    "desc": "Un empilement d'enceintes en bord de plage."
+   }
+  },
+  {
+   "id": "musique-festivals",
+   "name": "Festivals",
+   "parent": "musique-sortir",
+   "depth": 2,
+   "tier": 2,
+   "branch": "sortir",
+   "desc": "Peacock Society, We Love Green, Positiv, Nuits sonores : choisir un festival selon l'ambiance et le budget.",
+   "hint": "Un festival est une petite ville éphémère. Chacune a sa taille, sa couleur, son cadre.",
+   "size": 30,
+   "skills": [
+    "Comparer des festivals",
+    "Planifier une journée",
+    "Faire un budget"
+   ],
+   "tags": [
+    "festival",
+    "plein-air"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "We Love Green",
+    "url": "https://en.wikipedia.org/wiki/We_Love_Green",
+    "source": "Wikipedia",
+    "minutes": 5,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Techno+ et Technopol face à la stigmatisation des rave-parties",
+      "url": "https://technoplus.org/actualites/628-rave-party-technopol-et-techno-denoncent-la-stigmatisation/",
+      "source": "Techno+",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Où se déroule We Love Green ?",
+       "choices": [
+        "Au bois de Vincennes à Paris",
+        "Au bord de la Méditerranée",
+        "À Lyon",
+        "À Strasbourg"
+       ],
+       "answer": 0,
+       "explain": "Le festival a lieu à Paris, en plein air."
+      },
+      {
+       "q": "Positiv Festival se tient au…",
+       "choices": [
+        "Théâtre antique d'Orange",
+        "Stade de France",
+        "Château de Versailles",
+        "Vélodrome de Marseille"
+       ],
+       "answer": 0,
+       "explain": "Un monument romain de 2 000 ans sert de décor."
+      },
+      {
+       "q": "Peacock Society célèbre depuis 2013…",
+       "choices": [
+        "Les cultures électroniques",
+        "Le jazz traditionnel",
+        "L'opéra",
+        "La musique baroque"
+       ],
+       "answer": 0,
+       "explain": "Ce festival parisien est consacré aux musiques électroniques."
+      },
+      {
+       "q": "Que faut-il prévoir pour un festival en plein air en été ?",
+       "choices": [
+        "Eau, crème solaire et bouchons d'oreilles",
+        "Un manteau d'hiver",
+        "Un ordinateur de bureau",
+        "Un vélo"
+       ],
+       "answer": 0,
+       "explain": "Soleil, foule et volume imposent des protections."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Photographier un billet ou un programme de festival",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-festivals-peacock",
+      "title": "Peacock Society, festival des cultures électroniques",
+      "kind": "evenement",
+      "where": "Paris et Île-de-France",
+      "org": "Peacock Society",
+      "url": "https://peacocksociety.fr/?lang=en",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Festival créé en 2013."
+     },
+     {
+      "id": "q-festivals-wlg",
+      "title": "We Love Green au bois de Vincennes",
+      "kind": "evenement",
+      "where": "Paris 12e, bois de Vincennes",
+      "org": "We Love Green",
+      "url": "https://www.welovegreen.fr/?lang=en",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Festival pluridisciplinaire en juin, avec une forte programmation électronique."
+     },
+     {
+      "id": "q-positiv-orange",
+      "title": "Positiv Festival au Théâtre antique d'Orange",
+      "kind": "evenement",
+      "where": "Orange (Vaucluse), hors Île-de-France",
+      "org": "Positiv Festival",
+      "url": "https://positivfestival.fr/en/",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Festival électronique d'été dans un monument romain."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Bob de festival",
+    "desc": "Un bob coloré, signe qu'on revient d'un festival."
+   },
+   "building": {
+    "name": "Scène de plage",
+    "desc": "Une scène en bois pour la fête du village."
+   }
+  },
+  {
+   "id": "musique-culture",
+   "name": "Histoire et culture",
+   "parent": null,
+   "depth": 1,
+   "tier": 1,
+   "branch": "culture",
+   "desc": "D'où vient cette musique : des laboratoires de musique concrète aux clubs, des pionniers aux scènes d'aujourd'hui.",
+   "hint": "Tout a commencé par des bandes magnétiques coupées avec des ciseaux. Sais-tu qui a osé le premier ?",
+   "size": 30,
+   "skills": [
+    "Situer les grandes étapes",
+    "Citer des pionniers",
+    "Relier technologie et styles"
+   ],
+   "tags": [
+    "histoire",
+    "culture"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Une brève histoire des musiques électroniques",
+    "url": "https://neospheres.org/minimal/histelec.htm",
+    "source": "Néosphères",
+    "minutes": 12,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "podcast",
+      "title": "Une histoire de la musique électronique",
+      "url": "https://www.radiofrance.fr/franceculture/podcasts/le-deuxieme-invite/une-histoire-de-la-musique-electronique-2988533",
+      "source": "France Culture · Le Deuxième invité",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Histoire et évolution de la musique électronique (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLvxy6dJGDk__trcQ4sA_cCh630XgbVFWt",
+      "source": "YouTube · L'Art des Bruits",
+      "minutes": 60,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel compositeur français a inventé la musique concrète en 1948 ?",
+       "choices": [
+        "Pierre Schaeffer",
+        "Claude Debussy",
+        "Maurice Ravel",
+        "Erik Satie"
+       ],
+       "answer": 0,
+       "explain": "Pierre Schaeffer a travaillé avec des sons enregistrés au Studio d'Essai de la radio."
+      },
+      {
+       "q": "Quel groupe allemand a popularisé l'électronique pop (Autobahn, 1974) ?",
+       "choices": [
+        "Kraftwerk",
+        "Rammstein",
+        "Scorpions",
+        "Can"
+       ],
+       "answer": 0,
+       "explain": "Kraftwerk, de Düsseldorf, a influencé techno, hip-hop et synth-pop."
+      },
+      {
+       "q": "Quel instrument électronique inventé vers 1920 se joue sans le toucher ?",
+       "choices": [
+        "Le thérémine",
+        "La flûte",
+        "Le violon",
+        "La trompette"
+       ],
+       "answer": 0,
+       "explain": "Le thérémine réagit à la distance des mains autour de deux antennes."
+      },
+      {
+       "q": "Que veut dire « synthétiseur » ?",
+       "choices": [
+        "Un instrument qui génère et modèle des sons électroniquement",
+        "Un enregistreur de bande",
+        "Un microphone",
+        "Un haut-parleur"
+       ],
+       "answer": 0,
+       "explain": "Oscillateurs, filtres et enveloppes composent le son."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-culture-presences",
+      "title": "Festival Présences électronique (INA grm)",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "compagnon",
+    "name": "Magnéto à bande",
+    "desc": "Un petit robot-bande qui suit le personnage."
+   },
+   "building": {
+    "name": "Petit musée du son",
+    "desc": "Une cabane avec de vieux appareils."
+   }
+  },
+  {
+   "id": "musique-histoire-origines",
+   "name": "Des pionniers à la musique concrète",
+   "parent": "musique-culture",
+   "depth": 2,
+   "tier": 2,
+   "branch": "culture",
+   "desc": "Schaeffer, Henry, Stockhausen, le GRM : les années où l'on inventait la musique avec des machines.",
+   "hint": "Des bruits de locomotive devenus de la musique. Et un studio parisien où tout a basculé.",
+   "size": 25,
+   "skills": [
+    "Expliquer la musique concrète",
+    "Citer le GRM",
+    "Distinguer concrète et électronique"
+   ],
+   "tags": [
+    "histoire",
+    "grm"
+   ],
+   "discover": {
+    "type": "podcast",
+    "title": "Pierre Schaeffer, esprit pionnier de la musique concrète",
+    "url": "https://www.radiofrance.fr/franceculture/podcasts/les-nuits-de-france-culture/pierre-schaeffer-esprit-pionnier-de-la-musique-concrete-6638946",
+    "source": "France Culture",
+    "minutes": 55,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Pierre Schaeffer à propos de la musique concrète",
+      "url": "https://fresques.ina.fr/artsonores/fiche-media/InaGrm00209/pierre-schaeffer-a-propos-de-la-musique-concrete.html",
+      "source": "INA · Arts sonores",
+      "minutes": 5,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Pierre Schaeffer and the birth of musique concrète",
+      "url": "https://www.frieze.com/article/music-22",
+      "source": "Frieze",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle structure fondée en 1958 prolonge les recherches de Schaeffer ?",
+       "choices": [
+        "Le Groupe de Recherches Musicales (GRM)",
+        "L'Orchestre de Paris",
+        "Le Louvre",
+        "L'Opéra Bastille"
+       ],
+       "answer": 0,
+       "explain": "Le GRM, aujourd'hui INA grm, existe toujours."
+      },
+      {
+       "q": "Avec quels matériaux Schaeffer a-t-il commencé ?",
+       "choices": [
+        "Des sons enregistrés (trains, objets, voix)",
+        "Seulement des violons",
+        "Seulement des synthés",
+        "Des partitions manuscrites"
+       ],
+       "answer": 0,
+       "explain": "Il montait des sons du quotidien sur disque puis sur bande."
+      },
+      {
+       "q": "Que signifie « concret » dans « musique concrète » ?",
+       "choices": [
+        "Fondée sur des sons réels enregistrés",
+        "En béton",
+        "Très forte",
+        "Écrite sur partition"
+       ],
+       "answer": 0,
+       "explain": "Elle part du son lui-même, pas de la partition."
+      },
+      {
+       "q": "Quel festival parisien actuel fait écho à cette tradition ?",
+       "choices": [
+        "Présences électronique (INA grm)",
+        "Fête de la musique uniquement",
+        "Roland-Garros",
+        "Salon de l'agriculture"
+       ],
+       "answer": 0,
+       "explain": "Il se tient à la Maison de la Radio et de la Musique."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-histoire-presences",
+      "title": "Festival Présences électronique (INA grm)",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Ciseaux de bande",
+    "desc": "Des ciseaux pour couper et recoller des sons."
+   },
+   "building": {
+    "name": "Atelier de bandes",
+    "desc": "Un établi avec des bobines."
+   }
+  },
+  {
+   "id": "musique-french-touch",
+   "name": "French touch",
+   "parent": "musique-histoire-origines",
+   "depth": 3,
+   "tier": 2,
+   "branch": "culture",
+   "desc": "Le house à la française des années 1990 : Daft Punk, Cassius, Étienne de Crécy, Air, avec des boucles disco et du filtre.",
+   "hint": "Deux robots, un disque nommé Homework, et un son venu de chambres parisiennes qui a conquis le monde.",
+   "size": 10,
+   "skills": [
+    "Citer des artistes",
+    "Reconnaître le filtre disco",
+    "Situer la scène parisienne"
+   ],
+   "tags": [
+    "french-touch",
+    "paris"
+   ],
+   "discover": {
+    "type": "podcast",
+    "title": "Histoire secrète de la French Touch (Radio France)",
+    "url": "https://open.spotify.com/playlist/7igsrDaPk6sv1yi7ERLqyQ",
+    "source": "Radio France · Spotify",
+    "minutes": 60,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "History of French Touch with Daft Punk and more",
+      "url": "https://www.redbull.com/za-en/it-happened-here-the-rise-of-french-touch",
+      "source": "Red Bull",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "French house",
+      "url": "https://en.wikipedia.org/wiki/French_house",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel album de Daft Punk (1997) a lancé leur carrière ?",
+       "choices": [
+        "Homework",
+        "Discovery",
+        "Random Access Memories",
+        "Alive"
+       ],
+       "answer": 0,
+       "explain": "Homework, sorti en 1997, contient « Da Funk » et « Around the World »."
+      },
+      {
+       "q": "Quelle technique est typique de la french touch ?",
+       "choices": [
+        "Boucles de disco filtrées et compressées",
+        "Orchestre symphonique",
+        "Silences de plusieurs minutes",
+        "Voix a cappella"
+       ],
+       "answer": 0,
+       "explain": "Les boucles disco sont filtrées et compressées en rythme."
+      },
+      {
+       "q": "De quelle ville viennent Daft Punk ?",
+       "choices": [
+        "Paris",
+        "Lyon",
+        "Marseille",
+        "Lille"
+       ],
+       "answer": 0,
+       "explain": "Thomas Bangalter et Guy-Manuel de Homem-Christo sont parisiens."
+      },
+      {
+       "q": "Que signifie « sidechain » ?",
+       "choices": [
+        "Faire pomper un son au rythme du kick",
+        "Brancher deux casques",
+        "Mettre un son en boucle",
+        "Changer de tonalité"
+       ],
+       "answer": 0,
+       "explain": "Le sidechain baisse un son quand le kick frappe."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle de 60 secondes avec un filtre qui s'ouvre (inspiration french touch)",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-french-touch-rex",
+      "title": "Une nuit au Rex Club",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Variable selon la soirée",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Club historique de la house et de la techno à Paris, sous le Grand Rex. Ouvert du mercredi au samedi."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de robot",
+    "desc": "Un casque chromé inspiré des robots parisiens."
+   },
+   "building": {
+    "name": "Studio de chambre",
+    "desc": "Une petite chambre avec un ordinateur."
+   }
+  },
+  {
+   "id": "musique-detroit-chicago",
+   "name": "Detroit et Chicago : les deux berceaux",
+   "parent": "musique-histoire-origines",
+   "depth": 3,
+   "tier": 3,
+   "branch": "culture",
+   "desc": "Deux villes industrielles américaines ont donné naissance au house et à la techno, à partir du disco, du funk et du synthétiseur.",
+   "hint": "Une usine à l'abandon, un club caché, des lycéens avec des machines : deux villes, deux inventions.",
+   "size": 12,
+   "skills": [
+    "Comparer house et techno",
+    "Citer des clubs fondateurs",
+    "Comprendre l'ancrage social"
+   ],
+   "tags": [
+    "detroit",
+    "chicago"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "I Was There When House Took Over the World",
+    "url": "https://www.youtube.com/watch?v=9Rah1F1zq1k",
+    "source": "YouTube · DVNFLX",
+    "minutes": 36,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Underground Resistance, Submerge, and the Detroit Way",
+      "url": "https://articles.roland.com/the-detroit-way/",
+      "source": "Roland Articles",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Underground Resistance, Submerge, Techno and the Detroit Way",
+      "url": "https://www.youtube.com/watch?v=5ErxKvL_zzU",
+      "source": "YouTube · Roland",
+      "minutes": 20,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel club de Chicago a donné son nom au house ?",
+       "choices": [
+        "The Warehouse",
+        "Berghain",
+        "Rex Club",
+        "Space Ibiza"
+       ],
+       "answer": 0,
+       "explain": "The Warehouse, avec Frankie Knuckles."
+      },
+      {
+       "q": "Quelle ville est le berceau de la techno ?",
+       "choices": [
+        "Detroit",
+        "Berlin",
+        "Manchester",
+        "Tokyo"
+       ],
+       "answer": 0,
+       "explain": "La techno naît à Detroit dans les années 1980."
+      },
+      {
+       "q": "Quel genre a précédé et nourri le house ?",
+       "choices": [
+        "Le disco",
+        "Le baroque",
+        "Le gospel du XVIe siècle",
+        "Le fado"
+       ],
+       "answer": 0,
+       "explain": "Le house prolonge le disco avec des machines."
+      },
+      {
+       "q": "Quel label de Chicago est associé aux premiers disques house ?",
+       "choices": [
+        "Trax Records",
+        "Sub Pop",
+        "Blue Note",
+        "Factory"
+       ],
+       "answer": 0,
+       "explain": "Trax Records a publié de nombreux classiques."
+      }
+     ]
+    }
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Veste de Detroit",
+    "desc": "Une veste d'usine usée, brodée d'un logo de label."
+   },
+   "building": {
+    "name": "Cheminée d'usine",
+    "desc": "Une vieille cheminée qui fume du son."
+   }
+  },
+  {
+   "id": "musique-mixer",
+   "name": "Mixer (DJing)",
+   "parent": null,
+   "depth": 1,
+   "tier": 2,
+   "branch": "mixer",
+   "desc": "Enchaîner des morceaux sans rupture : le métier du DJ, du contrôleur aux platines.",
+   "hint": "Deux morceaux qui n'ont rien à voir peuvent glisser l'un dans l'autre. Quelqu'un tient les curseurs, et toute la salle le suit.",
+   "size": 30,
+   "skills": [
+    "Utiliser un mixeur à deux voies",
+    "Cueing au casque",
+    "Faire une transition"
+   ],
+   "tags": [
+    "dj",
+    "mix"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "How to DJ, part 2 : basic beat matching and mixing",
+    "url": "https://www.youtube.com/watch?v=9WGwW-FDH-s",
+    "source": "YouTube",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "A Beginner's Guide to Beat Matching for DJs",
+      "url": "https://www.pointblankmusicschool.com/blog/a-beginners-guide-to-beat-matching-for-djs/",
+      "source": "Point Blank Music School",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "À quoi sert le cue au casque ?",
+       "choices": [
+        "Écouter le prochain morceau sans le diffuser",
+        "Augmenter le volume général",
+        "Couper la basse",
+        "Changer de tonalité"
+       ],
+       "answer": 0,
+       "explain": "Le DJ prépare le morceau suivant dans son casque."
+      },
+      {
+       "q": "Que fait un crossfader ?",
+       "choices": [
+        "Passe progressivement d'un morceau à l'autre",
+        "Change le tempo",
+        "Ajoute de la réverbération",
+        "Éteint la table"
+       ],
+       "answer": 0,
+       "explain": "Il fait glisser le son entre deux voies."
+      },
+      {
+       "q": "Que veut dire « BPM » ?",
+       "choices": [
+        "Battements par minute",
+        "Basse par mesure",
+        "Bruit par mètre",
+        "Boucle par morceau"
+       ],
+       "answer": 0,
+       "explain": "C'est l'unité du tempo."
+      },
+      {
+       "q": "Qu'est-ce qu'une transition réussie ?",
+       "choices": [
+        "Les deux morceaux se superposent sans rupture audible",
+        "Un silence entre deux morceaux",
+        "Un changement brutal de volume",
+        "Un morceau à moitié coupé"
+       ],
+       "answer": 0,
+       "explain": "Le public ne doit pas sentir le changement."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un mix de deux minutes avec une transition entre deux morceaux",
+    "criteria": {
+     "minSeconds": 120
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-allfour-dj",
+      "title": "Stage DJ : découverte derrière les platines",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "All Four Music School",
+      "url": "https://allfourmusicschool.com/djschoolparis",
+      "price": "149 € les 2 h, 195 € les 3 h",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Séance découverte de 2 à 3 h."
+     },
+     {
+      "id": "q-dj-network",
+      "title": "Atelier DJ de 3 heures sur contrôleur",
+      "kind": "atelier",
+      "where": "Paris",
+      "org": "DJ Network",
+      "url": "https://dj-network.com/cours-mix-dj/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Initiation au mix sur contrôleur USB et techniques actuelles."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de DJ",
+    "desc": "Un casque rabattable, un écouteur sur l'oreille."
+   },
+   "building": {
+    "name": "Cabine miniature",
+    "desc": "Une petite cabine avec deux platines."
+   }
+  },
+  {
+   "id": "musique-dj-bases",
+   "name": "Beatmatching et tempo",
+   "parent": "musique-mixer",
+   "depth": 2,
+   "tier": 2,
+   "branch": "mixer",
+   "desc": "Caler le tempo de deux morceaux pour qu'ils battent ensemble, à l'oreille puis avec les aides du logiciel.",
+   "hint": "Quand deux batteries se calent, plus personne ne les distingue. Ça se sent avant de s'expliquer.",
+   "size": 10,
+   "skills": [
+    "Estimer un BPM",
+    "Ajuster le pitch",
+    "Caler le premier temps"
+   ],
+   "tags": [
+    "dj",
+    "tempo"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "The basics of beatmatching",
+    "url": "https://www.hercules.com/en-us/the-basics-of-beatmatching-syncing-two-tracks-for-a-perfect-mix/",
+    "source": "Hercules DJ",
+    "minutes": 8,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "A Beginner's Guide to Beat Matching for DJs",
+      "url": "https://www.pointblankmusicschool.com/blog/a-beginners-guide-to-beat-matching-for-djs/",
+      "source": "Point Blank Music School",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "How to DJ, part 2 : basic beat matching and mixing",
+      "url": "https://www.youtube.com/watch?v=9WGwW-FDH-s",
+      "source": "YouTube",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "minigame",
+     "game": "tap-tempo",
+     "params": {
+      "bpm": 124,
+      "tolerance": 4,
+      "beats": 16,
+      "minTaps": 8
+     },
+     "intro": "Tape le tempo du morceau pendant 16 temps."
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un mix de trois minutes avec deux morceaux calés au même tempo",
+    "criteria": {
+     "minSeconds": 180,
+     "expectedBpmRange": [
+      118,
+      130
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-univers-sons-dj",
+      "title": "Cours DJ en studio, Paris 11e",
+      "kind": "cours",
+      "where": "Paris 11e (République)",
+      "org": "Univers Sons",
+      "url": "https://www.univers-sons.com/news/cours-dj.html",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Formation DJ dans un studio spécialisé."
+     },
+     {
+      "id": "q-tuto-mix",
+      "title": "Cours individuel de DJ du premier mix aux premières soirées",
+      "kind": "cours",
+      "where": "Paris et en ligne",
+      "org": "Tuto Mix",
+      "url": "https://www.tutomix.com/",
+      "price": "Voir le site",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": true,
+      "note": "École DJ depuis 2015, cours individuels et en ligne."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Chronomètre de pouls",
+    "desc": "Une montre qui bat au tempo du morceau."
+   },
+   "building": {
+    "name": "Métronome du village",
+    "desc": "Un grand métronome sur la place."
+   }
+  },
+  {
+   "id": "musique-dj-harmonique",
+   "name": "Mixage harmonique",
+   "parent": "musique-dj-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "mixer",
+   "desc": "Choisir des morceaux dont les tonalités s'accordent pour une transition musicale (roue de Camelot).",
+   "hint": "Deux morceaux au même tempo peuvent encore sonner faux ensemble. Une roue de couleurs réconcilie tout.",
+   "size": 8,
+   "skills": [
+    "Lire une clé Camelot",
+    "Choisir des morceaux compatibles",
+    "Éviter les dissonances"
+   ],
+   "tags": [
+    "dj",
+    "harmonie"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Camelot Wheel : full key chart, codes and mixing rules",
+    "url": "https://lowendcandy.com/blog/camelot-wheel-explained/",
+    "source": "Low End Candy",
+    "minutes": 8,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "The Camelot harmonic mixing system",
+      "url": "https://www.djingtips.com/how-to-dj/how-to-mix-harmonically/attachment-the-camelot-harmonic-mixing-system/",
+      "source": "DJing Tips",
+      "minutes": 6,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Harmonic mixing for DJs (1/2)",
+      "url": "https://www.youtube.com/watch?v=htvms0lmsr8",
+      "source": "YouTube",
+      "minutes": 12,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel morceau se mixe bien avec un morceau en 8A sur la roue de Camelot ?",
+       "choices": [
+        "9A",
+        "2B",
+        "5A",
+        "11B"
+       ],
+       "answer": 0,
+       "explain": "On peut aller sur la même clé, un cran en plus ou en moins, ou sur la lettre opposée."
+      },
+      {
+       "q": "Que représente la lettre A sur la roue ?",
+       "choices": [
+        "Une tonalité mineure",
+        "Une tonalité majeure",
+        "Un tempo lent",
+        "Une basse seule"
+       ],
+       "answer": 0,
+       "explain": "A désigne les mineures, B les majeures."
+      },
+      {
+       "q": "Pourquoi mixer en harmonie ?",
+       "choices": [
+        "Éviter que les notes se heurtent",
+        "Augmenter le volume",
+        "Rendre le mix plus long",
+        "Ajouter de la réverbération"
+       ],
+       "answer": 0,
+       "explain": "Des tonalités voisines évitent la dissonance."
+      },
+      {
+       "q": "Où trouve-t-on la clé d'un morceau ?",
+       "choices": [
+        "Dans les métadonnées ou après analyse logicielle",
+        "Dans la couleur du vinyle",
+        "Sur l'emballage du casque",
+        "Sur la pochette du club"
+       ],
+       "answer": 0,
+       "explain": "Les logiciels DJ estiment et affichent la clé."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un mix de trois minutes avec deux morceaux de tonalités compatibles",
+    "criteria": {
+     "minSeconds": 180
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-dj-harmonique-djnetwork",
+      "title": "Atelier DJ avec un formateur : poser la question de la tonalité",
+      "kind": "atelier",
+      "where": "Paris",
+      "org": "DJ Network",
+      "url": "https://dj-network.com/cours-mix-dj/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Initiation au mix sur contrôleur USB et techniques actuelles."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Roue chromatique",
+    "desc": "Une roue de couleurs en orbite."
+   },
+   "building": {
+    "name": "Roue de Camelot",
+    "desc": "Une roue peinte au sol de la place."
+   }
+  },
+  {
+   "id": "musique-dj-vinyle",
+   "name": "Vinyle et platines",
+   "parent": "musique-dj-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "mixer",
+   "desc": "Mixer avec des disques : platines, cellule, pitch, vinyle timecodé et fouille chez les disquaires.",
+   "hint": "Le disque tourne, l'aiguille accroche, et rien ne remplace le poids d'un 33 tours pour apprendre à écouter.",
+   "size": 15,
+   "skills": [
+    "Régler une platine",
+    "Chercher un disque",
+    "Comprendre le timecode"
+   ],
+   "tags": [
+    "vinyle",
+    "dj"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Faut-il mixer vinyle ou numérique quand on débute ?",
+    "url": "https://www.danceelectro.fr/mixer-vinyle-ou-numerique/",
+    "source": "Dance Electro",
+    "minutes": 7,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Le time code DJ",
+      "url": "https://sonomag.fr/le-time-code-dj/",
+      "source": "Sonomag",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Que fait le pitch d'une platine ?",
+       "choices": [
+        "Il modifie légèrement la vitesse du disque",
+        "Il augmente le volume",
+        "Il change de face",
+        "Il supprime les bruits"
+       ],
+       "answer": 0,
+       "explain": "Le pitch ajuste le tempo pour caler deux disques."
+      },
+      {
+       "q": "Qu'est-ce que le time code ?",
+       "choices": [
+        "Un disque spécial qui contrôle un logiciel de musique numérique",
+        "Un code de promotion",
+        "Un minuteur de soirée",
+        "Un nom de label"
+       ],
+       "answer": 0,
+       "explain": "Le DVS lit un signal et pilote des fichiers numériques."
+      },
+      {
+       "q": "Quelle est la vitesse d'un 12 pouces maxi single ?",
+       "choices": [
+        "33 ou 45 tours par minute",
+        "10 tours par minute",
+        "100 tours par minute",
+        "1 tour par seconde"
+       ],
+       "answer": 0,
+       "explain": "Les vinyles de club tournent à 33 ou 45 tours."
+      },
+      {
+       "q": "Que fait la cellule d'une platine ?",
+       "choices": [
+        "Elle lit les sillons et transmet le signal",
+        "Elle refroidit le moteur",
+        "Elle coupe les basses",
+        "Elle règle l'éclairage"
+       ],
+       "answer": 0,
+       "explain": "La cellule porte la pointe de lecture."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un mix de cinq minutes où tu enchaînes au moins trois morceaux",
+    "criteria": {
+     "minSeconds": 300
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-techno-import",
+      "title": "Soirée Techno Import vinyl only et passage à la boutique",
+      "kind": "sortie",
+      "where": "Paris 11e (boutique) et Paris 13e (Bateau Phare)",
+      "org": "Techno Import",
+      "url": "https://shotgun.live/fr/events/techno-import-vinyl-only",
+      "price": "Voir la billetterie",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Disquaire parisien (rue des Taillandiers, Paris 11e). La page vérifiée est celle de la soirée vinyl only."
+     },
+     {
+      "id": "q-dj-vinyle-universons",
+      "title": "Cours DJ pour découvrir platines et mixeur",
+      "kind": "cours",
+      "where": "Paris 11e (République)",
+      "org": "Univers Sons",
+      "url": "https://www.univers-sons.com/news/cours-dj.html",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Formation DJ dans un studio spécialisé."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Bac à vinyles",
+    "desc": "Une caisse en bois de disques à porter dans le dos."
+   },
+   "building": {
+    "name": "Boutique de disques",
+    "desc": "Une petite échoppe de vinyles."
+   }
+  },
+  {
+   "id": "musique-dj-set",
+   "name": "Construire un set",
+   "parent": "musique-dj-harmonique",
+   "depth": 4,
+   "tier": 4,
+   "branch": "mixer",
+   "desc": "Raconter une histoire sur une heure : choisir, ordonner, lire la salle, gérer l'énergie.",
+   "hint": "Un bon DJ ne passe pas des morceaux, il construit une nuit. Certains préparent chaque mouvement, d'autres improvisent.",
+   "size": 20,
+   "skills": [
+    "Préparer une sélection",
+    "Gérer l'énergie",
+    "Lire un dancefloor"
+   ],
+   "tags": [
+    "dj",
+    "set"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Comment construire un DJ set ? Choisir les morceaux et gérer l'énergie",
+    "url": "https://www.plugthejack.com/fr/guides/dj/construire-dj-set",
+    "source": "Plug the Jack",
+    "minutes": 10,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Construire un set DJ : les 4 phases d'une soirée réussie",
+      "url": "https://vybzdj.com/academy/fondamentaux/construire-un-set",
+      "source": "VYBZ DJ Academy",
+      "minutes": 8,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Préparer un set DJ : astuces pour être prêt le jour J",
+      "url": "https://woodbrass.com/blogs/tuto/comment-preparer-un-set-dj",
+      "source": "Woodbrass",
+      "minutes": 8,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle est la première étape pour préparer un set ?",
+       "choices": [
+        "Comprendre où et pour qui on joue",
+        "Acheter un nouveau casque",
+        "Choisir la tenue",
+        "Fixer le cachet"
+       ],
+       "answer": 0,
+       "explain": "Le lieu et le public déterminent la sélection."
+      },
+      {
+       "q": "Pourquoi prévoir plus de morceaux que nécessaire ?",
+       "choices": [
+        "Pour pouvoir s'adapter à la salle",
+        "Pour jouer plus fort",
+        "Pour remplir son disque dur",
+        "Pour impressionner"
+       ],
+       "answer": 0,
+       "explain": "Une sélection flexible permet de réagir."
+      },
+      {
+       "q": "Que signifie « phrasing » ?",
+       "choices": [
+        "Mixer au début d'une phrase musicale de 8, 16 ou 32 temps",
+        "Parler au micro",
+        "Changer de casque",
+        "Ajouter une voix"
+       ],
+       "answer": 0,
+       "explain": "Les transitions tombent sur les débuts de phrase."
+      },
+      {
+       "q": "Quelle erreur éviter en début de soirée ?",
+       "choices": [
+        "Jouer trop fort tout de suite",
+        "Jouer des morceaux calmes",
+        "Jouer un seul genre",
+        "Prévenir l'organisateur"
+       ],
+       "answer": 0,
+       "explain": "Le warm-up laisse de la place aux artistes suivants."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un set de vingt minutes avec au moins cinq morceaux",
+    "criteria": {
+     "minSeconds": 1200
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-dj-set-tutomix",
+      "title": "Du premier mix aux premières soirées avec un coach DJ",
+      "kind": "cours",
+      "where": "Paris et en ligne",
+      "org": "Tuto Mix",
+      "url": "https://www.tutomix.com/",
+      "price": "Voir le site",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": true,
+      "note": "École DJ depuis 2015, cours individuels et en ligne."
+     },
+     {
+      "id": "q-dj-set-station",
+      "title": "Assister à un set en lisant la salle à La Station",
+      "kind": "sortie",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de DJ doré",
+    "desc": "Un casque doré pour les sets réussis."
+   },
+   "building": {
+    "name": "Podium de DJ",
+    "desc": "Un podium sur la place centrale."
+   }
+  },
+  {
+   "id": "musique-produire",
+   "name": "Produire ses premiers sons",
+   "parent": null,
+   "depth": 1,
+   "tier": 2,
+   "branch": "produire",
+   "desc": "Passer de l'écoute à la création : un logiciel, quelques sons et un premier morceau.",
+   "hint": "Un ordinateur, une boucle de batterie et une envie. Il suffit d'un soir pour sortir un premier son.",
+   "size": 40,
+   "skills": [
+    "Ouvrir un logiciel de MAO",
+    "Placer des sons sur une grille",
+    "Exporter un fichier audio"
+   ],
+   "tags": [
+    "mao",
+    "creation"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "Learning Music : créer beats, mélodies et harmonies dans le navigateur",
+    "url": "https://learningmusic.ableton.com/fr/",
+    "source": "Ableton · Learning Music",
+    "minutes": 30,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "The playground : beats, basslines, accords, mélodies",
+      "url": "https://learningmusic.ableton.com/the-playground.html",
+      "source": "Ableton · Learning Music",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Logiciel de MAO gratuit : 9 DAW pour faire de la musique",
+      "url": "https://www.tempoformation.com/logiciel-mao-gratuit/",
+      "source": "Tempo Formation",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Que veut dire MAO ?",
+       "choices": [
+        "Musique assistée par ordinateur",
+        "Mixage à ondes",
+        "Microphone audio ouvert",
+        "Morceau à orchestre"
+       ],
+       "answer": 0,
+       "explain": "La MAO désigne la création musicale sur ordinateur."
+      },
+      {
+       "q": "Qu'est-ce qu'une boucle ?",
+       "choices": [
+        "Un motif répété sans fin",
+        "Un câble",
+        "Un effet de réverbération",
+        "Un microphone"
+       ],
+       "answer": 0,
+       "explain": "Les boucles sont la base du loop-based production."
+      },
+      {
+       "q": "Que veut dire DAW ?",
+       "choices": [
+        "Digital Audio Workstation",
+        "Dance And Whistle",
+        "Direct Audio Wire",
+        "Drum And Wave"
+       ],
+       "answer": 0,
+       "explain": "Ableton Live, FL Studio ou Logic sont des DAW."
+      },
+      {
+       "q": "Quel format exporte-t-on pour une qualité sans perte ?",
+       "choices": [
+        "WAV",
+        "MP3 128 kbit/s",
+        "Texte brut",
+        "JPEG"
+       ],
+       "answer": 0,
+       "explain": "Le WAV conserve toute la qualité de l'enregistrement."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un premier morceau d'une minute",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-atelier-mao-paris",
+      "title": "Atelier MAO avec Ableton Live fourni",
+      "kind": "atelier",
+      "where": "Paris",
+      "org": "Ville de Paris, ateliers MAO",
+      "url": "https://www.paris.fr/activites/atelier-mao-101313",
+      "price": "Voir la fiche",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Matériel et logiciel Ableton Live mis à disposition, dès 12 ans, le mercredi."
+     },
+     {
+      "id": "q-module-exchange",
+      "title": "Cours Ableton Live : ton premier morceau",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Module Exchange",
+      "url": "https://www.module.paris/musique-electronique",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Du premier son au premier morceau : sampling, rythme et groove."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Petit synthé",
+    "desc": "Un petit clavier à une main."
+   },
+   "building": {
+    "name": "Studio du village",
+    "desc": "Une petite pièce avec un clavier et un ordinateur."
+   },
+   "bridges": [
+    "trail-playlist-bpm"
+   ]
+  },
+  {
+   "id": "musique-daw",
+   "name": "Un logiciel de MAO",
+   "parent": "musique-produire",
+   "depth": 2,
+   "tier": 2,
+   "branch": "produire",
+   "desc": "Maîtriser un logiciel : pistes, MIDI, audio, instruments virtuels, effets.",
+   "hint": "Ableton, FL Studio, Logic, Reaper : chaque logiciel est un monde. Lequel te parle ?",
+   "size": 25,
+   "skills": [
+    "Créer des pistes MIDI et audio",
+    "Utiliser un synthé virtuel",
+    "Automatiser un paramètre"
+   ],
+   "tags": [
+    "mao",
+    "logiciel"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "Les effets MIDI d'Ableton Live 9 et 10",
+    "url": "https://www.youtube.com/watch?v=Dy5koQN8DhM",
+    "source": "YouTube · Aurélien Montero",
+    "minutes": 10,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Ableton Live Beginning Tutorials (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLhBTbI5uBxuYqlu7s0oKOpIR_36Iq36Px",
+      "source": "YouTube",
+      "minutes": 90,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Logiciel de MAO gratuit : 9 DAW pour faire de la musique",
+      "url": "https://www.tempoformation.com/logiciel-mao-gratuit/",
+      "source": "Tempo Formation",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce que le MIDI ?",
+       "choices": [
+        "Un protocole qui décrit des notes et des commandes",
+        "Un format de son",
+        "Un type de câble audio",
+        "Un effet"
+       ],
+       "answer": 0,
+       "explain": "Le MIDI transmet les notes, pas le son."
+      },
+      {
+       "q": "Quelle est la différence entre piste audio et piste MIDI ?",
+       "choices": [
+        "L'audio enregistre du son, le MIDI des instructions",
+        "Aucune",
+        "L'audio est toujours plus fort",
+        "Le MIDI est plus rapide à exporter"
+       ],
+       "answer": 0,
+       "explain": "Le MIDI doit être joué par un instrument."
+      },
+      {
+       "q": "Que fait la quantification ?",
+       "choices": [
+        "Aligner les notes sur la grille rythmique",
+        "Augmenter le volume",
+        "Changer la tonalité",
+        "Ajouter du bruit"
+       ],
+       "answer": 0,
+       "explain": "Elle corrige le rythme de jeu."
+      },
+      {
+       "q": "Qu'est-ce que l'automation ?",
+       "choices": [
+        "L'enregistrement des mouvements d'un paramètre dans le temps",
+        "Un robot de studio",
+        "Un effet audio",
+        "Un format de fichier"
+       ],
+       "answer": 0,
+       "explain": "On dessine l'évolution d'un réglage."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un morceau de deux minutes avec trois pistes au moins",
+    "criteria": {
+     "minSeconds": 120
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-audiocamp-ableton",
+      "title": "Formation MAO sur Ableton Live",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Audio Camp Formations",
+      "url": "https://audiocampformations.com/course/mao-ableton-paris",
+      "price": "Voir le site (éligible CPF)",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Formation certifiante, éligible CPF et AFDAS."
+     },
+     {
+      "id": "q-40e-rugissant",
+      "title": "Formation Ableton Live (centre de formation certifié)",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "40ème Rugissant",
+      "url": "https://www.le40erugissant.com/formation-mao/formation-ableton-live.htm",
+      "price": "Voir le site (CPF, AFDAS)",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Centre de formation certifié Ableton : MAO, mixage, performance scénique et Max for Live."
+     },
+     {
+      "id": "q-gobelins-ableton",
+      "title": "Ableton Live et créations sonores en 5 jours",
+      "kind": "stage",
+      "where": "Paris 13e",
+      "org": "GOBELINS, l'école de l'image",
+      "url": "https://www.gobelins.fr/son-musique/formations/musique/so36-ableton-live-effets-sonores",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Stage de 5 jours de formation continue."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Souris sans fil",
+    "desc": "Une souris avec laquelle on peint des notes."
+   },
+   "building": {
+    "name": "Salle de production",
+    "desc": "Une pièce avec écrans et enceintes."
+   }
+  },
+  {
+   "id": "musique-beat-rythme",
+   "name": "Rythmes et grooves",
+   "parent": "musique-daw",
+   "depth": 3,
+   "tier": 2,
+   "branch": "produire",
+   "desc": "Construire une grille de batterie : kick, caisse claire, hi-hats, swing, syncopes.",
+   "hint": "Seize cases, trois sons, et déjà un groove. La différence entre danser et attendre tient à un décalage minuscule.",
+   "size": 25,
+   "skills": [
+    "Programmer 16 pas",
+    "Ajouter du swing",
+    "Varier un motif"
+   ],
+   "tags": [
+    "rythme",
+    "sequenceur"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "The playground : beats, basslines, accords, mélodies",
+    "url": "https://learningmusic.ableton.com/the-playground.html",
+    "source": "Ableton · Learning Music",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "Learning Music : créer beats, mélodies et harmonies dans le navigateur",
+      "url": "https://learningmusic.ableton.com/fr/",
+      "source": "Ableton · Learning Music",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "What the hell is a TR-808 (and TR-909) ?",
+      "url": "https://recordinglikemacgyver.com/what-the-hell-is-a-tr-808-and-tr-909/",
+      "source": "Recording Like MacGyver",
+      "minutes": 8,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "minigame",
+     "game": "step-sequencer",
+     "params": {
+      "steps": 16,
+      "bpm": 124,
+      "tracks": [
+       "kick",
+       "clap",
+       "hat"
+      ],
+      "target": {
+       "kick": [
+        0,
+        4,
+        8,
+        12
+       ],
+       "clap": [
+        4,
+        12
+       ],
+       "hat": [
+        2,
+        6,
+        10,
+        14
+       ]
+      },
+      "mode": "match",
+      "passScore": 0.9
+     },
+     "intro": "Reproduis le motif house : kick sur chaque temps, clap sur 2 et 4, hi-hat sur les contretemps."
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Créer un motif de 16 pas personnel avec au moins trois sons",
+    "criteria": {
+     "steps": 16,
+     "minTracks": 3,
+     "minHits": 8
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-module-exchange-beat-rythme",
+      "title": "Cours Ableton Live : ton premier morceau",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Module Exchange",
+      "url": "https://www.module.paris/musique-electronique",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Du premier son au premier morceau : sampling, rythme et groove."
+     },
+     {
+      "id": "q-beat-atelier-mao",
+      "title": "Atelier MAO : programmer un beat avec Ableton Live",
+      "kind": "atelier",
+      "where": "Paris",
+      "org": "Ville de Paris, ateliers MAO",
+      "url": "https://www.paris.fr/activites/atelier-mao-101313",
+      "price": "Voir la fiche",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Matériel et logiciel Ableton Live mis à disposition, dès 12 ans, le mercredi."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Baguettes lumineuses",
+    "desc": "Des baguettes qui scintillent à chaque coup."
+   },
+   "building": {
+    "name": "Tambour géant",
+    "desc": "Un tambour en pierre sur la place."
+   }
+  },
+  {
+   "id": "musique-harmonie",
+   "name": "Notes, gammes et accords",
+   "parent": "musique-daw",
+   "depth": 3,
+   "tier": 3,
+   "branch": "produire",
+   "desc": "Comprendre assez d'harmonie pour écrire une ligne de basse, une mélodie et un enchaînement d'accords.",
+   "hint": "Quatre accords peuvent faire mille morceaux. La magie vient de la suite, pas des notes.",
+   "size": 20,
+   "skills": [
+    "Jouer une gamme mineure",
+    "Construire un accord",
+    "Écrire une progression"
+   ],
+   "tags": [
+    "harmonie",
+    "theorie"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "Play with chords : jouer avec les accords",
+    "url": "https://learningmusic.ableton.com/chords/play-with-chords.html",
+    "source": "Ableton · Learning Music",
+    "minutes": 10,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "Learning Music : créer beats, mélodies et harmonies dans le navigateur",
+      "url": "https://learningmusic.ableton.com/fr/",
+      "source": "Ableton · Learning Music",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Combien de notes compte une gamme majeure ?",
+       "choices": [
+        "7",
+        "5",
+        "12",
+        "3"
+       ],
+       "answer": 0,
+       "explain": "Sept notes différentes avant de retrouver la première."
+      },
+      {
+       "q": "Quel est le premier degré d'un accord de do majeur ?",
+       "choices": [
+        "Do",
+        "Ré",
+        "Sol",
+        "La"
+       ],
+       "answer": 0,
+       "explain": "L'accord de do majeur se construit sur do-mi-sol."
+      },
+      {
+       "q": "Que forment trois notes jouées ensemble ?",
+       "choices": [
+        "Un accord",
+        "Un rythme",
+        "Un tempo",
+        "Un effet"
+       ],
+       "answer": 0,
+       "explain": "Un accord superpose plusieurs notes."
+      },
+      {
+       "q": "Quel est un effet de la gamme mineure ?",
+       "choices": [
+        "Une couleur plus sombre ou mélancolique",
+        "Un son plus aigu",
+        "Un tempo plus rapide",
+        "Un volume plus fort"
+       ],
+       "answer": 0,
+       "explain": "Les modes mineurs sont plus sombres."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une progression de quatre accords d'au moins 30 secondes",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "item": {
+    "slot": "compagnon",
+    "name": "Clavier flottant",
+    "desc": "Un petit clavier qui flotte près du personnage."
+   },
+   "building": {
+    "name": "Piano de rue",
+    "desc": "Un piano en libre accès."
+   }
+  },
+  {
+   "id": "musique-arrangement",
+   "name": "Structure et arrangement",
+   "parent": "musique-daw",
+   "depth": 3,
+   "tier": 3,
+   "branch": "produire",
+   "desc": "Faire évoluer un morceau dans le temps : intro, montée, breakdown, retour, fin.",
+   "hint": "Une boucle est un début. Le morceau naît quand on décide quand elle part et quand elle revient.",
+   "size": 12,
+   "skills": [
+    "Découper en sections",
+    "Gérer la montée d'énergie",
+    "Écrire une transition"
+   ],
+   "tags": [
+    "arrangement"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Song structure for DJs : intro, build, drop, breakdown, outro",
+    "url": "https://kimicue.com/blog/song-structure-for-djs",
+    "source": "Kimicue",
+    "minutes": 8,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "House music arrangement tips : structure your tracks like a pro",
+      "url": "https://www.benrainey.co.uk/blog/house-music-arrangement-tips",
+      "source": "Ben Rainey",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "How to arrange EDM : song structure (beginner producer tutorial)",
+      "url": "https://www.youtube.com/watch?v=PZo90DhKqgk",
+      "source": "YouTube",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle est la structure classique d'un morceau de club ?",
+       "choices": [
+        "Intro, montée, drop, breakdown, fin",
+        "Couplet, refrain, solo, silence",
+        "Un seul accord répété",
+        "Un seul sample en boucle"
+       ],
+       "answer": 0,
+       "explain": "Les morceaux de danse alternent tension et relâchement."
+      },
+      {
+       "q": "Pourquoi une intro longue ?",
+       "choices": [
+        "Pour faciliter le mixage par un DJ",
+        "Pour remplir de l'espace",
+        "Parce qu'on ne sait pas finir",
+        "Pour économiser le disque dur"
+       ],
+       "answer": 0,
+       "explain": "Une intro de 16 à 32 temps aide le DJ."
+      },
+      {
+       "q": "Que fait un riser ?",
+       "choices": [
+        "Un son qui monte pour annoncer un changement",
+        "Une basse grave",
+        "Un kick plus fort",
+        "Un silence"
+       ],
+       "answer": 0,
+       "explain": "Le riser construit la tension."
+      },
+      {
+       "q": "Combien de temps dure souvent une phrase en techno ?",
+       "choices": [
+        "8, 16 ou 32 temps",
+        "1 temps",
+        "5 minutes",
+        "Aucune durée"
+       ],
+       "answer": 0,
+       "explain": "Les sections évoluent par blocs de 8, 16 ou 32 temps."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un morceau structuré de trois minutes (intro, drop, breakdown, fin)",
+    "criteria": {
+     "minSeconds": 180
+    }
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Plan de morceau",
+    "desc": "Un rouleau de papier qui se déroule dans le dos."
+   },
+   "building": {
+    "name": "Tableau des sections",
+    "desc": "Un grand tableau qui montre chaque morceau découpé."
+   }
+  },
+  {
+   "id": "musique-mixage",
+   "name": "Mixage studio",
+   "parent": "musique-daw",
+   "depth": 3,
+   "tier": 4,
+   "branch": "produire",
+   "desc": "Équilibrer niveaux, égaliseur, compresseur, réverbe et espace pour que chaque son trouve sa place.",
+   "hint": "Le même morceau peut sonner terne ou éclatant. La différence n'est pas dans les sons, mais dans leur place.",
+   "size": 30,
+   "skills": [
+    "Régler des niveaux",
+    "Égaliser une basse",
+    "Compresser un kick"
+   ],
+   "tags": [
+    "mixage",
+    "studio"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Comment mixer de la musique : guide complet pour débutants",
+    "url": "https://www.puremix.com/fr/blog/how-to-music-mix-complete-guide-for-beginners-and-professionals",
+    "source": "Puremix",
+    "minutes": 20,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Mixage : toutes mes techniques (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLvkEN8D4yBasa8oNduHNKzz0q1TQ5PKeK",
+      "source": "YouTube · Strob Studio",
+      "minutes": 60,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Mixing for Dummies : balance, EQ, compresseur, reverb, mastering",
+      "url": "https://www.youtube.com/watch?v=E-fPrFXF7Qw",
+      "source": "YouTube",
+      "minutes": 25,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "À quoi sert un égaliseur ?",
+       "choices": [
+        "Ajuster les fréquences d'un son",
+        "Changer la hauteur d'un son",
+        "Ajouter un rythme",
+        "Transformer un son en MIDI"
+       ],
+       "answer": 0,
+       "explain": "Il atténue ou accentue des zones de fréquence."
+      },
+      {
+       "q": "À quoi sert un compresseur ?",
+       "choices": [
+        "Réduire l'écart entre sons forts et faibles",
+        "Rendre le son plus aigu",
+        "Changer la tonalité",
+        "Ajouter de l'écho"
+       ],
+       "answer": 0,
+       "explain": "La compression contrôle la dynamique."
+      },
+      {
+       "q": "Pourquoi couper les basses des sons qui n'en ont pas besoin ?",
+       "choices": [
+        "Pour laisser de la place à la basse et au kick",
+        "Pour rendre le son plus fort",
+        "Pour supprimer la voix",
+        "Pour économiser l'énergie"
+       ],
+       "answer": 0,
+       "explain": "Un filtre passe-haut dégage le bas du spectre."
+      },
+      {
+       "q": "Que fait le panoramique ?",
+       "choices": [
+        "Place un son entre gauche et droite",
+        "Augmente la fréquence",
+        "Ajoute une voix",
+        "Change le tempo"
+       ],
+       "answer": 0,
+       "explain": "Il répartit les sons dans la stéréo."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Mixer un morceau en équilibrant au moins quatre pistes (export de deux minutes minimum)",
+    "criteria": {
+     "minSeconds": 120
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-mixage-rugissant",
+      "title": "Formation mixage audio dans un centre certifié",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "40ème Rugissant",
+      "url": "https://www.le40erugissant.com/formation-mao/formation-ableton-live.htm",
+      "price": "Voir le site (CPF, AFDAS)",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Centre de formation certifié Ableton : MAO, mixage, performance scénique et Max for Live."
+     },
+     {
+      "id": "q-mixage-audiocamp",
+      "title": "Formation MAO sur Ableton Live",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Audio Camp Formations",
+      "url": "https://audiocampformations.com/course/mao-ableton-paris",
+      "price": "Voir le site (éligible CPF)",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Formation certifiante, éligible CPF et AFDAS."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de studio",
+    "desc": "Un casque neutre pour entendre sans maquillage."
+   },
+   "building": {
+    "name": "Console de mixage",
+    "desc": "Une console à cinq curseurs."
+   }
+  },
+  {
+   "id": "musique-mastering",
+   "name": "Mastering",
+   "parent": "musique-mixage",
+   "depth": 4,
+   "tier": 4,
+   "branch": "produire",
+   "desc": "Dernière étape : préparer un morceau pour la diffusion, avec volume, équilibre et format adaptés.",
+   "hint": "Un morceau fini n'est pas toujours prêt. Un œil neuf, des oreilles fraîches et un dernier ajustement changent tout.",
+   "size": 15,
+   "skills": [
+    "Mesurer en LUFS",
+    "Utiliser un limiteur",
+    "Exporter pour le streaming"
+   ],
+   "tags": [
+    "mastering",
+    "loudness"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Mastering pour les débutants : chaîne complète, LUFS, clipper et limiter",
+    "url": "https://doctor.yohmss.eu/mastering-pour-les-debutants/",
+    "source": "Doctor Yohmss",
+    "minutes": 15,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "What are LUFS ? The complete guide",
+      "url": "https://izotope.com/community/blog/what-are-lufs",
+      "source": "iZotope",
+      "minutes": 12,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "How Loud Should You Master ? The Complete LUFS Guide",
+      "url": "https://www.masteringthemix.com/pages/how-loud-should-you-master",
+      "source": "Mastering The Mix",
+      "minutes": 12,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Que mesure le LUFS ?",
+       "choices": [
+        "Le volume perçu d'un morceau",
+        "La vitesse du morceau",
+        "La hauteur d'une note",
+        "La durée d'un fichier"
+       ],
+       "answer": 0,
+       "explain": "LUFS signifie Loudness Units relative to Full Scale."
+      },
+      {
+       "q": "Quel est le niveau cible fréquent pour le streaming ?",
+       "choices": [
+        "Environ -14 LUFS",
+        "+6 LUFS",
+        "0 LUFS",
+        "-40 LUFS"
+       ],
+       "answer": 0,
+       "explain": "Beaucoup de plateformes normalisent autour de -14 LUFS."
+      },
+      {
+       "q": "À quoi sert un limiteur ?",
+       "choices": [
+        "Empêcher le signal de dépasser un seuil",
+        "Ajouter des basses",
+        "Transposer un son",
+        "Créer une réverbération"
+       ],
+       "answer": 0,
+       "explain": "Il évite la saturation numérique."
+      },
+      {
+       "q": "À quel moment masteriser ?",
+       "choices": [
+        "Après le mixage",
+        "Avant de composer",
+        "Pendant la mise en boîte",
+        "Jamais"
+       ],
+       "answer": 0,
+       "explain": "Le mastering vient après le mixage final."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Exporter un morceau masterisé d'au moins deux minutes autour de -14 LUFS",
+    "criteria": {
+     "minSeconds": 120,
+     "targetLufs": -14
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-mastering-gobelins",
+      "title": "Stage son et musique en formation continue",
+      "kind": "stage",
+      "where": "Paris 13e",
+      "org": "GOBELINS, l'école de l'image",
+      "url": "https://www.gobelins.fr/son-musique/formations/musique/so36-ableton-live-effets-sonores",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Stage de 5 jours de formation continue."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Gants blancs de mastering",
+    "desc": "Des gants blancs pour les gestes précis."
+   },
+   "building": {
+    "name": "Laboratoire d'écoute",
+    "desc": "Une cabine blindée."
+   }
+  },
+  {
+   "id": "musique-machines",
+   "name": "Boîtes à rythmes et machines",
+   "parent": "musique-beat-rythme",
+   "depth": 4,
+   "tier": 4,
+   "branch": "produire",
+   "desc": "TR-808, TR-909, grooveboxes, MPC : des machines dédiées aux rythmes, aux samples et aux séquences.",
+   "hint": "Certaines machines des années 1980 coûtent aujourd'hui plus cher qu'une voiture. Pourtant on les entend sur la moitié des disques.",
+   "size": 40,
+   "skills": [
+    "Programmer une boîte à rythmes",
+    "Utiliser un séquenceur matériel",
+    "Choisir une groovebox"
+   ],
+   "tags": [
+    "machines",
+    "hardware"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "What the hell is a TR-808 (and TR-909) ?",
+    "url": "https://recordinglikemacgyver.com/what-the-hell-is-a-tr-808-and-tr-909/",
+    "source": "Recording Like MacGyver",
+    "minutes": 8,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Best of : les plus grands morceaux créés avec la Roland TR-808",
+      "url": "https://www.redbull.com/ch-fr/tr-808-roland-morceaux",
+      "source": "Red Bull Music",
+      "minutes": 8,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "How to chop samples in MPC Beats",
+      "url": "https://www.youtube.com/watch?v=eDsCM7Vcauo",
+      "source": "YouTube",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle année sort la Roland TR-808 ?",
+       "choices": [
+        "1980",
+        "1960",
+        "2000",
+        "1995"
+       ],
+       "answer": 0,
+       "explain": "La TR-808 sort en 1980."
+      },
+      {
+       "q": "Quel son fait la renommée de la TR-808 ?",
+       "choices": [
+        "Une grosse caisse très grave qui s'étire",
+        "Un son de violon",
+        "Une voix chantée",
+        "Un son de piano acoustique"
+       ],
+       "answer": 0,
+       "explain": "Le kick de la 808 est un sinus grave et long, repris en hip-hop, en électro et en trap."
+      },
+      {
+       "q": "Quelle est la différence principale entre une boîte à rythmes et un sampler ?",
+       "choices": [
+        "La première génère des rythmes, le second lit des échantillons",
+        "Aucune",
+        "La boîte à rythmes est toujours acoustique",
+        "Le sampler ne sait pas jouer"
+       ],
+       "answer": 0,
+       "explain": "Les deux sont souvent combinés."
+      },
+      {
+       "q": "À quoi sert un séquenceur matériel ?",
+       "choices": [
+        "Programmer des motifs joués par une machine",
+        "Mixer un morceau",
+        "Masteriser un album",
+        "Enregistrer une voix"
+       ],
+       "answer": 0,
+       "explain": "Il enregistre les notes et lance les sons dans le temps."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Créer un motif de 16 pas avec kick, snare, hi-hat et un son percussif",
+    "criteria": {
+     "steps": 16,
+     "minTracks": 4,
+     "minHits": 10
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-modular-square-cours",
+      "title": "Cours de synthétiseur modulaire, 4 séances de 3 h",
+      "kind": "cours",
+      "where": "Paris 11e, rue Sedaine",
+      "org": "Modular Square",
+      "url": "https://www.modularsquare.com/courses/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "12 h en tout, boutique et cours dédiés au Eurorack."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Boîte à rythmes de poche",
+    "desc": "Une petite boîte à rythmes à la main."
+   },
+   "building": {
+    "name": "Atelier de machines",
+    "desc": "Un établi de machines."
+   }
+  },
+  {
+   "id": "musique-son",
+   "name": "Le son et ses ingrédients",
+   "parent": null,
+   "depth": 1,
+   "tier": 2,
+   "branch": "son",
+   "desc": "Fréquence, amplitude, timbre, enveloppe : les briques de tout son, naturel ou synthétique.",
+   "hint": "Un violon et une flûte jouent la même note, mais tu les distingues. Qu'est-ce qui change, concrètement ?",
+   "size": 30,
+   "skills": [
+    "Distinguer hauteur et volume",
+    "Décrire un timbre",
+    "Lire un spectre simple"
+   ],
+   "tags": [
+    "son",
+    "physique"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "Apprendre le synthétiseur : cours complet pour débutant en 8 leçons",
+    "url": "https://meilleursynthetiseur.fr/apprendre-synthetiseur/",
+    "source": "Meilleur Synthétiseur",
+    "minutes": 45,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "Learning Synths : apprendre la synthèse de façon interactive",
+      "url": "https://learningsynths.ableton.com/",
+      "source": "Ableton · Learning Synths",
+      "minutes": 45,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle grandeur détermine la hauteur d'un son ?",
+       "choices": [
+        "La fréquence",
+        "L'amplitude",
+        "La durée",
+        "Le timbre"
+       ],
+       "answer": 0,
+       "explain": "Plus la fréquence est élevée, plus le son est aigu."
+      },
+      {
+       "q": "L'amplitude d'un son correspond à…",
+       "choices": [
+        "Son volume",
+        "Sa hauteur",
+        "Sa couleur",
+        "Sa durée"
+       ],
+       "answer": 0,
+       "explain": "Plus l'amplitude est grande, plus le son est fort."
+      },
+      {
+       "q": "Qu'est-ce que le timbre ?",
+       "choices": [
+        "La couleur d'un son qui distingue deux instruments",
+        "Le prix d'un instrument",
+        "Le nom du compositeur",
+        "La vitesse du morceau"
+       ],
+       "answer": 0,
+       "explain": "Il dépend des harmoniques et de l'enveloppe."
+      },
+      {
+       "q": "Quelle fréquence correspond au la central (diapason) ?",
+       "choices": [
+        "440 Hz",
+        "100 Hz",
+        "2 000 Hz",
+        "20 000 Hz"
+       ],
+       "answer": 0,
+       "explain": "Le la3 vaut 440 Hz."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Enregistrer ou générer trois sons de timbres différents sur une même note (20 secondes minimum)",
+    "criteria": {
+     "minSeconds": 20
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-son-presences",
+      "title": "Découvrir le son spatialisé à l'Acousmonium",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Diapason de poche",
+    "desc": "Un petit diapason à portée de la main."
+   },
+   "building": {
+    "name": "Salle des ondes",
+    "desc": "Une salle avec des ondes projetées au mur."
+   }
+  },
+  {
+   "id": "musique-son-bases",
+   "name": "Ondes et harmoniques",
+   "parent": "musique-son",
+   "depth": 2,
+   "tier": 2,
+   "branch": "son",
+   "desc": "Sinus, carré, dent de scie, triangle : les quatre formes d'onde de base et leurs harmoniques.",
+   "hint": "Quatre formes qui ressemblent à un dessin d'enfant, et pourtant elles ont tous les sons du monde au bout.",
+   "size": 15,
+   "skills": [
+    "Reconnaître une forme d'onde à l'oreille",
+    "Relier forme et harmoniques",
+    "Utiliser un oscilloscope"
+   ],
+   "tags": [
+    "forme-onde",
+    "synthese"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Les formes d'ondes simples : introduction à la synthèse sonore",
+    "url": "https://www.easyzic.com/dossiers/les-formes-d-ondes-simples,h395.html",
+    "source": "Easyzic",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Les formes d'ondes du synthétiseur analogique : carrée, triangle, sinusoïde",
+      "url": "https://www.pianoweb.fr/ondes-analogiques.php",
+      "source": "Pianoweb",
+      "minutes": 8,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Guide de la synthèse sonore : les signaux élémentaires",
+      "url": "https://sebastien-clara.github.io/guide_de_la_synthese_sonore/html/fr/elementarySignals.html",
+      "source": "Guide de la synthèse sonore",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "minigame",
+     "game": "waveform",
+     "params": {
+      "shapes": [
+       "sine",
+       "square",
+       "saw",
+       "triangle"
+      ],
+      "rounds": 8,
+      "frequencyHz": 220,
+      "passScore": 6,
+      "askBy": [
+       "ear",
+       "picture"
+      ]
+     },
+     "intro": "Écoute ou observe la forme d'onde et retrouve son nom."
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une phrase de 20 secondes en alternant sinus, carré et dent de scie",
+    "criteria": {
+     "minSeconds": 20
+    }
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Oscilloscope de poche",
+    "desc": "Un petit écran où danse l'onde."
+   },
+   "building": {
+    "name": "Fontaine d'ondes",
+    "desc": "Une fontaine dont les vagues dessinent des formes d'onde."
+   }
+  },
+  {
+   "id": "musique-synthese-sous",
+   "name": "Synthèse soustractive",
+   "parent": "musique-son-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "son",
+   "desc": "Partir d'un son riche en harmoniques et le sculpter avec un filtre, une enveloppe et un LFO.",
+   "hint": "On part d'un bloc de marbre sonore et on retire de la matière. Un seul bouton peut transformer le son d'un bout à l'autre.",
+   "size": 20,
+   "skills": [
+    "Régler un filtre passe-bas",
+    "Utiliser une enveloppe ADSR",
+    "Moduler avec un LFO"
+   ],
+   "tags": [
+    "synthese",
+    "filtre"
+   ],
+   "discover": {
+    "type": "cours",
+    "title": "Learning Synths : apprendre la synthèse de façon interactive",
+    "url": "https://learningsynths.ableton.com/",
+    "source": "Ableton · Learning Synths",
+    "minutes": 45,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "La synthèse soustractive expliquée : oscillateurs, filtre et enveloppes",
+      "url": "https://digital-mixing.com/fonctionnalites/18537-la-synthese-soustractive-expliquee-oscillateurs-filtre-et-enveloppes-02-09-2026/",
+      "source": "Digital Mixing",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "outil",
+      "title": "Syntorial : apprendre à programmer des synthés à l'oreille",
+      "url": "https://www.syntorial.com/",
+      "source": "Syntorial",
+      "minutes": 60,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "minigame",
+     "game": "filter-sweep",
+     "params": {
+      "filter": "lowpass",
+      "source": {
+       "wave": "saw",
+       "frequencyHz": 110
+      },
+      "targetCutoffHz": 800,
+      "toleranceOctaves": 0.5,
+      "resonance": 0.3,
+      "attempts": 3
+     },
+     "intro": "Règle la fréquence de coupure du filtre pour obtenir le son demandé."
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un son de basse avec un filtre qui s'ouvre et se ferme (30 secondes minimum)",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-synthese-sous-audiocamp",
+      "title": "Formation MAO : comprendre synthé, enveloppes et filtres",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Audio Camp Formations",
+      "url": "https://audiocampformations.com/course/mao-ableton-paris",
+      "price": "Voir le site (éligible CPF)",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Formation certifiante, éligible CPF et AFDAS."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Gants de filtre",
+    "desc": "Des gants dont chaque doigt est un potentiomètre."
+   },
+   "building": {
+    "name": "Moulin à filtres",
+    "desc": "Un moulin qui tamise des ondes."
+   }
+  },
+  {
+   "id": "musique-sound-design",
+   "name": "Sound design",
+   "parent": "musique-son-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "son",
+   "desc": "Créer des sons de basse, de lead, de pad ou d'effet à partir d'un synthétiseur ou d'un sampler.",
+   "hint": "Les sons d'un morceau ne sont pas trouvés, mais fabriqués. Certains passent des nuits à les polir.",
+   "size": 40,
+   "skills": [
+    "Construire une basse",
+    "Fabriquer un pad",
+    "Créer un effet"
+   ],
+   "tags": [
+    "sound-design"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Sound design débutant : guide complet synthétiseur",
+    "url": "https://www.univers-sons.com/guides/sound-design-guide-complet-creer-ses-sons-sur-synthetiseur.html",
+    "source": "Univers Sons",
+    "minutes": 20,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Sound design : créer ses propres sons (playlist)",
+      "url": "https://www.youtube.com/playlist?list=PLvkEN8D4yBavXoLbcL0Cx_1-cIatkz7vS",
+      "source": "YouTube · Strob Studio",
+      "minutes": 45,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "cours",
+      "title": "Créez vos 5 premiers sons de synthé avec Vital (synthé gratuit)",
+      "url": "https://www.skillshare.com/fr/classes/creez-vos-5-premiers-sons-de-synthe-avec-vital-synthe-gratuit/1711297749",
+      "source": "Skillshare",
+      "minutes": 40,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel est le rôle d'un oscillateur ?",
+       "choices": [
+        "Produire le son de base",
+        "Réduire le volume",
+        "Ajouter de la réverbération",
+        "Mesurer le tempo"
+       ],
+       "answer": 0,
+       "explain": "C'est la source de la synthèse."
+      },
+      {
+       "q": "À quoi sert un LFO ?",
+       "choices": [
+        "Moduler lentement un paramètre",
+        "Remplacer le kick",
+        "Produire du bruit blanc uniquement",
+        "Ajouter un rythme de batterie"
+       ],
+       "answer": 0,
+       "explain": "Low Frequency Oscillator, oscillateur basse fréquence."
+      },
+      {
+       "q": "Que signifie ADSR ?",
+       "choices": [
+        "Attaque, déclin, maintien, relâchement",
+        "Audio, Digital, Synth, Rack",
+        "Ampli, Délai, Son, Reverb",
+        "Aucune de ces réponses"
+       ],
+       "answer": 0,
+       "explain": "C'est la forme d'une enveloppe."
+      },
+      {
+       "q": "Quel paramètre donne un son plus « mordant » sur un filtre ?",
+       "choices": [
+        "La résonance",
+        "Le tempo",
+        "Le BPM",
+        "Le stéréo"
+       ],
+       "answer": 0,
+       "explain": "La résonance accentue la zone de coupure."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Créer un son original (basse, lead ou pad) et le jouer en boucle pendant 30 secondes",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-gobelins-ableton-sound-design",
+      "title": "Ableton Live et créations sonores en 5 jours",
+      "kind": "stage",
+      "where": "Paris 13e",
+      "org": "GOBELINS, l'école de l'image",
+      "url": "https://www.gobelins.fr/son-musique/formations/musique/so36-ableton-live-effets-sonores",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Stage de 5 jours de formation continue."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Marteau à sons",
+    "desc": "Un marteau qui frappe une onde pour la façonner."
+   },
+   "building": {
+    "name": "Forge sonore",
+    "desc": "Une forge où l'on frappe des sons."
+   }
+  },
+  {
+   "id": "musique-sampling",
+   "name": "Sampling",
+   "parent": "musique-son-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "son",
+   "desc": "Découper, rejouer et transformer des enregistrements : du disque au sampler, du sampler au logiciel.",
+   "hint": "Un disque d'un autre âge, dix secondes de batterie, et soudain une chanson nouvelle. D'où vient le droit de le faire ?",
+   "size": 30,
+   "skills": [
+    "Découper un sample",
+    "Caler un sample sur le tempo",
+    "Connaître le cadre légal"
+   ],
+   "tags": [
+    "sampling",
+    "mpc"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "How to chop samples and avoid copyright strikes",
+    "url": "https://www.youtube.com/watch?v=BufW36C187g",
+    "source": "YouTube",
+    "minutes": 14,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "How to chop samples in MPC Beats",
+      "url": "https://www.youtube.com/watch?v=eDsCM7Vcauo",
+      "source": "YouTube",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Comment déposer ses titres à la Sacem (tuto)",
+      "url": "https://www.youtube.com/watch?v=koa0iw4J3uI",
+      "source": "YouTube · PM School",
+      "minutes": 12,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce qu'un sample ?",
+       "choices": [
+        "Un extrait sonore réutilisé",
+        "Un nouveau synthétiseur",
+        "Un câble",
+        "Une salle de concert"
+       ],
+       "answer": 0,
+       "explain": "Un échantillon d'un enregistrement existant ou personnel."
+      },
+      {
+       "q": "Que faut-il faire pour publier un morceau avec un sample d'un tiers ?",
+       "choices": [
+        "Obtenir l'autorisation ou utiliser un son libre",
+        "Rien",
+        "Changer le titre",
+        "Baisser le volume"
+       ],
+       "answer": 0,
+       "explain": "Les droits des auteurs et producteurs s'appliquent."
+      },
+      {
+       "q": "Quelle machine a popularisé le sampling dans le hip-hop ?",
+       "choices": [
+        "L'Akai MPC",
+        "Le Walkman",
+        "La guitare électrique",
+        "Le piano droit"
+       ],
+       "answer": 0,
+       "explain": "L'MPC a été conçue par Roger Linn pour Akai."
+      },
+      {
+       "q": "Que veut dire « chop » ?",
+       "choices": [
+        "Découper un sample en morceaux",
+        "Augmenter les basses",
+        "Supprimer une piste",
+        "Changer le tempo"
+       ],
+       "answer": 0,
+       "explain": "On découpe pour réorganiser."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un morceau d'une minute à partir d'un sample découpé et libre de droits",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-sampling-module",
+      "title": "Cours Ableton Live : sampling, rythme et groove",
+      "kind": "cours",
+      "where": "Paris",
+      "org": "Module Exchange",
+      "url": "https://www.module.paris/musique-electronique",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Du premier son au premier morceau : sampling, rythme et groove."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Pad MPC",
+    "desc": "Un pad carré à frapper du bout des doigts."
+   },
+   "building": {
+    "name": "Salle de découpe",
+    "desc": "Un atelier de ciseaux et de bandes."
+   }
+  },
+  {
+   "id": "musique-field-recording",
+   "name": "Field recording",
+   "parent": "musique-son-bases",
+   "depth": 3,
+   "tier": 3,
+   "branch": "son",
+   "desc": "Enregistrer des sons du monde réel : rue, marché, forêt, machines, pour les réutiliser en musique.",
+   "hint": "La ville est un orchestre. Il suffit d'un enregistreur et d'un moment de silence pour l'entendre.",
+   "size": 20,
+   "skills": [
+    "Choisir un micro",
+    "Régler un enregistreur",
+    "Nommer et classer ses sons"
+   ],
+   "tags": [
+    "field-recording",
+    "terrain"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Le guide de la prise de son en extérieur",
+    "url": "https://www.gearnews.fr/gearnews-guide-field-recording/",
+    "source": "Gearnews",
+    "minutes": 10,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Field recording for beginners : essential gear and tips",
+      "url": "https://www.youtube.com/watch?v=bLY0ZUrlm78",
+      "source": "YouTube",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "outil",
+      "title": "Freesound : sons taggés field-recording",
+      "url": "https://freesound.org/browse/tags/field-Recording/",
+      "source": "Freesound",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel accessoire protège un micro du vent en extérieur ?",
+       "choices": [
+        "Une bonnette (bonnette anti-vent)",
+        "Une capuche de voiture",
+        "Un sac plastique collant",
+        "Un filtre à café"
+       ],
+       "answer": 0,
+       "explain": "La bonnette de mousse ou de fourrure atténue le bruit du vent."
+      },
+      {
+       "q": "À quel niveau régler l'enregistrement pour éviter la saturation ?",
+       "choices": [
+        "Sans dépasser 0 dBFS, avec une marge de sécurité",
+        "Au maximum toujours",
+        "À zéro volume",
+        "Au hasard"
+       ],
+       "answer": 0,
+       "explain": "Il faut garder de la marge pour les pics."
+      },
+      {
+       "q": "Que veut dire « bruit de fond » ?",
+       "choices": [
+        "Un son parasite constant",
+        "Une basse profonde",
+        "Un instrument",
+        "Un effet de réverbération"
+       ],
+       "answer": 0,
+       "explain": "Un bon enregistrement choisit son environnement."
+      },
+      {
+       "q": "Quel format garde le mieux la qualité d'un enregistrement ?",
+       "choices": [
+        "WAV",
+        "MP3 à bas débit",
+        "Capture d'écran",
+        "Texte"
+       ],
+       "answer": 0,
+       "explain": "Le WAV conserve la qualité d'origine."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Enregistrer une ambiance sonore d'une minute en extérieur",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-syntone-field-recording",
+      "title": "Atelier Approches du field recording",
+      "kind": "atelier",
+      "where": "Voir l'agenda",
+      "org": "Syntone",
+      "url": "https://syntone.fr/agenda/atelier-approches-du-field-recording/",
+      "price": "Voir la fiche",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Écoute de l'environnement sonore et pratique de la prise de son de terrain. Date et lieu à vérifier sur la fiche."
+     }
+    ]
+   },
+   "item": {
+    "slot": "compagnon",
+    "name": "Perche à micro",
+    "desc": "Une perche avec bonnette qui suit le personnage."
+   },
+   "building": {
+    "name": "Mur des sons du monde",
+    "desc": "Un mur avec des écouteurs et des cartes postales sonores."
+   }
+  },
+  {
+   "id": "musique-synthese-fm",
+   "name": "Synthèse FM",
+   "parent": "musique-synthese-sous",
+   "depth": 4,
+   "tier": 4,
+   "branch": "son",
+   "desc": "Moduler la fréquence d'une onde par une autre pour créer des timbres métalliques, cristallins ou complexes (Yamaha DX7).",
+   "hint": "Deux ondes qui se parlent et un son qui n'existe nulle part ailleurs. Les pianos électriques des années 1980 en sont le signe.",
+   "size": 12,
+   "skills": [
+    "Distinguer porteuse et modulatrice",
+    "Régler un ratio",
+    "Programmer un son DX"
+   ],
+   "tags": [
+    "fm",
+    "synthese"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "FM synthesis explained : a beginner's guide (Dexed)",
+    "url": "https://www.youtube.com/watch?v=ewSh16a3m9M",
+    "source": "YouTube",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "How to learn the Yamaha DX7 and FM synthesis",
+      "url": "https://www.youtube.com/watch?v=TEtm6UsaXl4",
+      "source": "YouTube",
+      "minutes": 7,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Intro to FM synthesis",
+      "url": "https://yamahasynth.com/learn/synth-programming/basics-of-fm-synthesis/",
+      "source": "Yamaha Synth",
+      "minutes": 12,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qui a découvert la synthèse FM audio à Stanford (1967) ?",
+       "choices": [
+        "John Chowning",
+        "Brian Eno",
+        "Robert Moog",
+        "Pierre Schaeffer"
+       ],
+       "answer": 0,
+       "explain": "Chowning a ensuite licencié le procédé à Yamaha."
+      },
+      {
+       "q": "Quel synthétiseur Yamaha a popularisé la FM ?",
+       "choices": [
+        "Le DX7",
+        "Le CS-80",
+        "Le Minimoog",
+        "L'Arp 2600"
+       ],
+       "answer": 0,
+       "explain": "Le DX7 sort en 1983."
+      },
+      {
+       "q": "Dans la FM, comment s'appelle l'onde qui est modulée ?",
+       "choices": [
+        "La porteuse",
+        "La résonance",
+        "La coupure",
+        "Le gate"
+       ],
+       "answer": 0,
+       "explain": "La modulatrice fait varier la fréquence de la porteuse."
+      },
+      {
+       "q": "Pourquoi la FM est-elle difficile à programmer ?",
+       "choices": [
+        "Les paramètres interagissent de façon peu intuitive",
+        "Elle ne produit aucun son",
+        "Elle exige un orchestre",
+        "Elle est interdite"
+       ],
+       "answer": 0,
+       "explain": "Une petite variation change tout le timbre."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un son FM (piano électrique, cloche ou basse) et le jouer pendant 30 secondes",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Clavier DX miniature",
+    "desc": "Un clavier de poche aux sons métalliques."
+   },
+   "building": {
+    "name": "Carillon FM",
+    "desc": "Un carillon qui sonne en cristal."
+   }
+  },
+  {
+   "id": "musique-synthese-granulaire",
+   "name": "Synthèse granulaire",
+   "parent": "musique-sampling",
+   "depth": 4,
+   "tier": 4,
+   "branch": "son",
+   "desc": "Découper un son en milliers de grains minuscules, les étirer, les superposer et créer des nuages sonores.",
+   "hint": "Un souffle devenu nuage, un mot étiré en drone. Un son est un champ de grains infimes.",
+   "size": 12,
+   "skills": [
+    "Régler taille et densité des grains",
+    "Étirer un son sans changer sa hauteur",
+    "Créer une texture"
+   ],
+   "tags": [
+    "granulaire",
+    "texture"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Granular synthesis : grains, envelopes, clouds",
+    "url": "https://signalfunctionset.com/synthesis/granular/",
+    "source": "Signal Function Set",
+    "minutes": 10,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Curtis Roads and the secrets of granular synthesis",
+      "url": "https://www.synthtopia.com/content/2009/05/12/secrets-granular-synthesis-curtis-roads/",
+      "source": "Synthtopia",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Glitchy granular sound design using pitch and time modulation",
+      "url": "https://www.youtube.com/watch?v=KzjVdvyuDaI",
+      "source": "YouTube",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle est la durée typique d'un grain ?",
+       "choices": [
+        "Quelques millisecondes à 100 ms",
+        "Plusieurs minutes",
+        "Une heure",
+        "Une journée"
+       ],
+       "answer": 0,
+       "explain": "Les grains durent de 1 à 100 ms environ."
+      },
+      {
+       "q": "Qui a développé la théorie du microson et de la synthèse granulaire ?",
+       "choices": [
+        "Curtis Roads, à la suite de Xenakis et Gabor",
+        "Robert Moog",
+        "Daft Punk",
+        "Quincy Jones"
+       ],
+       "answer": 0,
+       "explain": "Dennis Gabor puis Iannis Xenakis ont posé les bases ; Curtis Roads a popularisé l'idée."
+      },
+      {
+       "q": "Que permet la synthèse granulaire ?",
+       "choices": [
+        "Étirer un son sans changer sa hauteur",
+        "Éteindre le micro",
+        "Améliorer la basse uniquement",
+        "Enregistrer en MP3"
+       ],
+       "answer": 0,
+       "explain": "On joue des grains à rythme et position différents."
+      },
+      {
+       "q": "Quel paramètre règle le nombre de grains joués ?",
+       "choices": [
+        "La densité",
+        "Le volume",
+        "La tonalité",
+        "Le gate"
+       ],
+       "answer": 0,
+       "explain": "Plus la densité est forte, plus le nuage est épais."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Créer une texture granulaire de 45 secondes à partir d'un enregistrement",
+    "criteria": {
+     "minSeconds": 45
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-ircam-ateliers-forum",
+      "title": "Les Ateliers du Forum de l'Ircam",
+      "kind": "evenement",
+      "where": "Paris 4e (Ircam)",
+      "org": "Ircam",
+      "url": "https://www.ircam.fr/events/les-ateliers-du-forum-2026",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Conférences, ateliers et rencontres sur les technologies nées dans les laboratoires de l'Ircam. Édition 2026 passée ; voir l'agenda pour la suivante."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Nuage de grains",
+    "desc": "Un nuage de particules qui orbite autour du personnage."
+   },
+   "building": {
+    "name": "Dune sonore",
+    "desc": "Une dune où le vent déplace des grains musicaux."
+   }
+  },
+  {
+   "id": "musique-prog-sonore",
+   "name": "Programmation sonore",
+   "parent": "musique-sound-design",
+   "depth": 4,
+   "tier": 4,
+   "branch": "son",
+   "desc": "Écrire ses propres instruments et effets avec Pure Data, Max, SuperCollider, Csound ou Web Audio.",
+   "hint": "Certains ne tournent pas de boutons : ils écrivent le son. Une ligne de code peut produire une symphonie.",
+   "size": 30,
+   "skills": [
+    "Construire un patch Pure Data",
+    "Générer un oscillateur par code",
+    "Relier code et son"
+   ],
+   "tags": [
+    "code",
+    "pure-data"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "Pure Data : tutorials and creative projects (playlist)",
+    "url": "https://www.youtube.com/playlist?list=PLZYD2Edyty0BSCuJz75a3YT_UwSBKdW02",
+    "source": "YouTube",
+    "minutes": 60,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "tutoriel",
+      "title": "A short Pure Data tutorial for beginners",
+      "url": "https://github.com/cuinjune/pd-tutorial",
+      "source": "GitHub · cuinjune",
+      "minutes": 45,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "A guide to seven powerful programs for music and visuals",
+      "url": "https://musichackspace.org/blog/a-guide-to-seven-powerful-programs-for-music-and-visuals",
+      "source": "Music Hackspace",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Pure Data est…",
+       "choices": [
+        "Un langage de programmation visuel pour le son",
+        "Un format audio",
+        "Un casque",
+        "Un label"
+       ],
+       "answer": 0,
+       "explain": "Créé par Miller Puckette, il se programme en reliant des boîtes."
+      },
+      {
+       "q": "Quelle technologie du navigateur permet de générer du son en JavaScript ?",
+       "choices": [
+        "Web Audio API",
+        "CSS",
+        "HTML seul",
+        "SQL"
+       ],
+       "answer": 0,
+       "explain": "Elle fournit oscillateurs, filtres et analyseurs."
+      },
+      {
+       "q": "Quel est un avantage de la programmation sonore ?",
+       "choices": [
+        "Créer des instruments sur mesure",
+        "Remplacer toute oreille",
+        "Supprimer le besoin d'écouter",
+        "Interdire les synthés"
+       ],
+       "answer": 0,
+       "explain": "On peut inventer des instruments et des processus."
+      },
+      {
+       "q": "Que signifie « patch » en synthèse ?",
+       "choices": [
+        "Un réglage ou un assemblage de modules qui produit un son",
+        "Un morceau de tissu",
+        "Un câble réseau",
+        "Un format de fichier"
+       ],
+       "answer": 0,
+       "explain": "Un patch est une configuration de modules."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire un son avec un patch de ton choix (Pure Data, Web Audio ou autre) et l'enregistrer sur une minute",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-prog-ircam",
+      "title": "Ateliers du Forum Ircam : outils de programmation sonore",
+      "kind": "evenement",
+      "where": "Paris 4e (Ircam)",
+      "org": "Ircam",
+      "url": "https://www.ircam.fr/events/les-ateliers-du-forum-2026",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Conférences, ateliers et rencontres sur les technologies nées dans les laboratoires de l'Ircam. Édition 2026 passée ; voir l'agenda pour la suivante."
+     }
+    ]
+   },
+   "item": {
+    "slot": "compagnon",
+    "name": "Fiches de patch",
+    "desc": "Des fiches volantes qui flottent comme des modules."
+   },
+   "building": {
+    "name": "Atelier de code",
+    "desc": "Un bureau couvert de câbles virtuels."
+   }
+  },
+  {
+   "id": "musique-modulaire",
+   "name": "Synthèse modulaire",
+   "parent": "musique-synthese-fm",
+   "depth": 5,
+   "tier": 5,
+   "branch": "son",
+   "desc": "Assembler un synthétiseur à partir de modules reliés par des câbles : Eurorack, Moog, Buchla, VCV Rack.",
+   "hint": "Un mur de câbles, de potentiomètres et de petites lumières. Chaque patch est un instrument unique.",
+   "size": 60,
+   "skills": [
+    "Patcher un VCO vers un VCF",
+    "Utiliser CV et gate",
+    "Construire un patch génératif"
+   ],
+   "tags": [
+    "modulaire",
+    "eurorack"
+   ],
+   "discover": {
+    "type": "video",
+    "title": "VCV Rack : tutoriaux pour bien démarrer (playlist)",
+    "url": "https://www.youtube.com/playlist?list=PLJj9_jssCIglI0qVCWSa84WARF4lXYCI0",
+    "source": "YouTube",
+    "minutes": 60,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "cours",
+      "title": "Learning Synths : apprendre la synthèse de façon interactive",
+      "url": "https://learningsynths.ableton.com/",
+      "source": "Ableton · Learning Synths",
+      "minutes": 45,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "cours",
+      "title": "Cours gratuit VCV Rack : le Krell Patch",
+      "url": "https://elearning.sawup.fr/courses/krell-patch",
+      "source": "SAWUP",
+      "minutes": 30,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel est le format de module le plus répandu ?",
+       "choices": [
+        "Eurorack",
+        "Grand format pour piano",
+        "Mini-DIN",
+        "Carte SD"
+       ],
+       "answer": 0,
+       "explain": "Doepfer a lancé le format Eurorack dans les années 1990."
+      },
+      {
+       "q": "Que veut dire VCO ?",
+       "choices": [
+        "Voltage Controlled Oscillator",
+        "Very Common Output",
+        "Volume Control Only",
+        "Virtual Console Output"
+       ],
+       "answer": 0,
+       "explain": "Oscillateur contrôlé en tension."
+      },
+      {
+       "q": "Qu'est-ce que le CV ?",
+       "choices": [
+        "Une tension qui commande un paramètre",
+        "Un curriculum",
+        "Un câble audio",
+        "Un format de fichier"
+       ],
+       "answer": 0,
+       "explain": "Control Voltage permet de moduler tout paramètre."
+      },
+      {
+       "q": "Quel logiciel gratuit permet d'essayer le modulaire ?",
+       "choices": [
+        "VCV Rack",
+        "Notepad",
+        "Calculatrice",
+        "Navigateur sans extension"
+       ],
+       "answer": 0,
+       "explain": "VCV Rack simule un modulaire sur ordinateur."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Enregistrer un patch modulaire (réel ou VCV Rack) d'une minute",
+    "criteria": {
+     "minSeconds": 60
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-modulaire-cours",
+      "title": "Cours de synthétiseur modulaire, 4 séances de 3 h",
+      "kind": "cours",
+      "where": "Paris 11e, rue Sedaine",
+      "org": "Modular Square",
+      "url": "https://www.modularsquare.com/courses/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "12 h en tout, boutique et cours dédiés au Eurorack."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Module Eurorack dorsal",
+    "desc": "Un rack Eurorack porté dans le dos, clignotant."
+   },
+   "building": {
+    "name": "Vaisseau modulaire",
+    "desc": "Une immense structure de câbles et de modules."
+   }
+  },
+  {
+   "id": "musique-lutherie-diy",
+   "name": "Lutherie électronique DIY",
+   "parent": "musique-machines",
+   "depth": 5,
+   "tier": 5,
+   "branch": "son",
+   "desc": "Construire ses instruments : soudure, microcontrôleurs, kits de synthétiseurs, circuit bending.",
+   "hint": "Certains ne pensent pas qu'on achète un synthé : on le soude. Un fer, quelques composants et le tour est joué.",
+   "size": 40,
+   "skills": [
+    "Souder un circuit",
+    "Programmer un microcontrôleur",
+    "Assembler un kit"
+   ],
+   "tags": [
+    "diy",
+    "electronique"
+   ],
+   "discover": {
+    "type": "tutoriel",
+    "title": "Building the Auduino synthesiser (synthé granulaire DIY sur Arduino)",
+    "url": "https://projecthub.arduino.cc/chariscat/building-the-auduino-synthesiser-arduino-based-diy-synth-7b8545",
+    "source": "Arduino Project Hub",
+    "minutes": 60,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "tutoriel",
+      "title": "The Arduino Synthesizer",
+      "url": "https://www.instructables.com/The-Arduino-Synthesizer/",
+      "source": "Instructables",
+      "minutes": 45,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Carrefour numérique² : le Fab Lab de la Cité des sciences",
+      "url": "https://www.cite-sciences.fr/fr/au-programme/lieux-ressources/carrefour-numerique2",
+      "source": "Cité des sciences et de l'industrie",
+      "minutes": 5,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel composant permet de régler une valeur avec une molette ?",
+       "choices": [
+        "Un potentiomètre",
+        "Une diode",
+        "Un fusible",
+        "Une antenne"
+       ],
+       "answer": 0,
+       "explain": "Il fait varier une résistance."
+      },
+      {
+       "q": "Que fait un microcontrôleur Arduino ?",
+       "choices": [
+        "Exécute un programme pour piloter des composants",
+        "Remplace un synthétiseur entier toujours",
+        "Stocke de la musique uniquement",
+        "Refroidit la pièce"
+       ],
+       "answer": 0,
+       "explain": "Il peut générer du son et lire des capteurs."
+      },
+      {
+       "q": "Pourquoi porter des lunettes pour souder ?",
+       "choices": [
+        "Pour se protéger des projections",
+        "Pour mieux entendre",
+        "Pour la mode",
+        "Pour éviter le bruit"
+       ],
+       "answer": 0,
+       "explain": "Éclaboussures de soudure et fumées existent."
+      },
+      {
+       "q": "Qu'est-ce que le circuit bending ?",
+       "choices": [
+        "Détourner des jouets sonores en modifiant leurs circuits",
+        "Plier des câbles",
+        "Peindre une carte",
+        "Chanter faux"
+       ],
+       "answer": 0,
+       "explain": "On crée de nouveaux sons à partir de circuits existants."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Photographier un circuit sonore, un kit ou un instrument que tu as assemblé",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-carrefour-numerique",
+      "title": "Atelier de projet électronique musical au Fab Lab de la Cité des sciences",
+      "kind": "atelier",
+      "where": "Paris 19e (Cité des sciences)",
+      "org": "Carrefour numérique² (Cité des sciences et de l'industrie)",
+      "url": "https://www.cite-sciences.fr/fr/au-programme/lieux-ressources/carrefour-numerique2/evenements/creer",
+      "price": "Gratuit",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Fab Lab ouvert à tous, gratuit. Des ateliers proposent de réaliser un projet électronique musical, selon l'agenda."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Fer à souder",
+    "desc": "Un fer à souder fumant."
+   },
+   "building": {
+    "name": "Atelier de soudure",
+    "desc": "Un établi couvert de composants."
+   }
+  },
+  {
+   "id": "musique-generative",
+   "name": "Composition générative",
+   "parent": "musique-prog-sonore",
+   "depth": 5,
+   "tier": 5,
+   "branch": "son",
+   "desc": "Créer des systèmes qui composent : règles, hasard, boucles qui se déphasent, algorithmes.",
+   "hint": "Un morceau qui ne se répète jamais. L'auteur ne joue plus : il construit la machine qui joue.",
+   "size": 25,
+   "skills": [
+    "Concevoir un système de règles",
+    "Utiliser du hasard contrôlé",
+    "Faire évoluer une boucle"
+   ],
+   "tags": [
+    "generatif",
+    "algorithme"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Brian Eno : a talk on generative music, artists and culture",
+    "url": "https://tildes.net/~arts/1r69/brian_eno_a_talk_on_generative_music_artists_and_culture",
+    "source": "Tildes",
+    "minutes": 15,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Ambient 1: Music for Airports",
+      "url": "https://en.wikipedia.org/wiki/Ambient_1:_Music_for_Airports",
+      "source": "Wikipedia",
+      "minutes": 10,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Making and seeing sound in Pure Data",
+      "url": "https://www.youtube.com/watch?v=YnQoBLL0TxM",
+      "source": "YouTube",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel album d'Eno joue sur des boucles de longueurs différentes ?",
+       "choices": [
+        "Music for Airports",
+        "Another Green World",
+        "Before and After Science",
+        "Here Come the Warm Jets"
+       ],
+       "answer": 0,
+       "explain": "Les boucles se déphasent et ne retombent pas ensemble."
+      },
+      {
+       "q": "Qu'est-ce que la musique générative ?",
+       "choices": [
+        "Une musique créée par un système de règles ou un algorithme",
+        "Une musique sans instruments",
+        "Une musique du passé",
+        "Une musique silencieuse"
+       ],
+       "answer": 0,
+       "explain": "Le compositeur définit le système."
+      },
+      {
+       "q": "Quel compositeur américain a écrit In C (1964) ?",
+       "choices": [
+        "Terry Riley",
+        "John Williams",
+        "Philip Glass seul",
+        "Aaron Copland"
+       ],
+       "answer": 0,
+       "explain": "In C est une pièce fondatrice du minimalisme."
+      },
+      {
+       "q": "Comment utilise-t-on le hasard en composition générative ?",
+       "choices": [
+        "Un tirage aléatoire borné par des règles",
+        "Un silence imposé",
+        "Une note unique",
+        "Un tempo fixe"
+       ],
+       "answer": 0,
+       "explain": "On donne des limites au hasard."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une pièce générative de deux minutes qui évolue sans intervention",
+    "criteria": {
+     "minSeconds": 120
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-generative-ircam",
+      "title": "Se renseigner sur les ateliers et conférences de l'Ircam",
+      "kind": "evenement",
+      "where": "Paris 4e (Ircam)",
+      "org": "Ircam",
+      "url": "https://www.ircam.fr/events/les-ateliers-du-forum-2026",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Conférences, ateliers et rencontres sur les technologies nées dans les laboratoires de l'Ircam. Édition 2026 passée ; voir l'agenda pour la suivante."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Dés flottants",
+    "desc": "Deux dés qui tournent autour du personnage."
+   },
+   "building": {
+    "name": "Jardin génératif",
+    "desc": "Un jardin dont les fleurs jouent des notes différentes."
+   }
+  },
+  {
+   "id": "musique-perf-av",
+   "name": "Performance audiovisuelle",
+   "parent": "musique-prog-sonore",
+   "depth": 5,
+   "tier": 5,
+   "branch": "son",
+   "desc": "Relier son et image en direct : visuels réactifs, projections, mapping, VJing.",
+   "hint": "La musique se voit. Une salle entière peut devenir un instrument.",
+   "size": 25,
+   "skills": [
+    "Créer un visuel réactif",
+    "Synchroniser son et image",
+    "Préparer une performance"
+   ],
+   "tags": [
+    "vj",
+    "audiovisuel"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Visualizing sound : a beginner's guide to using TouchDesigner with Live",
+    "url": "https://www.ableton.com/fr/blog/visualizing-sound-a-beginners-guide-to-using-touchdesigner-with-live/",
+    "source": "Ableton",
+    "minutes": 12,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Beginner's guide to TouchDesigner audio reactive visuals",
+      "url": "https://interactiveimmersive.io/blog/touchdesigner-lessons/audio-reactive-visuals-a-beginner-guide/",
+      "source": "Interactive & Immersive HQ",
+      "minutes": 15,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Audio reactive visuals : TouchDesigner tutorial",
+      "url": "https://www.youtube.com/watch?v=G4wyR-Nxyzo",
+      "source": "YouTube",
+      "minutes": 20,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel logiciel est très utilisé pour des visuels génératifs temps réel ?",
+       "choices": [
+        "TouchDesigner",
+        "Word",
+        "Excel",
+        "Paint"
+       ],
+       "answer": 0,
+       "explain": "TouchDesigner, de Derivative, permet de créer des visuels réactifs."
+      },
+      {
+       "q": "Qu'est-ce qu'un visuel réactif au son ?",
+       "choices": [
+        "Une image qui change selon le signal audio",
+        "Une image fixe",
+        "Un film muet",
+        "Un tableau sans lumière"
+       ],
+       "answer": 0,
+       "explain": "On analyse le son (FFT) pour piloter l'image."
+      },
+      {
+       "q": "Que fait un VJ ?",
+       "choices": [
+        "Joue des visuels en direct sur une musique",
+        "Gère le bar",
+        "Contrôle la sécurité",
+        "Vend des billets"
+       ],
+       "answer": 0,
+       "explain": "VJ signifie vidéo-jockey."
+      },
+      {
+       "q": "Que veut dire « mapping » ?",
+       "choices": [
+        "Projeter une image en adaptant sa forme à une surface",
+        "Faire une carte routière",
+        "Compter des spectateurs",
+        "Sauvegarder un patch"
+       ],
+       "answer": 0,
+       "explain": "Le video mapping adapte la projection au volume."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Photographier ou capturer un visuel réactif que tu as réalisé",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-gaite-lyrique",
+      "title": "Découvrir la Gaîté Lyrique, lieu des cultures numériques",
+      "kind": "sortie",
+      "where": "Paris 3e",
+      "org": "La Gaîté Lyrique",
+      "url": "https://arty-farty.eu/fr/la-gaite-lyrique/",
+      "price": "Variable",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Lieu de création et de diffusion consacré aux cultures numériques, géré par Arty Farty et ses partenaires."
+     },
+     {
+      "id": "q-perf-av-presences",
+      "title": "Assister à une performance spatialisée à la Maison de la Radio",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Projection flottante",
+    "desc": "Des projections lumineuses qui suivent le personnage."
+   },
+   "building": {
+    "name": "Écran de plage",
+    "desc": "Un écran géant en bord de mer."
+   }
+  },
+  {
+   "id": "musique-scene",
+   "name": "Jouer devant des gens",
+   "parent": null,
+   "depth": 1,
+   "tier": 2,
+   "branch": "scene",
+   "desc": "Passer de la chambre à la scène : premiers sets, premières soirées, premiers retours du public.",
+   "hint": "Tout le monde a joué un jour devant trois amis dans un salon. La suite dépend d'une porte entrouverte.",
+   "size": 25,
+   "skills": [
+    "Préparer un premier set",
+    "Gérer le trac",
+    "Parler à l'organisateur"
+   ],
+   "tags": [
+    "scene",
+    "live"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Hands-On : foundations of live electronic music performance",
+    "url": "https://articles.roland.com/hands-on-foundations-of-live-electronic-music-performance/",
+    "source": "Roland Articles",
+    "minutes": 12,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Jouer de la musique électronique live : comment préparer votre live set ?",
+      "url": "https://audioservices.studio/fr/prestation/jouer-de-la-musique-electronique-live-comment-preparer-votre-live-set",
+      "source": "Audio Services",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel est le meilleur premier terrain pour se produire ?",
+       "choices": [
+        "Une soirée entre amis ou un open deck",
+        "Un festival de 50 000 personnes",
+        "Un stade",
+        "Un opéra"
+       ],
+       "answer": 0,
+       "explain": "Les petits formats permettent de progresser."
+      },
+      {
+       "q": "Que signifie « open deck » ?",
+       "choices": [
+        "Une scène ouverte où les DJ s'essaient",
+        "Un pont ouvert d'un bateau",
+        "Un abonnement",
+        "Un jeu de cartes"
+       ],
+       "answer": 0,
+       "explain": "Les open decks accueillent les nouveaux talents."
+      },
+      {
+       "q": "Que faut-il toujours avoir en plan B ?",
+       "choices": [
+        "Une copie de sa musique sur clé USB",
+        "Un second costume",
+        "Un chauffeur",
+        "Un nouveau nom"
+       ],
+       "answer": 0,
+       "explain": "Une panne peut arriver : mieux vaut avoir une sauvegarde."
+      },
+      {
+       "q": "À quoi sert un « soundcheck » ?",
+       "choices": [
+        "Tester le son avant la performance",
+        "Fixer le cachet",
+        "Vendre des billets",
+        "Nettoyer la salle"
+       ],
+       "answer": 0,
+       "explain": "On ajuste les niveaux et on vérifie le matériel."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un set d'au moins cinq minutes comme pour une première scène",
+    "criteria": {
+     "minSeconds": 300
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-station-gare-des-mines",
+      "title": "Soirée ou apéro à La Station, Gare des Mines",
+      "kind": "club",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     },
+     {
+      "id": "q-tech-noire",
+      "title": "Soirées Tech Noire (Replicant Events)",
+      "kind": "club",
+      "where": "Paris",
+      "org": "Replicant Events",
+      "url": "https://ra.co/promoters/134104",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Soirée queer et inclusive, programmation alternative, depuis 2016."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Micro de scène",
+    "desc": "Un micro à main pour parler au public."
+   },
+   "building": {
+    "name": "Petite scène de village",
+    "desc": "Une scène en planches."
+   }
+  },
+  {
+   "id": "musique-collectifs",
+   "name": "Collectifs et communautés",
+   "parent": "musique-scene",
+   "depth": 2,
+   "tier": 3,
+   "branch": "scene",
+   "desc": "Rejoindre ou fonder un collectif : programmer, partager le matériel, soutenir ses pairs.",
+   "hint": "On y entre souvent par une soirée. On y reste parce qu'on y fabrique quelque chose à plusieurs.",
+   "size": 25,
+   "skills": [
+    "Identifier un collectif",
+    "Proposer une soirée",
+    "Partager des ressources"
+   ],
+   "tags": [
+    "collectif",
+    "communaute"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "SAFER : l'application contre le harcèlement et les violences sexuelles en fête",
+    "url": "https://www.technopol.net/news/safer-la-nouvelle-application-contre-le-harcelement-et-les-violences-sexuelles/",
+    "source": "Technopol",
+    "minutes": 5,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Techno+ et Technopol face à la stigmatisation des rave-parties",
+      "url": "https://technoplus.org/actualites/628-rave-party-technopol-et-techno-denoncent-la-stigmatisation/",
+      "source": "Techno+",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce qu'un collectif dans la musique électronique ?",
+       "choices": [
+        "Un groupe qui organise des soirées et soutient des artistes",
+        "Une marque de casque",
+        "Un format de fichier",
+        "Un type de synthétiseur"
+       ],
+       "answer": 0,
+       "explain": "Il réunit organisateurs, DJ, graphistes, techniciens."
+      },
+      {
+       "q": "Que veut dire « safe space » en soirée ?",
+       "choices": [
+        "Un lieu où chacun peut venir sans craindre harcèlement ni discrimination",
+        "Un coffre-fort",
+        "Une zone VIP",
+        "Un espace pour fumer"
+       ],
+       "answer": 0,
+       "explain": "Beaucoup de collectifs affichent une charte."
+      },
+      {
+       "q": "Quel est le rôle d'un promoteur ?",
+       "choices": [
+        "Organiser, financer et communiquer une soirée",
+        "Fabriquer des disques",
+        "Régler le son",
+        "Enregistrer un album"
+       ],
+       "answer": 0,
+       "explain": "Il fait le lien entre lieu, artistes et public."
+      },
+      {
+       "q": "Pourquoi mutualiser du matériel ?",
+       "choices": [
+        "Réduire les coûts et partager les compétences",
+        "Fabriquer du bruit",
+        "Limiter la musique",
+        "Interdire les amateurs"
+       ],
+       "answer": 0,
+       "explain": "Les collectifs prêtent platines, enceintes et savoir-faire."
+      }
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-paris-queer-collectifs",
+      "title": "Découvrir les collectifs de Paris Queer Festival",
+      "kind": "evenement",
+      "where": "Paris",
+      "org": "Paris Queer Festival",
+      "url": "https://www.parisqueerfestival.fr/collectifs",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Liste de collectifs et DJ sets, dont La Turbulence."
+     },
+     {
+      "id": "q-collectifs-tech-noire",
+      "title": "Soirées Tech Noire (Replicant Events)",
+      "kind": "club",
+      "where": "Paris",
+      "org": "Replicant Events",
+      "url": "https://ra.co/promoters/134104",
+      "price": "Variable",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Soirée queer et inclusive, programmation alternative, depuis 2016."
+     },
+     {
+      "id": "q-collectifs-pew",
+      "title": "Paris Electronic Week à la Gaîté Lyrique",
+      "kind": "evenement",
+      "where": "Paris 3e (Gaîté Lyrique)",
+      "org": "Technopol",
+      "url": "https://www.technopol.net/paris-electronic-week/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Trois jours de conférences, workshops et rencontres de professionnels de la musique électronique."
+     }
+    ]
+   },
+   "item": {
+    "slot": "compagnon",
+    "name": "Petit sound system",
+    "desc": "Une enceinte compacte suiveuse."
+   },
+   "building": {
+    "name": "Local de collectif",
+    "desc": "Un local avec affiches et enceintes."
+   }
+  },
+  {
+   "id": "musique-radio",
+   "name": "Radios et émissions",
+   "parent": "musique-collectifs",
+   "depth": 3,
+   "tier": 3,
+   "branch": "scene",
+   "desc": "Animer une émission, un podcast, une résidence en ligne : partager ses sélections et ses découvertes.",
+   "hint": "Une voix, un micro et une heure de musique. Certains y ont lancé une carrière, d'autres juste une amitié.",
+   "size": 15,
+   "skills": [
+    "Préparer une émission",
+    "Utiliser un micro",
+    "Programmer un fil conducteur"
+   ],
+   "tags": [
+    "radio",
+    "podcast"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Radio Campus Paris 93.9 FM",
+    "url": "https://www.radiocampusparis.org/",
+    "source": "Radio Campus Paris",
+    "minutes": 3,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Rinse France : écouter en direct depuis Paris",
+      "url": "https://www.scenesradio.com/rinse-france",
+      "source": "SCENES Radio",
+      "minutes": 5,
+      "lang": "en",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle radio associative parisienne émet sur 93.9 FM ?",
+       "choices": [
+        "Radio Campus Paris",
+        "France Inter",
+        "RTL",
+        "Europe 1"
+       ],
+       "answer": 0,
+       "explain": "Radio Campus Paris est une radio associative locale."
+      },
+      {
+       "q": "Qu'est-ce qu'un « résident » dans une radio en ligne ?",
+       "choices": [
+        "Un animateur régulier d'une émission",
+        "Un auditeur",
+        "Un technicien",
+        "Un annonceur"
+       ],
+       "answer": 0,
+       "explain": "Les résidents ont un rendez-vous fixe."
+      },
+      {
+       "q": "Pourquoi garder une cohérence dans une sélection radio ?",
+       "choices": [
+        "Pour guider l'auditeur dans un fil conducteur",
+        "Pour économiser des morceaux",
+        "Pour réduire le volume",
+        "Pour supprimer les transitions"
+       ],
+       "answer": 0,
+       "explain": "Une émission raconte une histoire."
+      },
+      {
+       "q": "Que signifie « podcast » ?",
+       "choices": [
+        "Un programme audio disponible à la demande",
+        "Un casque sans fil",
+        "Un format vidéo",
+        "Un instrument"
+       ],
+       "answer": 0,
+       "explain": "On l'écoute quand on veut."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer une heure d'émission (ou dix minutes d'essai) avec transitions",
+    "criteria": {
+     "minSeconds": 600
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-radio-campus-paris",
+      "title": "Animer une émission à Radio Campus Paris",
+      "kind": "atelier",
+      "where": "Paris",
+      "org": "Radio Campus Paris (93.9 FM)",
+      "url": "https://www.radiocampusparis.org/",
+      "price": "Adhésion associative",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": true,
+      "note": "Radio associative qui initie aux pratiques radiophoniques."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de radio",
+    "desc": "Un casque avec micro intégré."
+   },
+   "building": {
+    "name": "Studio radio",
+    "desc": "Une cabine vitrée avec micro."
+   }
+  },
+  {
+   "id": "musique-live",
+   "name": "Live électronique",
+   "parent": "musique-collectifs",
+   "depth": 3,
+   "tier": 3,
+   "branch": "scene",
+   "desc": "Jouer ses propres morceaux en direct avec machines, séquenceurs et contrôleurs, au lieu de seulement mixer des disques.",
+   "hint": "Dans un live, le public voit des mains et des boutons. Quelque chose peut déraper, et c'est ce qui le rend vivant.",
+   "size": 25,
+   "skills": [
+    "Préparer un set en live",
+    "Synchroniser des machines",
+    "Improviser avec des boucles"
+   ],
+   "tags": [
+    "live",
+    "machines"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Hands-On : foundations of live electronic music performance",
+    "url": "https://articles.roland.com/hands-on-foundations-of-live-electronic-music-performance/",
+    "source": "Roland Articles",
+    "minutes": 12,
+    "lang": "en",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "video",
+      "title": "Can I make a techno liveset ? (first attempt)",
+      "url": "https://www.youtube.com/watch?v=h2LKrO_bk70",
+      "source": "YouTube",
+      "minutes": 25,
+      "lang": "en",
+      "verified": true
+     },
+     {
+      "type": "article",
+      "title": "Jouer de la musique électronique live : comment préparer votre live set ?",
+      "url": "https://audioservices.studio/fr/prestation/jouer-de-la-musique-electronique-live-comment-preparer-votre-live-set",
+      "source": "Audio Services",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce que l'horloge MIDI ?",
+       "choices": [
+        "Un signal qui synchronise le tempo de plusieurs machines",
+        "Un réveil",
+        "Une montre de DJ",
+        "Un type de câble audio"
+       ],
+       "answer": 0,
+       "explain": "La clock permet de faire jouer des machines ensemble."
+      },
+      {
+       "q": "Quelle différence entre un DJ set et un live ?",
+       "choices": [
+        "Dans un live l'artiste joue ses propres morceaux",
+        "Aucune",
+        "Le live est toujours sans machines",
+        "Le DJ set n'utilise jamais de musique"
+       ],
+       "answer": 0,
+       "explain": "Le live met l'accent sur la production personnelle."
+      },
+      {
+       "q": "Pourquoi répéter son live plusieurs fois ?",
+       "choices": [
+        "Gagner en aisance et trouver les risques",
+        "Le rendre plus long",
+        "Faire plus de bruit",
+        "Éviter le soundcheck"
+       ],
+       "answer": 0,
+       "explain": "La répétition révèle les pannes possibles."
+      },
+      {
+       "q": "Que prévoir en cas de panne ?",
+       "choices": [
+        "Un enregistrement de secours ou un plan B",
+        "Un nouveau nom",
+        "Un autre instrument inconnu",
+        "Rien"
+       ],
+       "answer": 0,
+       "explain": "Un fichier audio de secours évite le silence."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "mix",
+    "label": "Enregistrer un live de cinq minutes joué uniquement avec tes propres sons",
+    "criteria": {
+     "minSeconds": 300
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-live-station",
+      "title": "Assister à un live à La Station, Gare des Mines",
+      "kind": "sortie",
+      "where": "Paris 18e",
+      "org": "La Station, Gare des Mines",
+      "url": "https://lastation.paris/",
+      "price": "Variable, souvent prix libre ou modique",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": true,
+      "note": "Lieu associatif des marges musicales : concerts, apéros, ateliers, clubbing, webradio."
+     },
+     {
+      "id": "q-live-presences",
+      "title": "Festival Présences électronique (INA grm)",
+      "kind": "evenement",
+      "where": "Paris 16e, Maison de la Radio et de la Musique",
+      "org": "INA grm",
+      "url": "https://www.maisondelaradioetdelamusique.fr/evenement/ina-grm-presences-electronique-3-3",
+      "price": "Billetterie de la Maison de la Radio",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois soirées de musique expérimentale et électroacoustique avec l'Acousmonium."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Contrôleur de poche",
+    "desc": "Une petite surface à pads pour jouer en live."
+   },
+   "building": {
+    "name": "Scène du port",
+    "desc": "Une scène sur le quai."
+   }
+  },
+  {
+   "id": "musique-label",
+   "name": "Sortir un disque : label, droits, distribution",
+   "parent": "musique-live",
+   "depth": 4,
+   "tier": 4,
+   "branch": "scene",
+   "desc": "Publier sa musique : maquette, label ou autoproduction, droits d'auteur (Sacem), distribution numérique et vinyle.",
+   "hint": "Un fichier sur ton disque dur n'est pas un disque. Il faut un nom, un code et une adresse pour qu'il existe.",
+   "size": 20,
+   "skills": [
+    "Déclarer une oeuvre",
+    "Choisir autoproduction ou label",
+    "Comprendre ISRC et droits"
+   ],
+   "tags": [
+    "label",
+    "droits"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Le dépôt électronique Sacem : comment déposer ses oeuvres en ligne",
+    "url": "https://socialmusiccafe.com/le-depot-electronique-sacem-comment-deposer-ses-oeuvres-en-ligne/",
+    "source": "Social Music Café",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": true
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Aide à l'autoproduction d'un projet musical",
+      "url": "https://www.aide-aux-projets.sacem.fr/nos-programmes-aide/aide-a-lautoproduction---physique-etou-dematerialisee/consultation",
+      "source": "Sacem",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Comment déposer ses titres à la Sacem (tuto)",
+      "url": "https://www.youtube.com/watch?v=koa0iw4J3uI",
+      "source": "YouTube · PM School",
+      "minutes": 12,
+      "lang": "fr",
+      "verified": true
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel organisme gère les droits d'auteur des compositeurs en France ?",
+       "choices": [
+        "La Sacem",
+        "La SNCF",
+        "La CAF",
+        "La Poste"
+       ],
+       "answer": 0,
+       "explain": "La Sacem collecte et répartit les droits des auteurs, compositeurs et éditeurs."
+      },
+      {
+       "q": "Qu'identifie le code ISRC ?",
+       "choices": [
+        "Un enregistrement sonore",
+        "Un instrument",
+        "Un studio",
+        "Un vinyle seulement"
+       ],
+       "answer": 0,
+       "explain": "International Standard Recording Code."
+      },
+      {
+       "q": "Que faut-il pour sortir un EP numérique ?",
+       "choices": [
+        "Fichiers masterisés, pochette et distributeur",
+        "Un orchestre",
+        "Un vinyle obligatoire",
+        "Un permis de conduire"
+       ],
+       "answer": 0,
+       "explain": "Un distributeur envoie les titres vers les plateformes."
+      },
+      {
+       "q": "Combien de titres minimum pour l'aide à l'autoproduction Sacem citée ?",
+       "choices": [
+        "Au moins 5 titres",
+        "1 titre",
+        "20 titres",
+        "Aucun"
+       ],
+       "answer": 0,
+       "explain": "La fiche programme exige un enregistrement finalisé d'au moins 5 titres."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "photo",
+    "label": "Capturer la page de dépôt, de distribution ou de sortie de ton morceau",
+    "criteria": {}
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-sacem-depot",
+      "title": "Déposer ses premières oeuvres à la Sacem",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Sacem",
+      "url": "https://www.sacem.fr/",
+      "price": "Adhésion payante, voir le site",
+      "mode": "seul",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Démarche administrative pour toucher ses droits d'auteur."
+     },
+     {
+      "id": "q-paris-electronic-week",
+      "title": "Paris Electronic Week à la Gaîté Lyrique",
+      "kind": "evenement",
+      "where": "Paris 3e (Gaîté Lyrique)",
+      "org": "Technopol",
+      "url": "https://www.technopol.net/paris-electronic-week/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": true,
+      "note": "Trois jours de conférences, workshops et rencontres de professionnels de la musique électronique."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Sac de vinyles de label",
+    "desc": "Un sac siglé avec tes disques."
+   },
+   "building": {
+    "name": "Boutique du label",
+    "desc": "Un petit comptoir de disques."
+   }
+  }
+ ]
+}
