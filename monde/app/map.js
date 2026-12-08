@@ -8,7 +8,7 @@
   var A = window.App, K = A.K, M = A.M, DA = A.DA, f = A.f, $ = A.$, $$ = A.$$, esc = A.esc;
   var MP = A.map = {};
   var L = null;          // disposition (dépend du monde chargé)
-  var svg, cam, S = { cam: { s: 1, tx: 0, ty: 0 }, fit: 1, ms: 0, built: false, sel: null };
+  var svg, cam, camw, world, S = { cam: { s: 1, tx: 0, ty: 0 }, fit: 1, ms: 0, built: false, sel: null };
 
   /* ───────────────────────── disposition ───────────────────────── */
   function zoneKit(z) { return z === 'unconscious' ? 'unknown' : z; }
@@ -215,6 +215,10 @@
     out.push('<g id="labels">' + islandLabels() + '</g>');
     out.push('<g id="fx"></g>');
     cam.innerHTML = out.join('');
+    // le monde est dessiné une fois dans un <svg> de taille fixe ; la caméra déplace un calque composité (fluide au doigt)
+    var c0 = K.project(b.x0 - 500, b.y0 - 700, 0), c1 = K.project(b.x1 + 500, b.y1 + 700, 0);
+    S.box = [c0[0], c0[1] - 120, c1[0] - c0[0], c1[1] - c0[1] + 120];
+    world.setAttribute('viewBox', S.box.map(f).join(' ')); world.setAttribute('width', f(S.box[2])); world.setAttribute('height', f(S.box[3]));
     $$('.mk-cell-marker', cam).forEach(decorate);
     S.zones = Object.assign({}, v.zones);
     S.built = true;
@@ -259,9 +263,16 @@
   MP.rebuild = function () { L = null; S.built = false; if (svg) { MP.layout(); MP.build(); MP.gauge(); MP.fit(false); } };
 
   /* ───────────────────────── caméra ───────────────────────── */
+  var rasterT = 0;
   function applyCam(fly) {
-    cam.classList.toggle('fly', !!fly && !A.RM.matches);
-    cam.style.transform = 'translate(' + f(S.cam.tx) + 'px,' + f(S.cam.ty) + 'px) scale(' + S.cam.s.toFixed(4) + ')';
+    camw.classList.toggle('fly', !!fly && !A.RM.matches && !A.fast);
+    var bx = S.box || [0, 0];
+    camw.style.transform = 'translate(' + f(S.cam.tx + bx[0] * S.cam.s) + 'px,' + f(S.cam.ty + bx[1] * S.cam.s) + 'px) scale(' + S.cam.s.toFixed(4) + ')';
+    // après un zoom, le calque est redessiné à la nouvelle échelle (net), sans coût pendant le geste
+    if (Math.abs(S.cam.s - (S.rasterS || 0)) / S.cam.s > 0.12) {
+      clearTimeout(rasterT);
+      rasterT = setTimeout(function () { S.rasterS = S.cam.s; camw.style.willChange = 'auto'; requestAnimationFrame(function () { camw.style.willChange = 'transform'; }); }, fly ? 1000 : 220);
+    }
     var ms = Math.max(1, Math.min(1.9, (DA.msBase || 0.62) / S.cam.s));
     if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.min(ms, 1.5).toFixed(3)); cam.style.setProperty('--ms3', Math.min(ms, 1.35).toFixed(3)); }
     svg.classList.toggle('lod-far', S.cam.s < S.fit * 1.7);
@@ -489,12 +500,12 @@
     render: function () {
       var sc = $('#sc-map');
       if (!sc.firstChild) {
-        sc.innerHTML = '<div class="map-wrap"><svg id="map" role="application" aria-roledescription="carte" aria-label="Carte de ton monde. Glisser pour se déplacer, pincer ou molette pour zoomer, flèches et touches plus et moins au clavier, Tab pour parcourir les territoires visibles."><g id="cam"></g></svg></div>' +
+        sc.innerHTML = '<div class="map-wrap"><div id="map" role="application" aria-roledescription="carte" aria-label="Carte de ton monde. Glisser pour se déplacer, pincer ou molette pour zoomer, flèches et touches plus et moins au clavier, Tab pour parcourir les territoires visibles."><div id="camw"><svg id="world" xmlns="http://www.w3.org/2000/svg"><g id="cam"></g></svg></div></div></div>' +
           '<div class="map-over"><div class="gauge" id="gauge"></div>' +
           '<div class="search" id="search" hidden><div class="search-row">' + A.ICO.search + '<label class="sr" for="search-in">Chercher un territoire</label><input id="search-in" type="search" autocomplete="off" placeholder="Chercher : synthé, bouture, alimentation…"><button class="ibtn" id="search-x" aria-label="Fermer la recherche">' + A.ICO.close + '</button></div><ul class="search-res" id="search-res"></ul></div>' +
           '<div class="zoom"><button class="ibtn" id="zin" aria-label="Zoomer">' + A.ICO.plus + '</button><button class="ibtn" id="zout" aria-label="Dézoomer">' + A.ICO.minus + '</button><button class="ibtn" id="zfit" aria-label="Voir tout le monde">' + A.ICO.fit + '</button></div>' +
           '<div class="map-legend" aria-hidden="true"><span>' + zsw('known') + 'connu</span><span>' + zsw('brume') + '« ? » dans la brume</span><span>' + zsw('fog') + 'brouillard</span></div></div>';
-        svg = $('#map'); cam = $('#cam'); svg.setAttribute('tabindex', '0');
+        svg = $('#map'); cam = $('#cam'); camw = $('#camw'); world = $('#world'); svg.setAttribute('tabindex', '0');
         bindGestures();
         $('#zin').onclick = function () { zoomAt(1.35, svg.clientWidth / 2, svg.clientHeight / 2, true); };
         $('#zout').onclick = function () { zoomAt(1 / 1.35, svg.clientWidth / 2, svg.clientHeight / 2, true); };

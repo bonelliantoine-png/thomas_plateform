@@ -98,8 +98,12 @@ textarea.inp{min-height:80px;resize:vertical}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #map.dragging{cursor:grabbing}
 #map:focus-visible{outline-offset:-4px}
-#cam{transform-origin:0 0;will-change:transform}
-#cam.fly{transition:transform .95s cubic-bezier(.45,.05,.25,1)}
+#camw{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#camw.fly{transition:transform .95s cubic-bezier(.45,.05,.25,1)}
+#world{display:block;overflow:visible}
+/* la mer de nuages respire sans dériver : une dérive repeindrait tout le calque à chaque image */
+#world .mk-drift-1,#world .mk-drift-2,#world .mk-drift-3{animation:none}
+
 .vsc{transform:scale(var(--ms3,1))}
 .lod-far .mk-c-known .mk-label{opacity:0}
 .mk-c-known .mk-label{transition:opacity .3s}
@@ -125,7 +129,8 @@ textarea.inp{min-height:80px;resize:vertical}
 .gauge-d{padding:0 13px;font-size:13px;font-weight:700;color:var(--ui-accent-text);max-height:0;overflow:hidden;opacity:0;transition:.5s}
 .gauge-d.on{max-height:60px;opacity:1;padding-bottom:9px}
 .sw{width:12px;height:12px;flex:none}
-@media (max-width:600px){.gauge-doms{display:none}.gauge-k{font-size:12px}}
+@media (max-width:600px){.gauge-doms{display:none}.gauge-k{font-size:12px}.sheet-on .gauge,.sheet-on .zoom,.sheet-on .map-legend{opacity:0;pointer-events:none}}
+.gauge,.zoom,.map-legend{transition:opacity .3s}
 .zoom{position:absolute;right:10px;bottom:16px;display:flex;flex-direction:column;gap:6px}
 .zoom .ibtn{background:var(--ui-panel);box-shadow:var(--ui-shadow);backdrop-filter:blur(8px)}
 .map-legend{position:absolute;left:10px;bottom:14px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:calc(100% - 80px);padding:6px 10px;border-radius:12px;background:var(--ui-panel);font-size:12px;color:var(--ui-fg2);pointer-events:none}
@@ -287,7 +292,8 @@ textarea.inp{min-height:80px;resize:vertical}
 .pad svg{width:34px;height:34px}
 .pad.hit{animation:padhit .18s ease-out}
 @keyframes padhit{0%{transform:scale(.94)}100%{transform:scale(1)}}
-.pad-s{width:min(170px,50vw)}
+.pad-s{width:min(160px,46vw);font-size:16px;gap:6px;align-content:center}
+.pad-s span{max-width:80%;text-align:center;line-height:1.15}
 .readout{text-align:center;font:600 20px var(--font-display);color:var(--ui-accent-text);min-height:30px}
 .wave{display:block;width:100%;max-width:360px;height:auto;margin:10px auto;background:#fff;border-radius:14px;border:1px solid var(--ui-line)}
 .explain .wave{max-width:220px}

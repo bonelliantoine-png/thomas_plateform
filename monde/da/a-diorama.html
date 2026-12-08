@@ -1468,7 +1468,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       return '.mk-label{font-family:var(--font-display);font-weight:600;fill:#3b2f55;paint-order:stroke;stroke:#ffffff;stroke-width:5px;stroke-linejoin:round}' +
         '.mk-label-island{font-family:var(--font-display);font-weight:600;fill:#3b2f55;paint-order:stroke;stroke:#ffffff;stroke-width:7px;stroke-linejoin:round;letter-spacing:.01em}' +
         '.mk-label-fog{font-family:var(--font-display);font-weight:500;fill:#6a5f8c}.mk-label-q{font-family:var(--font-display);font-weight:600;fill:#5b46c9}' +
-        '@keyframes mk-swell{0%,100%{opacity:.55}50%{opacity:1}}.mk-swell{animation:mk-swell 9s ease-in-out infinite}' +
+        '@keyframes mk-swell{0%,100%{opacity:.55}50%{opacity:1}}.mk-swell{animation:mk-swell 9s steps(12) infinite}' +
         '@media (prefers-reduced-motion:reduce){.mk-swell{animation:none}}';
     },
     defs: function () {

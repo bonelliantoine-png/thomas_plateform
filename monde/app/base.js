@@ -182,7 +182,7 @@
     sheet = sheet || A.$('#sheet');
     if (!sheet.classList.contains('on')) lastFocus = document.activeElement;
     sheet.innerHTML = '<div class="grip" aria-hidden="true"></div><div class="sheet-in">' + html + '</div>';
-    sheet.className = 'sheet on' + (o.cls ? ' ' + o.cls : '');
+    sheet.className = 'sheet on' + (o.cls ? ' ' + o.cls : ''); document.body.classList.add('sheet-on');
     sheet.scrollTop = 0; A.$('.sheet-in', sheet).scrollTop = 0;
     A.$$('.close', sheet).forEach(function (c) { c.onclick = A.closeSheet; });
     gripDrag(sheet);
@@ -192,7 +192,7 @@
   A.closeSheet = function () {
     sheet = sheet || A.$('#sheet');
     if (!sheet.classList.contains('on')) return;
-    sheet.classList.remove('on'); sheet.style.transform = '';
+    sheet.classList.remove('on'); sheet.style.transform = ''; document.body.classList.remove('sheet-on');
     if (A.map && A.map.unselect) A.map.unselect();
     if (lastFocus && lastFocus.focus && document.body.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   };
