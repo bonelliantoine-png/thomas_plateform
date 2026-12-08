@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<!-- Fichier généré par monde/da/src/build.js : modifier les sources dans monde/da/src/ et monde/da/kit.js -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{FONTS}}" rel="stylesheet">
+<style>
+{{APPCSS}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+{{KIT}}
+</script>
+<script>
+{{DA}}
+</script>
+<script>
+(function(){var P=MondeKit.painter(),r=document.documentElement;Object.keys(P.theme).forEach(function(k){r.style.setProperty(k,P.theme[k])});var s=document.createElement('style');s.textContent=(window.DA&&DA.css)||'';document.head.appendChild(s);})();
+</script>
+<script>
+{{APP}}
+</script>
+</body>
+</html>

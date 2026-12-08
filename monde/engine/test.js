@@ -222,11 +222,11 @@ test("l'ignorance mesurée grandit quand on apprend, et l'historique le montre",
 });
 
 sec('Clé Savoir : quiz');
-test('seuil 80 % : 5/5 et 4/5 réussis, 3/5 échoue, 4 questions exigent 4/4', () => {
+test('seuil 75 % : 5/5 et 4/5 réussis, 3/5 échoue, 4 questions : 3/4 réussit, 2/4 échoue', () => {
   const ch = W.nodes['trail-courir'].deepen.challenge, A = ch.questions.map(q => q.answer);
   ok(M.keys.gradeQuiz(ch, A).ok); const w1 = A.slice(); w1[0] = 9; ok(M.keys.gradeQuiz(ch, w1).ok);
   const w2 = w1.slice(); w2[1] = 9; ok(!M.keys.gradeQuiz(ch, w2).ok);
-  const c4 = W.nodes['trail-runclub'].deepen.challenge, B = c4.questions.map(q => q.answer); B[0] = 9; ok(!M.keys.gradeQuiz(c4, B).ok);
+  const c4 = W.nodes['trail-runclub'].deepen.challenge, B = c4.questions.map(q => q.answer); B[0] = 9; ok(M.keys.gradeQuiz(c4, B).ok); B[1] = 9; ok(!M.keys.gradeQuiz(c4, B).ok);
 });
 test('réussite : clé Savoir certifiée par l’app, une seule par nœud', () => {
   const s = M.start(W, { seed: 1 }), a = W.nodes['trail-courir'].deepen.challenge.questions.map(q => q.answer);

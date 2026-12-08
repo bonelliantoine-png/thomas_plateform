@@ -754,8 +754,8 @@
     },
     defs: function () {
       return '<radialGradient id="mk-fogd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1c2946"/><stop offset=".5" stop-color="#18233e" stop-opacity=".97"/><stop offset=".78" stop-color="#151f37" stop-opacity=".7"/><stop offset="1" stop-color="#121a30" stop-opacity="0"/></radialGradient>' +
-        '<radialGradient id="mk-fogl" cx="42%" cy="34%" r="55%"><stop offset="0" stop-color="#34466f" stop-opacity=".9"/><stop offset=".6" stop-color="#25335a" stop-opacity=".35"/><stop offset="1" stop-color="#25335a" stop-opacity="0"/></radialGradient>' +
-        '<radialGradient id="mk-brume" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a9bdf0" stop-opacity=".36"/><stop offset=".55" stop-color="#8ea6dc" stop-opacity=".17"/><stop offset="1" stop-color="#8ea6dc" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="mk-fogl" cx="45%" cy="38%" r="55%"><stop offset="0" stop-color="#31426a" stop-opacity=".55"/><stop offset=".6" stop-color="#25335a" stop-opacity=".2"/><stop offset="1" stop-color="#25335a" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="mk-brume" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a9bdf0" stop-opacity=".24"/><stop offset=".55" stop-color="#8ea6dc" stop-opacity=".1"/><stop offset="1" stop-color="#8ea6dc" stop-opacity="0"/></radialGradient>' +
         '<radialGradient id="mk-landC" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#0f2b3b"/><stop offset="1" stop-color="#081a28"/></radialGradient>' +
         '<filter id="mk-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>';
     },
@@ -852,13 +852,13 @@
       puffs.forEach(function (p, i) {
         var g = i % 3;
         if (layer === 'back') groups[g] += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + f(p[2] * 1.25) + '" fill="url(#mk-fogd)"/>';
-        else groups[g] += '<circle cx="' + f(p[0] - p[2] * 0.15) + '" cy="' + f(p[1] - p[2] * 0.2) + '" r="' + f(p[2] * 0.62) + '" fill="url(#mk-fogl)"/>';
+        else if (i % 2) groups[g] += '<ellipse cx="' + f(p[0] - p[2] * 0.1) + '" cy="' + f(p[1] - p[2] * 0.22) + '" rx="' + f(p[2] * 1.05) + '" ry="' + f(p[2] * 0.7) + '" fill="url(#mk-fogl)"/>';
       });
       return '<g class="mk-bank mk-bank-' + layer + '">' + groups.map(function (g, i) { return '<g class="mk-drift-' + (i + 1) + '">' + g + '</g>'; }).join('') + '</g>';
     },
     fogLabel: function (o) {
-      return '<g class="mk-foglabel" transform="translate(' + f(o.x) + ' ' + f(o.y) + ')"><text class="mk-label-fog" text-anchor="middle" font-size="' + (o.size || 30) + '">' + esc(o.text) + '</text>' +
-        (o.sub ? '<text class="mk-label-fog" text-anchor="middle" y="' + f((o.size || 30) * 1.05) + '" font-size="' + f((o.size || 30) * 0.55) + '" style="font-style:normal;font-family:var(--font-ui)">' + esc(o.sub) + '</text>' : '') + '</g>';
+      return '<g class="mk-foglabel" transform="translate(' + f(o.x) + ' ' + f(o.y) + ')"><g><text class="mk-label-fog" text-anchor="middle" font-size="' + (o.size || 30) + '">' + esc(o.text) + '</text>' +
+        (o.sub ? '<text class="mk-label-fog" text-anchor="middle" y="' + f((o.size || 30) * 1.05) + '" font-size="' + f((o.size || 30) * 0.55) + '" style="font-style:normal;font-family:var(--font-ui)">' + esc(o.sub) + '</text>' : '') + '</g></g>';
     },
     nodeMarker: function (o) {
       var col = (K.DOMAINS[o.domain] || K.DOMAINS.home).color, keys = o.keys || {}, self = this;
@@ -872,7 +872,7 @@
           (o.label ? '<text class="mk-label" y="' + (ks.length ? 50 : 38) + '" text-anchor="middle" font-size="17">' + esc(o.label) + '</text>' : '');
       }
       var lu = o.lueur;
-      return (lu ? '<circle class="mk-lueur" r="40" fill="url(#' + glowId('#ffd58a') + ')"/>' : '<circle r="26" fill="url(#' + glowId('#a9bdf0') + ')"/>') +
+      return (lu ? '<circle class="mk-lueur" r="40" fill="url(#' + glowId('#ffd58a') + ')"/>' : '<circle r="22" fill="#a9bdf0" fill-opacity=".08"/>') +
         '<circle r="15" fill="#0b1426" fill-opacity=".7" stroke="' + (lu ? '#ffd58a' : '#c3d2f5') + '" stroke-width="1.8" stroke-dasharray="3.5 3.5"/>' +
         '<text class="mk-label-q" y="6.5" text-anchor="middle" font-size="18">?</text>' +
         (o.size ? '<text class="mk-label" y="36" text-anchor="middle" font-size="12.5" style="fill:#b9c8ea">≈ ' + o.size + '</text>' : '');
@@ -1004,6 +1004,7 @@
       '.mk-twinkle{animation:mk-twinkle 3.2s ease-in-out infinite}.mk-breathe{animation:mk-breathe 4s ease-in-out infinite}' +
       '.mk-drift-1{animation:mk-drift 23s ease-in-out infinite alternate}.mk-drift-2{animation:mk-drift 31s ease-in-out -9s infinite alternate-reverse}.mk-drift-3{animation:mk-drift 41s ease-in-out -17s infinite alternate}' +
       '.mk-bob,.mk-hop,.mk-pulse,.mk-grow,.mk-burst,.mk-idle,.mk-lueur{transform-box:fill-box;transform-origin:center}' +
+      '.mk-ms{transform:scale(var(--ms,1))}.isl-l{transform:scale(var(--ms2,1))}' +
       '.mk-bob{animation:mk-bob 1.1s ease-in-out infinite}.mk-hop{animation:mk-hop 2.6s ease-in-out infinite;transform-origin:center bottom}' +
       '.mk-step{animation:mk-step 2s steps(1) infinite}.mk-pulse{animation:mk-pulse 2.7s ease-out infinite}.mk-cable{animation:mk-cable 2.4s ease-in-out infinite}' +
       '.mk-lueur{animation:mk-lueur 3.6s ease-in-out infinite}.mk-idle{animation:mk-idle 3.4s ease-in-out infinite;transform-origin:center bottom}' +
@@ -1054,8 +1055,8 @@
     var fogKnown = Object.assign({}, o, { zone: 'known' }), fogQ = Object.assign({}, o, { zone: 'conscious' });
     var fogs = '<g class="mk-c-brume">' + Painter.fogPuff('brume', { x: 0, y: -6, r: r * 0.85, seed: seed }) + '</g>' +
       '<g class="mk-c-fog">' + Painter.fogPuff('brouillard', { x: 0, y: -10, r: r, seed: seed + 11 }) + '</g>';
-    var marks = '<circle class="mk-focus" r="30" fill="none"/>' + '<g class="mk-c-known">' + Painter.nodeMarker(fogKnown) + '</g>' +
-      '<g class="mk-c-q">' + Painter.nodeMarker(fogQ) + '</g>';
+    var marks = '<g class="mk-ms"><circle class="mk-focus" r="30" fill="none"/></g>' + '<g class="mk-c-known"><g class="mk-ms">' + Painter.nodeMarker(fogKnown) + '</g></g>' +
+      '<g class="mk-c-q"><g class="mk-ms">' + Painter.nodeMarker(fogQ) + '</g></g>';
     var body = part === 'fog' ? fogs : part === 'marker' ? marks : fogs + marks;
     return '<g class="mk-cell mk-cell-' + part + '" data-id="' + esc(o.id) + '" data-zone="' + (o.zone || 'unknown') + '" transform="translate(' + f(o.x) + ' ' + f(o.y) + ')">' + body + '</g>';
   };
@@ -1077,7 +1078,9 @@
   };
   K.itemIcon = function (id) {
     var p = itemParts(id), prims = [].concat(p.back, p.torso, p.neck, p.headFront, p.held, p.afterArms, p.feet, p.front);
-    var vb = { tete: '30 40 140 140', mains: '30 130 140 110', dos: '20 100 160 140', pieds: '60 200 80 40', compagnon: '150 170 50 60', aura: '10 30 180 210' }[(K.ITEMS[id] || {}).slot] || '0 0 200 240';
+    var vb = { ecouteurs: '40 92 120 104', casque: '48 112 104 60', synthe: '50 132 100 64', rythmes: '48 134 104 66', eurorack: '20 96 160 132', running: '60 196 80 40',
+      crantees: '60 196 80 42', flasque: '24 140 64 58', gilet: '60 134 80 72', frontale: '46 40 108 50', batons: '30 156 140 84', cape: '22 128 156 110',
+      enceinte: '150 182 40 48', mesange: '148 190 44 40', ondes: '16 120 168 124', lucioles: '10 30 180 210' }[id] || '0 0 200 240';
     return '<svg class="mk-item-ico" viewBox="' + vb + '" aria-hidden="true">' + Painter.paint(prims, { depth: 'avatar' }) + '</svg>';
   };
   K.room = function (o) {

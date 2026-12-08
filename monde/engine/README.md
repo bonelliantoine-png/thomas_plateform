@@ -100,14 +100,14 @@ Chaque jeu expose `params`, `result`, `rule` (textes), `normalize` (formes des d
 | Jeu | Résultat attendu | Réussite |
 |---|---|---|
 | `tap-tempo` | `{ taps }` ou `{ rounds: [{ taps }] }` (ms) | tempo = 60000 / moyenne des intervalles (écarts > 30 % de la médiane écartés), à ± `tolerance`, ≥ `minTaps` frappes |
-| `waveform` | `{ answers: [forme] }` | 80 % des manches (`saw` = `sawtooth`) ; manches générées depuis `shapes` et `rounds` |
+| `waveform` | `{ answers: [forme] }` | 75 % des manches (`saw` = `sawtooth`) ; manches générées depuis `shapes` et `rounds` |
 | `filter-sweep` | `{ answers: [Hz] }` ou `{ attempts: [Hz] }` | un des `attempts` premiers essais à ± `toleranceOct` octave |
-| `genre-match` | `{ answers: [genre] }` | 80 % (ou `passScore`), comparaison sans accents ni casse ; `pairs` + `distractors` acceptés |
+| `genre-match` | `{ answers: [genre] }` | 75 % (ou `passScore`), comparaison sans accents ni casse ; `pairs` + `distractors` acceptés |
 | `step-sequencer` | `{ pattern }` | pas faux ≤ `maxErrors` ou précision ≥ seuil ; cible en motif ou `{ son: [pas] }` |
 | `pace-estimate` | `{ answers: [min] }` ou `{ minutes }` | dans `acceptedRangeMinutes`, sinon (km + D+/100) × allure à ± 15 % |
 | `pack-bag` | `{ picked: [id] }` | tous les obligatoires, aucun inutile, poids ≤ `maxWeight` |
 | `fuel-plan` | `{ slots: [{ minute, items }], waterMlPerHour, planB }` | fourchettes g/h, mL/h, mg/h et règles reconnues (première heure, intervalle, salé, varier, plan B, chaud) |
-| `contour-read` | `{ answers }` (tableau ou objet par id) | 80 % ou `passIfCorrect` ; modes `slope-compare` et `shapes` (`contourGrid(formula)` pour dessiner) |
+| `contour-read` | `{ answers }` (tableau ou objet par id) | 75 % ou `passIfCorrect` ; modes `slope-compare` et `shapes` (`contourGrid(formula)` pour dessiner) |
 | `plan-builder` | `{ plan: { weeks: [{ days: [type \| { type, km, minutes } \| null] }] } }` | toutes les contraintes reconnues (`countPerWeek`, `minRestDays`, `noConsecutive`, `deloadEvery`, `maxIncreasePct`, `taper`, `lastLongRunWeeksBefore`, `keepIntensityTaper`…) |
 
 Faire (`Monde.keys.faire`) : `gpx` `{ gpx: texte | [textes] }` (`minKm`, `minElevationGain`, `maxAgeMonths`, `minDurationMin`, `night`, `multiDay` ; contrôles de cohérence : 10 points, horodatage, vitesse moyenne ≤ 25 km/h, pas de saut > 60 km/h) ; `audio` et `mix` `{ analysis }` issu de `analyzeAudio(file)` (`minSeconds`, `bpmMin`/`bpmMax`, `expectedBpmRange`, tempo admis à l'octave près ; `targetLufs` : avertissement seulement) ; `sequencer` `{ pattern }` (`tracks`, `kickHits`…, `minTracks`, `minHits`) ; `plan` `{ plan }` (semaines, `mustInclude` cochés dans `include` ou cités dans `text`, `perHour`, `days`) ; `photo` `{ photo: { name } }`.

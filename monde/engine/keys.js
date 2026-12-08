@@ -1,7 +1,7 @@
 /* Monde des possibles · moteur · keys.js
  * Les quatre clés (§ 3) : attribution, états de confiance et vérifications.
  *  1. attribution et confiance (déclaré · étayé · certifié)
- *  2. Savoir : quiz (seuil 80 %) et mini-jeux (contrats de résultat)
+ *  2. Savoir : quiz (seuil 75 %) et mini-jeux (contrats de résultat)
  *  3. Faire : GPX, audio, séquenceur, mix, plan, photo
  *  4. Vivre : quêtes, preuves, restitution, QR de certification (simulé), attestation par un pair
  *  5. Transmettre : règle n → n-1, certifiée par la personne aidée
@@ -13,7 +13,7 @@
   var M = root.Monde = root.Monde || {};
   var U = M.util, C = M.core;
 
-  var QUIZ_PASS = 0.8;            // seuil de réussite des quiz et des mini-jeux à manches
+  var QUIZ_PASS = 0.75;           // seuil de réussite des quiz et des mini-jeux à manches (3 sur 4)
   var EPS = 1e-9;
 
   /* ═════ 1. attribution et confiance ═════ */
@@ -41,7 +41,7 @@
   function findKey(state, id) { for (var i = 0; i < state.keys.length; i++) if (state.keys[i].id === id) return state.keys[i]; return null; }
 
   /* ═════ 2. Savoir ═════ */
-  // Quiz : answers = [indices] ou { index: choix } ; réussite si score ≥ 80 %
+  // Quiz : answers = [indices] ou { index: choix } ; réussite si score ≥ 75 %
   function gradeQuiz(challenge, answers) {
     var qs = (challenge && challenge.questions) || [];
     if (!qs.length) return { ok: false, score: 0, correct: 0, total: 0, reason: 'Quiz vide' };
@@ -55,7 +55,7 @@
     return { ok: score + EPS >= QUIZ_PASS, score: score, correct: correct, total: qs.length, detail: detail };
   }
 
-  // Manches : compte les bonnes réponses, réussite au seuil `pass` (80 % par défaut)
+  // Manches : compte les bonnes réponses, réussite au seuil `pass` (75 % par défaut)
   function rounds(list, answers, judge, pass) {
     list = list || [];
     // réponses en tableau (ordre des manches) ou en objet indexé par identifiant de manche
@@ -327,7 +327,7 @@
       label: 'Reconnaître une forme d\'onde',
       params: { rounds: '[{ wave: sine|square|sawtooth|triangle, freq, askBy: ear|picture }] ou shapes + rounds (nombre) + frequencyHz', choices: 'formes proposées', pass: 'seuil' },
       result: { answers: '[forme choisie par manche] (saw accepté pour sawtooth)' },
-      rule: 'Une manche est réussie si la forme choisie est la bonne ; seuil sur les manches (80 % par défaut, passScore en nombre accepté).',
+      rule: 'Une manche est réussie si la forme choisie est la bonne ; seuil sur les manches (75 % par défaut, passScore en nombre accepté).',
       normalize: function (P, r) {
         var shapes = (P.shapes || P.choices || WAVES).map(wave);
         if (!Array.isArray(P.rounds)) {

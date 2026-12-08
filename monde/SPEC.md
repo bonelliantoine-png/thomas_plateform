@@ -32,7 +32,7 @@ Chaque nœud propose une ou plusieurs clés. Une clé obtenue sur un nœud fait 
 
 | Clé | Couleur DA | Comment on l'obtient | Vérification |
 |---|---|---|---|
-| **Savoir** | bleu | défi dans l'app : quiz (≥ 80 %) ou mini-jeu (tempo, forme d'onde, filtre, estimation de temps de course, sac à préparer, plan nutrition, lecture de courbes de niveau…) après la ressource « approfondir » | vérifiée par l'app |
+| **Savoir** | bleu | défi dans l'app : quiz (≥ 75 %, soit 3 sur 4) ou mini-jeu (tempo, forme d'onde, filtre, estimation de temps de course, sac à préparer, plan nutrition, lecture de courbes de niveau…) après la ressource « approfondir » | vérifiée par l'app |
 | **Faire** | vert | produire un artefact analysé côté navigateur : trace GPX (distance, dénivelé, date < 12 mois), fichier audio produit (durée, tempo estimé), motif dans le mini-séquenceur intégré, mix enregistré (durée), plan d'entraînement rempli | étayée automatiquement (contrôle de cohérence) |
 | **Vivre** | jaune | une expérience réelle (quête) : atelier, cours, sortie, course, soirée, club | déclarée · étayée (photo, billet, numéro de dossard, lien de résultats) · certifiée (QR code de l'hôte, de l'organisateur ou du lieu partenaire, ou attestation d'un joueur de niveau supérieur dans le domaine) |
 | **Transmettre** | rose | aider quelqu'un du niveau juste en dessous (règle n → n-1) : attester une expérience, animer, rédiger une fiche | certifiée par la personne aidée |
