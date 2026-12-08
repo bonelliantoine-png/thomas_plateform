@@ -8,7 +8,7 @@
  *   id: 'local',                    // identifiant (id claude.ai si disponible)
  *   seed: 12345,                    // graine : lueurs, recommandations, habitants
  *   createdAt: 0, updatedAt: 0,     // horodatages en ms (horloge injectable, voir setClock)
- *   seq: 0,                         // compteur d'identifiants (clés, événements)
+ *   seq: 0, evseq: 0,               // compteurs d'identifiants (clés) et d'événements
  *   profile: {
  *     name: '', animal: 'renard', quartier: 'Paris 11e',
  *     where: 'any',                 // 'paris' | 'idf' | 'france' | 'any' : rayon des quêtes
@@ -159,12 +159,12 @@
     });
     // ponts : bridges.json (formes tolérées) + champ nodes[].bridges
     var seen = {};
-    function addBridge(a, b, text, bid) {
+    function addBridge(a, b, text, bid, title) {
       if (!a || !b || a === b) return;
       if (!world.nodes[a] || !world.nodes[b]) { issue('pont ignoré ' + a + ' ↔ ' + b + ' (nœud inconnu)'); return; }
       var k = [a, b].sort().join('~');
       if (seen[k]) { if (text && !seen[k].text) seen[k].text = text; return; }
-      var br = { id: bid || 'pont-' + slug(k), a: a, b: b, text: text || '' };
+      var br = { id: bid || 'pont-' + slug(k), a: a, b: b, title: title || '', text: text || '' };
       seen[k] = br; world.bridges.push(br);
       (world.bridgesByNode[a] = world.bridgesByNode[a] || []).push(br);
       (world.bridgesByNode[b] = world.bridgesByNode[b] || []).push(br);
@@ -176,9 +176,17 @@
       var pair = x.nodes || x.pair || x.pairs;
       var a = x.from || x.a || x.source || (pair && pair[0]);
       var b = x.to || x.b || x.target || (pair && pair[1]);
-      addBridge(a, b, x.text || x.phrase || x.desc || x.why || x.label || x.sentence || '', x.id);
+      addBridge(a, b, x.text || x.desc || x.phrase || x.why || x.sentence || x.label || '', x.id, x.title || '');
     });
-    world.order.forEach(function (id) { world.nodes[id].bridges.forEach(function (o) { addBridge(id, o, '', null); }); });
+    // nodes[].bridges : identifiants de ponts (résolus par bridges.json) ou identifiants de nœuds
+    var byId = {}; world.bridges.forEach(function (br) { byId[br.id] = br; });
+    world.order.forEach(function (id) {
+      world.nodes[id].bridges.forEach(function (o) {
+        if (byId[o]) { if (byId[o].a !== id && byId[o].b !== id) issue(id + ' : pont ' + o + ' qui ne le concerne pas'); return; }
+        if (world.nodes[o]) addBridge(id, o, '', null);
+        else issue(id + ' : pont inconnu ' + o);
+      });
+    });
     // habitants (normalisés si residents.js est chargé)
     var R = input.residents;
     if (R && !Array.isArray(R)) R = R.residents || R.habitants || [];
@@ -227,7 +235,7 @@
       version: STATE_VERSION,
       id: opts.id || 'local',
       seed: Number.isFinite(opts.seed) ? opts.seed >>> 0 : hash(String(t)),
-      createdAt: t, updatedAt: t, seq: 0,
+      createdAt: t, updatedAt: t, seq: 0, evseq: 0,
       profile: Object.assign({ name: '', animal: 'renard', quartier: '', where: 'any', budgetMax: null, mode: 'any', wishes: [], domains: [] }, opts.profile || {}),
       keys: [], explored: {}, glimmers: {}, usedTokens: {}, equip: {}, gaugeHistory: [], journal: []
     };
