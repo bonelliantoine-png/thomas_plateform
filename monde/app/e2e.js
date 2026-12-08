@@ -63,7 +63,7 @@ async function open(browser, o) {
   if (o.claude) await ctx.addInitScript(o.claude);
   const page = await ctx.newPage(), errors = [];
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('pageerror', e => errors.push('pageerror ' + e.message));
+  page.on('pageerror', e => errors.push('pageerror ' + e.message + ' @ ' + String(e.stack || '').split('\n').slice(1, 4).map(x => x.trim()).join(' < ')));
   await page.goto(URL + (o.query || ''));
   await page.waitForFunction(() => document.documentElement.classList.contains('ready'));
   return { ctx, page, errors };

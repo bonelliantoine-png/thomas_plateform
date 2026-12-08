@@ -228,7 +228,7 @@
       if (o.back) A.$('.dlg-back', el).onclick = o.back;
       var b = A.$('#dlg-b', el);
       if (o.mount) o.mount(b, A.$('#dlg-f', el));
-      setTimeout(function () { var t = A.$('#dlg-title', el); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }, 60);
+      setTimeout(function () { var t = A.$('#dlg-title', el); if (!t) return; t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }, 60);   // le dialogue a pu être refermé entre-temps
       return b;
     }
     function close(silent) {

@@ -240,10 +240,11 @@
       else $('#cells-mark', cam).insertAdjacentHTML('beforeend', html.replace('data-zone="' + kz + '"', 'data-zone="' + zoneKit(old) + '"'));
       mk = $('.mk-cell-marker[data-id="' + id + '"]', cam);
       mk.getBoundingClientRect();
-      if (o.instant) mk.setAttribute('data-zone', kz); else requestAnimationFrame(function () { mk.setAttribute('data-zone', kz); });
+      if (!mk) { S.zones[id] = z; return; }
+      if (o.instant) mk.setAttribute('data-zone', kz); else requestAnimationFrame(function () { if (mk.isConnected) mk.setAttribute('data-zone', kz); });
       decorate(mk);
     } else if (mk) mk.parentNode.removeChild(mk);
-    if (fg) { if (o.instant) fg.setAttribute('data-zone', kz); else requestAnimationFrame(function () { fg.setAttribute('data-zone', kz); }); }
+    if (fg) { if (o.instant) fg.setAttribute('data-zone', kz); else requestAnimationFrame(function () { if (fg.isConnected) fg.setAttribute('data-zone', kz); }); }
     S.zones[id] = z;
   };
   MP.refreshKnownMarker = function (id) { if (A.view().zones[id] === 'known') MP.setZone(id, 'known', { instant: true }); };

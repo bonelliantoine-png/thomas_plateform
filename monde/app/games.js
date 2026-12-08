@@ -41,7 +41,7 @@
             ex.innerHTML = pill(good, good ? 'Bonne réponse' : 'Pas tout à fait') + (q.explain ? '<p>' + esc(q.explain) + '</p>' : '') +
               (i < qs.length - 1 ? '<button class="btn btn-p" id="qn">Question suivante</button>' : '');
             A.say(good ? 'Bonne réponse' : 'Mauvaise réponse. ' + (q.explain || ''));
-            if (i < qs.length - 1) $('#qn', el).onclick = function () { i++; show(); $('.q', el).setAttribute('tabindex', '-1'); $('.q', el).focus(); };
+            if (i < qs.length - 1) $('#qn', el).onclick = function () { i++; show(); var qh = $('.q', el); if (qh) { qh.setAttribute('tabindex', '-1'); qh.focus(); } };
             else { ctx.ready(true); ctx.submit(); }
           };
         });
