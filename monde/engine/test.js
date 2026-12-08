@@ -249,7 +249,7 @@ test('jauge : nombres, ratios, pondération par size', () => {
 test('phrase générée', () => {
   const s = M.start(W, { seed: 2 }); M.keys.vivre(W, s, { node: 'trail-courir' }); M.keys.vivre(W, s, { node: 'trail-randonnee' });
   const t = M.knowledge.gauge(W, s, 'trail').text;
-  ok(/^Tu connais 2 territoires sur environ \d+ du trail\. \d+ se devinent dans la brume\./.test(t), t);
+  ok(/^Tu connais 2\s?territoires du trail, soit \d+ niches sur environ \d+\. \d+ se devinent dans la brume, \d+ dorment sous le brouillard\./.test(t), t);
   ok(/de la musique électronique/.test(M.knowledge.gauge(W, s, 'musique').text));
 });
 test("l'ignorance mesurée grandit quand on apprend, et l'historique le montre", () => {
@@ -845,6 +845,23 @@ test('un pont depuis un territoire connu éclaire l\'autre rive, quel que soit l
   eq(M.knowledge.zones(W3, r.state).zone['plantes-terrarium'], 'conscious', 'autre rive dans la brume');
   ok(r.events.some(e => e.type === 'fog-recede' && e.domain === 'plantes'), 'événement fog-recede sur l\'île des plantes');
   const v = M.view(W3, r.state); ok(v.map.plantes.bridges.some(b => b.id === 'b-plantes-son'), 'pont visible sur la carte des plantes');
+});
+test('invariant des chiffres d\'ignorance : connu + brume + brouillard = total, partout', () => {
+  for (let seed = 0; seed < 12; seed++) {
+    let s = M.start(W3, { seed });
+    const ids = W3.order.filter((_, i) => (i * 7 + seed) % 5 === 0);
+    ids.forEach(id => { s = M.act(W3, s, { type: 'live', node: id, title: 'x' + id }).state; });
+    const gs = M.knowledge.gauges(W3, s), sum = { total: 0, known: 0, conscious: 0, unconscious: 0 };
+    Object.keys(W3.domains).forEach(d => {
+      const g = gs.domains[d], w = g.weighted, D = g.display;
+      eq(w.known + w.conscious + w.unconscious, w.total, d + ' pondéré'); eq(w.total, W3.domains[d].totalSize, d + ' total');
+      eq(D.known + D.conscious + D.unconscious, D.total, d + ' affiché'); ok(D.unconscious >= 0 && D.conscious >= 0);
+      ok(g.text.includes(String(D.total).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f')), g.text);
+      Object.keys(sum).forEach(f => { sum[f] += D[f]; });
+    });
+    deq(gs.global.display, sum, 'global = somme des îles');
+    eq(gs.global.weighted.total, W3.order.reduce((a, id) => a + W3.nodes[id].size, 0));
+  }
 });
 test('plantes : Savoir par light-match et plant-diagnose, Faire par photo-series, niveau 1 puis 2', () => {
   let s = M.start(W3, { seed: 4 });

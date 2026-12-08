@@ -20,11 +20,10 @@
   AN.card = card;
   AN.deltaText = function (before, after) {
     var g0 = before.gauges.global, g1 = after.gauges.global, bits = [];
-    var dk = g1.known - g0.known, dc = Object.keys(after.zones).filter(function (id) { return after.zones[id] === 'conscious' && before.zones[id] === 'unconscious'; }).length, di = g1.ignorance - g0.ignorance;
+    var dk = g1.known - g0.known, dc = Object.keys(after.zones).filter(function (id) { return after.zones[id] === 'conscious' && before.zones[id] === 'unconscious'; }).length, du = g0.display.unconscious - g1.display.unconscious;
     if (dk) bits.push('+' + dk + ' connu' + (dk > 1 ? 's' : ''));
     if (dc) bits.push(dc + (dc > 1 ? ' silhouettes sortent' : ' silhouette sort') + ' de la brume');
-    if (di > 0) bits.push('l’inconnu mesuré grandit de ' + A.num(di));
-    else if (di < 0) bits.push('l’inconnu mesuré recule de ' + A.num(-di));
+    if (du > 0) bits.push(A.num(du) + ' niches quittent le brouillard');
     return bits.join(' · ');
   };
 

@@ -85,6 +85,28 @@ async function playQuiz(page, node) {
 }
 async function grow(page) { await page.click('#g-go, #f-go'); await idle(page); await closeCards(page); }
 
+async function figures(page) {
+  const f = await page.evaluate(() => {
+    const g = document.getElementById('gauge'), n = k => Number(g.getAttribute('data-' + k));
+    const isl = [...document.querySelectorAll('.fogl[data-d]')].map(x => Number(x.getAttribute('data-u'))), glob = Number(document.querySelector('.fogl-g').getAttribute('data-u'));
+    const txt = g.textContent.replace(/\u202f/g, ''), v = window.MondeApp.view().gauges.global.display;
+    return { t: n('total'), k: n('known'), c: n('conscious'), u: n('unconscious'), isl, glob, txt, v };
+  });
+  ok(f.k + f.c + f.u === f.t, 'jauge : ' + JSON.stringify(f));
+  ok(f.isl.reduce((a, x) => a + x, 0) === f.glob && f.glob === f.u, 'îles ' + f.isl.join('+') + ' = titre ' + f.glob + ' = jauge ' + f.u);
+  ok(f.txt.includes(String(f.t)) && f.txt.includes(String(f.u)), 'chiffres affichés : ' + f.txt);
+}
+async function labels(page, tag) {
+  await page.click('#tab-map'); await page.evaluate(() => window.MondeApp.closeSheet());
+  for (const k of [1, 2.3, 5]) {
+    await page.evaluate(k => window.MondeApp.map.zoomTo(k), k); await page.waitForTimeout(500);
+    await page.evaluate(() => window.MondeApp.map.declutter()); await page.waitForTimeout(80);
+    const r = await page.evaluate(() => window.MondeApp.map.labelReport());
+    await shot(page, 'etiquettes-' + tag + '-zoom' + k);
+    ok(!r.overlaps.length && r.visible > 0, 'zoom ×' + k + ' (niveau ' + r.lod + ', ' + r.visible + ' visibles) : ' + r.overlaps.slice(0, 4).join(' ; '));
+  }
+  await page.evaluate(() => window.MondeApp.map.fit(false));
+}
 (async () => {
   const browser = await chromium.launch();
   const t0 = Date.now();
@@ -302,6 +324,8 @@ async function grow(page) { await page.click('#g-go, #f-go'); await idle(page); 
     ok(before.k === after.k && JSON.stringify(before.l) === JSON.stringify(after.l) && after.n === 'Camille' && !after.onb, JSON.stringify([before, after]));
     await shot(page, 'apres-rechargement');
   });
+  await step('chiffres d’ignorance cohérents : jauge, titre, masses par île', async () => { await figures(page); });
+  await step('étiquettes lisibles à 375 px : aucun recouvrement à trois niveaux de zoom', async () => { await labels(page, '375'); });
   await step('zéro erreur de console (mobile)', async () => { ok(!errors.length, errors.join(' | ')); });
   await ctx.close();
 
@@ -362,6 +386,8 @@ async function grow(page) { await page.click('#g-go, #f-go'); await idle(page); 
     await page.click('#tab-reco'); await shot(page, 'd-pour-toi');
     await page.click('#tab-me'); await shot(page, 'd-moi');
   });
+  await step('chiffres d’ignorance cohérents à 1440 px', async () => { await page.click('#tab-map'); await figures(page); });
+  await step('étiquettes lisibles à 1440 px : aucun recouvrement à trois niveaux de zoom', async () => { await labels(page, '1440'); });
   await step('zéro erreur de console (ordinateur)', async () => { ok(!errors.length, errors.join(' | ')); });
   await ctx.close();
 

@@ -140,7 +140,7 @@
       var n = A.world.nodes[nodeId], q = A.$('#search-in') ? A.$('#search-in').value : '';
       h += '<p class="hint">Ta recherche touche un territoire encore invisible.</p><p>Il se trouve quelque part sous la brume de ' + esc(A.island(n.domain)) + ', au palier ' + n.tier + '. Tu n’en verras le nom qu’en éclairant un territoire voisin.</p>';
     } else h += '<p class="hint">Ce que tu ne sais pas encore que tu ignores.</p>';
-    h += '<p>Sous la brume de ' + where + ' : environ <b>' + A.num(A.about(g.weighted.unconscious)) + '</b> sous-territoires répartis sur ' + A.plural(g.unconscious, 'territoire') + ' dont tu ne vois que la masse, le contour des îles et le relief deviné.</p>' +
+    h += '<p>Sous le brouillard de ' + where + ' : environ <b>' + A.num(g.display.unconscious) + '</b> niches réparties sur ' + A.plural(g.unconscious, 'territoire') + ' dont tu ne vois que la masse, le contour des îles et le relief deviné.</p>' +
       '<p>Il recule quand une clé éclaire un territoire voisin. Plus tu en sais, plus il paraît grand : chaque territoire éclairé révèle ses propres profondeurs.</p>';
     var lu = v.glimmers.filter(function (id) { return !d || A.world.nodes[id].domain === d; });
     if (lu.length) h += '<h3>Des lueurs percent la brume</h3>' + lu.map(function (id) { var n = A.world.nodes[id]; return '<button class="row-b" data-id="' + id + '">' + A.zsw('brume') + '<span><b>? · ' + esc(n.hint) + '</b><small>' + esc(A.island(n.domain)) + ' · palier ' + n.tier + ' · ≈ ' + n.size + '</small></span></button>'; }).join('');
@@ -193,10 +193,10 @@
       A.domains().map(function (d) {
         var gd = v.gauges.domains[d], e = M.knowledge.evolution(A.world, A.state, d);
         return '<div class="gdom"><h3 style="--c:' + A.ink(d) + '">' + esc(A.island(d)) + ' <small>niveau ' + (v.levels[d] || 0) + '</small></h3><p>' + esc(gd.text) + '</p>' + A.map.gaugeBar(gd) +
-          '<div class="gauge-k"><span>' + A.zsw('known') + gd.known + ' connus</span><span>' + A.zsw('brume') + gd.conscious + ' dans la brume</span><span>' + A.zsw('fog') + '≈ ' + A.num(A.about(gd.weighted.unconscious)) + ' sous le brouillard</span></div>' +
+          A.map.gaugeKey(gd) +
           (e && e.deltaKnown ? '<p class="note">' + esc(e.text) + '</p>' : '') + '<button class="link" data-lv="' + d + '">Ce qu’il te manque pour le niveau ' + Math.min(5, (v.levels[d] || 0) + 1) + '</button></div>';
       }).join('') +
-      '<p class="note">Connu : au moins une clé. Dans la brume : tu sais que ça existe, tu en vois la taille et un indice. Brouillard : tu n’en vois que la masse.</p>';
+      '<p class="note">Tous les chiffres comptent des niches réelles (les sous-territoires de chaque territoire) : connu + brume + brouillard = total. Connu : au moins une clé. Brume : tu sais que ça existe, tu en vois la taille et un indice. Brouillard : tu n’en vois que la masse.</p>';
     var sh = A.openSheet(h);
     $$('[data-lv]', sh).forEach(function (b) { b.onclick = function () { SH.level(b.getAttribute('data-lv')); }; });
   };

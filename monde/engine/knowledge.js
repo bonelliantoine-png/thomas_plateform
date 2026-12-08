@@ -108,25 +108,37 @@
     g.ratio = g.nodes ? g.known / g.nodes : 0;                         // jauge du § 2 en nœuds
     g.weighted.ratio = g.weighted.total ? g.weighted.known / g.weighted.total : 0;   // pondérée par size
     g.ignorance = g.perceived - g.known;                                // territoires inconnus que l'on mesure
+    g.display = display(g.weighted);
     g.text = sentence(world, g);
     return g;
+  }
+  /* Chiffres affichés, une seule définition partout (jauge, titre, masses par île, phrases) :
+   * des niches (sous-territoires pondérés par size), avec connu + brume + brouillard = total, arrondis compris.
+   * Le total et la brume sont arrondis (« environ »), le connu est exact, le brouillard est la différence. */
+  function display(w) {
+    var t = U.about(w.total), k = w.known, c = Math.min(U.about(w.conscious), Math.max(0, t - k));
+    return { total: t, known: k, conscious: c, unconscious: Math.max(0, t - k - c) };
   }
   function gauges(world, state, z) {
     z = z || zones(world, state);
     var out = { domains: {}, global: gauge(world, state, null, z) };
     C.domainIds(world).forEach(function (d) { out.domains[d] = gauge(world, state, d, z); });
+    // le global est la somme exacte des domaines affichés : les chiffres des îles s'additionnent
+    var gd = { total: 0, known: 0, conscious: 0, unconscious: 0 };
+    C.domainIds(world).forEach(function (d) { Object.keys(gd).forEach(function (f) { gd[f] += out.domains[d].display[f]; }); });
+    out.global.display = gd; out.global.text = sentence(world, out.global);
     return out;
   }
 
-  // « Tu connais 12 territoires sur environ 180 de la musique électronique. 31 se devinent dans la brume. »
+  // « Tu connais 12 territoires de la musique électronique, environ 60 niches sur 1310. 300 se devinent dans la brume, 950 dorment sous le brouillard. »
   function sentence(world, g) {
-    var where = g.domain === '*' ? 'de ton monde' : C.domainLabel(world, g.domain);
+    var where = g.domain === '*' ? 'de ton monde' : C.domainLabel(world, g.domain), D = g.display || display(g.weighted), n = function (x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'); };
     var t = g.known === 0
-      ? 'Tu ne connais encore aucun territoire ' + where + ', sur environ ' + U.about(g.perceived) + '.'
-      : 'Tu connais ' + U.plural(g.known, 'territoire') + ' sur environ ' + U.about(g.perceived) + ' ' + where + '.';
-    if (g.conscious) t += ' ' + g.conscious + (g.conscious > 1 ? ' se devinent' : ' se devine') + ' dans la brume.';
-    if (g.unconscious) t += ' Le reste dort sous le brouillard.';
-    return t;
+      ? 'Tu ne connais encore aucun territoire ' + where + ', sur environ ' + n(D.total) + ' niches.'
+      : 'Tu connais ' + U.plural(g.known, 'territoire') + ' ' + where + ', soit ' + n(D.known) + ' niches sur environ ' + n(D.total) + '.';
+    if (D.conscious) t += ' ' + n(D.conscious) + ' se devinent dans la brume';
+    if (D.unconscious) t += (D.conscious ? ', ' : ' ') + n(D.unconscious) + ' dorment sous le brouillard';
+    return t + (D.conscious || D.unconscious ? '.' : '');
   }
 
   /* Historique : une entrée par domaine (et '*') quand un des nombres change */
@@ -189,7 +201,7 @@
   M.knowledge = {
     knownSet: knownSet, baseZones: baseZones, zones: zones, refreshGlimmers: refreshGlimmers,
     opaqueGrandchildren: opaqueGrandchildren, gauge: gauge, gauges: gauges, sentence: sentence,
-    recordGauges: recordGauges, evolution: evolution, nodeView: nodeView, fuzzy: fuzzy,
+    recordGauges: recordGauges, evolution: evolution, nodeView: nodeView, fuzzy: fuzzy, display: display,
     GLIMMER_MIN_DEPTH: GLIMMER_MIN_DEPTH
   };
 })(typeof window !== 'undefined' ? window : globalThis);

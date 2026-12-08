@@ -168,15 +168,15 @@
     return out;
   }
   function fogLabels() {
-    var v = A.view(), out = '', tot = 0;
+    var v = A.view(), out = '', tot = v.gauges.global.display.unconscious;
     A.domains().forEach(function (d) {
-      var g = v.gauges.domains[d], w = g.weighted.unconscious; tot += w;
+      var w = v.gauges.domains[d].display.unconscious;
       var isl = L.byId[d], p = K.project(isl.cx, isl.cy - isl.ry * 0.55, K.tierZ(5) + 118);
-      if (w > 0) out += '<g class="fogl" data-d="' + d + '">' + K.fogLabel({ x: p[0], y: p[1], text: '≈ ' + A.num(A.about(w)), sub: 'sous la brume', size: 30 }) + '</g>';
+      if (w > 0) out += '<g class="fogl" data-d="' + d + '" data-u="' + w + '">' + K.fogLabel({ x: p[0], y: p[1], text: '≈ ' + A.num(w), sub: 'niches sous le brouillard', size: 30 }) + '</g>';
     });
     var top = Math.min.apply(null, A.domains().map(function (d) { return L.byId[d].cy - L.byId[d].ry; }));
     var gp = K.project(0, top - 330, 60);
-    out += '<g class="fogl fogl-g">' + K.fogLabel({ x: gp[0], y: gp[1], text: '≈ ' + A.num(A.about(tot)) + ' territoires dans le brouillard', sub: 'et d’autres îles, encore sans nom', size: DA.fogLabelSize || 40 }) + '</g>';
+    out += '<g class="fogl fogl-g" data-u="' + tot + '">' + K.fogLabel({ x: gp[0], y: gp[1], text: '≈ ' + A.num(tot) + ' niches dans le brouillard', sub: 'et d’autres îles, encore sans nom', size: DA.fogLabelSize || 40 }) + '</g>';
     return out;
   }
   function islandLabels() {
@@ -222,6 +222,7 @@
     $$('.mk-cell-marker', cam).forEach(decorate);
     S.zones = Object.assign({}, v.zones);
     S.built = true;
+    MP.scheduleDeclutter(80);
   };
   function worldBox() {
     var xs = [], ys = [];
@@ -239,18 +240,19 @@
       if (mk) mk.outerHTML = html.replace('data-zone="' + kz + '"', 'data-zone="' + zoneKit(old) + '"');
       else $('#cells-mark', cam).insertAdjacentHTML('beforeend', html.replace('data-zone="' + kz + '"', 'data-zone="' + zoneKit(old) + '"'));
       mk = $('.mk-cell-marker[data-id="' + id + '"]', cam);
-      mk.getBoundingClientRect();
       if (!mk) { S.zones[id] = z; return; }
+      mk.getBoundingClientRect();
       if (o.instant) mk.setAttribute('data-zone', kz); else requestAnimationFrame(function () { if (mk.isConnected) mk.setAttribute('data-zone', kz); });
       decorate(mk);
     } else if (mk) mk.parentNode.removeChild(mk);
     if (fg) { if (o.instant) fg.setAttribute('data-zone', kz); else requestAnimationFrame(function () { if (fg.isConnected) fg.setAttribute('data-zone', kz); }); }
     S.zones[id] = z;
+    MP.scheduleDeclutter(o.instant ? 30 : 1700);
   };
   MP.refreshKnownMarker = function (id) { if (A.view().zones[id] === 'known') MP.setZone(id, 'known', { instant: true }); };
   MP.renderVillage = function (growIds) { var g = $('#village', cam); if (g) g.innerHTML = villageSvg(growIds); };
   MP.renderRooms = function () { var g = $('#roomsb', cam); if (g) g.innerHTML = roomsSvg(); };
-  MP.renderLabels = function () { var g = $('#labels', cam); if (g) g.innerHTML = islandLabels(); var fl = $('#foglabels', cam); if (fl) fl.innerHTML = fogLabels(); };
+  MP.renderLabels = function () { var g = $('#labels', cam); if (g) g.innerHTML = islandLabels(); var fl = $('#foglabels', cam); if (fl) fl.innerHTML = fogLabels(); MP.scheduleDeclutter(30); };
   MP.renderBridges = function () { var g = $('#bridges', cam); if (g) g.innerHTML = bridgesSvg(); };
   MP.sync = function () {
     if (!S.built) return;
@@ -260,6 +262,7 @@
     $$('.mk-cell-marker', cam).forEach(decorate);
     MP.renderVillage(); MP.renderRooms(); MP.renderLabels(); MP.renderBridges();
     MP.gauge();
+    MP.scheduleDeclutter(60);
   };
   MP.rebuild = function () { L = null; S.built = false; if (svg) { MP.layout(); MP.build(); MP.gauge(); MP.fit(false); } };
 
@@ -277,7 +280,7 @@
     // marqueurs et étiquettes à taille écran presque constante, à tous les zooms ; le village grandit quand on s'approche
     var ms = Math.max(0.5, Math.min(svg.clientWidth < 600 ? 1.9 : 2.6, 1.05 / S.cam.s));
     if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.max(0.55, Math.min(ms, 1.5)).toFixed(3)); cam.style.setProperty('--ms3', Math.max(1, Math.min(ms, 1.35)).toFixed(3)); }
-    svg.classList.toggle('lod-far', S.cam.s < 0.78);
+    MP.scheduleDeclutter(fly ? 1050 : 160);
   }
   function bounds() {
     var xs = [], ys = [];
@@ -324,6 +327,61 @@
     var g = fx.lastChild; setTimeout(function () { if (g && g.parentNode) g.parentNode.removeChild(g); }, 1800);
   };
   MP.villagePos = function (eid) { var q = MP.villagePlaced().filter(function (x) { return x.e.id === eid; })[0]; return q ? q.p : vpos(0, 10); };
+
+  /* ───────────────────────── lisibilité des étiquettes ─────────────────────────
+   * Niveaux de détail : zoom large → noms d'îles, niveaux et masses ; zoom moyen → + noms des territoires connus ;
+   * zoom rapproché → + tailles des « ? ». Puis évitement : par priorité décroissante, une étiquette qui recouvre
+   * une étiquette déjà placée ou l'épingle d'un autre territoire est masquée (le halo clair reste pour les autres). */
+  MP.lod = function () { var s = S.cam.s; return s < 0.35 ? 0 : s < 0.8 ? 1 : 2; };
+  var dcT = 0;
+  MP.scheduleDeclutter = function (ms) { clearTimeout(dcT); dcT = setTimeout(MP.declutter, ms || 0); };
+  function rectOf(el) { var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }
+  function hit(a, b, pad) { return a.l < b.r - pad && b.l < a.r - pad && a.t < b.b - pad && b.t < a.b - pad; }
+  function labelCands() {
+    var lv = MP.lod(), out = [], pins = [];
+    $$('.isl-lab', cam).forEach(function (g) { $$('text', g).forEach(function (t, i) { out.push({ el: t, pr: i ? 95 : 100, ok: true, fixed: true }); }); });
+    $$('.fogl', cam).forEach(function (g) { out.push({ el: g, pr: g.classList.contains('fogl-g') ? 90 : 85, ok: true, fixed: true }); });
+    $$('.mk-cell-marker', cam).forEach(function (cell) {
+      var z = cell.getAttribute('data-zone'), act = z === 'known' ? '.mk-c-known' : z === 'conscious' ? '.mk-c-q' : null;
+      ['.mk-c-known', '.mk-c-q'].forEach(function (sel) { if (sel !== act) $$('text.mk-label', $(sel, cell) || cell).forEach(function (t) { if (t.closest(sel)) out.push({ el: t, pr: 0, ok: false }); }); });
+      if (!act) return;
+      var part = $(act, cell); if (!part) return;
+      var pin = $('circle[r="13"]', part); if (pin) pins.push({ el: pin, cell: cell });
+      $$('text.mk-label', part).forEach(function (t) { out.push({ el: t, cell: cell, pr: z === 'known' ? 50 + Number(A.world.nodes[cell.getAttribute('data-id')].tier) : 20, ok: z === 'known' ? lv >= 1 : lv >= 2 }); });
+    });
+    return { c: out, pins: pins };
+  }
+  MP.declutter = function () {
+    if (!cam || !S.built || A.current !== 'map') return;
+    svg.setAttribute('data-lod', MP.lod());
+    var X = labelCands(), placed = [], W = svg.clientWidth, H = svg.clientHeight, box = svg.getBoundingClientRect();
+    var pins = X.pins.map(function (p) { return { r: rectOf(p.el), cell: p.cell }; });
+    X.c.sort(function (a, b) { return b.pr - a.pr; }).forEach(function (c) {
+      if (!c.ok) { c.el.classList.add('lbl-off'); return; }
+      c.el.classList.remove('lbl-off');
+      var r = rectOf(c.el);
+      if (r.r < box.left || r.l > box.left + W || r.b < box.top || r.t > box.top + H || r.r - r.l < 1) return;   // hors écran : sans gêne
+      var clash = placed.some(function (q) { return hit(r, q, 1); }) || (!c.fixed && pins.some(function (p) { return p.cell !== c.cell && hit(r, p.r, 2); }));
+      if (clash && c.pr < 95) { c.el.classList.add('lbl-off'); return; }
+      placed.push(r);
+    });
+  };
+  // Mesure (tests) : boîtes de texte visibles à l'écran qui se recouvrent
+  MP.labelReport = function () {
+    var box = svg.getBoundingClientRect(), vis = [];
+    $$('#cam .mk-label, #cam .mk-label-island, #cam .mk-label-fog', document).forEach(function (t) {
+      if (t.closest('.lbl-off') || t.classList.contains('lbl-off')) return;
+      for (var e = t; e && e !== cam; e = e.parentNode) { var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) < 0.05) return; }
+      var r = rectOf(t.closest('.fogl') || t);
+      if (r.r - r.l < 1 || r.r < box.left || r.l > box.right || r.b < box.top || r.t > box.bottom) return;
+      if (vis.some(function (v) { return v.el === (t.closest('.fogl') || t); })) return;
+      vis.push({ el: t.closest('.fogl') || t, r: r, txt: t.textContent });
+    });
+    var over = [];
+    for (var i = 0; i < vis.length; i++) for (var j = i + 1; j < vis.length; j++) if (hit(vis[i].r, vis[j].r, 1)) over.push(vis[i].txt + ' / ' + vis[j].txt);
+    return { lod: MP.lod(), visible: vis.length, overlaps: over };
+  };
+  MP.zoomTo = function (k) { var W = svg.clientWidth, H = svg.clientHeight; zoomAt(S.fit * k / S.cam.s, W / 2, H / 2, false); };
 
   /* ───────────────────────── gestes ───────────────────────── */
   function bindGestures() {
@@ -405,16 +463,22 @@
   }
   A.zsw = zsw;
   MP.gaugeBar = function (g) {
-    var fog = Math.max(g.unconscious, Math.round(g.weighted.unconscious / 6));
-    return '<div class="gauge-bar" aria-hidden="true"><i class="g-known" style="flex-grow:' + Math.max(g.known, 0.0001) + '"></i><i class="g-brume" style="flex-grow:' + g.conscious + '"></i><i class="g-fog" style="flex-grow:' + fog + '"></i></div>';
+    var D = g.display;
+    return '<div class="gauge-bar" aria-hidden="true"><i class="g-known" style="flex-grow:' + Math.max(D.known, 0.0001) + '"></i><i class="g-brume" style="flex-grow:' + D.conscious + '"></i><i class="g-fog" style="flex-grow:' + D.unconscious + '"></i></div>';
+  };
+  MP.gaugeKey = function (g) {
+    var D = g.display;
+    return '<div class="gauge-k"><span>' + zsw('known') + 'connu ' + A.num(D.known) + '</span><span>' + zsw('brume') + 'brume ' + A.num(D.conscious) + '</span><span>' + zsw('fog') + 'brouillard ' + A.num(D.unconscious) + '</span></div>';
   };
   MP.gauge = function (delta) {
     var el = $('#gauge'); if (!el) return;
     var v = A.view(), g = v.gauges.global;
+    var D = g.display;
+    ['total', 'known', 'conscious', 'unconscious'].forEach(function (k) { el.setAttribute('data-' + k, D[k]); });
     el.innerHTML = '<button class="gauge-in" id="gauge-btn" aria-label="Détail des jauges d’ignorance">' +
-      '<div class="gauge-l">Tu connais <b>' + A.num(g.known) + '</b> territoire' + (g.known > 1 ? 's' : '') + ' sur environ <b>' + A.num(A.about(g.perceived)) + '</b></div>' +
-      MP.gaugeBar(g) +
-      '<div class="gauge-k"><span>' + zsw('known') + 'connu ' + g.known + '</span><span>' + zsw('brume') + 'dans la brume ' + g.conscious + '</span><span>' + zsw('fog') + 'brouillard ≈ ' + A.num(A.about(g.weighted.unconscious)) + '</span></div>' +
+      '<div class="gauge-l">Tu connais <b>' + A.num(g.known) + '</b> territoire' + (g.known > 1 ? 's' : '') + ', soit <b>' + A.num(D.known) + '</b> niches sur environ <b>' + A.num(D.total) + '</b></div>' +
+      MP.gaugeBar(g) + MP.gaugeKey(g) +
+      '<div class="gauge-def">En niches réelles : connu + brume + brouillard = ' + A.num(D.total) + '.</div>' +
       '<div class="gauge-doms">' + A.domains().map(function (d) { var gd = v.gauges.domains[d]; return '<span class="gd" style="--c:' + A.ink(d) + '"><b>' + A.short(d) + '</b> niv. ' + (v.levels[d] || 0) + ' · ' + gd.known + ' connus</span>'; }).join('') + '</div>' +
       '</button><div class="gauge-d' + (delta ? ' on' : '') + '" aria-live="polite">' + (delta || '') + '</div>';
     $('#gauge-btn').onclick = function () { A.sheets.gauges(); };
