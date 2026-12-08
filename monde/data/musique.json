@@ -233,7 +233,7 @@
     "desc": "Un banc face à la mer où l'on écoute un album en entier."
    },
    "bridges": [
-    "trail-playlist-bpm"
+    "b-playlist-cadence"
    ]
   },
   {
@@ -504,12 +504,13 @@
    ],
    "discover": {
     "type": "video",
-    "title": "I Was There When House Took Over the World",
+    "title": "I Was There When House Took Over the World (documentaire complet)",
     "url": "https://www.youtube.com/watch?v=9Rah1F1zq1k",
     "source": "YouTube · DVNFLX",
-    "minutes": 36,
+    "minutes": 40,
     "lang": "en",
-    "verified": true
+    "verified": true,
+    "note": "Rediffusion non officielle d'un documentaire Channel 4 de 2017."
    },
    "deepen": {
     "resources": [
@@ -517,8 +518,8 @@
       "type": "video",
       "title": "Frankie Knuckles & The Origins Of House",
       "url": "https://www.youtube.com/watch?v=L7JHqtMuuAI",
-      "source": "YouTube · Defected",
-      "minutes": 20,
+      "source": "YouTube · Mixmag",
+      "minutes": 6,
       "lang": "en",
       "verified": true
      },
@@ -685,10 +686,10 @@
      },
      {
       "type": "video",
-      "title": "Underground Resistance, Submerge, Techno and the Detroit Way",
+      "title": "Somewhere in Detroit : Underground Resistance, Submerge, Techno and the Detroit Way",
       "url": "https://www.youtube.com/watch?v=5ErxKvL_zzU",
-      "source": "YouTube · Roland",
-      "minutes": 20,
+      "source": "YouTube · RolandChannel",
+      "minutes": 13,
       "lang": "en",
       "verified": true
      }
@@ -838,12 +839,13 @@
     "resources": [
      {
       "type": "video",
-      "title": "Brian Eno, Ambient 1 : Music for Airports (album complet)",
+      "title": "Brian Eno, Ambient 1 : Music for Airports (album complet, 4 pistes)",
       "url": "https://www.youtube.com/playlist?list=PL4mbw3LEmSEm66dvZcoxOBo5d4S5d4Ma8",
-      "source": "YouTube",
+      "source": "YouTube · Discothèques Souterraines 77-86",
       "minutes": 48,
       "lang": "en",
-      "verified": true
+      "verified": true,
+      "note": "Playlist de 4 pistes, 48 min au total."
      }
     ],
     "challenge": {
@@ -951,10 +953,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "The History of the Amen Break",
+    "title": "The History Of The Amen break (Mixmag Originals)",
     "url": "https://www.youtube.com/watch?v=FFKMtv8tU0U",
     "source": "YouTube · Mixmag",
-    "minutes": 15,
+    "minutes": 6,
     "lang": "en",
     "verified": true
    },
@@ -964,8 +966,8 @@
       "type": "video",
       "title": "The Amen Break : an analysis of the most important sample in history",
       "url": "https://www.youtube.com/watch?v=0L8ugmv3Qns",
-      "source": "YouTube · Drum Patterns Explained",
-      "minutes": 20,
+      "source": "YouTube · Captain Pikant",
+      "minutes": 12,
       "lang": "en",
       "verified": true
      },
@@ -1619,7 +1621,10 @@
    "building": {
     "name": "Poste de secours",
     "desc": "Une tente avec eau et bouchons gratuits."
-   }
+   },
+   "bridges": [
+    "b-nuit-frontale"
+   ]
   },
   {
    "id": "musique-free-party",
@@ -1893,7 +1898,10 @@
    "building": {
     "name": "Scène de plage",
     "desc": "Une scène en bois pour la fête du village."
-   }
+   },
+   "bridges": [
+    "b-festivals-nature"
+   ]
   },
   {
    "id": "musique-culture",
@@ -1936,12 +1944,13 @@
      },
      {
       "type": "video",
-      "title": "Histoire et évolution de la musique électronique (playlist)",
+      "title": "Histoire et évolution de la musique électronique (playlist de 18 vidéos)",
       "url": "https://www.youtube.com/playlist?list=PLvxy6dJGDk__trcQ4sA_cCh630XgbVFWt",
-      "source": "YouTube · L'Art des Bruits",
-      "minutes": 60,
+      "source": "YouTube · playlist de Rémy M.",
+      "minutes": 420,
       "lang": "fr",
-      "verified": true
+      "verified": true,
+      "note": "Playlist à piocher, environ 7 h, mélange de vidéos en français et en anglais."
      }
     ],
     "challenge": {
@@ -2301,12 +2310,13 @@
    ],
    "discover": {
     "type": "video",
-    "title": "I Was There When House Took Over the World",
+    "title": "I Was There When House Took Over the World (documentaire complet)",
     "url": "https://www.youtube.com/watch?v=9Rah1F1zq1k",
     "source": "YouTube · DVNFLX",
-    "minutes": 36,
+    "minutes": 40,
     "lang": "en",
-    "verified": true
+    "verified": true,
+    "note": "Rediffusion non officielle d'un documentaire Channel 4 de 2017."
    },
    "deepen": {
     "resources": [
@@ -2321,10 +2331,10 @@
      },
      {
       "type": "video",
-      "title": "Underground Resistance, Submerge, Techno and the Detroit Way",
+      "title": "Somewhere in Detroit : Underground Resistance, Submerge, Techno and the Detroit Way",
       "url": "https://www.youtube.com/watch?v=5ErxKvL_zzU",
-      "source": "YouTube · Roland",
-      "minutes": 20,
+      "source": "YouTube · RolandChannel",
+      "minutes": 13,
       "lang": "en",
       "verified": true
      }
@@ -2412,8 +2422,8 @@
     "type": "video",
     "title": "How to DJ, part 2 : basic beat matching and mixing",
     "url": "https://www.youtube.com/watch?v=9WGwW-FDH-s",
-    "source": "YouTube",
-    "minutes": 15,
+    "source": "YouTube · B&H Photo Video Pro Audio",
+    "minutes": 9,
     "lang": "en",
     "verified": true
    },
@@ -2569,8 +2579,8 @@
       "type": "video",
       "title": "How to DJ, part 2 : basic beat matching and mixing",
       "url": "https://www.youtube.com/watch?v=9WGwW-FDH-s",
-      "source": "YouTube",
-      "minutes": 15,
+      "source": "YouTube · B&H Photo Video Pro Audio",
+      "minutes": 9,
       "lang": "en",
       "verified": true
      }
@@ -2679,10 +2689,10 @@
      },
      {
       "type": "video",
-      "title": "Harmonic mixing for DJs (1/2)",
+      "title": "Harmonic mixing for DJs (pt 1/2)",
       "url": "https://www.youtube.com/watch?v=htvms0lmsr8",
-      "source": "YouTube",
-      "minutes": 12,
+      "source": "YouTube · Middle 8 DJ Training",
+      "minutes": 10,
       "lang": "en",
       "verified": true
      }
@@ -3052,7 +3062,10 @@
    "building": {
     "name": "Podium de DJ",
     "desc": "Un podium sur la place centrale."
-   }
+   },
+   "bridges": [
+    "b-set-progression"
+   ]
   },
   {
    "id": "musique-produire",
@@ -3200,7 +3213,7 @@
     "desc": "Une petite pièce avec un clavier et un ordinateur."
    },
    "bridges": [
-    "trail-playlist-bpm"
+    "b-morceau-trente-minutes"
    ]
   },
   {
@@ -3224,10 +3237,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "Les effets MIDI d'Ableton Live 9 et 10",
+    "title": "Tout sur Ableton : les effets MIDI d'Ableton Live 9 et 10",
     "url": "https://www.youtube.com/watch?v=Dy5koQN8DhM",
-    "source": "YouTube · Aurélien Montero",
-    "minutes": 10,
+    "source": "YouTube · Tout sur Ableton",
+    "minutes": 8,
     "lang": "fr",
     "verified": true
    },
@@ -3235,10 +3248,10 @@
     "resources": [
      {
       "type": "video",
-      "title": "Ableton Live Beginning Tutorials (playlist)",
+      "title": "Ableton Live Beginning Tutorials (playlist de 3 vidéos)",
       "url": "https://www.youtube.com/playlist?list=PLhBTbI5uBxuYqlu7s0oKOpIR_36Iq36Px",
-      "source": "YouTube",
-      "minutes": 90,
+      "source": "YouTube · The Audio Professor",
+      "minutes": 31,
       "lang": "en",
       "verified": true
      },
@@ -3493,7 +3506,10 @@
    "building": {
     "name": "Tambour géant",
     "desc": "Un tambour en pierre sur la place."
-   }
+   },
+   "bridges": [
+    "b-beats-fractionne"
+   ]
   },
   {
    "id": "musique-harmonie",
@@ -3644,8 +3660,8 @@
       "type": "video",
       "title": "How to arrange EDM : song structure (beginner producer tutorial)",
       "url": "https://www.youtube.com/watch?v=PZo90DhKqgk",
-      "source": "YouTube",
-      "minutes": 15,
+      "source": "YouTube · Transverse Audio",
+      "minutes": 11,
       "lang": "en",
       "verified": true
      }
@@ -3749,19 +3765,20 @@
     "resources": [
      {
       "type": "video",
-      "title": "Mixage : toutes mes techniques (playlist)",
+      "title": "Mixage : toutes mes techniques (playlist de 121 vidéos)",
       "url": "https://www.youtube.com/playlist?list=PLvkEN8D4yBasa8oNduHNKzz0q1TQ5PKeK",
-      "source": "YouTube · Strob Studio",
-      "minutes": 60,
+      "source": "YouTube · Strob Studio Mixing & Mastering",
+      "minutes": 1580,
       "lang": "fr",
-      "verified": true
+      "verified": true,
+      "note": "Playlist à piocher, plus de 26 h."
      },
      {
       "type": "video",
-      "title": "Mixing for Dummies : balance, EQ, compresseur, reverb, mastering",
+      "title": "Le mix pour les nuls : balance, EQ, compresseur, reverb, delay, saturation, mastering",
       "url": "https://www.youtube.com/watch?v=E-fPrFXF7Qw",
-      "source": "YouTube",
-      "minutes": 25,
+      "source": "YouTube · My Music Up",
+      "minutes": 35,
       "lang": "fr",
       "verified": true
      }
@@ -4038,10 +4055,10 @@
      },
      {
       "type": "video",
-      "title": "How to chop samples in MPC Beats",
+      "title": "How to chop samples in MPC Beats (a tutorial for beginners)",
       "url": "https://www.youtube.com/watch?v=eDsCM7Vcauo",
-      "source": "YouTube",
-      "minutes": 10,
+      "source": "YouTube · SumnSumnSumn HTK",
+      "minutes": 17,
       "lang": "en",
       "verified": true
      }
@@ -4474,12 +4491,13 @@
     "resources": [
      {
       "type": "video",
-      "title": "Sound design : créer ses propres sons (playlist)",
+      "title": "Sound design : créer ses propres sons (playlist de 119 vidéos)",
       "url": "https://www.youtube.com/playlist?list=PLvkEN8D4yBavXoLbcL0Cx_1-cIatkz7vS",
-      "source": "YouTube · Strob Studio",
-      "minutes": 45,
+      "source": "YouTube · Strob Studio Mixing & Mastering",
+      "minutes": 1220,
       "lang": "fr",
-      "verified": true
+      "verified": true,
+      "note": "Playlist à piocher, plus de 20 h."
      },
      {
       "type": "cours",
@@ -4596,21 +4614,22 @@
    ],
    "discover": {
     "type": "video",
-    "title": "How to chop samples and avoid copyright strikes",
+    "title": "MPC Sample : how to chop samples and avoid copyright strikes",
     "url": "https://www.youtube.com/watch?v=BufW36C187g",
-    "source": "YouTube",
-    "minutes": 14,
+    "source": "YouTube · Ave Mcree",
+    "minutes": 11,
     "lang": "en",
-    "verified": true
+    "verified": true,
+    "note": "Vidéo sponsorisée par l'outil SAMPLA."
    },
    "deepen": {
     "resources": [
      {
       "type": "video",
-      "title": "How to chop samples in MPC Beats",
+      "title": "How to chop samples in MPC Beats (a tutorial for beginners)",
       "url": "https://www.youtube.com/watch?v=eDsCM7Vcauo",
-      "source": "YouTube",
-      "minutes": 10,
+      "source": "YouTube · SumnSumnSumn HTK",
+      "minutes": 17,
       "lang": "en",
       "verified": true
      },
@@ -4618,8 +4637,8 @@
       "type": "video",
       "title": "Comment déposer ses titres à la Sacem (tuto)",
       "url": "https://www.youtube.com/watch?v=koa0iw4J3uI",
-      "source": "YouTube · PM School",
-      "minutes": 12,
+      "source": "YouTube · VINCE - Le Musicien",
+      "minutes": 17,
       "lang": "fr",
       "verified": true
      }
@@ -4742,8 +4761,8 @@
       "type": "video",
       "title": "Field recording for beginners : essential gear and tips",
       "url": "https://www.youtube.com/watch?v=bLY0ZUrlm78",
-      "source": "YouTube",
-      "minutes": 15,
+      "source": "YouTube · Jonas Fasching",
+      "minutes": 12,
       "lang": "en",
       "verified": true
      },
@@ -4839,7 +4858,10 @@
    "building": {
     "name": "Mur des sons du monde",
     "desc": "Un mur avec des écouteurs et des cartes postales sonores."
-   }
+   },
+   "bridges": [
+    "b-field-recording-montagne"
+   ]
   },
   {
    "id": "musique-synthese-fm",
@@ -4862,21 +4884,21 @@
    ],
    "discover": {
     "type": "video",
-    "title": "FM synthesis explained : a beginner's guide (Dexed)",
-    "url": "https://www.youtube.com/watch?v=ewSh16a3m9M",
-    "source": "YouTube",
-    "minutes": 15,
-    "lang": "en",
+    "title": "Synthés FM : 5 clés faciles pour commencer à créer vos sons",
+    "url": "https://www.youtube.com/watch?v=Ppzn4o85fJU",
+    "source": "YouTube · Audiofanzine",
+    "minutes": 14,
+    "lang": "fr",
     "verified": true
    },
    "deepen": {
     "resources": [
      {
       "type": "video",
-      "title": "How to learn the Yamaha DX7 and FM synthesis",
+      "title": "How to learn Yamaha DX7 and FM synthesis : explained in 7 minutes",
       "url": "https://www.youtube.com/watch?v=TEtm6UsaXl4",
-      "source": "YouTube",
-      "minutes": 7,
+      "source": "YouTube · Power DX7",
+      "minutes": 8,
       "lang": "en",
       "verified": true
      },
@@ -5000,7 +5022,7 @@
       "type": "video",
       "title": "Glitchy granular sound design using pitch and time modulation",
       "url": "https://www.youtube.com/watch?v=KzjVdvyuDaI",
-      "source": "YouTube",
+      "source": "YouTube · Warp Academy",
       "minutes": 10,
       "lang": "en",
       "verified": true
@@ -5111,10 +5133,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "Pure Data : tutorials and creative projects (playlist)",
-    "url": "https://www.youtube.com/playlist?list=PLZYD2Edyty0BSCuJz75a3YT_UwSBKdW02",
-    "source": "YouTube",
-    "minutes": 60,
+    "title": "Pure Data tutorial : simple waveforms",
+    "url": "https://www.youtube.com/watch?v=ZTzAPR-9ovM",
+    "source": "YouTube · Sound Codex",
+    "minutes": 12,
     "lang": "en",
     "verified": true
    },
@@ -5137,6 +5159,16 @@
       "minutes": 15,
       "lang": "en",
       "verified": true
+     },
+     {
+      "type": "video",
+      "title": "Pure Data : tutorials and creative projects (playlist de 29 vidéos)",
+      "url": "https://www.youtube.com/playlist?list=PLZYD2Edyty0BSCuJz75a3YT_UwSBKdW02",
+      "source": "YouTube · Sound Codex",
+      "minutes": 215,
+      "lang": "en",
+      "verified": true,
+      "note": "Playlist à piocher, environ 3 h 35."
      }
     ],
     "challenge": {
@@ -5244,10 +5276,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "VCV Rack : tutoriaux pour bien démarrer (playlist)",
-    "url": "https://www.youtube.com/playlist?list=PLJj9_jssCIglI0qVCWSa84WARF4lXYCI0",
-    "source": "YouTube",
-    "minutes": 60,
+    "title": "VCV Rack 00 : première approche",
+    "url": "https://www.youtube.com/watch?v=S0dSLxdkkAM",
+    "source": "YouTube · Synthé Buel",
+    "minutes": 15,
     "lang": "fr",
     "verified": true
    },
@@ -5270,6 +5302,16 @@
       "minutes": 30,
       "lang": "fr",
       "verified": true
+     },
+     {
+      "type": "video",
+      "title": "VCV Rack : tutoriaux pour bien démarrer (playlist de 27 vidéos)",
+      "url": "https://www.youtube.com/playlist?list=PLJj9_jssCIglI0qVCWSa84WARF4lXYCI0",
+      "source": "YouTube · Synthé Buel",
+      "minutes": 1150,
+      "lang": "fr",
+      "verified": true,
+      "note": "Playlist à piocher, plus de 19 h."
      }
     ],
     "challenge": {
@@ -5528,10 +5570,10 @@
      },
      {
       "type": "video",
-      "title": "Making and seeing sound in Pure Data",
+      "title": "2. Making and seeing sound in Pure Data",
       "url": "https://www.youtube.com/watch?v=YnQoBLL0TxM",
-      "source": "YouTube",
-      "minutes": 15,
+      "source": "YouTube · QCGInteractiveMusic",
+      "minutes": 22,
       "lang": "en",
       "verified": true
      }
@@ -5618,7 +5660,10 @@
    "building": {
     "name": "Jardin génératif",
     "desc": "Un jardin dont les fleurs jouent des notes différentes."
-   }
+   },
+   "bridges": [
+    "b-trace-sonore"
+   ]
   },
   {
    "id": "musique-perf-av",
@@ -5663,8 +5708,8 @@
       "type": "video",
       "title": "Audio reactive visuals : TouchDesigner tutorial",
       "url": "https://www.youtube.com/watch?v=G4wyR-Nxyzo",
-      "source": "YouTube",
-      "minutes": 20,
+      "source": "YouTube · Acrylicode",
+      "minutes": 14,
       "lang": "en",
       "verified": true
      }
@@ -6042,7 +6087,10 @@
    "building": {
     "name": "Local de collectif",
     "desc": "Un local avec affiches et enceintes."
-   }
+   },
+   "bridges": [
+    "b-collectifs-run-crews"
+   ]
   },
   {
    "id": "musique-radio",
@@ -6166,7 +6214,10 @@
    "building": {
     "name": "Studio radio",
     "desc": "Une cabine vitrée avec micro."
-   }
+   },
+   "bridges": [
+    "b-podcast-course"
+   ]
   },
   {
    "id": "musique-live",
@@ -6202,8 +6253,8 @@
       "type": "video",
       "title": "Can I make a techno liveset ? (first attempt)",
       "url": "https://www.youtube.com/watch?v=h2LKrO_bk70",
-      "source": "YouTube",
-      "minutes": 25,
+      "source": "YouTube · Underdog Electronic Music School",
+      "minutes": 14,
       "lang": "en",
       "verified": true
      },
@@ -6357,8 +6408,8 @@
       "type": "video",
       "title": "Comment déposer ses titres à la Sacem (tuto)",
       "url": "https://www.youtube.com/watch?v=koa0iw4J3uI",
-      "source": "YouTube · PM School",
-      "minutes": 12,
+      "source": "YouTube · VINCE - Le Musicien",
+      "minutes": 17,
       "lang": "fr",
       "verified": true
      }

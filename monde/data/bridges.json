@@ -1,0 +1,72 @@
+[
+ {
+  "id": "b-playlist-cadence",
+  "a": "musique-ecouter",
+  "b": "trail-courir-allures",
+  "title": "Une playlist au tempo de sa cadence",
+  "desc": "Cherche des morceaux autour de 170 à 180 battements par minute et laisse tes pas se caler sur le kick."
+ },
+ {
+  "id": "b-morceau-trente-minutes",
+  "a": "musique-produire",
+  "b": "trail-courir-30min",
+  "title": "Un morceau de trente minutes pour sa sortie",
+  "desc": "Compose ou assemble un set de la durée exacte de ta sortie, avec un tempo qui monte doucement puis redescend."
+ },
+ {
+  "id": "b-beats-fractionne",
+  "a": "musique-beat-rythme",
+  "b": "trail-courir-fractionne",
+  "title": "Des beats pour ses intervalles",
+  "desc": "Fabrique deux boucles, une à tempo vif pour l'effort et une lente pour la récupération, et cale tes séries dessus."
+ },
+ {
+  "id": "b-field-recording-montagne",
+  "a": "musique-field-recording",
+  "b": "trail-terrain-montagne",
+  "title": "Enregistrer la montagne",
+  "desc": "Emporte un petit enregistreur et rapporte le vent, les cloches et le crissement des cailloux pour en faire de la matière sonore."
+ },
+ {
+  "id": "b-festivals-nature",
+  "a": "musique-festivals",
+  "b": "trail-terrain-foret",
+  "title": "Danser en pleine nature",
+  "desc": "Certains festivals s'installent en forêt ou en bord de lac : arrive à pied par un sentier et découvre la scène au bout du chemin."
+ },
+ {
+  "id": "b-podcast-course",
+  "a": "musique-radio",
+  "b": "trail-courses-ultra",
+  "title": "Le podcast sonore de sa course",
+  "desc": "Raconte ton ultra en paysages sonores : souffle, ravitos, nuit et lever du jour, monté comme une émission."
+ },
+ {
+  "id": "b-nuit-frontale",
+  "a": "musique-soirees-risques",
+  "b": "trail-terrain-nuit",
+  "title": "Apprivoiser la nuit",
+  "desc": "La nuit se prépare dans les deux mondes : protéger ses oreilles en soirée, régler sa frontale en sentier, savoir quand s'arrêter."
+ },
+ {
+  "id": "b-trace-sonore",
+  "a": "musique-generative",
+  "b": "trail-securite-gpx",
+  "title": "Faire chanter sa trace GPX",
+  "desc": "Transforme le dénivelé et la vitesse de ta sortie en notes et en rythmes, et écoute à quoi ressemble ta course."
+ },
+ {
+  "id": "b-collectifs-run-crews",
+  "a": "musique-collectifs",
+  "b": "trail-communaute-runclub",
+  "title": "Des collectifs qui se ressemblent",
+  "desc": "Un collectif de fêtes et un run crew partagent la même énergie : retrouve-toi à une sortie du soir puis à la soirée qui suit."
+ },
+ {
+  "id": "b-set-progression",
+  "a": "musique-dj-set",
+  "b": "trail-preparer-periodisation",
+  "title": "Construire un set comme une saison",
+  "desc": "Une montée, un plateau, un relâchement : apprends à doser l'intensité d'un set avec la logique d'un plan d'entraînement."
+ }
+]

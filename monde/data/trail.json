@@ -259,10 +259,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "Débuter la course à pied : 10 conseils de coach",
+    "title": "Comment débuter la course à pied ?",
     "url": "https://www.youtube.com/watch?v=lgPmjS20QdU",
-    "source": "YouTube",
-    "minutes": 12,
+    "source": "YouTube · Lucile Woodward",
+    "minutes": 18,
     "lang": "fr",
     "verified": true
    },
@@ -386,7 +386,10 @@
    "building": {
     "name": "Fontaine du parc",
     "desc": "Une fontaine pour remplir la gourde après la sortie."
-   }
+   },
+   "bridges": [
+    "b-morceau-trente-minutes"
+   ]
   },
   {
    "id": "trail-courir-allures",
@@ -410,10 +413,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "Cadence de course : d'où vient le repère des 180 pas par minute",
+    "title": "Les signes que tu dois (ou non) augmenter ta cadence (le mythe des 180 pas par minute)",
     "url": "https://www.youtube.com/watch?v=4U_Qxnhn6-4",
-    "source": "YouTube",
-    "minutes": 10,
+    "source": "YouTube · Running Addict",
+    "minutes": 16,
     "lang": "fr",
     "verified": true
    },
@@ -421,10 +424,10 @@
     "resources": [
      {
       "type": "video",
-      "title": "Augmenter sa cadence pour courir plus vite",
+      "title": "Augmenter sa cadence pour courir plus vite (sans blessure ?)",
       "url": "https://www.youtube.com/watch?v=pMfrmOUa3d0",
-      "source": "YouTube",
-      "minutes": 12,
+      "source": "YouTube · MUSSE",
+      "minutes": 17,
       "lang": "fr",
       "verified": true
      },
@@ -510,7 +513,10 @@
    "building": {
     "name": "Piste de cendrée",
     "desc": "Un anneau de terre battue pour tester ses allures."
-   }
+   },
+   "bridges": [
+    "b-playlist-cadence"
+   ]
   },
   {
    "id": "trail-courir-fractionne",
@@ -668,7 +674,10 @@
    "building": {
     "name": "Piste d'entraînement",
     "desc": "Une piste balisée avec chronomètre."
-   }
+   },
+   "bridges": [
+    "b-beats-fractionne"
+   ]
   },
   {
    "id": "trail-terrain",
@@ -1150,7 +1159,10 @@
    "building": {
     "name": "Cabane forestière",
     "desc": "Une cabane de bois où l'on dépose son sac."
-   }
+   },
+   "bridges": [
+    "b-festivals-nature"
+   ]
   },
   {
    "id": "trail-terrain-cotes",
@@ -1365,8 +1377,8 @@
     "type": "video",
     "title": "En trail : 3 erreurs à ne pas faire en descente",
     "url": "https://www.youtube.com/watch?v=Fd9J-1FMOfs",
-    "source": "YouTube",
-    "minutes": 9,
+    "source": "YouTube · RunMotion Coach",
+    "minutes": 7,
     "lang": "fr",
     "verified": true
    },
@@ -1523,8 +1535,8 @@
     "type": "video",
     "title": "La descente en trail avec Julien Chorier et Pascal Balducci",
     "url": "https://www.youtube.com/watch?v=Jov03wIV3W8",
-    "source": "YouTube",
-    "minutes": 15,
+    "source": "YouTube · MMSport",
+    "minutes": 4,
     "lang": "fr",
     "verified": true
    },
@@ -1532,10 +1544,10 @@
     "resources": [
      {
       "type": "video",
-      "title": "Mathieu Blanchard m'apprend à descendre en trail : 4 conseils de pro",
+      "title": "Mathieu Blanchard m'apprend à descendre en trail (4 conseils de pro)",
       "url": "https://www.youtube.com/watch?v=_dujtx5qPnQ",
-      "source": "YouTube",
-      "minutes": 10,
+      "source": "YouTube · Running Addict",
+      "minutes": 18,
       "lang": "fr",
       "verified": true
      },
@@ -1543,8 +1555,8 @@
       "type": "video",
       "title": "Maîtriser la descente en trail avec le coach de l'équipe de France",
       "url": "https://www.youtube.com/watch?v=CFt0fs_Tn8I",
-      "source": "YouTube",
-      "minutes": 10,
+      "source": "YouTube · On Track - L'émission 100% Trail",
+      "minutes": 6,
       "lang": "fr",
       "verified": true
      },
@@ -1827,7 +1839,10 @@
    "building": {
     "name": "Chalet d'alpage",
     "desc": "Un chalet de bois à 1800 mètres."
-   }
+   },
+   "bridges": [
+    "b-field-recording-montagne"
+   ]
   },
   {
    "id": "trail-terrain-nuit",
@@ -1986,7 +2001,10 @@
    "building": {
     "name": "Lanterne de sentier",
     "desc": "Une lanterne qui éclaire le chemin vers le refuge."
-   }
+   },
+   "bridges": [
+    "b-nuit-frontale"
+   ]
   },
   {
    "id": "trail-terrain-skyrunning",
@@ -2822,7 +2840,10 @@
    "building": {
     "name": "Horloge des cycles",
     "desc": "Une horloge qui compte les semaines de préparation."
-   }
+   },
+   "bridges": [
+    "b-set-progression"
+   ]
   },
   {
    "id": "trail-preparer-ultra",
@@ -3460,10 +3481,10 @@
    ],
    "discover": {
     "type": "video",
-    "title": "Kilian Jornet dévoile sa stratégie nutrition",
-    "url": "https://www.youtube.com/watch?v=UEU7ZB11ho0",
-    "source": "YouTube",
-    "minutes": 15,
+    "title": "Comment s'alimenter sur un trail ou un ultra-trail ?",
+    "url": "https://www.youtube.com/watch?v=LDD1vEt0xVE",
+    "source": "YouTube · RunMotion Coach",
+    "minutes": 12,
     "lang": "fr",
     "verified": true
    },
@@ -5145,7 +5166,10 @@
    "building": {
     "name": "Poteau de balise",
     "desc": "Un poteau avec balise orange et blanche."
-   }
+   },
+   "bridges": [
+    "b-trace-sonore"
+   ]
   },
   {
    "id": "trail-securite-meteo",
@@ -6371,7 +6395,10 @@
    "building": {
     "name": "Salle des finishers",
     "desc": "Un mur de dossards au refuge."
-   }
+   },
+   "bridges": [
+    "b-podcast-course"
+   ]
   },
   {
    "id": "trail-courses-ultra-montagne",
@@ -6996,7 +7023,10 @@
    "building": {
     "name": "Café du crew",
     "desc": "Un café où l'on se retrouve après la sortie."
-   }
+   },
+   "bridges": [
+    "b-collectifs-run-crews"
+   ]
   },
   {
    "id": "trail-communaute-club",

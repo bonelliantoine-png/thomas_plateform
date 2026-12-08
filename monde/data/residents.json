@@ -1,0 +1,3207 @@
+{
+ "notice": "Habitants fictifs de démonstration",
+ "residents": [
+  {
+   "id": "r-camille",
+   "fictional": true,
+   "name": "Camille",
+   "animal": "loutre",
+   "age": 31,
+   "district": "Paris 11e",
+   "mood": "Je cale mes mixes sur ma cadence du dimanche matin et ça change tout.",
+   "levels": {
+    "musique": 3,
+    "trail": 1
+   },
+   "keys": [
+    {
+     "node": "musique-dj-harmonique",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-bases",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-bases",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-bases",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-free-party",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-culture",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ecouter",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-30min",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Un mois d'immersion : Mixage harmonique",
+     "node": "musique-dj-harmonique",
+     "long": true,
+     "pleasure": 3,
+     "utility": 1
+    },
+    {
+     "title": "Cours : Beatmatching et tempo",
+     "node": "musique-dj-bases",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Événement : Histoire et culture",
+     "node": "musique-culture",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
+    },
+    {
+     "title": "Soirée en club : Fractionné et VMA",
+     "node": "trail-courir-fractionne",
+     "long": false,
+     "pleasure": 3,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "musique-dj-vinyle",
+    "trail-courir-allures",
+    "musique-dj-set",
+    "musique-genres"
+   ],
+   "canTeach": [
+    "musique-ecouter",
+    "musique-dj-bases"
+   ]
+  },
+  {
+   "id": "r-theo",
+   "fictional": true,
+   "name": "Théo",
+   "animal": "renard",
+   "age": 27,
+   "district": "Paris 10e",
+   "mood": "Je passe mes soirées à brancher des câbles dans un ordre que personne n'a jamais essayé.",
+   "levels": {
+    "musique": 5
+   },
+   "keys": [
+    {
+     "node": "musique-generative",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-lutherie-diy",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-lutherie-diy",
+     "type": "transmettre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-histoire-origines",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-radio",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Trois mois de pratique : Composition générative",
+     "node": "musique-generative",
+     "long": true,
+     "pleasure": 5,
+     "utility": 1
+    },
+    {
+     "title": "Cours : Synthèse modulaire",
+     "node": "musique-modulaire",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Synthèse granulaire",
+     "node": "musique-synthese-granulaire",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Performance audiovisuelle",
+     "node": "musique-perf-av",
+     "long": false,
+     "pleasure": 5,
+     "utility": 5
+    },
+    {
+     "title": "Événement : Des pionniers à la musique concrète",
+     "node": "musique-histoire-origines",
+     "long": false,
+     "pleasure": 3,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-french-touch",
+    "musique-son-bases"
+   ],
+   "canTeach": [
+    "musique-generative",
+    "musique-synthese-granulaire",
+    "musique-perf-av"
+   ]
+  },
+  {
+   "id": "r-ines",
+   "fictional": true,
+   "name": "Inès",
+   "animal": "chouette",
+   "age": 44,
+   "district": "Paris 5e",
+   "mood": "Je prépare une pièce pour quatre haut-parleurs et un ruisseau.",
+   "levels": {
+    "musique": 5
+   },
+   "keys": [
+    {
+     "node": "musique-modulaire",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-lutherie-diy",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-generative",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-lutherie-diy",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-lutherie-diy",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-fm",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "transmettre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-free-party",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-sous",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Synthèse modulaire",
+     "node": "musique-modulaire",
+     "long": true,
+     "pleasure": 1,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Performance audiovisuelle",
+     "node": "musique-perf-av",
+     "long": false,
+     "pleasure": 1,
+     "utility": 2
+    },
+    {
+     "title": "Atelier : Lutherie électronique DIY",
+     "node": "musique-lutherie-diy",
+     "long": false,
+     "pleasure": 2,
+     "utility": 1
+    },
+    {
+     "title": "Un mois d'immersion : Composition générative",
+     "node": "musique-generative",
+     "long": true,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Événement : Warehouses, free parties et rave",
+     "node": "musique-free-party",
+     "long": false,
+     "pleasure": 1,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "musique-radio",
+    "musique-sampling",
+    "musique-scene",
+    "musique-live"
+   ],
+   "canTeach": [
+    "musique-lutherie-diy",
+    "musique-modulaire",
+    "musique-generative"
+   ]
+  },
+  {
+   "id": "r-lucien",
+   "fictional": true,
+   "name": "Lucien",
+   "animal": "bouquetin",
+   "age": 52,
+   "district": "Paris 13e",
+   "mood": "J'apprends à lire une carte avant de partir enregistrer des sons en altitude.",
+   "levels": {
+    "musique": 5,
+    "trail": 2
+   },
+   "keys": [
+    {
+     "node": "musique-perf-av",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-generative",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-granulaire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-generative",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-perf-av",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-prog-sonore",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-modulaire",
+     "type": "transmettre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-son",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-sous",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-foret",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-foret",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-gpx",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-montagne",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Sortie : Performance audiovisuelle",
+     "node": "musique-perf-av",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    },
+    {
+     "title": "Cours : Synthèse modulaire",
+     "node": "musique-modulaire",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Synthèse granulaire",
+     "node": "musique-synthese-granulaire",
+     "long": false,
+     "pleasure": 5,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "musique-son-bases",
+    "trail-securite-secours",
+    "trail-securite-carte"
+   ],
+   "canTeach": [
+    "musique-synthese-granulaire",
+    "musique-prog-sonore",
+    "musique-generative",
+    "trail-terrain-cotes"
+   ]
+  },
+  {
+   "id": "r-maelle",
+   "fictional": true,
+   "name": "Maëlle",
+   "animal": "ourse",
+   "age": 38,
+   "district": "Paris 19e",
+   "mood": "Je rêve d'un sommet que je n'ai jamais vu et d'un synthé que je n'ai jamais touché.",
+   "levels": {
+    "musique": 2,
+    "trail": 5
+   },
+   "keys": [
+    {
+     "node": "musique-soirees-risques",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-festivals",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-house",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sortir",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-techno",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-terrain-montagne",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-montagne",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-montagne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra",
+     "type": "transmettre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-communaute-runclub",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-securite",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Un mois d'immersion : Nuit, audition et réduction des risques",
+     "node": "musique-soirees-risques",
+     "long": true,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Course : Ultra en montagne",
+     "node": "trail-courses-ultra-montagne",
+     "long": false,
+     "pleasure": 2,
+     "utility": 2
+    },
+    {
+     "title": "Stage : Montagne et dénivelé",
+     "node": "trail-terrain-montagne",
+     "long": false,
+     "pleasure": 3,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "musique-techno-sous",
+    "trail-securite-carte",
+    "trail-securite-secours"
+   ],
+   "canTeach": [
+    "musique-sortir",
+    "trail-terrain-skyrunning",
+    "trail-courses-ultra-montagne",
+    "trail-securite"
+   ]
+  },
+  {
+   "id": "r-hugo",
+   "fictional": true,
+   "name": "Hugo",
+   "animal": "bouquetin",
+   "age": 46,
+   "district": "Paris 14e",
+   "mood": "Je prépare ma troisième traversée et je compte déjà les ravitaillements.",
+   "levels": {
+    "trail": 5
+   },
+   "keys": [
+    {
+     "node": "trail-preparer-ultra",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-aliment-ultra",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-preparer-ultra",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-aliment-ultra",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-traversee",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-aliment-ultra",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-ultra",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-periodisation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-ultra-montagne",
+     "type": "transmettre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-preparer",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Course : Préparer un ultra",
+     "node": "trail-preparer-ultra",
+     "long": false,
+     "pleasure": 4,
+     "utility": 3
+    },
+    {
+     "title": "Course : Ultra en montagne",
+     "node": "trail-courses-ultra-montagne",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Course : Nourrir un ultra",
+     "node": "trail-aliment-ultra",
+     "long": false,
+     "pleasure": 2,
+     "utility": 5
+    },
+    {
+     "title": "Sortie : Traversées en autonomie",
+     "node": "trail-courses-traversee",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "trail-preparer-plan",
+    "trail-terrain-montagne",
+    "trail-courses-ultra",
+    "trail-preparer-renfo"
+   ],
+   "canTeach": [
+    "trail-preparer-periodisation",
+    "trail-aliment-ultra",
+    "trail-preparer-ultra"
+   ]
+  },
+  {
+   "id": "r-sofia",
+   "fictional": true,
+   "name": "Sofia",
+   "animal": "raie manta",
+   "age": 29,
+   "district": "Paris 18e",
+   "mood": "Je mixe jusqu'au matin puis je file courir aux Buttes-Chaumont.",
+   "levels": {
+    "musique": 4,
+    "trail": 2
+   },
+   "keys": [
+    {
+     "node": "musique-dj-set",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-free-party",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-set",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-set",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-free-party",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-beat-rythme",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-son-bases",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-30min",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-30min",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Trois mois de pratique : Construire un set",
+     "node": "musique-dj-set",
+     "long": true,
+     "pleasure": 5,
+     "utility": 1
+    },
+    {
+     "title": "Atelier : Mixage harmonique",
+     "node": "musique-dj-harmonique",
+     "long": false,
+     "pleasure": 3,
+     "utility": 5
+    },
+    {
+     "title": "Événement : Warehouses, free parties et rave",
+     "node": "musique-free-party",
+     "long": false,
+     "pleasure": 3,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "musique-field-recording",
+    "musique-sound-design",
+    "musique-soirees-risques",
+    "musique-sampling"
+   ],
+   "canTeach": [
+    "musique-dj-set",
+    "musique-free-party",
+    "musique-beat-rythme",
+    "trail-courir-allures"
+   ]
+  },
+  {
+   "id": "r-antoine",
+   "fictional": true,
+   "name": "Antoine",
+   "animal": "renard",
+   "age": 35,
+   "district": "Paris 3e",
+   "mood": "Je cherche le bon enchaînement pour mon premier set de deux heures.",
+   "levels": {
+    "musique": 4
+   },
+   "keys": [
+    {
+     "node": "musique-dj-set",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-radio",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-collectifs",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-set",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-radio",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-set",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-radio",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-collectifs",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-produire",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-beat-rythme",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Construire un set",
+     "node": "musique-dj-set",
+     "long": true,
+     "pleasure": 4,
+     "utility": 4
+    },
+    {
+     "title": "Atelier : Radios et émissions",
+     "node": "musique-radio",
+     "long": false,
+     "pleasure": 1,
+     "utility": 3
+    },
+    {
+     "title": "Événement : Collectifs et communautés",
+     "node": "musique-collectifs",
+     "long": false,
+     "pleasure": 1,
+     "utility": 4
+    }
+   ],
+   "wishes": [
+    "musique-live",
+    "musique-daw",
+    "musique-mixer"
+   ],
+   "canTeach": [
+    "musique-radio",
+    "musique-collectifs",
+    "musique-dj-set"
+   ]
+  },
+  {
+   "id": "r-nadia",
+   "fictional": true,
+   "name": "Nadia",
+   "animal": "loutre",
+   "age": 41,
+   "district": "Paris 12e",
+   "mood": "Entre un label à monter et un trail de quarante kilomètres, je ne m'ennuie pas.",
+   "levels": {
+    "musique": 4,
+    "trail": 3
+   },
+   "keys": [
+    {
+     "node": "musique-label",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "musique-live",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-live",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-label",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-machines",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-machines",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-label",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-live",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ecouter",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-genres",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-30-50",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-30-50",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-aliment",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Session en ligne : Sortir un disque : label, droits, distribution",
+     "node": "musique-label",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Sortie : Live électronique",
+     "node": "musique-live",
+     "long": false,
+     "pleasure": 4,
+     "utility": 4
+    },
+    {
+     "title": "Cours : Mixage studio",
+     "node": "musique-mixage",
+     "long": false,
+     "pleasure": 2,
+     "utility": 2
+    },
+    {
+     "title": "Soirée en club : Écouter la musique électronique",
+     "node": "musique-ecouter",
+     "long": false,
+     "pleasure": 4,
+     "utility": 4
+    }
+   ],
+   "wishes": [
+    "musique-mastering",
+    "trail-courses-itra"
+   ],
+   "canTeach": [
+    "musique-live",
+    "musique-genres",
+    "musique-machines",
+    "trail-courses-10km",
+    "trail-courir-allures"
+   ]
+  },
+  {
+   "id": "r-julien",
+   "fictional": true,
+   "name": "Julien",
+   "animal": "chouette",
+   "age": 33,
+   "district": "Paris 9e",
+   "mood": "La nuit en forêt avec ma frontale, rien d'autre ne me fait autant de bien.",
+   "levels": {
+    "musique": 1,
+    "trail": 4
+   },
+   "keys": [
+    {
+     "node": "musique-ecouter",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-techno",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-ambient",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-materiel-sac",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente-technique",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente-technique",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-materiel-sac",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente-technique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-materiel-sac",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-skyrunning",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-aliment-hydratation",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Un mois d'immersion : Écouter la musique électronique",
+     "node": "musique-ecouter",
+     "long": true,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Événement : Techno",
+     "node": "musique-techno",
+     "long": false,
+     "pleasure": 5,
+     "utility": 5
+    },
+    {
+     "title": "Course : Courir de nuit",
+     "node": "trail-terrain-nuit",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Une saison complète : Gilet et sac d'hydratation",
+     "node": "trail-materiel-sac",
+     "long": true,
+     "pleasure": 3,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-techno-sous",
+    "trail-materiel-obligatoire",
+    "musique-genres"
+   ],
+   "canTeach": [
+    "trail-materiel-sac",
+    "trail-terrain-descente-technique",
+    "trail-terrain-nuit"
+   ]
+  },
+  {
+   "id": "r-clara",
+   "fictional": true,
+   "name": "Clara",
+   "animal": "ourse",
+   "age": 36,
+   "district": "Paris 15e",
+   "mood": "Je range mon gilet et je sors enfin les vinyles de mon père.",
+   "levels": {
+    "musique": 2,
+    "trail": 4
+   },
+   "keys": [
+    {
+     "node": "musique-histoire-origines",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-bases",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-mixer",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-french-touch",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-detroit-chicago",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-histoire-origines",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-renfo",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-preparer-periodisation",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-preparer-ultra",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-ultra",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-periodisation",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-periodisation",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-ultra",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-renfo",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-materiel-crantees",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Des pionniers à la musique concrète",
+     "node": "musique-histoire-origines",
+     "long": true,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Cours : Beatmatching et tempo",
+     "node": "musique-dj-bases",
+     "long": false,
+     "pleasure": 1,
+     "utility": 4
+    },
+    {
+     "title": "Soirée en club : Renforcement et prévention",
+     "node": "trail-preparer-renfo",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Stage : Charge, décharge et affûtage",
+     "node": "trail-preparer-periodisation",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "musique-dj-harmonique",
+    "musique-dj-vinyle",
+    "trail-courir-30min"
+   ],
+   "canTeach": [
+    "musique-histoire-origines",
+    "trail-materiel-crantees",
+    "trail-courir-fractionne",
+    "trail-preparer-periodisation"
+   ]
+  },
+  {
+   "id": "r-pierre",
+   "fictional": true,
+   "name": "Pierre",
+   "animal": "bouquetin",
+   "age": 58,
+   "district": "Paris 16e",
+   "mood": "J'accompagne les débutants du club tous les samedis et j'apprends autant qu'eux.",
+   "levels": {
+    "trail": 4
+   },
+   "keys": [
+    {
+     "node": "trail-communaute-benevole",
+     "type": "vivre",
+     "trust": "certifie"
+    },
+    {
+     "node": "trail-securite-meteo",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-alpinisme",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-meteo",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-benevole",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-alpinisme",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-meteo",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-alpinisme",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-encadrer",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-benevole",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-securite-carte",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-materiel-crantees",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-aliment-hydratation",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Événement : Bénévolat sur une course",
+     "node": "trail-communaute-benevole",
+     "long": false,
+     "pleasure": 2,
+     "utility": 4
+    },
+    {
+     "title": "Stage : Météo et décisions en montagne",
+     "node": "trail-securite-meteo",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Stage : Vers l'alpinisme",
+     "node": "trail-securite-alpinisme",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Sortie : Chaussures crantées et flasque",
+     "node": "trail-materiel-crantees",
+     "long": false,
+     "pleasure": 2,
+     "utility": 4
+    },
+    {
+     "title": "Une saison complète : Hydratation et sel",
+     "node": "trail-aliment-hydratation",
+     "long": true,
+     "pleasure": 2,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "trail-securite-gpx",
+    "trail-securite",
+    "trail-communaute-runclub",
+    "trail-communaute-club"
+   ],
+   "canTeach": [
+    "trail-securite-meteo",
+    "trail-communaute-encadrer",
+    "trail-aliment-hydratation"
+   ]
+  },
+  {
+   "id": "r-louis",
+   "fictional": true,
+   "name": "Louis",
+   "animal": "raie manta",
+   "age": 24,
+   "district": "Paris 17e",
+   "mood": "Je cours avec un casque et une playlist que je refais chaque semaine.",
+   "levels": {
+    "musique": 3,
+    "trail": 2
+   },
+   "keys": [
+    {
+     "node": "musique-daw",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-daw",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-daw",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixage",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-techno-sous",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ecouter",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-culture",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-30min",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Cours : Un logiciel de MAO",
+     "node": "musique-daw",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Cours : Mixage studio",
+     "node": "musique-mixage",
+     "long": false,
+     "pleasure": 4,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "musique-ecoute-critique",
+    "musique-beat-rythme",
+    "musique-genres"
+   ],
+   "canTeach": [
+    "musique-techno-sous",
+    "musique-dnb-jungle",
+    "trail-courir-allures"
+   ]
+  },
+  {
+   "id": "r-elsa",
+   "fictional": true,
+   "name": "Elsa",
+   "animal": "loutre",
+   "age": 22,
+   "district": "Paris 13e",
+   "mood": "J'ai découvert la jungle cette année et je ne peux plus m'arrêter.",
+   "levels": {
+    "musique": 3
+   },
+   "keys": [
+    {
+     "node": "musique-house",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-french-touch",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-histoire-origines",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-house",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-french-touch",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-house",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-detroit-chicago",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-histoire-origines",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-french-touch",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-genres",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ecouter",
+     "type": "vivre",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : House",
+     "node": "musique-house",
+     "long": false,
+     "pleasure": 4,
+     "utility": 5
+    },
+    {
+     "title": "Une saison complète : French touch",
+     "node": "musique-french-touch",
+     "long": true,
+     "pleasure": 3,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-ecoute-critique",
+    "musique-techno",
+    "musique-ambient"
+   ],
+   "canTeach": [
+    "musique-genres",
+    "musique-histoire-origines"
+   ]
+  },
+  {
+   "id": "r-karim",
+   "fictional": true,
+   "name": "Karim",
+   "animal": "renard",
+   "age": 39,
+   "district": "Paris 20e",
+   "mood": "Je veux comprendre pourquoi un kick à cent soixante-quinze me fait avancer.",
+   "levels": {
+    "musique": 3,
+    "trail": 3
+   },
+   "keys": [
+    {
+     "node": "musique-ecoute-critique",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixer",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-mixer",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ecoute-critique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-mixer",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-culture",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-genres",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-renfo",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-renfo",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-preparer-renfo",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-runclub",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Écoute analytique",
+     "node": "musique-ecoute-critique",
+     "long": true,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Cours : Mixer (DJing)",
+     "node": "musique-mixer",
+     "long": false,
+     "pleasure": 4,
+     "utility": 5
+    },
+    {
+     "title": "Soirée en club : Renforcement et prévention",
+     "node": "trail-preparer-renfo",
+     "long": false,
+     "pleasure": 1,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Allures et cadence",
+     "node": "trail-courir-allures",
+     "long": false,
+     "pleasure": 4,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-house",
+    "musique-techno",
+    "musique-dj-bases",
+    "musique-ambient"
+   ],
+   "canTeach": [
+    "musique-genres",
+    "musique-ecoute-critique",
+    "trail-preparer-renfo",
+    "trail-courir-fractionne"
+   ]
+  },
+  {
+   "id": "r-lea",
+   "fictional": true,
+   "name": "Léa",
+   "animal": "chouette",
+   "age": 26,
+   "district": "Paris 10e",
+   "mood": "Je filtre mes sons le soir et j'écoute le résultat dans le métro.",
+   "levels": {
+    "musique": 3
+   },
+   "keys": [
+    {
+     "node": "musique-sound-design",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sampling",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-sound-design",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sampling",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sampling",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sound-design",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-synthese-sous",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-clubs",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-ecouter",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Sound design",
+     "node": "musique-sound-design",
+     "long": true,
+     "pleasure": 3,
+     "utility": 2
+    },
+    {
+     "title": "Cours : Sampling",
+     "node": "musique-sampling",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    },
+    {
+     "title": "Soirée en club : Clubs et soirées",
+     "node": "musique-clubs",
+     "long": false,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Soirée en club : Écouter la musique électronique",
+     "node": "musique-ecouter",
+     "long": false,
+     "pleasure": 3,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "musique-synthese-granulaire",
+    "musique-prog-sonore",
+    "musique-ecoute-critique"
+   ],
+   "canTeach": [
+    "musique-ecouter",
+    "musique-synthese-sous"
+   ]
+  },
+  {
+   "id": "r-yanis",
+   "fictional": true,
+   "name": "Yanis",
+   "animal": "ourse",
+   "age": 30,
+   "district": "Paris 19e",
+   "mood": "Je prépare un premier dix kilomètres sans quitter mes écouteurs.",
+   "levels": {
+    "musique": 3,
+    "trail": 1
+   },
+   "keys": [
+    {
+     "node": "musique-festivals",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-festivals",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-harmonique",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-festivals",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-free-party",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-sortir",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-genres",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-30min",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Une saison complète : Festivals",
+     "node": "musique-festivals",
+     "long": true,
+     "pleasure": 2,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Vinyle et platines",
+     "node": "musique-dj-vinyle",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-dj-set",
+    "musique-clubs",
+    "trail-courir-fractionne",
+    "musique-ambient"
+   ],
+   "canTeach": [
+    "musique-free-party",
+    "musique-genres"
+   ]
+  },
+  {
+   "id": "r-odile",
+   "fictional": true,
+   "name": "Odile",
+   "animal": "chouette",
+   "age": 67,
+   "district": "Paris 6e",
+   "mood": "Après trente ans de classique, je découvre ce que les machines savent chanter.",
+   "levels": {
+    "musique": 2
+   },
+   "keys": [
+    {
+     "node": "musique-dnb-jungle",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-ambient",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-house",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Session en ligne : Jungle et drum and bass",
+     "node": "musique-dnb-jungle",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Événement : Ambient et drone",
+     "node": "musique-ambient",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-culture",
+    "musique-histoire-origines",
+    "musique-french-touch",
+    "musique-ecouter"
+   ],
+   "canTeach": [
+    "musique-ambient"
+   ]
+  },
+  {
+   "id": "r-baptiste",
+   "fictional": true,
+   "name": "Baptiste",
+   "animal": "renard",
+   "age": 19,
+   "district": "Paris 14e",
+   "mood": "Je fabrique mes premiers beats sur l'ordinateur prêté par mon grand frère.",
+   "levels": {
+    "musique": 2
+   },
+   "keys": [
+    {
+     "node": "musique-produire",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-produire",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-harmonie",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-daw",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Atelier : Produire ses premiers sons",
+     "node": "musique-produire",
+     "long": false,
+     "pleasure": 3,
+     "utility": 3
+    },
+    {
+     "title": "Cours : Un logiciel de MAO",
+     "node": "musique-daw",
+     "long": false,
+     "pleasure": 2,
+     "utility": 1
+    },
+    {
+     "title": "Découverte : Notes, gammes et accords",
+     "node": "musique-harmonie",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "musique-mixage",
+    "musique-arrangement"
+   ],
+   "canTeach": [
+    "musique-produire"
+   ]
+  },
+  {
+   "id": "r-jeanne",
+   "fictional": true,
+   "name": "Jeanne",
+   "animal": "loutre",
+   "age": 49,
+   "district": "Paris 7e",
+   "mood": "Je marche en montagne pour écouter ce que le silence a à dire.",
+   "levels": {
+    "musique": 2,
+    "trail": 3
+   },
+   "keys": [
+    {
+     "node": "musique-techno",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-ambient",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-house",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-nuit",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-foret",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Trois mois de pratique : Techno",
+     "node": "musique-techno",
+     "long": true,
+     "pleasure": 5,
+     "utility": 3
+    },
+    {
+     "title": "Course : Descendre",
+     "node": "trail-terrain-descente",
+     "long": false,
+     "pleasure": 2,
+     "utility": 1
+    },
+    {
+     "title": "Course : Courir de nuit",
+     "node": "trail-terrain-nuit",
+     "long": false,
+     "pleasure": 4,
+     "utility": 1
+    },
+    {
+     "title": "Soirée en club : House",
+     "node": "musique-house",
+     "long": false,
+     "pleasure": 5,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "trail-terrain-descente-technique",
+    "musique-techno-sous"
+   ],
+   "canTeach": [
+    "musique-ambient",
+    "trail-terrain-descente",
+    "trail-terrain-foret"
+   ]
+  },
+  {
+   "id": "r-mehdi",
+   "fictional": true,
+   "name": "Mehdi",
+   "animal": "bouquetin",
+   "age": 34,
+   "district": "Paris 11e",
+   "mood": "Je sors tous les vendredis pour entendre ce que je ne trouve pas sur mes écrans.",
+   "levels": {
+    "musique": 2
+   },
+   "keys": [
+    {
+     "node": "musique-soirees-risques",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-sortir",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-festivals",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-clubs",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-festivals",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-soirees-risques",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Événement : Nuit, audition et réduction des risques",
+     "node": "musique-soirees-risques",
+     "long": false,
+     "pleasure": 2,
+     "utility": 1
+    },
+    {
+     "title": "Soirée en club : Sortir et danser",
+     "node": "musique-sortir",
+     "long": false,
+     "pleasure": 4,
+     "utility": 1
+    },
+    {
+     "title": "Événement : Festivals",
+     "node": "musique-festivals",
+     "long": false,
+     "pleasure": 5,
+     "utility": 5
+    },
+    {
+     "title": "Soirée en club : Clubs et soirées",
+     "node": "musique-clubs",
+     "long": false,
+     "pleasure": 3,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-free-party",
+    "musique-techno"
+   ],
+   "canTeach": [
+    "musique-festivals"
+   ]
+  },
+  {
+   "id": "r-rose",
+   "fictional": true,
+   "name": "Rose",
+   "animal": "raie manta",
+   "age": 28,
+   "district": "Paris 2e",
+   "mood": "Je tombe amoureuse de la house à chaque fois que j'entre dans un club.",
+   "levels": {
+    "musique": 1
+   },
+   "keys": [
+    {
+     "node": "musique-clubs",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-ecoute-critique",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-genres",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : Clubs et soirées",
+     "node": "musique-clubs",
+     "long": false,
+     "pleasure": 1,
+     "utility": 1
+    },
+    {
+     "title": "Sortie : Écoute analytique",
+     "node": "musique-ecoute-critique",
+     "long": false,
+     "pleasure": 2,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Les grandes familles",
+     "node": "musique-genres",
+     "long": false,
+     "pleasure": 3,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "musique-ambient",
+    "musique-house",
+    "musique-free-party",
+    "musique-soirees-risques"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-gaspard",
+   "fictional": true,
+   "name": "Gaspard",
+   "animal": "ourse",
+   "age": 55,
+   "district": "Paris 8e",
+   "mood": "À mon âge, apprendre à mixer fait beaucoup rire mes petits-enfants.",
+   "levels": {
+    "musique": 1
+   },
+   "keys": [
+    {
+     "node": "musique-mixer",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-dj-vinyle",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-dj-bases",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Cours : Mixer (DJing)",
+     "node": "musique-mixer",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Vinyle et platines",
+     "node": "musique-dj-vinyle",
+     "long": false,
+     "pleasure": 3,
+     "utility": 1
+    }
+   ],
+   "wishes": [
+    "musique-dj-harmonique",
+    "musique-histoire-origines",
+    "musique-synthese-sous"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-salome",
+   "fictional": true,
+   "name": "Salomé",
+   "animal": "loutre",
+   "age": 21,
+   "district": "Paris 4e",
+   "mood": "Mon casque ne me quitte plus depuis que j'ai découvert l'ambient.",
+   "levels": {
+    "musique": 1
+   },
+   "keys": [
+    {
+     "node": "musique-house",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-dnb-jungle",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-ambient",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : House",
+     "node": "musique-house",
+     "long": false,
+     "pleasure": 4,
+     "utility": 4
+    },
+    {
+     "title": "Session en ligne : Jungle et drum and bass",
+     "node": "musique-dnb-jungle",
+     "long": false,
+     "pleasure": 3,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "musique-sound-design",
+    "musique-son"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-tom",
+   "fictional": true,
+   "name": "Tom",
+   "animal": "renard",
+   "age": 42,
+   "district": "Paris 18e",
+   "mood": "Je teste un peu de tout, une soirée techno un jour et une sortie en forêt le lendemain.",
+   "levels": {
+    "musique": 1,
+    "trail": 1
+   },
+   "keys": [
+    {
+     "node": "musique-sortir",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "musique-soirees-risques",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "musique-clubs",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-marche",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : Sortir et danser",
+     "node": "musique-sortir",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Terrain et technique",
+     "node": "trail-terrain",
+     "long": false,
+     "pleasure": 1,
+     "utility": 5
+    },
+    {
+     "title": "Soirée en club : Clubs et soirées",
+     "node": "musique-clubs",
+     "long": false,
+     "pleasure": 3,
+     "utility": 3
+    }
+   ],
+   "wishes": [
+    "trail-terrain-foret",
+    "musique-free-party"
+   ],
+   "canTeach": []
+  },
+  {
+   "id": "r-aicha",
+   "fictional": true,
+   "name": "Aïcha",
+   "animal": "raie manta",
+   "age": 37,
+   "district": "Paris 20e",
+   "mood": "Je prépare mon premier trail de trente kilomètres avec des collègues de bureau.",
+   "levels": {
+    "trail": 3
+   },
+   "keys": [
+    {
+     "node": "trail-communaute-club",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-communaute-club",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-itra",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-10km",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-club",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-itra",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses-30-50",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-communaute-runclub",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Trois mois de pratique : Clubs d'athlétisme et sections trail",
+     "node": "trail-communaute-club",
+     "long": true,
+     "pleasure": 3,
+     "utility": 5
+    },
+    {
+     "title": "Course : Premier trail de 10 à 20 km",
+     "node": "trail-courses-10km",
+     "long": false,
+     "pleasure": 3,
+     "utility": 4
+    }
+   ],
+   "wishes": [
+    "trail-courses-ultra",
+    "trail-courir-30min",
+    "trail-communaute-benevole",
+    "trail-communaute-encadrer"
+   ],
+   "canTeach": [
+    "trail-courir",
+    "trail-communaute-club"
+   ]
+  },
+  {
+   "id": "r-bruno",
+   "fictional": true,
+   "name": "Bruno",
+   "animal": "bouquetin",
+   "age": 60,
+   "district": "Paris 12e",
+   "mood": "Je marche vite, je cours doucement et je compte les cols.",
+   "levels": {
+    "trail": 3
+   },
+   "keys": [
+    {
+     "node": "trail-courir-fractionne",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courses",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-marche",
+     "type": "vivre",
+     "trust": "declare"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : Fractionné et VMA",
+     "node": "trail-courir-fractionne",
+     "long": false,
+     "pleasure": 2,
+     "utility": 3
+    },
+    {
+     "title": "Un mois d'immersion : Monter : les côtes",
+     "node": "trail-terrain-cotes",
+     "long": true,
+     "pleasure": 4,
+     "utility": 1
+    },
+    {
+     "title": "Course : Courses et défis",
+     "node": "trail-courses",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "trail-terrain-nuit",
+    "trail-terrain-montagne",
+    "trail-terrain-descente-technique",
+    "trail-courir-30min"
+   ],
+   "canTeach": [
+    "trail-courir-fractionne",
+    "trail-terrain-descente"
+   ]
+  },
+  {
+   "id": "r-zoe",
+   "fictional": true,
+   "name": "Zoé",
+   "animal": "chouette",
+   "age": 25,
+   "district": "Paris 1er",
+   "mood": "Je cherche des sentiers à moins d'une heure de Paris pour mes sorties du matin.",
+   "levels": {
+    "trail": 2
+   },
+   "keys": [
+    {
+     "node": "trail-terrain-cotes",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-foret",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-terrain-cotes",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain-descente",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-terrain",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Soirée en club : Monter : les côtes",
+     "node": "trail-terrain-cotes",
+     "long": false,
+     "pleasure": 1,
+     "utility": 3
+    },
+    {
+     "title": "Course : Le sentier de forêt",
+     "node": "trail-terrain-foret",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "trail-terrain-descente-technique",
+    "trail-terrain-nuit"
+   ],
+   "canTeach": [
+    "trail-terrain-cotes"
+   ]
+  },
+  {
+   "id": "r-victor",
+   "fictional": true,
+   "name": "Victor",
+   "animal": "ourse",
+   "age": 32,
+   "district": "Paris 17e",
+   "mood": "Je viens de m'acheter des chaussures crantées et je ne peux plus les regarder sans sourire.",
+   "levels": {
+    "trail": 2
+   },
+   "keys": [
+    {
+     "node": "trail-courir",
+     "type": "vivre",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "faire",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-courir-allures",
+     "type": "savoir",
+     "trust": "etaye"
+    },
+    {
+     "node": "trail-materiel-crantees",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Sortie : Courir",
+     "node": "trail-courir",
+     "long": false,
+     "pleasure": 1,
+     "utility": 3
+    },
+    {
+     "title": "Sortie : Allures et cadence",
+     "node": "trail-courir-allures",
+     "long": false,
+     "pleasure": 2,
+     "utility": 5
+    },
+    {
+     "title": "Sortie : Chaussures crantées et flasque",
+     "node": "trail-materiel-crantees",
+     "long": false,
+     "pleasure": 3,
+     "utility": 5
+    }
+   ],
+   "wishes": [
+    "trail-courir-30min",
+    "trail-courir-fractionne",
+    "trail-materiel",
+    "trail-materiel-sac"
+   ],
+   "canTeach": [
+    "trail-courir-allures"
+   ]
+  },
+  {
+   "id": "r-mina",
+   "fictional": true,
+   "name": "Mina",
+   "animal": "loutre",
+   "age": 45,
+   "district": "Paris 15e",
+   "mood": "Je commence tout juste et chaque kilomètre me semble une victoire.",
+   "levels": {
+    "trail": 1
+   },
+   "keys": [
+    {
+     "node": "trail-courir-allures",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir-fractionne",
+     "type": "vivre",
+     "trust": "declare"
+    },
+    {
+     "node": "trail-courir",
+     "type": "savoir",
+     "trust": "etaye"
+    }
+   ],
+   "experiences": [
+    {
+     "title": "Sortie : Allures et cadence",
+     "node": "trail-courir-allures",
+     "long": false,
+     "pleasure": 4,
+     "utility": 5
+    },
+    {
+     "title": "Soirée en club : Fractionné et VMA",
+     "node": "trail-courir-fractionne",
+     "long": false,
+     "pleasure": 4,
+     "utility": 4
+    },
+    {
+     "title": "Sortie : Courir",
+     "node": "trail-courir",
+     "long": false,
+     "pleasure": 5,
+     "utility": 2
+    }
+   ],
+   "wishes": [
+    "trail-courir-30min",
+    "trail-courses-30-50",
+    "trail-securite",
+    "trail-courses-10km"
+   ],
+   "canTeach": []
+  }
+ ]
+}
