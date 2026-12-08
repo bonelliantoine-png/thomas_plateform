@@ -1,8 +1,8 @@
 /* Monde des possibles · moteur · keys.js
  * Les quatre clés (§ 3) : attribution, états de confiance et vérifications.
  *  1. attribution et confiance (déclaré · étayé · certifié)
- *  2. Savoir : quiz (seuil 75 %) et mini-jeux (contrats de résultat)
- *  3. Faire : GPX, audio, séquenceur, mix, plan, photo
+ *  2. Savoir : quiz (seuil 75 %) et mini-jeux (contrats de résultat, dont light-match et plant-diagnose)
+ *  3. Faire : GPX, audio, séquenceur, mix, plan, photo, série de photos datées (EXIF lu sans dépendance)
  *  4. Vivre : quêtes, preuves, restitution, QR de certification (simulé), attestation par un pair
  *  5. Transmettre : règle n → n-1, certifiée par la personne aidée
  * Toutes les fonctions qui modifient l'état le font en place et renvoient { ok, reason?, key?, … }.
@@ -288,6 +288,16 @@
     { id: 'coton', name: 'T-shirt en coton de rechange', need: 'wrong', weight: 200 },
     { id: 'parapluie', name: 'Parapluie', need: 'wrong', weight: 350 }
   ];
+  var STD_LIGHT = [
+    { plant: 'Cactus', exposure: 'Plein soleil' }, { plant: 'Monstera', exposure: 'Lumière vive indirecte' },
+    { plant: 'Fougère de Boston', exposure: 'Mi-ombre' }, { plant: 'Aspidistra', exposure: 'Ombre légère' }
+  ];
+  var STD_DIAG = [
+    { symptoms: 'Feuilles jaunes et molles, terre toujours humide, odeur de moisi.', choices: ['Excès d\'arrosage', 'Manque de lumière', 'Air trop sec', 'Engrais manquant'], answer: 0, explain: 'Des racines asphyxiées par l\'eau stagnante pourrissent : laisser sécher, vérifier le drainage.' },
+    { symptoms: 'Tiges qui s\'allongent, feuilles pâles et espacées, la plante penche vers la fenêtre.', choices: ['Excès d\'engrais', 'Manque de lumière', 'Pot trop grand', 'Cochenilles'], answer: 1, explain: 'L\'étiolement est une course vers la lumière : rapprocher de la fenêtre ou ajouter une lampe.' },
+    { symptoms: 'Pointes des feuilles brunes et sèches, radiateur tout proche.', choices: ['Air trop sec', 'Excès d\'arrosage', 'Gel', 'Manque de potassium'], answer: 0, explain: 'L\'air sec du chauffage dessèche les pointes : éloigner du radiateur, grouper les plantes.' },
+    { symptoms: 'Petits amas blancs cotonneux à l\'aisselle des feuilles, feuilles collantes.', choices: ['Oïdium', 'Cochenilles farineuses', 'Coup de soleil', 'Carence en fer'], answer: 1, explain: 'Les cochenilles farineuses se retirent au coton imbibé d\'alcool, puis on surveille chaque semaine.' }
+  ];
   var WAVES = ['sine', 'square', 'sawtooth', 'triangle'];
   var WAVE_ALIASES = { saw: 'sawtooth', 'dent-de-scie': 'sawtooth', sinus: 'sine', sinusoide: 'sine', carre: 'square', triangle: 'triangle', sine: 'sine', square: 'square', sawtooth: 'sawtooth' };
   function wave(w) { var s = nrm(w); return WAVE_ALIASES[s] || s; }
@@ -525,6 +535,50 @@
           if (typeof q.answer === 'number' && /^\d+$/.test(String(a))) return Number(a) === q.answer;
           return nrm(a) === nrm(q.answer);
         }, passRatio(P, P.rounds.length));
+      }
+    },
+    'light-match': {
+      label: 'Associer plantes et expositions',
+      params: { pairs: '[{ plant, exposure, why? }] (alias items, plants)', exposures: 'expositions proposées (sinon celles des paires)', pass: 'seuil (75 %)' },
+      result: { answers: '[exposition choisie par plante, dans l\'ordre des paires]', matches: 'ou { plante: exposition }' },
+      rule: 'Une paire est réussie si l\'exposition choisie est la bonne (sans accents ni casse) ; seuil sur les paires (75 % par défaut).',
+      normalize: function (P) {
+        var list = P.pairs || P.items || P.plants;
+        if (Array.isArray(list)) P.pairs = list.map(function (x, i) { return { id: x.id || 'p' + i, plant: x.plant || x.name || x.plante, exposure: x.exposure || x.exposition || x.light, why: x.why || x.explain || '' }; });
+        if (!Array.isArray(P.exposures) && Array.isArray(P.pairs)) P.exposures = P.pairs.map(function (x) { return x.exposure; }).filter(function (e, i, a) { return e && a.indexOf(e) === i; });
+        return P;
+      },
+      defaults: function () {
+        return { pairs: STD_LIGHT.map(function (x, i) { return Object.assign({ id: 'p' + i }, x); }),
+          exposures: ['Plein soleil', 'Lumière vive indirecte', 'Mi-ombre', 'Ombre légère'] };
+      },
+      check: function (P, R) {
+        R = R || {};
+        var ans = R.answers || (R.matches ? P.pairs.map(function (x) { return R.matches[x.plant] !== undefined ? R.matches[x.plant] : R.matches[x.id]; }) : []);
+        return rounds(P.pairs, ans, function (q, a) { return a != null && nrm(a) === nrm(q.exposure); }, passRatio(P, P.pairs.length));
+      }
+    },
+    'plant-diagnose': {
+      label: 'Diagnostiquer une plante',
+      params: { cases: '[{ symptoms, choices, answer (indice ou texte), explain }]', pass: 'seuil (75 %)' },
+      result: { answers: '[indice du choix par cas] (le texte du choix est aussi accepté)' },
+      rule: 'Un cas est réussi si la cause choisie est la bonne ; seuil sur les cas (75 % par défaut).',
+      normalize: function (P) {
+        var list = P.cases || P.questions;
+        if (Array.isArray(list)) P.cases = list.map(function (c, i) {
+          var ch = c.choices || c.causes || [], ans = c.answer;
+          if (typeof ans === 'string' && ch.length) { var k = ch.map(nrm).indexOf(nrm(ans)); if (k >= 0) ans = k; }
+          return { id: c.id || 'c' + i, symptoms: c.symptoms || c.symptomes || c.q || c.prompt || '', plant: c.plant || '', choices: ch, answer: ans, explain: c.explain || '' };
+        });
+        return P;
+      },
+      defaults: function () { return { cases: STD_DIAG.map(function (c, i) { return Object.assign({ id: 'c' + i }, c); }) }; },
+      check: function (P, R) {
+        return rounds(P.cases, R && R.answers, function (q, a) {
+          if (a === null || a === undefined || a === '') return false;
+          if (typeof q.answer === 'number') return /^\d+$/.test(String(a)) ? Number(a) === q.answer : nrm(a) === nrm(q.choices[q.answer]);
+          return nrm(a) === nrm(q.answer) || nrm(q.choices[Number(a)]) === nrm(q.answer);
+        }, passRatio(P, P.cases.length));
       }
     },
     'plan-builder': {
@@ -837,12 +891,100 @@
     return { ok: !r.length, reasons: r, warnings: warnings };
   }
 
+  /* Série de photos datées (clé Faire photo-series) : dates EXIF lues dans le JPEG sans dépendance,
+   * sinon date de modification du fichier. criteria : { minPhotos (3), minDays (7) }. */
+  var SERIES = { MIN_PHOTOS: 3, MIN_DAYS: 7, HEAD_BYTES: 262144 };
+  // Date EXIF d'un JPEG (Uint8Array, ArrayBuffer ou tableau d'octets) : DateTimeOriginal, sinon DateTimeDigitized, sinon DateTime.
+  // Renvoie { ms, text, tag } (heure de prise de vue lue comme UTC : sans fuseau dans l'EXIF) ou null.
+  function exifDate(input) {
+    var b = input instanceof Uint8Array ? input : input && input.byteLength !== undefined && !Array.isArray(input) ? new Uint8Array(input) : Uint8Array.from(input || []);
+    if (b.length < 4 || b[0] !== 0xFF || b[1] !== 0xD8) return null;
+    var i = 2;
+    while (i + 4 <= b.length) {
+      if (b[i] !== 0xFF) { i++; continue; }
+      var mk = b[i + 1];
+      if (mk === 0xD9 || mk === 0xDA) break;
+      if (mk === 0x01 || (mk >= 0xD0 && mk <= 0xD7)) { i += 2; continue; }
+      var len = (b[i + 2] << 8) | b[i + 3];
+      if (mk === 0xE1 && b[i + 4] === 0x45 && b[i + 5] === 0x78 && b[i + 6] === 0x69 && b[i + 7] === 0x66 && b[i + 8] === 0 && b[i + 9] === 0) {
+        var r = readTiffDate(b, i + 10, Math.min(b.length, i + 2 + len));
+        if (r) return r;
+      }
+      i += 2 + len;
+    }
+    return null;
+  }
+  function readTiffDate(b, t0, end) {
+    if (t0 + 8 > end) return null;
+    var le = b[t0] === 0x49 && b[t0 + 1] === 0x49, be = b[t0] === 0x4D && b[t0 + 1] === 0x4D;
+    if (!le && !be) return null;
+    function u16(o) { return le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]; }
+    function u32(o) { return le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0 : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+    if (u16(t0 + 2) !== 42) return null;
+    var found = {};
+    function ifd(off, depth) {
+      var o = t0 + off;
+      if (depth > 2 || o + 2 > end) return;
+      var n = u16(o);
+      for (var k = 0; k < n && o + 2 + k * 12 + 12 <= end; k++) {
+        var e = o + 2 + k * 12, tag = u16(e), type = u16(e + 2), cnt = u32(e + 4);
+        if (tag === 0x8769) ifd(u32(e + 8), depth + 1);
+        else if ((tag === 0x9003 || tag === 0x9004 || tag === 0x0132) && type === 2 && cnt >= 19) {
+          var vo = cnt > 4 ? t0 + u32(e + 8) : e + 8, txt = '';
+          for (var c = 0; c < 19 && vo + c < end; c++) txt += String.fromCharCode(b[vo + c]);
+          found[tag] = txt;
+        }
+      }
+    }
+    ifd(u32(t0 + 4), 0);
+    var tag = found[0x9003] ? 0x9003 : found[0x9004] ? 0x9004 : found[0x0132] ? 0x0132 : 0;
+    if (!tag) return null;
+    var m = /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(found[tag]);
+    if (!m || m[1] === '0000') return null;
+    var ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+    return Number.isFinite(ms) ? { ms: ms, text: found[tag], tag: tag === 0x9003 ? 'DateTimeOriginal' : tag === 0x9004 ? 'DateTimeDigitized' : 'DateTime' } : null;
+  }
+  // Navigateur : liste de File → [{ name, size, type, date, source: 'exif' | 'fichier' }]
+  function readPhotoDates(files) {
+    return Promise.all(Array.prototype.slice.call(files || []).map(function (f) {
+      var head = f.slice ? f.slice(0, SERIES.HEAD_BYTES) : f;
+      var p = head && typeof head.arrayBuffer === 'function' ? head.arrayBuffer() : Promise.resolve(null);
+      return p.then(function (buf) { return buf ? exifDate(buf) : null; }, function () { return null; }).then(function (ex) {
+        var base = { name: f.name, size: f.size, type: f.type };
+        if (ex) return Object.assign(base, { date: ex.ms, source: 'exif' });
+        return Object.assign(base, { date: Number(f.lastModified) || null, source: 'fichier' });
+      });
+    }));
+  }
+  function checkPhotoSeries(photos, cr, now) {
+    cr = cr || {}; now = now || C.now();
+    var minP = num(cr.minPhotos, cr.photos) || SERIES.MIN_PHOTOS, minD = num(cr.minDays, cr.days, cr.minWeeks != null ? cr.minWeeks * 7 : null);
+    if (minD == null) minD = SERIES.MIN_DAYS;
+    var list = (photos || []).map(function (p) { var d = typeof p.date === 'string' ? Date.parse(p.date) : Number(p.date); return { name: p.name || 'photo', date: d, source: p.source || 'fichier' }; });
+    var dated = list.filter(function (p) { return Number.isFinite(p.date) && p.date > 0; }).sort(function (a, b) { return a.date - b.date; });
+    var reasons = [];
+    if (dated.length < list.length) reasons.push((list.length - dated.length) + ' photo(s) sans date');
+    var future = dated.filter(function (p) { return p.date > now + 86400000; });
+    if (future.length) reasons.push('Date dans le futur : ' + future.map(function (p) { return p.name; }).join(', '));
+    var ok = dated.filter(function (p) { return p.date <= now + 86400000; });
+    var days = ok.length > 1 ? (ok[ok.length - 1].date - ok[0].date) / 86400000 : 0;
+    var distinct = ok.map(function (p) { return new Date(p.date).toISOString().slice(0, 10); }).filter(function (d, i, a) { return a.indexOf(d) === i; }).length;
+    if (ok.length < minP) reasons.push(ok.length + ' photo(s) datée(s), ' + minP + ' attendues');
+    if (days + 1e-6 < minD) reasons.push('Série sur ' + Math.floor(days) + ' jour(s), ' + minD + ' attendus');
+    if (ok.length >= 2 && distinct < 2) reasons.push('Toutes les photos sont du même jour');
+    var summary = { photos: ok.length, days: Math.round(days * 10) / 10, distinctDays: distinct,
+      first: ok.length ? new Date(ok[0].date).toISOString().slice(0, 10) : null, last: ok.length ? new Date(ok[ok.length - 1].date).toISOString().slice(0, 10) : null,
+      exif: ok.filter(function (p) { return p.source === 'exif'; }).length, minPhotos: minP, minDays: minD };
+    return { ok: !reasons.length, reasons: reasons, summary: summary };
+  }
+
   /* Faire sur un nœud. artifact selon node.make.type :
    *  gpx       { gpx: texte }                         → analyse et critères GPX
    *  audio|mix { analysis: résultat d'analyzeAudio }  → critères audio
    *  sequencer { pattern }                            → checkPattern(criteria)
    *  plan      { plan }                               → checkPlan(criteria)
-   *  photo     { photo: { name, size, type } }        → étayé faible (pas d'analyse) */
+   *  photo     { photo: { name, size, type } }        → étayé faible (pas d'analyse)
+ *  photo-series { photos: [{ name, date, source }] } → minPhotos, minDays (dates EXIF ou de fichier) */
   function faire(world, state, nodeId, artifact, opts) {
     var n = world.nodes[nodeId];
     if (!n) return { ok: false, reason: 'Nœud inconnu' };
@@ -859,6 +1001,9 @@
       res = checkPattern(artifact.pattern, cr); res.reasons = res.reasons || []; summary = res.pattern ? { pattern: patternString(res.pattern), hits: res.hits } : null;
     } else if (type === 'plan') {
       res = checkPlan(artifact.plan, cr); summary = { weeks: (artifact.plan && artifact.plan.weeks || []).length, volumes: res.volumes };
+    } else if (type === 'photo-series') {
+      res = checkPhotoSeries(artifact.photos || artifact.series || [], cr, opts && opts.now);
+      summary = res.summary;
     } else if (type === 'photo') {
       var ph = artifact.photo || artifact;
       res = { ok: !!(ph && (ph.name || ph.dataUrl || ph.size)), reasons: ph && (ph.name || ph.dataUrl || ph.size) ? [] : ['Photo absente'] };
@@ -1124,6 +1269,7 @@
     validatePattern: validatePattern, patternString: patternString, parsePatternString: parsePatternString, patternDiff: patternDiff, checkPattern: checkPattern,
     checkPlan: checkPlan, evaluatePlan: evaluatePlan, planConstraints: planConstraints, contourGrid: contourGrid, tapBpm: tapBpm, passRatio: passRatio, parseGPX: parseGPX, analyzeGPX: analyzeGPX, mergeGPX: mergeGPX, checkGPX: checkGPX, gpxCriteria: gpxCriteria, haversine: haversine, elevationGain: elevationGain,
     analyzePCM: analyzePCM, analyzeAudio: analyzeAudio, checkAudio: checkAudio, faire: faire,
+    SERIES: SERIES, exifDate: exifDate, readPhotoDates: readPhotoDates, checkPhotoSeries: checkPhotoSeries,
     vivre: vivre, addProof: addProof, validProof: validProof, setRestitution: setRestitution,
     sha256: sha256, hmac: hmac, utf8: utf8, b64url: b64url, unb64url: unb64url, hex: hex,
     hostIdFor: hostIdFor, demoKey: demoKey, issueQR: issueQR, verifyQR: verifyQR, certifyQR: certifyQR,

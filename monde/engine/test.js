@@ -68,6 +68,41 @@ function genPlan(weeks, opts) {
     include: opts.include || [], perHour: opts.perHour, days: opts.days ? Array.from({ length: opts.days }, () => ({})) : undefined
   };
 }
+// JPEG minimal avec une date EXIF (DateTimeOriginal dans le sous-répertoire Exif, ou DateTime dans IFD0)
+function jpegWithExif(date, o) {
+  o = Object.assign({ le: true, tag: 0x9003 }, o || {});
+  const txt = Buffer.from(date + '\0', 'latin1'), le = o.le;
+  const w16 = v => le ? [v & 255, v >> 8] : [v >> 8, v & 255];
+  const w32 = v => le ? [v & 255, (v >> 8) & 255, (v >> 16) & 255, v >>> 24] : [v >>> 24, (v >> 16) & 255, (v >> 8) & 255, v & 255];
+  let tiff;
+  if (o.tag === 0x0132) {
+    // IFD0 : une entrée DateTime, valeur à l'offset 26
+    tiff = [...(le ? [0x49, 0x49] : [0x4D, 0x4D]), ...w16(42), ...w32(8), ...w16(1), ...w16(0x0132), ...w16(2), ...w32(20), ...w32(26), ...w32(0), ...txt];
+  } else {
+    // IFD0 : pointeur Exif (8 + 2 + 12 + 4 = 26) ; IFD Exif : DateTimeOriginal, valeur à 26 + 2 + 12 + 4 = 44
+    tiff = [...(le ? [0x49, 0x49] : [0x4D, 0x4D]), ...w16(42), ...w32(8), ...w16(1), ...w16(0x8769), ...w16(4), ...w32(1), ...w32(26), ...w32(0),
+      ...w16(1), ...w16(o.tag), ...w16(2), ...w32(20), ...w32(44), ...w32(0), ...txt];
+  }
+  const app1 = [0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff], len = app1.length + 2;
+  return Uint8Array.from([0xFF, 0xD8, 0xFF, 0xE0, 0, 16, 0x4A, 0x46, 0x49, 0x46, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xFF, 0xE1, len >> 8, len & 255, ...app1, 0xFF, 0xDA, 0, 2, 0xFF, 0xD9]);
+}
+// Domaine de test « plantes » (troisième île) relié à la musique et au trail par des ponts quelconques
+function plantesFixture() {
+  const quests = id => ({ quests: [{ id: 'q-' + id, title: 'Atelier ' + id, kind: 'atelier', where: 'Paris 11e', org: 'Serre test', price: '10 €', mode: 'groupe', minLevel: 1, verified: true }] });
+  const node = (id, parent, tier, extra) => Object.assign({ id, name: 'N ' + id, parent, tier, branch: 'soin', desc: 'd', hint: 'h', size: 6, tags: ['plante'],
+    deepen: { challenge: { type: 'quiz', questions: [0, 1, 2, 3].map(i => ({ q: 'q' + i, choices: ['a', 'b', 'c'], answer: 1 })) } }, live: quests(id) }, extra || {});
+  return { domain: { id: 'plantes', name: 'Plantes d\'intérieur', island: 'L\'île des feuillages', signature: [1, 2, 3, 4, 5].map(st => ({ stage: st, name: 'Objet ' + st })), rooms: [1, 2, 3, 4, 5].map(t => ({ tier: t, name: 'Salle ' + t })) },
+    nodes: [
+      node('plantes-entretien', null, 1, { deepen: { challenge: { type: 'minigame', game: 'light-match', params: { pairs: [{ plant: 'Cactus', exposure: 'Plein soleil' }, { plant: 'Pothos', exposure: 'Mi-ombre' }, { plant: 'Calathea', exposure: 'Lumière indirecte' }, { plant: 'Zamioculcas', exposure: 'Mi-ombre' }], exposures: ['Plein soleil', 'Lumière indirecte', 'Mi-ombre'] } } } }),
+      node('plantes-diagnostic', 'plantes-entretien', 2, { deepen: { challenge: { type: 'minigame', game: 'plant-diagnose', params: { cases: [
+        { symptoms: 'Feuilles jaunes, terre détrempée', choices: ['Trop d\'eau', 'Pas assez de lumière', 'Air sec'], answer: 0, explain: 'e' },
+        { symptoms: 'Tiges étirées vers la fenêtre', choices: ['Trop d\'eau', 'Pas assez de lumière', 'Air sec'], answer: 'Pas assez de lumière', explain: 'e' },
+        { symptoms: 'Pointes brunes près du radiateur', choices: ['Trop d\'eau', 'Pas assez de lumière', 'Air sec'], answer: 2, explain: 'e' },
+        { symptoms: 'Amas cotonneux blancs', choices: ['Cochenilles', 'Oïdium', 'Gel'], answer: 0, explain: 'e' }] } } } }),
+      node('plantes-boutures', 'plantes-entretien', 2, { make: { type: 'photo-series', label: 'Suivre une bouture', criteria: { minPhotos: 4, minDays: 14 } }, bridges: ['trail-randonnee'] }),
+      node('plantes-terrarium', 'plantes-boutures', 3, { make: { type: 'photo', label: 'Photo' } })
+    ] };
+}
 // Réponse parfaite à un mini-jeu (paramètres normalisés)
 function solve(game, P) {
   switch (game) {
@@ -81,6 +116,8 @@ function solve(game, P) {
     case 'contour-read': return { answers: P.rounds.map(r => r.value != null ? r.value : r.answer) };
     case 'plan-builder': return { plan: genPlan(P.weeks || 8, { taper: (P.constraints || []).some(c => c.check && c.check.type === 'taper') }) };
     case 'fuel-plan': return solveFuel(P);
+    case 'light-match': return { answers: P.pairs.map(x => x.exposure) };
+    case 'plant-diagnose': return { answers: P.cases.map(c => c.answer) };
   }
 }
 function solveFuel(P) {
@@ -129,6 +166,10 @@ function perfectArtifact(n) {
     }
     case 'plan': return { plan: genPlan(c.weeks || 1, { sessions: typeof c.sessionsPerWeek === 'number' ? c.sessionsPerWeek : 0, minutes: c.sessionMinutes, include: c.mustInclude || [], taper: !!c.taperVolumePct, perHour: c.carbsGPerHour ? { carbs: (c.carbsGPerHour[0] + c.carbsGPerHour[1]) / 2, water: 500 } : c.maxFluidMlPerHour ? { carbs: 40, water: c.maxFluidMlPerHour - 100 } : undefined, days: c.days }) };
     case 'photo': return { photo: { name: 'preuve.jpg', size: 120000 } };
+    case 'photo-series': {
+      const n = Math.max(c.minPhotos || 3, 2), span = (c.minDays != null ? c.minDays : 7) + 1;
+      return { photos: Array.from({ length: n }, (_, i) => ({ name: 'pousse-' + i + '.jpg', date: NOW - 2 * DAY - (span * DAY) * (n - 1 - i) / (n - 1), source: 'exif' })) };
+    }
   }
 }
 function perfectSavoir(world, state, id) {
@@ -738,6 +779,90 @@ test('déclarer, explorer, réussir, téléverser, se faire certifier', () => {
   console.log('  scénario : ' + s.journal.length + ' événements, ' + s.keys.length + ' clés, ' + gf.text);
 });
 
+/* ═════════════════════ AJOUTS DE L'ÉTAPE 4 ═════════════════════ */
+sec('Étape 4 : mini-jeux plantes');
+test('light-match : 75 % requis, réponses en tableau ou par plante, sans accents ni casse', () => {
+  const G = M.keys.GAMES['light-match'], P = M.keys.gameParams({ game: 'light-match', params: { pairs: [{ plant: 'Cactus', exposure: 'Plein soleil' }, { plant: 'Pothos', exposure: 'Mi-ombre' }, { plant: 'Calathea', exposure: 'Lumière indirecte' }, { plant: 'Zamioculcas', exposure: 'Mi-ombre' }] } }, 'x', 1);
+  deq(P.exposures, ['Plein soleil', 'Mi-ombre', 'Lumière indirecte'], 'expositions déduites des paires');
+  ok(G.check(P, { answers: ['plein soleil', 'MI-OMBRE', 'Lumiere indirecte', 'Mi-ombre'] }).ok, 'sans faute');
+  const three = G.check(P, { answers: ['Plein soleil', 'Mi-ombre', 'Lumière indirecte', 'Plein soleil'] }); ok(three.ok && three.correct === 3, '3 sur 4 suffit');
+  ok(!G.check(P, { answers: ['Plein soleil', 'Plein soleil', 'Plein soleil', 'Plein soleil'] }).ok, '1 sur 4 refusé');
+  ok(G.check(P, { matches: { Cactus: 'Plein soleil', Pothos: 'Mi-ombre', Calathea: 'Lumière indirecte', Zamioculcas: 'Mi-ombre' } }).ok, 'forme objet');
+  ok(!G.check(P, {}).ok, 'vide refusé');
+  const D = M.keys.gameParams({ game: 'light-match' }, 'y', 2); ok(D.pairs.length >= 4 && D.exposures.length >= 3, 'valeurs par défaut');
+});
+test('plant-diagnose : réponse en indice ou en texte, seuil 75 %, explications conservées', () => {
+  const G = M.keys.GAMES['plant-diagnose'], ch = plantesFixture().nodes[1].deepen.challenge, P = M.keys.gameParams(ch, 'plantes-diagnostic', 1);
+  eq(P.cases[1].answer, 1, 'réponse texte convertie en indice'); ok(P.cases.every(c => c.explain));
+  ok(G.check(P, { answers: [0, 1, 2, 0] }).ok); ok(G.check(P, { answers: ['Trop d\'eau', 1, 'air sec', 1] }).ok, '3 sur 4 avec textes');
+  ok(!G.check(P, { answers: [1, 0, 2, 1] }).ok, '1 sur 4'); ok(!G.check(P, { answers: [] }).ok);
+  const D = M.keys.gameParams({ game: 'plant-diagnose' }, 'z', 3); ok(G.check(D, { answers: D.cases.map(c => c.answer) }).ok, 'défauts jouables');
+});
+
+sec('Étape 4 : clé Faire photo-series');
+test('date EXIF lue dans le JPEG (Intel et Motorola, DateTimeOriginal et DateTime)', () => {
+  const a = M.keys.exifDate(jpegWithExif('2026:11:20 09:15:00')); eq(a.text, '2026:11:20 09:15:00'); eq(a.tag, 'DateTimeOriginal'); eq(a.ms, Date.UTC(2026, 10, 20, 9, 15, 0));
+  const b = M.keys.exifDate(jpegWithExif('2026:10:01 18:00:00', { le: false })); eq(b.ms, Date.UTC(2026, 9, 1, 18, 0, 0), 'gros-boutien');
+  const c = M.keys.exifDate(jpegWithExif('2025:12:31 23:59:59', { tag: 0x0132 })); eq(c.tag, 'DateTime');
+  const d = M.keys.exifDate(jpegWithExif('2026:11:02 07:00:00').buffer); ok(d && d.ms === Date.UTC(2026, 10, 2, 7), 'ArrayBuffer accepté');
+  eq(M.keys.exifDate(Uint8Array.from([0x89, 0x50, 0x4E, 0x47])), null, 'pas un JPEG');
+  eq(M.keys.exifDate(jpegWithExif('0000:00:00 00:00:00')), null, 'date nulle');
+  eq(M.keys.exifDate(jpegWithExif('2026:11:20 09:15:00').slice(0, 30)), null, 'tronqué sans planter');
+});
+test('série : nombre de photos, durée couverte, dates futures, même jour', () => {
+  const cr = { minPhotos: 4, minDays: 14 }, at = i => NOW - (20 - i * 6) * DAY;
+  const good = [0, 1, 2, 3].map(i => ({ name: 'p' + i, date: at(i), source: i ? 'exif' : 'fichier' }));
+  const r = M.keys.checkPhotoSeries(good, cr, NOW); ok(r.ok, JSON.stringify(r.reasons)); eq(r.summary.photos, 4); eq(r.summary.days, 18); eq(r.summary.exif, 3);
+  ok(!M.keys.checkPhotoSeries(good.slice(0, 3), cr, NOW).ok, '3 photos');
+  const short = [0, 1, 2, 3].map(i => ({ name: 'p' + i, date: NOW - (10 - i) * DAY })); const rs = M.keys.checkPhotoSeries(short, cr, NOW);
+  ok(!rs.ok && /jour/.test(rs.reasons.join()), 'trop court');
+  ok(!M.keys.checkPhotoSeries(good.concat([{ name: 'futur', date: NOW + 5 * DAY }]), cr, NOW).ok, 'date future');
+  ok(!M.keys.checkPhotoSeries([0, 1, 2].map(i => ({ name: 'm' + i, date: NOW - DAY })), { minPhotos: 3, minDays: 0 }, NOW).ok, 'même jour');
+  ok(M.keys.checkPhotoSeries(good.map(p => Object.assign({}, p, { date: new Date(p.date).toISOString() })), cr, NOW).ok, 'dates ISO');
+  ok(M.keys.checkPhotoSeries([0, 1, 2].map(i => ({ name: 'd' + i, date: NOW - (8 - i * 4) * DAY })), {}, NOW).ok, 'défauts : 3 photos sur 7 jours');
+});
+atest('readPhotoDates : EXIF d\'abord, sinon date de modification du fichier', async () => {
+  const f1 = new File([jpegWithExif('2026:11:01 10:00:00')], 'a.jpg', { type: 'image/jpeg', lastModified: NOW });
+  const f2 = new File([Uint8Array.from([0xFF, 0xD8, 0xFF, 0xD9])], 'b.jpg', { type: 'image/jpeg', lastModified: NOW - 3 * DAY });
+  const r = await M.keys.readPhotoDates([f1, f2]);
+  eq(r[0].source, 'exif'); eq(r[0].date, Date.UTC(2026, 10, 1, 10)); eq(r[1].source, 'fichier'); eq(r[1].date, NOW - 3 * DAY);
+});
+
+sec('Étape 4 : N domaines et ponts quelconques');
+const W3 = M.load({ domains: fixData.domains.concat([plantesFixture()]), bridges: { bridges: (fixData.bridges.bridges || fixData.bridges).concat([{ id: 'b-plantes-son', a: 'musique-fieldrec', b: 'plantes-terrarium', title: 'Le son des feuilles', desc: 'Enregistrer une serre.' }]) }, residents: fixData.residents });
+test('trois domaines chargés, ponts plantes ↔ trail et musique ↔ plantes', () => {
+  deq(Object.keys(W3.domains), ['musique', 'trail', 'plantes']); deq(W3.issues, []);
+  ok(W3.bridges.some(b => [b.a, b.b].sort().join() === 'plantes-boutures,trail-randonnee'), 'pont par nodes[].bridges');
+  ok(W3.bridges.some(b => b.id === 'b-plantes-son'), 'pont par bridges.json');
+  const s = M.start(W3, { seed: 2 }); ok(s.glimmers.plantes, 'lueurs du troisième domaine');
+  const v = M.view(W3, s); deq(Object.keys(v.map), ['musique', 'trail', 'plantes']); ok(v.gauges.domains.plantes.text.includes('plantes'), v.gauges.domains.plantes.text);
+  deq(Object.keys(v.levels), ['musique', 'trail', 'plantes']); eq(v.rooms.plantes.length, 5);
+});
+test('un pont depuis un territoire connu éclaire l\'autre rive, quel que soit le domaine', () => {
+  let s = M.start(W3, { seed: 2 });
+  ok(M.knowledge.zones(W3, s).zone['plantes-terrarium'] !== 'known');
+  const r = M.act(W3, s, { type: 'live', node: 'musique-fieldrec', title: 'Une nuit d\'écoute' }); ok(r.ok);
+  eq(M.knowledge.zones(W3, r.state).zone['plantes-terrarium'], 'conscious', 'autre rive dans la brume');
+  ok(r.events.some(e => e.type === 'fog-recede' && e.domain === 'plantes'), 'événement fog-recede sur l\'île des plantes');
+  const v = M.view(W3, r.state); ok(v.map.plantes.bridges.some(b => b.id === 'b-plantes-son'), 'pont visible sur la carte des plantes');
+});
+test('plantes : Savoir par light-match et plant-diagnose, Faire par photo-series, niveau 1 puis 2', () => {
+  let s = M.start(W3, { seed: 4 });
+  const sol = id => ({ type: 'minigame', node: id, result: solve(W3.nodes[id].deepen.challenge.game, M.keys.gameParams(W3.nodes[id].deepen.challenge, id, s.seed)) });
+  const bad = M.act(W3, s, { type: 'minigame', node: 'plantes-entretien', result: { answers: ['Mi-ombre', 'Plein soleil', 'Plein soleil', 'Plein soleil'] } });
+  ok(!bad.ok && bad.result.detail.length === 4, 'échec détaillé'); eq(bad.state, s, 'état inchangé');
+  s = act(W3, s, sol('plantes-entretien')).state; s = act(W3, s, sol('plantes-diagnostic')).state;
+  s = act(W3, s, { type: 'quiz', node: 'plantes-boutures', answers: [1, 1, 1, 1] }).state;
+  eq(M.levels.level(W3, s, 'plantes').level, 1);
+  const rf = act(W3, s, { type: 'make', node: 'plantes-boutures', artifact: perfectArtifact(W3.nodes['plantes-boutures']) });
+  eq(rf.result.key.trust, 'etaye'); eq(rf.result.key.weak, false); eq(rf.result.analysis.photos, 4);
+  ok(rf.events.some(e => e.type === 'village-grow' && e.domain === 'plantes'), 'élément de village des plantes');
+  const short = M.act(W3, s, { type: 'make', node: 'plantes-boutures', artifact: { photos: [{ name: 'a', date: NOW - DAY }, { name: 'b', date: NOW }] } });
+  ok(!short.ok && /attendues/.test(short.reason), short.reason);
+  s = act(W3, rf.state, { type: 'live', quest: 'q-plantes-entretien' }).state;
+  eq(M.levels.level(W3, s, 'plantes').level, 2);
+});
+
 /* ═════════════════════ DONNÉES RÉELLES ═════════════════════ */
 function realData() {
   const dir = path.join(__dirname, '..', 'data');
@@ -785,7 +910,7 @@ if (RD) {
     ok(!bad.length, bad.join(', '));
   });
   sec('Données réelles : progression complète');
-  ['trail', 'musique'].forEach(d => test(d + ' : niveau 5 atteignable avec preuves, Transmettre comprise', () => {
+  Object.keys(R.domains).forEach(d => test(d + ' : niveau 5 atteignable avec preuves, Transmettre comprise', () => {
     let s = M.start(R, { seed: 7 }), steps = [];
     const ids = R.domains[d].nodes.slice().sort((a, b) => R.nodes[a].tier - R.nodes[b].tier);
     ids.forEach(id => {

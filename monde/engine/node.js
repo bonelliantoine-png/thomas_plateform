@@ -14,8 +14,15 @@ module.exports = function load(opts) {
   return loaded;
 };
 // Données : lit monde/data (ou un autre dossier) et renvoie l'entrée attendue par Monde.load
+// Sans liste de noms : tous les fichiers *.json du dossier qui portent un objet domain (N domaines),
+// dans l'ordre musique, trail, plantes puis alphabétique.
 module.exports.readData = function (dir, names) {
-  names = names || ['musique', 'trail'];
   const rd = f => { const p = path.join(dir, f + '.json'); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; };
+  if (!names) {
+    const pref = ['musique', 'trail', 'plantes'];
+    names = fs.readdirSync(dir).filter(f => /\.json$/.test(f)).map(f => f.slice(0, -5)).filter(n => n !== 'bridges' && n !== 'residents')
+      .filter(n => { try { const j = rd(n); return j && j.domain && j.domain.id; } catch (e) { return false; } })
+      .sort((a, b) => (pref.indexOf(a) + 1 || 99) - (pref.indexOf(b) + 1 || 99) || (a < b ? -1 : 1));
+  }
   return { domains: names.map(rd).filter(Boolean), bridges: rd('bridges'), residents: rd('residents') };
 };

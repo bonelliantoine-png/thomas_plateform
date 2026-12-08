@@ -47,6 +47,8 @@
   var KEY_TYPES = ['savoir', 'faire', 'vivre', 'transmettre'];
   var TRUST = ['declare', 'etaye', 'certifie'];
   var SLOTS = ['tete', 'mains', 'dos', 'pieds', 'compagnon', 'aura'];
+  // Fichiers de domaines tentés par fetchData (http) ; le bundle file:// contient tous ceux de monde/data
+  var DOMAIN_FILES = ['musique', 'trail', 'plantes'];
 
   /* ───── utilitaires déterministes ───── */
   // Hachage FNV-1a 32 bits d'une chaîne
@@ -218,12 +220,15 @@
   /* Chargement réseau (http) avec repli sur window.MondeData (bundle généré par bundle.js pour file://) */
   function fetchData(base, names) {
     base = base || '../data/';
-    names = names || ['musique', 'trail'];
+    // N domaines : les domaines connus sont tentés, les absents sont ignorés (au moins un requis)
+    names = names || DOMAIN_FILES;
     if (root.MondeData) return Promise.resolve(root.MondeData);
     var get = function (f) { return fetch(base + f + '.json').then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); };
     var opt = function (f) { return get(f).catch(function () { return null; }); };
-    return Promise.all([Promise.all(names.map(get)), opt('bridges'), opt('residents')]).then(function (r) {
-      return { domains: r[0], bridges: r[1], residents: r[2] };
+    return Promise.all([Promise.all(names.map(opt)), opt('bridges'), opt('residents')]).then(function (r) {
+      var doms = r[0].filter(function (d) { return d && d.domain; });
+      if (!doms.length) throw new Error('Aucun domaine dans ' + base);
+      return { domains: doms, bridges: r[1], residents: r[2] };
     });
   }
 
@@ -300,6 +305,7 @@
 
   M.VERSION = '0.1.0';
   M.STATE_VERSION = STATE_VERSION;
+  M.DOMAIN_FILES = DOMAIN_FILES;
   M.KEY_TYPES = KEY_TYPES;
   M.TRUST = TRUST;
   M.SLOTS = SLOTS;
