@@ -178,6 +178,7 @@
     home: { name: 'L’île natale', color: '#ffc978', color2: '#ff9f6b' },
     musique: { name: 'L’île des fréquences', color: '#b29bff', color2: '#5ee7ff' },
     trail: { name: 'L’île des sentiers', color: '#5ff0b8', color2: '#c6f06a' },
+    plantes: { name: 'L’île des feuillages', color: '#8fe07a', color2: '#ffd1e0' },
     inconnu: { name: 'Île sans nom', color: '#7b8fbf', color2: '#7b8fbf' }
   };
   K.ANIMALS = {
@@ -206,7 +207,15 @@
     enceinte: { slot: 'compagnon', domain: 'musique', name: 'Petite enceinte qui sautille' },
     mesange: { slot: 'compagnon', domain: 'trail', name: 'Mésange des sentiers' },
     ondes: { slot: 'aura', domain: 'musique', name: 'Aura d’ondes' },
-    lucioles: { slot: 'aura', domain: 'trail', name: 'Aura de lucioles' }
+    lucioles: { slot: 'aura', domain: 'trail', name: 'Aura de lucioles' },
+    bouture: { slot: 'mains', domain: 'plantes', name: 'Bouture en pot' },
+    arrosoir: { slot: 'mains', domain: 'plantes', name: 'Arrosoir de cuivre' },
+    tablier: { slot: 'dos', domain: 'plantes', name: 'Tablier et sécateur' },
+    chapeau: { slot: 'tete', domain: 'plantes', name: 'Chapeau de paille' },
+    terrarium: { slot: 'mains', domain: 'plantes', name: 'Terrarium lumineux' },
+    hotte: { slot: 'dos', domain: 'plantes', name: 'Hotte de serre' },
+    coccinelle: { slot: 'compagnon', domain: 'plantes', name: 'Coccinelle' },
+    pollen: { slot: 'aura', domain: 'plantes', name: 'Aura de feuilles' }
   };
   K.SIGNATURES = {
     musique: [
@@ -222,7 +231,21 @@
       { stage: 3, name: 'Gilet de course et dossard', slots: { pieds: 'crantees', mains: 'flasque', dos: 'gilet' } },
       { stage: 4, name: 'Frontale et bâtons', slots: { pieds: 'crantees', tete: 'frontale', mains: 'batons', dos: 'gilet' } },
       { stage: 5, name: 'Cape de nuit et dossard de finisher', slots: { pieds: 'crantees', tete: 'frontale', mains: 'batons', dos: 'cape' } }
+    ],
+    plantes: [
+      { stage: 1, name: 'Bouture en pot', slots: { mains: 'bouture' } },
+      { stage: 2, name: 'Arrosoir de cuivre', slots: { mains: 'arrosoir' } },
+      { stage: 3, name: 'Tablier et sécateur', slots: { mains: 'arrosoir', dos: 'tablier' } },
+      { stage: 4, name: 'Terrarium lumineux et chapeau de paille', slots: { tete: 'chapeau', mains: 'terrarium', dos: 'tablier' } },
+      { stage: 5, name: 'Hotte de serre', slots: { tete: 'chapeau', mains: 'terrarium', dos: 'hotte' } }
     ]
+  };
+  // Objet principal de chaque stade (vignettes) et objets annexes (compagnon, aura) débloqués par stade
+  K.SIGNATURE_ICONS = { musique: ['ecouteurs', 'casque', 'synthe', 'rythmes', 'eurorack'], trail: ['running', 'crantees', 'gilet', 'frontale', 'cape'], plantes: ['bouture', 'arrosoir', 'tablier', 'terrarium', 'hotte'] };
+  K.EXTRAS = {
+    musique: [{ stage: 3, slot: 'compagnon', item: 'enceinte' }, { stage: 4, slot: 'aura', item: 'ondes' }],
+    trail: [{ stage: 2, slot: 'compagnon', item: 'mesange' }, { stage: 4, slot: 'aura', item: 'lucioles' }],
+    plantes: [{ stage: 2, slot: 'compagnon', item: 'coccinelle' }, { stage: 4, slot: 'aura', item: 'pollen' }]
   };
   K.ROOMS = {
     musique: {
@@ -531,34 +554,74 @@
           return cir(p[0], p[1], 2.4, 'emit', '#d8ff7a', { cls: 'mk-twinkle', style: 'animation-delay:' + (i * 0.35) + 's' });
         });
         break;
+      case 'bouture':
+        L.held = [pth('M86 170L114 170L110 192C110 195 90 195 90 192Z', 'solid', '#d9824f'), rct(84, 165, 32, 7, 'solid', '#e8956a', { rx: 2 }),
+          ell(100, 168, 13, 2.6, 'dark', '#5a3a26'), pth('M100 167C100 158 99 152 100 146', 'line', '#4f8a3a', { sw: 2 }),
+          pth('M100 152C92 148 86 150 84 156C92 158 97 156 100 152Z', 'solid', '#7cc35a'), pth('M100 147C107 141 114 142 117 147C110 151 104 151 100 147Z', 'solid', '#93d26b')];
+        break;
+      case 'arrosoir':
+        L.held = [pth('M34 186L50 166L56 170L42 190Z', 'solid', '#c98a4e'), ell(36, 188, 5, 3, 'solid', '#b07440'),
+          pth('M52 160C52 154 78 154 78 160L80 190C80 196 50 196 50 190Z', 'solid', '#d99a5b'), pth('M56 158C58 140 74 140 76 158', 'line', '#a86c38', { sw: 3 }),
+          rct(50, 170, 30, 4, 'flat', '#b97a42'), cir(26, 194, 1.6, 'emit', '#9ad7ff', { cls: 'mk-twinkle' }), cir(30, 200, 1.3, 'emit', '#9ad7ff', { cls: 'mk-twinkle', style: 'animation-delay:.6s' })];
+        break;
+      case 'tablier':
+        L.torso = [pth('M78 150L122 150L126 206L74 206Z', 'solid', '#5f8f5a'), pth('M78 150C84 140 116 140 122 150', 'line', '#3f6a3c', { sw: 2.4 }),
+          rct(86, 172, 28, 18, 'solid', '#4d7a49', { rx: 3 }), pth('M106 168L112 158M110 170L118 162', 'line', '#c9ccd4', { sw: 2 }),
+          cir(112, 160, 2.4, 'solid', '#e2683c'), cir(118, 162, 2.4, 'solid', '#e2683c')];
+        break;
+      case 'chapeau':
+        L.headFront = [ell(100, 58, 64, 14, 'solid', '#efd38a'), pth('M70 58C70 30 130 30 130 58Z', 'solid', '#f3dc9c'), pth('M70 52C86 56 114 56 130 52L130 58C114 62 86 62 70 58Z', 'solid', '#6fae5c'),
+          pth('M124 50C134 42 144 44 146 50C138 54 130 54 124 50Z', 'solid', '#8fd06b')];
+        break;
+      case 'terrarium':
+        L.held = [cir(100, 170, 30, 'glow', '#d8ffb0', { cls: 'mk-breathe' }), cir(100, 172, 20, 'solid', '#e8f6f2'), ell(100, 184, 16, 5, 'flat', '#8a6a4a'),
+          pth('M92 182C90 172 92 166 96 162C98 170 98 176 96 182Z', 'solid', '#6fbf5a'), pth('M104 182C104 172 108 166 112 166C112 174 110 180 106 183Z', 'solid', '#93d26b'),
+          ell(100, 153, 7, 3, 'solid', '#c9d7d3'), cir(108, 166, 2.2, 'emit', '#fff3b0', { cls: 'mk-twinkle' })];
+        break;
+      case 'hotte':
+        L.back = [pth('M54 104L146 104L140 200L60 200Z', 'solid', '#b98e6a'), pth('M60 120L140 120M62 140L138 140M63 160L137 160M64 180L136 180', 'line', '#8a6a4a', { sw: 1.4 }),
+          pth('M56 106C50 80 66 64 78 70C72 82 70 94 74 106Z', 'solid', '#7cc35a'), pth('M86 104C80 70 96 52 108 58C100 74 98 90 102 104Z', 'solid', '#93d26b'),
+          pth('M112 104C112 76 132 66 142 74C130 82 124 94 126 104Z', 'solid', '#6fbf5a'), pth('M138 104C150 92 166 98 166 108C156 106 148 106 140 110Z', 'solid', '#7cc35a'),
+          cir(96, 76, 4, 'solid', '#ff9ec9'), cir(132, 88, 3.4, 'solid', '#ffd36e')];
+        L.torso = [pth('M80 140L86 204', 'line', '#6e4f36', { sw: 5 }), pth('M120 140L114 204', 'line', '#6e4f36', { sw: 5 })];
+        break;
+      case 'coccinelle':
+        L.front = [grp({ transform: 'translate(172 214)' }, [grp({ cls: 'mk-hop' }, [
+          ell(0, 0, 11, 9, 'solid', '#e2483c'), pth('M0 -9V9', 'line', '#2b2b30', { sw: 1.4 }), cir(9, -3, 5, 'solid', '#2b2b30'),
+          cir(-5, -3, 2, 'dark', '#111'), cir(-4, 4, 1.8, 'dark', '#111'), cir(4, 3, 1.8, 'dark', '#111'), cir(10.5, -4.5, 1.2, 'shine', '#fff'),
+          pth('M-6 8L-8 12M0 9V13M6 8L8 12', 'line', '#2b2b30', { sw: 1.1 })])])];
+        break;
+      case 'pollen':
+        L.front = [[28, 118, 20], [172, 98, -30], [20, 178, 60], [182, 156, -60], [58, 38, 10], [148, 42, -20]].map(function (p, i) {
+          return grp({ transform: 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')', cls: 'mk-twinkle', style: 'animation-delay:' + (i * 0.5) + 's' }, [pth('M0 -6C5 -3 5 3 0 6C-5 3 -5 -3 0 -6Z', 'solid', i % 2 ? '#8fd06b' : '#c7e88a')]);
+        });
+        break;
     }
     return L;
   }
 
+  /* Équipement : pour chaque emplacement, l'objet du domaine au stade le plus haut (à égalité, l'ordre des domaines). */
   K.equipment = function (stages, slots) {
     stages = stages || {}; slots = slots || {};
-    var eq = { tete: null, mains: null, dos: null, pieds: null, compagnon: null, aura: null };
-    var m = stages.musique || 0, t = stages.trail || 0;
-    var sm = m ? K.SIGNATURES.musique[m - 1].slots : {}, st = t ? K.SIGNATURES.trail[t - 1].slots : {};
-    ['tete', 'mains', 'dos', 'pieds'].forEach(function (s) {
-      if (sm[s] && st[s]) eq[s] = (t > m) ? st[s] : sm[s];
-      else eq[s] = sm[s] || st[s] || null;
+    var eq = { tete: null, mains: null, dos: null, pieds: null, compagnon: null, aura: null }, best = {};
+    Object.keys(K.SIGNATURES).forEach(function (d) {
+      var st = Math.min(5, stages[d] || 0); if (!st) return;
+      var sl = K.SIGNATURES[d][st - 1].slots;
+      Object.keys(sl).forEach(function (s) { if (!best[s] || st > best[s]) { best[s] = st; eq[s] = sl[s]; } });
+      (K.EXTRAS[d] || []).forEach(function (x) { if (st >= x.stage && (!best[x.slot] || st > best[x.slot])) { best[x.slot] = st; eq[x.slot] = x.item; } });
     });
-    if (m >= 3) eq.compagnon = 'enceinte'; else if (t >= 2) eq.compagnon = 'mesange';
-    if (m >= 4) eq.aura = 'ondes'; else if (t >= 4) eq.aura = 'lucioles';
     Object.keys(slots).forEach(function (s) { if (slots[s] !== undefined) eq[s] = slots[s]; });
     return eq;
   };
   K.slotOptions = function (stages) {
-    var m = (stages && stages.musique) || 0, t = (stages && stages.trail) || 0, o = {};
+    var o = {};
     K.SLOTS.forEach(function (s) { o[s] = []; });
-    function add(sl) { Object.keys(sl).forEach(function (s) { if (o[s].indexOf(sl[s]) < 0) o[s].push(sl[s]); }); }
-    if (m) add(K.SIGNATURES.musique[m - 1].slots);
-    if (t) add(K.SIGNATURES.trail[t - 1].slots);
-    if (m >= 3) o.compagnon.push('enceinte');
-    if (t >= 2) o.compagnon.push('mesange');
-    if (m >= 4) o.aura.push('ondes');
-    if (t >= 4) o.aura.push('lucioles');
+    function add(s, it) { if (o[s].indexOf(it) < 0) o[s].push(it); }
+    Object.keys(K.SIGNATURES).forEach(function (d) {
+      var st = Math.min(5, (stages && stages[d]) || 0); if (!st) return;
+      var sl = K.SIGNATURES[d][st - 1].slots; Object.keys(sl).forEach(function (s) { add(s, sl[s]); });
+      (K.EXTRAS[d] || []).forEach(function (x) { if (st >= x.stage) add(x.slot, x.item); });
+    });
     return o;
   };
 
@@ -1094,18 +1157,21 @@
     var p = itemParts(id), prims = [].concat(p.back, p.torso, p.neck, p.headFront, p.held, p.afterArms, p.feet, p.front);
     var vb = { ecouteurs: '40 92 120 104', casque: '48 112 104 60', synthe: '50 132 100 64', rythmes: '48 134 104 66', eurorack: '20 96 160 132', running: '60 196 80 40',
       crantees: '60 196 80 42', flasque: '24 140 64 58', gilet: '60 134 80 72', frontale: '46 40 108 50', batons: '30 156 140 84', cape: '22 128 156 110',
-      enceinte: '150 182 40 48', mesange: '148 190 44 40', ondes: '16 120 168 124', lucioles: '10 30 180 210' }[id] || '0 0 200 240';
+      enceinte: '150 182 40 48', mesange: '148 190 44 40', ondes: '16 120 168 124', lucioles: '10 30 180 210',
+      bouture: '80 140 40 56', arrosoir: '22 136 62 66', tablier: '70 136 60 72', chapeau: '34 30 132 46', terrarium: '70 140 60 52', hotte: '44 50 126 152', coccinelle: '156 200 32 30', pollen: '10 26 182 166' }[id] || '0 0 200 240';
     return '<svg class="mk-item-ico" viewBox="' + vb + '" aria-hidden="true">' + Painter.paint(prims, { depth: 'avatar' }) + '</svg>';
   };
+  // Scènes de salles supplémentaires : K.ROOM_SCENES['domaine-palier'] = function (prim, rng) → { prims, spots } (voir rooms.js)
+  K.ROOM_SCENES = {};
   K.room = function (o) {
-    var r = roomPrims(o.domain, o.tier), res = o.residents || [];
+    var sc = K.ROOM_SCENES[o.domain + '-' + o.tier], r = sc ? sc(K.prim, rng(o.tier * 97 + o.domain.length * 13)) : roomPrims(o.domain, o.tier), res = o.residents || [];
     var body = Painter.paint(r.prims, { depth: 'room', domain: o.domain, tier: o.tier });
     var people = res.slice(0, r.spots.length).map(function (p, i) {
       var s = r.spots[i];
       return '<g class="mk-resident" data-resident="' + esc(p.id || i) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ', ' + (K.ANIMALS[p.animal] || {}).name) + '" transform="translate(' + f(s[0] - 100 * s[2]) + ' ' + f(s[1] - 232 * s[2]) + ') scale(' + s[2] + ')">' +
         '<rect x="20" y="10" width="160" height="230" fill="transparent"/>' + K.avatar({ animal: p.animal, stages: p.stages, slots: p.slots, bare: true }) + '</g>';
     }).join('');
-    var svg = '<svg class="mk-room" viewBox="0 0 400 260" role="img" aria-label="' + esc(K.ROOMS[o.domain][o.tier].name) + '">' +
+    var svg = '<svg class="mk-room" viewBox="0 0 400 260" role="img" aria-label="' + esc(o.name || ((K.ROOMS[o.domain] || {})[o.tier] || {}).name || 'Salle') + '">' +
       (Painter.roomFrame ? Painter.roomFrame(body + people, o) : body + people) + '</svg>';
     return { svg: svg, spots: r.spots };
   };
