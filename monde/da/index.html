@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monde des possibles · trois directions artistiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080b; --grid:#12151c;
+  --panel:#0e1015; --panel-2:#13161d; --hover:#161a23;
+  --line:#1d2029; --line-2:#2b2f3b;
+  --fg:#f2f4f8; --fg-2:#aeb4c2; --fg-3:#7c8394;
+  --accent:#5ee7ff; --accent-ink:#03141a;
+  --sent:#4f7dff; --int:#4dffb5; --no:#ff9ccb; --wait:#e6dcb4; --idle:#5d6477;
+  --f-display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --f-body:"Spectral",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:8px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--fg);font-family:var(--f-mono);font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding-inline:clamp(16px,3vw,32px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:grid;grid-template-columns:8px 8px;gap:2px}
+.logo i{width:8px;height:8px;border-radius:2px;border:1px solid var(--line-2)}
+.logo i:nth-child(1){background:var(--accent);border-color:var(--accent)}
+.logo i:nth-child(4){background:var(--int);border-color:var(--int)}
+.crumb{color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .crumb b{color:var(--fg);font-weight:500}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--fg-2);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--int)}
+.wrap{max-width:1280px;margin:0 auto;padding:36px clamp(16px,3vw,32px) 80px}
+header.doc{max-width:900px}
+.kick{color:var(--accent);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+h1{font:400 clamp(30px,4.4vw,40px)/1.15 var(--f-display);margin:10px 0 12px}
+.chapo{font:italic 300 19px/1.55 var(--f-body);color:var(--fg-2);max-width:68ch;margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:26px 0 0}
+.meta div{background:var(--panel);padding:12px 14px}
+.meta b{display:block;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+.meta span{display:block;font:500 17px/1.3 var(--f-mono);margin-top:4px}
+.meta small{color:var(--fg-2);font-size:11.5px}
+section{margin-top:64px}
+h2{font:400 clamp(24px,3vw,30px)/1.2 var(--f-display);margin:8px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+p.lead{font:400 17px/1.6 var(--f-body);color:var(--fg-2);max-width:68ch;margin:0 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.seg button{height:34px;padding:0 14px;background:var(--panel);color:var(--fg-2);border:0;border-right:1px solid var(--line-2);font:500 12.5px var(--f-mono);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--panel-2);color:var(--fg);box-shadow:inset 0 -2px 0 var(--accent)}
+.btn{height:34px;padding:0 14px;border-radius:6px;border:1px solid var(--line-2);background:var(--panel);color:var(--fg);font:500 12.5px var(--f-mono);cursor:pointer}
+.btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.hint{color:var(--fg-3);font-size:12px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ph{display:flex;flex-direction:column;gap:10px}
+.ph-h{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.ph-h b{font:400 21px/1.2 var(--f-display)}
+.ph-h b em{font-style:normal;color:var(--fg-3);font:500 12px var(--f-mono);letter-spacing:.08em;margin-right:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;border:1px solid color-mix(in srgb,var(--int) 36%,transparent);background:color-mix(in srgb,var(--int) 14%,transparent);color:var(--fg)}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--int)}
+.frame{position:relative;width:100%;aspect-ratio:390/780;border-radius:22px;border:1px solid var(--line-2);background:#000;overflow:hidden;box-shadow:0 0 0 6px var(--panel-2),0 0 0 7px var(--line)}
+.frame iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;transform-origin:0 0}
+.ph p{margin:0;font:400 15px/1.5 var(--f-body);color:var(--fg-2)}
+.ph .open{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card-h{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.card-h b{font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.card-h span{margin-left:auto;color:var(--fg-3);font-size:11.5px}
+.card-b{padding:14px 16px 18px;display:grid;gap:14px}
+.card-b h3{margin:0 0 4px;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+.card-b p,.card-b li{font:400 15px/1.55 var(--f-body);color:var(--fg-2);margin:0}
+.card-b ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.card-b .plus h3{color:var(--int)} .card-b .minus h3{color:var(--no)} .card-b .cost h3{color:var(--wait)}
+.card.reco{border-color:color-mix(in srgb,var(--int) 38%,transparent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+td:first-child{font:400 15px/1.4 var(--f-body);color:var(--fg)}
+tr:last-child td{border-bottom:0}
+tfoot td{background:var(--panel-2);font-weight:600}
+.m{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.m i{display:inline-flex;gap:3px}
+.m i span{width:10px;height:10px;border-radius:3px;background:var(--line-2)}
+.m i span.on{background:var(--accent)}
+.m small{color:var(--fg-3);font-size:11.5px}
+.callout{background:var(--panel);border-left:3px solid var(--int);padding:18px 20px;margin:0 0 16px}
+.callout .lab{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--int)}
+.callout.warn{border-left-color:var(--wait)} .callout.warn .lab{color:var(--wait)}
+.callout.acc{border-left-color:var(--accent)} .callout.acc .lab{color:var(--accent)}
+.callout h3{font:400 24px/1.25 var(--f-display);margin:6px 0 10px}
+.callout p,.callout li{font:400 16.5px/1.6 var(--f-body);color:var(--fg-2);max-width:72ch;margin:0 0 8px}
+.callout ol,.callout ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
+.callout b{color:var(--fg);font-weight:500}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.links a{display:block;background:var(--panel);padding:14px 16px;color:var(--fg)}
+.links a:hover{background:var(--hover);text-decoration:none}
+.links b{display:block;font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);margin-bottom:4px}
+.links span{font:400 15px/1.4 var(--f-body);color:var(--fg-2)}
+.links code{color:var(--accent);font-size:12.5px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--fg-3);font-size:12px}
+@media (max-width:1040px){.phones,.cards{grid-template-columns:1fr}.phones{max-width:420px;margin:0 auto}.links{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.links{grid-template-columns:1fr}.state span{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="crumb">cordes / monde des possibles / <b>direction artistique</b></div>
+  <div class="state"><i class="dot"></i><span>étape 1 · 8 déc. 2026</span></div></div>
+
+<div class="wrap">
+<header class="doc">
+  <div class="kick">monde des possibles · étape 1 · direction artistique</div>
+  <h1>Trois directions pour l’archipel</h1>
+  <p class="chapo">Trois mini-maquettes jouables du même monde, avec les mêmes écrans, les mêmes données et les mêmes règles. Une seule chose change : la manière de peindre ce qu’on sait, ce qu’on devine et ce qu’on ignore.</p>
+  <div class="meta">
+    <div><b>Maquettes</b><span>3 jouables</span><small>HTML autonome · 160 à 180 Ko</small></div>
+    <div><b>Écrans</b><span>3 par maquette</span><small>carte · avatar · salles</small></div>
+    <div><b>Recommandation</b><span>C · Luminescence</span><small>argumentée en section 04</small></div>
+    <div><b>Kit</b><span>MondeKit 0.1</span><small>kit.js · charte.md</small></div>
+  </div>
+</header>
+
+<section id="jouer" aria-labelledby="h-jouer">
+  <div class="kick">01 · comparer en jouant</div>
+  <h2 id="h-jouer">Les trois maquettes, côte à côte</h2>
+  <p class="lead">Glisser pour se déplacer, pincer ou molette pour zoomer, toucher un « ? » pour lire son indice. « Vivre une expérience » joue le déblocage : la brume recule, un élément pousse au village, l’objet signature monte d’un stade. Les commandes ci-dessous pilotent les trois maquettes en même temps.</p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Écran affiché dans les trois maquettes">
+      <button data-s="map" aria-pressed="true">Carte</button><button data-s="avatar" aria-pressed="false">Avatar</button><button data-s="rooms" aria-pressed="false">Salles</button>
+    </div>
+    <div class="seg" role="group" aria-label="Salle affichée">
+      <button data-r="musique-1">Bar d’écoute</button><button data-r="musique-5">Vaisseau modulaire</button><button data-r="trail-1">Parc</button><button data-r="trail-5">Col de nuit</button>
+    </div>
+    <button class="btn p" id="liveall">Vivre une expérience dans les trois</button>
+    <span class="hint">ou ouvrir chaque maquette en plein écran</span>
+  </div>
+  <div class="phones">
+    <div class="ph"><div class="ph-h"><b><em>A</em>Diorama</b><a class="open" href="a-diorama.html" target="_blank" rel="noopener">plein écran ↗</a></div>
+      <div class="frame"><iframe title="Maquette A, Diorama" src="a-diorama.html" loading="lazy"></iframe></div>
+      <p>Un monde-jouet en terrasses sous une mer de nuages à facettes.</p></div>
+    <div class="ph"><div class="ph-h"><b><em>B</em>Portulan</b><a class="open" href="b-portulan.html" target="_blank" rel="noopener">plein écran ↗</a></div>
+      <div class="frame"><iframe title="Maquette B, Portulan" src="b-portulan.html" loading="lazy"></iframe></div>
+      <p>Une carte de navigateur à l’encre et à l’aquarelle, terra incognita comprise.</p></div>
+    <div class="ph"><div class="ph-h"><b><em>C</em>Luminescence</b><span class="tag">recommandée</span></div>
+      <div class="frame"><iframe title="Maquette C, Luminescence" src="c-luminescence.html" loading="lazy"></iframe></div>
+      <p>Un archipel de nuit où connaître, c’est éclairer. <a href="c-luminescence.html" target="_blank" rel="noopener">plein écran ↗</a></p></div>
+  </div>
+</section>
+
+<section id="directions" aria-labelledby="h-dir">
+  <div class="kick">02 · intentions</div>
+  <h2 id="h-dir">Ce que chaque direction raconte</h2>
+  <div class="cards">
+    <article class="card"><div class="card-h"><b>A · Diorama</b><span>low-poly pastel, vue plongeante</span></div><div class="card-b">
+      <div><h3>Intention</h3><p>Un monde-jouet en terrasses. Monter les gradins d’une île, c’est aller en profondeur. Le brouillard est une mer de nuages d’où percent des sommets encore sans nom.</p></div>
+      <div class="plus"><h3>Forces</h3><ul><li>Le plus « jeu » et le plus chaleureux. La fierté du village est immédiate.</li><li>Les terrasses rendent les paliers physiques : chaque niveau est une marche.</li><li>Les sommets qui dépassent des nuages donnent envie d’y monter.</li></ul></div>
+      <div class="minus"><h3>Faiblesses</h3><ul><li>La mer de nuages blanche se lit comme un décor. Le contraste entre connu et inconnu est le plus faible des trois.</li><li>Sur fond clair, le jaune Vivre tombe à 2,2:1. Il tient par sa forme et son libellé, pas par sa couleur.</li><li>La vue oblique complique chaque pièce : deux faces par maison, des facettes par nuage, un tri en profondeur.</li></ul></div>
+      <div class="cost"><h3>Coût de production</h3><p>Élevé. 24 000 éléments SVG avant optimisation, 3 500 après regroupement des facettes. Chaque nouvelle pièce demande son volume.</p></div>
+    </div></article>
+    <article class="card"><div class="card-h"><b>B · Portulan</b><span>encre et aquarelle, carte ancienne</span></div><div class="card-b">
+      <div><h3>Intention</h3><p>Une carte de navigateur. Le connu est colorié, les côtes inconnues sont en pointillé, la terra incognita est une nuée gravée. Rose des vents, navire, collines hachurées.</p></div>
+      <div class="plus"><h3>Forces</h3><ul><li>La métaphore historique est exacte : les cartographes dessinaient leur ignorance.</li><li>Le plus singulier, le plus proche du carnet d’explorateur.</li><li>Les côtes devinées en pointillé montrent la forme sans le contenu.</li></ul></div>
+      <div class="minus"><h3>Faiblesses</h3><ul><li>Moins « jeu », moins social : habitants et salles y paraissent figés.</li><li>La nuée gravée a la couleur du papier. L’inconnu ne pèse pas, on le prend pour un ornement.</li><li>Typographie ancienne moins lisible à 375 px. Hachures et aquarelle coûtent au rendu (55 images/s contre 60).</li></ul></div>
+      <div class="cost"><h3>Coût de production</h3><p>Moyen. Peu de volume, mais un trait d’illustrateur à tenir partout : hachures, lavis, lettrage.</p></div>
+    </div></article>
+    <article class="card reco"><div class="card-h"><b>C · Luminescence</b><span>nuit, contours lumineux</span></div><div class="card-b">
+      <div><h3>Intention</h3><p>Un archipel de nuit. Les territoires connus brillent, la brume est une lueur pâle où flottent des « ? », le brouillard est une nuit dense et sans bord sous laquelle on devine des courbes de niveau.</p></div>
+      <div class="plus"><h3>Forces</h3><ul><li>Lumière, pénombre, nuit : les trois zones se lisent sans légende.</li><li>La masse opaque n’a pas de bord. C’est la meilleure sensation d’étendue.</li><li>Les courbes de niveau lumineuses montrent qu’on monte vers la profondeur.</li><li>Couleurs des clés éclatantes : de 7,4:1 à 12,6:1 sur les panneaux.</li></ul></div>
+      <div class="minus"><h3>Faiblesses</h3><ul><li>Risque de froideur. Il faut des lumières chaudes au village et des animaux en couleur pour rester cosy.</li><li>Lisibilité en plein soleil sur téléphone à vérifier en test.</li><li>Toujours la nuit : une aube pourrait marquer le palier 5 plus tard.</li></ul></div>
+      <div class="cost"><h3>Coût de production</h3><p>Le plus bas. Lignes, aplats et halos en dégradés, aucun filtre sur la carte. 4 300 éléments, 60 images/s.</p></div>
+    </div></article>
+  </div>
+</section>
+
+<section id="grille" aria-labelledby="h-grille">
+  <div class="kick">03 · grille</div>
+  <h2 id="h-grille">Comparaison critère par critère</h2>
+  <p class="lead">Notes de 1 à 5, attribuées en jouant les trois maquettes à 375 et 1440 px. Les mesures (contrastes, éléments, images par seconde) viennent des maquettes elles-mêmes, en navigateur headless : à confirmer sur téléphone.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Critère</th><th>A · Diorama</th><th>B · Portulan</th><th>C · Luminescence</th></tr></thead>
+    <tbody id="grid"></tbody>
+    <tfoot><tr><td>Total sur 45</td><td id="tA"></td><td id="tB"></td><td id="tC"></td></tr></tfoot>
+  </table></div>
+</section>
+
+<section id="reco" aria-labelledby="h-reco">
+  <div class="kick">04 · recommandation</div>
+  <h2 id="h-reco">Partir sur C, Luminescence</h2>
+  <div class="callout"><div class="lab">recommandation</div>
+    <h3>Savoir, c’est éclairer.</h3>
+    <ol>
+      <li><b>L’intention se lit sans légende.</b> Les trois zones de connaissance deviennent lumière, pénombre et nuit. On les distingue au premier coup d’œil, même en vignette.</li>
+      <li><b>Le brouillard pèse.</b> C’est la seule direction où la masse inconnue paraît plus grande que l’écran, et où les courbes de niveau sous la brume disent « il y a du relief ici » sans rien révéler.</li>
+      <li><b>Le moins cher et le plus fluide.</b> Des lignes, des aplats sombres, des halos en dégradé. Un nouveau domaine, c’est une couleur, une île générée et quelques pièces du kit.</li>
+      <li><b>Les clés restent lisibles.</b> Les quatre couleurs dépassent 7:1 et gardent leur forme : losange Savoir, carré Faire, cercle Vivre, cœur Transmettre.</li>
+      <li><b>Elle sert les deux domaines du proto.</b> Le club, la cabine, la frontale, le col de nuit : la nuit est déjà dans la musique électronique et dans le trail.</li>
+    </ol>
+  </div>
+  <div class="callout acc"><div class="lab">emprunts aux deux autres</div>
+    <p><b>De A</b> : la chaleur du village. Fenêtres orangées, volumes simples, animaux en couleur franche, ombres douces sous les pièces.</p>
+    <p><b>De B</b> : les côtes devinées. Le contour des îles inconnues passe en pointillé au-dessus du brouillard, et les « ? » sont cerclés de pointillés, comme un tracé incertain.</p>
+  </div>
+  <div class="callout warn"><div class="lab">points de vigilance</div>
+    <ul><li>Tester la lecture en extérieur, téléphone en plein soleil, avec les 6 à 8 testeurs de l’étape 5.</li><li>Garder tout texte à 4,5:1 minimum sur les panneaux, et limiter les halos animés (coût de rendu).</li><li>Surveiller la question « est-ce cosy ? » en test : si la nuit refroidit, réchauffer le village avant de toucher au brouillard.</li></ul>
+  </div>
+</section>
+
+<section id="livrables" aria-labelledby="h-liv">
+  <div class="kick">05 · livrables</div>
+  <h2 id="h-liv">Ce que contient le dossier</h2>
+  <div class="links">
+    <a href="a-diorama.html"><b>Maquette A</b><span>Diorama · <code>a-diorama.html</code></span></a>
+    <a href="b-portulan.html"><b>Maquette B</b><span>Portulan · <code>b-portulan.html</code></span></a>
+    <a href="c-luminescence.html"><b>Maquette C</b><span>Luminescence · <code>c-luminescence.html</code></span></a>
+    <a href="charte.md"><b>Charte</b><span>Palette, formes, zones, animations · <code>charte.md</code></span></a>
+    <a href="kit.js"><b>Kit SVG</b><span>API documentée en tête · <code>kit.js</code></span></a>
+    <a href="src/build.js"><b>Sources</b><span>Application commune et peintres A, B · <code>src/</code></span></a>
+  </div>
+  <p class="lead" style="margin-top:18px">Les trois maquettes partagent la même géométrie (îles, animaux, objets, salles) et la même application. Seul le « peintre » change. Pour l’étape 4, c’est la garantie qu’on peut ajuster la DA sans toucher au moteur. Régénérer les maquettes : <code style="color:var(--accent)">node monde/da/src/build.js</code>.</p>
+</section>
+
+<section id="limites" aria-labelledby="h-lim">
+  <div class="kick">06 · limites</div>
+  <h2 id="h-lim">Ce que ces maquettes ne disent pas encore</h2>
+  <div class="callout warn"><div class="lab">limites connues</div>
+    <ul>
+      <li>La géométrie est commune aux trois directions. Les écarts viennent de la peinture, pas du dessin : un illustrateur donnerait plus de caractère à A et B.</li>
+      <li>Les données de la carte sont des exemples. Les vrais nœuds, ressources et quêtes arrivent avec l’étape 2.</li>
+      <li>Les habitants sont fictifs et signalés comme tels. Les salles montrent les paliers 1 et 5 seulement.</li>
+      <li>Les mesures de fluidité viennent d’un navigateur de bureau. Il faut les confirmer sur un téléphone d’entrée de gamme.</li>
+      <li>Le son est une ambiance synthétisée en direct, coupée par défaut. Elle ne change pas encore selon le niveau.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Monde des possibles · direction artistique · étape 1 · préparé pour Antoine · 8 déc. 2026</footer>
+</div>
+
+<script>
+(function(){
+  var rows=[
+    ['Trois zones lisibles d’un coup d’œil',3,3,5,'C : lumière, brume pâle, nuit'],
+    ['Sensation d’étendue du brouillard',4,3,5,'A : sommets qui percent les nuages'],
+    ['Cosy, chaleur',5,4,4,'C : réchauffé par le village'],
+    ['Curiosité, envie d’aller voir',4,4,5,'C : lueurs dans la nuit'],
+    ['Lisibilité à 375 px',4,3,4,'B : lettrage ancien plus fragile'],
+    ['Contraste des couleurs de clés',3,3,5,'Vivre : 2,2 · 2,5 · 12,6 pour 1'],
+    ['Fluidité mesurée au déplacement',4,3,5,'60 · 55 · 60 images/s'],
+    ['Coût de production d’un domaine',2,3,5,'C : lignes et halos'],
+    ['Extension à des dizaines d’îles',3,4,5,'C : une couleur par domaine suffit']
+  ];
+  var tot=[0,0,0];
+  function meter(v){var s='';for(var i=1;i<=5;i++)s+='<span class="'+(i<=v?'on':'')+'"></span>';return '<span class="m" aria-label="'+v+' sur 5"><i aria-hidden="true">'+s+'</i>'+v+'</span>';}
+  document.getElementById('grid').innerHTML=rows.map(function(r){tot[0]+=r[1];tot[1]+=r[2];tot[2]+=r[3];
+    return '<tr><td>'+r[0]+'<br><small style="color:var(--fg-3);font:400 11.5px var(--f-mono)">'+r[4]+'</small></td><td>'+meter(r[1])+'</td><td>'+meter(r[2])+'</td><td>'+meter(r[3])+'</td></tr>';}).join('');
+  ['tA','tB','tC'].forEach(function(id,i){document.getElementById(id).textContent=tot[i];});
+
+  var frames=[].slice.call(document.querySelectorAll('.frame iframe'));
+  function scale(){frames.forEach(function(f){var w=f.parentNode.clientWidth;f.style.transform='scale('+(w/390)+')';});}
+  if(window.ResizeObserver){new ResizeObserver(scale).observe(document.querySelector('.phones'));}
+  window.addEventListener('resize',scale);scale();
+  function send(msg){frames.forEach(function(f){try{f.contentWindow.postMessage(msg,'*');}catch(e){}});}
+  var segS=[].slice.call(document.querySelectorAll('[data-s]')),segR=[].slice.call(document.querySelectorAll('[data-r]'));
+  segS.forEach(function(b){b.onclick=function(){segS.forEach(function(x){x.setAttribute('aria-pressed',x===b);});segR.forEach(function(x){x.setAttribute('aria-pressed','false');});send({monde:'screen',screen:b.getAttribute('data-s')});};});
+  segR.forEach(function(b){b.onclick=function(){var r=b.getAttribute('data-r').split('-');segR.forEach(function(x){x.setAttribute('aria-pressed',x===b);});segS.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-s')==='rooms');});send({monde:'room',domain:r[0],tier:+r[1]});};});
+  segR.forEach(function(x){x.setAttribute('aria-pressed','false');});
+  document.getElementById('liveall').onclick=function(){segS.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-s')==='map');});send({monde:'screen',screen:'map'});setTimeout(function(){send({monde:'live'});},250);};
+})();
+</script>
+</body>
+</html>

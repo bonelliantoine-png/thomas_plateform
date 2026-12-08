@@ -127,7 +127,7 @@ main{position:relative;overflow:hidden;min-height:0}
 .av-ctrl,.av-stage{min-width:0}
 .av-stage{position:relative;height:min(46vh,340px);min-height:250px;background:var(--stage-bg,transparent);overflow:hidden}
 .av-stage .pedestal{position:absolute;inset:0;width:100%;height:100%}
-.av-stage .mk-avatar-svg{position:absolute;left:50%;bottom:4%;height:88%;width:auto;transform:translateX(-50%);overflow:visible}
+.av-stage .mk-avatar-svg{position:absolute;left:50%;bottom:4%;height:88%;max-height:620px;width:auto;transform:translateX(-50%);overflow:visible}
 .av-name{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .av-name b{font:var(--title-weight,500) 22px/1.1 var(--font-display);letter-spacing:var(--title-ls,0)}
 .av-name span{font-size:12.5px;color:var(--ui-fg2)}

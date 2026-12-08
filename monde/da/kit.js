@@ -44,8 +44,14 @@
  *   depthPath(points, {domain})            sentier qui monte vers la profondeur
  *   fogBank(puffs, {layer:'back'|'front'}) masse opaque (inconnu inconscient)
  *   fogLabel({x,y,count,text})             mesure de la masse (« ≈ 160 »)
- *   cell({id, x, y, zone, domain, label, size, keys, lueur, fogR, seed})
+ *   cell({id, x, y, zone, domain, label, size, keys, lueur, fogR, seed, part})
  *       nœud complet : brouillard + brume + marqueur connu + marqueur « ? ».
+ *       part : 'fog' (brume et brouillard seuls), 'marker' (marqueurs seuls) ou
+ *       'all'. Rendre tous les 'fog' sous le brouillard de fond et tous les
+ *       'marker' au-dessus, pour que les lueurs percent la nuit.
+ *       keys : {savoir:'certifie', vivre:'etaye', …} (clés obtenues et confiance).
+ *       Les marqueurs gardent une taille écran constante si l'on règle la
+ *       variable CSS --ms (≥ 1) sur le groupe caméra : --ms = clamp(0,68 / échelle).
  *       Changer de zone = changer l'attribut data-zone du <g> rendu
  *       ('known' | 'conscious' | 'unknown') : les transitions CSS font le reste
  *       (la brume dérive et se dissout, le marqueur éclot).
@@ -65,13 +71,21 @@
  *           bare?, idle?, title?})  → <svg viewBox="0 0 200 240"> (ou <g> si bare)
  *   equipment(stages, slots?) → {tete, mains, dos, pieds, compagnon, aura}
  *   slotOptions(stages) → {slot:[itemId…]} objets disponibles par emplacement
- *   animalIcon(animal) → petite tête 48 × 48 pour les sélecteurs
+ *   animalIcon(animal) → petite tête pour les sélecteurs
+ *   itemIcon(itemId) → vignette d'un objet (cadrée sur l'objet)
  *
  * CLÉS ET CONFIANCE
  *   keyIcon(id, {got}) · trustIcon(state)          SVG 20 × 20
  *   keyChip(id, {got, trust}) · trustChip(state)   HTML (classes .mk-chip)
  *   Couleur jamais seule : chaque clé a une forme (losange, carré, cercle, cœur)
  *   et un libellé ; chaque état de confiance a une forme (pointillé, demi, sceau).
+ *
+ * OUTILS
+ *   util : rng(seed), mix(a,b,t), desat, esc, smooth(points), poly, scalePts,
+ *          centroid, glowId(couleur) (dégradé de halo partagé, créé à la demande)
+ *   prim : constructeurs de primitives [tag, attrs, rôle, couleur] pour dessiner
+ *          de nouvelles pièces peintes par le peintre actif (rôles : flat, solid,
+ *          line, cable, emit, glow, dark, shine, cheek, shadow, text, group).
  *
  * PEINTRES
  *   use(peintre) remplace le peintre actif ; painter() le renvoie ; painters.C
@@ -761,7 +775,7 @@
     },
     paint: function (prims, ctx) {
       ctx = ctx || {};
-      var k = ctx.depth === 'avatar' ? 0.5 : 0.7, self = this;
+      var k = ctx.depth === 'avatar' ? 0.5 : 0.63, self = this;
       return prims.map(function (p) {
         var tag = p[0], a = p[1], role = p[2], c = p[3] || '#ffffff', sw = a.sw || 1.6;
         var at = attrs(a);

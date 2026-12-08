@@ -83,12 +83,12 @@
     { node: 'm-field', title: 'Une nuit de field recording en forêt', meta: 'plaisir 4 sur 5 · utilité 4 sur 5', keys: { faire: 'etaye', vivre: 'declare' }, v: { kind: 'utilite', level: 3, name: 'La tour d’écoute' } },
     { node: 't-nuit', title: 'Une saison avec un club de course de nuit', meta: 'expérience longue · 4 mois · restitution remplie', long: true, keys: { vivre: 'certifie', savoir: 'certifie' }, v: { monument: true, name: 'Le grand cairn' } }
   ];
-  var SPOTS = { musique: [[668, 1208], [648, 1110], [712, 1252]], trail: [[530, 1216], [550, 1106], [492, 1250]], monument: { trail: [458, 1132], musique: [746, 1116] } };
+  var SPOTS = { musique: [[652, 1182], [646, 1088], [690, 1262]], trail: [[530, 1216], [550, 1106], [492, 1250]], monument: { trail: [458, 1132], musique: [764, 1158] } };
   var VILLAGE0 = [
     { id: 'v-home', kind: 'utilite', level: 2, domain: 'home', x: 600, y: 1162, name: 'Ta maison', from: 'Ton arrivée dans le monde' },
-    { id: 'v-m1', kind: 'plaisir', level: 1, domain: 'musique', x: 688, y: 1128, name: 'Un massif de fleurs sonores', from: 'Sortir en club', pl: 5, ut: 2 },
-    { id: 'v-m2', kind: 'utilite', level: 1, domain: 'musique', x: 728, y: 1184, name: 'Un petit studio', from: 'Premier beat', pl: 3, ut: 4 },
-    { id: 'v-mon', monument: true, domain: 'musique', x: 748, y: 1116, name: 'Le phare des nuits', from: 'Trois ans dans un collectif de soirées (expérience longue)' },
+    { id: 'v-m1', kind: 'plaisir', level: 1, domain: 'musique', x: 692, y: 1120, name: 'Un massif de fleurs sonores', from: 'Sortir en club', pl: 5, ut: 2 },
+    { id: 'v-m2', kind: 'utilite', level: 1, domain: 'musique', x: 712, y: 1216, name: 'Un petit studio', from: 'Premier beat', pl: 3, ut: 4 },
+    { id: 'v-mon', monument: true, domain: 'musique', x: 764, y: 1158, name: 'Le phare des nuits', from: 'Trois ans dans un collectif de soirées (expérience longue)' },
     { id: 'v-t1', kind: 'plaisir', level: 2, domain: 'trail', x: 508, y: 1132, name: 'Un bosquet des sentiers', from: 'Trail en forêt, 15 km', pl: 5, ut: 3 },
     { id: 'v-t2', kind: 'utilite', level: 1, domain: 'trail', x: 468, y: 1186, name: 'Une cabane de run club', from: 'Run club', pl: 4, ut: 4 },
     { id: 'v-t3', kind: 'plaisir', level: 1, domain: 'trail', x: 566, y: 1226, name: 'Des fleurs au bord du chemin', from: 'Courir 30 minutes', pl: 3, ut: 3 }
@@ -266,7 +266,7 @@
       return K.cell({ id: n.id, x: n.p[0], y: n.p[1], zone: n.zone, domain: n.d, label: n.name, size: n.size, keys: n.keys, lueur: n.lueur, part: 'marker' });
     }).join('') + '</g>');
     ISL.forEach(function (i) {
-      var p = K.project(i.cx + (i.id === 'trail' ? -60 : i.id === 'musique' ? -10 : 0), i.cy + i.ry + (i.id === 'home' ? 60 : 56), 0);
+      var p = K.project(i.cx + (i.id === 'trail' ? -60 : i.id === 'musique' ? 40 : 0), i.cy + i.ry + (i.id === 'home' ? 60 : 50), 0);
       L.push('<g transform="translate(' + K.util.f(p[0]) + ' ' + K.util.f(p[1]) + ')"><g class="isl-l">' + K.label(i.id === 'home' ? 'Ton village' : K.DOMAINS[i.domain].name, { x: 0, y: 0, size: i.id === 'home' ? 24 : 26, cls: 'mk-label-island' }) + '</g></g>');
     });
     L.push('<g id="fx"></g>');

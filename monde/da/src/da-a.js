@@ -17,7 +17,7 @@
   function pp(p) { return f(p[0]) + ' ' + f(p[1]); }
   function polyD(pts) { return 'M' + pts.map(pp).join('L') + 'Z'; }
 
-  function cloud(x, y, r, seed, dense) {
+  function cloud(x, y, r, seed, dense, bk) {
     var R = rng(seed), n = 9, base = [], top = [];
     for (var i = 0; i < n; i++) {
       var a = Math.PI + i * Math.PI / (n - 1);
@@ -25,16 +25,32 @@
       top.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr * (0.55 + R() * 0.15)]);
     }
     base = [[x + r * 0.95, y], [x + r * 0.6, y + r * 0.22], [x - r * 0.55, y + r * 0.24], [x - r * 0.98, y]];
-    var all = top.concat(base.slice(0)), c = [x - r * 0.1, y - r * 0.15], out = '';
-    var light = '#ffffff', mid = dense ? '#f7f5fc' : '#f9f8fd', dark = dense ? '#ebe7f6' : '#f0edf8';
+    var all = top.concat(base.slice(0)), c = [x - r * 0.1, y - r * 0.15], acc = bk || { l: '', m: '', d: '' };
     for (var j = 0; j < all.length; j++) {
       var p1 = all[j], p2 = all[(j + 1) % all.length], ang = Math.atan2((p1[1] + p2[1]) / 2 - y, (p1[0] + p2[0]) / 2 - x);
       var v = Math.cos(ang - Math.PI * 1.25);
-      var col = v > 0.2 ? light : v > -0.45 ? mid : dark;
-      out += '<path d="M' + pp(c) + 'L' + pp(p1) + 'L' + pp(p2) + 'Z" fill="' + col + '" stroke="' + col + '" stroke-width=".8" stroke-linejoin="round"/>';
+      acc[v > 0.2 ? 'l' : v > -0.45 ? 'm' : 'd'] += 'M' + pp(c) + 'L' + pp(p1) + 'L' + pp(p2) + 'Z';
     }
+    return bk ? acc : flush(acc, dense);
+  }
+  function flush(acc, dense) {
+    var cols = { l: '#ffffff', m: dense ? '#f7f5fc' : '#f9f8fd', d: dense ? '#ebe7f6' : '#f0edf8' }, out = '';
+    ['d', 'm', 'l'].forEach(function (k) { if (acc[k]) out += '<path d="' + acc[k] + '" fill="' + cols[k] + '" stroke="' + cols[k] + '" stroke-width=".8" stroke-linejoin="round"/>'; });
     return out;
   }
+  function cone(ring, peak, z0, h, col, front) {
+    var apex = P(peak[0], peak[1], z0 + h), bk = ['', '', ''], out = '';
+    for (var m = 0; m < ring.length; m++) {
+      var a1 = P(ring[m][0], ring[m][1], z0), a2 = P(ring[(m + 1) % ring.length][0], ring[(m + 1) % ring.length][1], z0);
+      var an = Math.atan2((a1[1] + a2[1]) / 2 - apex[1], (a1[0] + a2[0]) / 2 - apex[0]);
+      if (front && Math.sin(an) < -0.1) continue;
+      var v = Math.cos(an + Math.PI * 0.8);
+      bk[v > 0.3 ? 0 : v > -0.3 ? 1 : 2] += 'M' + pp(apex) + 'L' + pp(a1) + 'L' + pp(a2) + 'Z';
+    }
+    [0.08, -0.02, -0.1].forEach(function (v, i) { var c = shadeOf(col, v); if (bk[i]) out += '<path d="' + bk[i] + '" fill="' + c + '" stroke="' + c + '" stroke-width=".6" stroke-linejoin="round"/>'; });
+    return out;
+  }
+  function ellD(cx, cy, rx, ry) { return 'M' + f(cx - rx) + ' ' + f(cy) + 'a' + f(rx) + ' ' + f(ry) + ' 0 1 0 ' + f(2 * rx) + ' 0a' + f(rx) + ' ' + f(ry) + ' 0 1 0 ' + f(-2 * rx) + ' 0Z'; }
 
   var A = {
     id: 'A', name: 'Diorama', islandPoints: 22,
@@ -103,57 +119,49 @@
         }
         var sc = [mix(side, '#ffffff', 0.18), side, mix(side, '#4a3d6b', 0.12), mix(side, '#4a3d6b', 0.24)];
         buckets.forEach(function (d, bi) { if (d) out += '<path d="' + d + '" fill="' + sc[bi] + '" stroke="' + sc[bi] + '" stroke-width=".6" stroke-linejoin="round"/>'; });
-        var tp = pts.map(function (q) { return P(q[0], q[1], zt); }), c = U.centroid(tp);
+        var tp = pts.map(function (q) { return P(q[0], q[1], zt); }), c = U.centroid(tp), tb = ['', '', '', ''];
         for (var j = 0; j < tp.length; j++) {
           var q1 = tp[j], q2 = tp[(j + 1) % tp.length], ang = Math.atan2((q1[1] + q2[1]) / 2 - c[1], (q1[0] + q2[0]) / 2 - c[0]);
-          var vv = 0.07 * Math.cos(ang + Math.PI * 0.75) + (R() - 0.5) * 0.05, col = shadeOf(top, vv);
-          out += '<path d="M' + pp(c) + 'L' + pp(q1) + 'L' + pp(q2) + 'Z" fill="' + col + '" stroke="' + col + '" stroke-width=".7" stroke-linejoin="round"/>';
+          var vv = Math.cos(ang + Math.PI * 0.75) + (R() - 0.5) * 0.7;
+          tb[vv > 0.5 ? 0 : vv > 0 ? 1 : vv > -0.5 ? 2 : 3] += 'M' + pp(c) + 'L' + pp(q1) + 'L' + pp(q2) + 'Z';
         }
+        [0.075, 0.03, -0.015, -0.055].forEach(function (v, bi) { var col = shadeOf(top, v); if (tb[bi]) out += '<path d="' + tb[bi] + '" fill="' + col + '" stroke="' + col + '" stroke-width=".7" stroke-linejoin="round"/>'; });
       }
       if (n > 2) {
-        var last = rings[n - 1], zt2 = tierZ(n), apex = P(geo.peak[0], geo.peak[1], zt2 + 46), snow = tops[tops.length - 1];
-        for (var m = 0; m < last.length; m++) {
-          var a1 = P(last[m][0], last[m][1], zt2), a2 = P(last[(m + 1) % last.length][0], last[(m + 1) % last.length][1], zt2);
-          var an = Math.atan2((a1[1] + a2[1]) / 2 - apex[1], (a1[0] + a2[0]) / 2 - apex[0]);
-          var cc = shadeOf(snow, -0.04 + 0.12 * Math.cos(an + Math.PI * 0.8) - (Math.sin(an) > 0.2 ? 0 : 0.05));
-          out += '<path d="M' + pp(apex) + 'L' + pp(a1) + 'L' + pp(a2) + 'Z" fill="' + cc + '" stroke="' + cc + '" stroke-width=".6"/>';
-        }
+        out += cone(rings[n - 1], geo.peak, tierZ(n), 46, tops[tops.length - 1], false);
       }
       return '<g class="mk-island">' + out + '</g>';
     },
     ghost: function (geo, o) {
       if (!geo.rings || geo.rings.length < 3) return '';
-      var n = geo.rings.length, last = geo.rings[n - 1].filter(function (_, i) { return i % 2 === 0; }), zt = tierZ(n) + (o.far ? 20 : 0), apex = P(geo.peak[0], geo.peak[1], zt + (o.far ? 70 : 46)), out = '';
-      for (var m = 0; m < last.length; m++) {
-        var a1 = P(last[m][0], last[m][1], zt), a2 = P(last[(m + 1) % last.length][0], last[(m + 1) % last.length][1], zt);
-        var an = Math.atan2((a1[1] + a2[1]) / 2 - apex[1], (a1[0] + a2[0]) / 2 - apex[0]);
-        if (Math.sin(an) < -0.1) continue;
-        var cc = shadeOf(o.far ? '#e6e2f2' : '#f3eefc', 0.1 * Math.cos(an + Math.PI * 0.8) - 0.04);
-        out += '<path d="M' + pp(apex) + 'L' + pp(a1) + 'L' + pp(a2) + 'Z" fill="' + cc + '" stroke="' + cc + '" stroke-width=".6"/>';
-      }
-      return '<g class="mk-ghost">' + out + '</g>';
+      var n = geo.rings.length, last = geo.rings[n - 1].filter(function (_, i) { return i % 2 === 0; });
+      return '<g class="mk-ghost">' + cone(last, geo.peak, tierZ(n) + (o.far ? 20 : 0), o.far ? 70 : 46, o.far ? '#e6e2f2' : '#f3eefc', true) + '</g>';
     },
     depthPath: function (pts) {
       var d = U.smooth(pts, false);
       return '<g class="mk-depth"><path d="' + d + '" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#d9b98a" stroke-width="3.2" stroke-dasharray="1 8" stroke-linecap="round"/></g>';
     },
     fogPuff: function (zone, o) {
-      var R = rng(o.seed || 3), out = '', dense = zone !== 'brume', n = dense ? 3 : 2;
+      var R = rng(o.seed || 3), dense = zone !== 'brume', n = dense ? 3 : 2, acc = { l: '', m: '', d: '' }, sh = '';
       for (var i = 0; i < n; i++) {
         var x = o.x + (R() - 0.5) * o.r * 0.9, y = o.y - (dense ? 18 : 10) + (R() - 0.5) * o.r * 0.25, r = o.r * (dense ? 0.62 + R() * 0.3 : 0.5 + R() * 0.25);
-        if (dense) out += '<ellipse cx="' + f(x) + '" cy="' + f(y + r * 0.75) + '" rx="' + f(r * 0.95) + '" ry="' + f(r * 0.22) + '" fill="#4e7f99" fill-opacity=".14"/>';
-        out += '<g' + (dense ? '' : ' opacity=".62"') + '>' + cloud(x, y, r, o.seed * 3 + i, dense) + '</g>';
+        if (dense) sh += ellD(x, y + r * 0.75, r * 0.95, r * 0.22);
+        cloud(x, y, r, o.seed * 3 + i, dense, acc);
       }
-      return out;
+      return (sh ? '<path d="' + sh + '" fill="#4e7f99" fill-opacity=".14"/>' : '') + '<g' + (dense ? '' : ' opacity=".62"') + '>' + flush(acc, dense) + '</g>';
     },
     fogBank: function (puffs, o) {
-      var layer = (o && o.layer) || 'back', groups = ['', '', ''];
+      var layer = (o && o.layer) || 'back', rows = {}, keys = [];
       puffs.slice().sort(function (a, b) { return a[1] - b[1]; }).forEach(function (p, i) {
-        var g = i % 3;
-        if (layer === 'back') groups[g] += '<ellipse cx="' + p[0] + '" cy="' + f(p[1] + p[2] * 0.3) + '" rx="' + f(p[2] * 1.1) + '" ry="' + f(p[2] * 0.3) + '" fill="#4e7f99" fill-opacity=".1"/>' + cloud(p[0], p[1], p[2] * 1.05, Math.round(p[0] * 7 + p[1]), true);
-        else if (i % 3 === 0) groups[g] += cloud(p[0] + p[2] * 0.2, p[1] - p[2] * 0.35, p[2] * 0.6, Math.round(p[0] + p[1] * 3), true);
+        var row = Math.floor(p[1] / 90);
+        if (!rows[row]) { rows[row] = { acc: { l: '', m: '', d: '' }, sh: '' }; keys.push(row); }
+        var rw = rows[row];
+        if (layer === 'back') { rw.sh += ellD(p[0], p[1] + p[2] * 0.3, p[2] * 1.1, p[2] * 0.3); cloud(p[0], p[1], p[2] * 1.05, Math.round(p[0] * 7 + p[1]), true, rw.acc); }
+        else if (i % 3 === 0) cloud(p[0] + p[2] * 0.2, p[1] - p[2] * 0.35, p[2] * 0.6, Math.round(p[0] + p[1] * 3), true, rw.acc);
       });
-      return '<g class="mk-bank mk-bank-' + layer + '">' + groups.map(function (g, i) { return '<g class="mk-drift-' + (i + 1) + '">' + g + '</g>'; }).join('') + '</g>';
+      return '<g class="mk-bank mk-bank-' + layer + '">' + keys.map(function (k, i) {
+        var rw = rows[k]; return '<g class="mk-drift-' + (i % 3 + 1) + '">' + (rw.sh ? '<path d="' + rw.sh + '" fill="#4e7f99" fill-opacity=".1"/>' : '') + flush(rw.acc, true) + '</g>';
+      }).join('') + '</g>';
     },
     fogLabel: function (o) {
       return '<g class="mk-foglabel" transform="translate(' + f(o.x) + ' ' + f(o.y) + ')"><text class="mk-label-fog" text-anchor="middle" font-size="' + (o.size || 30) + '">' + esc(o.text) + '</text>' +
