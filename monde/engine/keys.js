@@ -479,7 +479,7 @@
   }
 
   /* Audio : analyse sur échantillons PCM (Node et navigateur), décodage Web Audio dans le navigateur */
-  var AUDIO = { HOP_S: 0.005, MIN_BPM: 60, MAX_BPM: 200, TEMPO_WINDOW_S: 60, SILENCE_RMS: 0.001, PREFERRED_BPM: 120, OCTAVE_RATIO: 0.5 };
+  var AUDIO = { HOP_S: 0.005, MIN_BPM: 60, MAX_BPM: 200, TEMPO_WINDOW_S: 60, SILENCE_RMS: 0.001, PREFERRED_BPM: 120, OCTAVE_RATIO: 0.5, MIN_CONFIDENCE: 0.8 };
   function mono(input) {
     if (Array.isArray(input) && input.length && typeof input[0] !== 'number') {
       var L = input[0].length, out = new Float32Array(L);
@@ -528,8 +528,10 @@
     // affinage parabolique
     var a0 = r[best - 1] || 0, a1 = r[best], a2 = r[best + 1] || 0, den = a0 - 2 * a1 + a2;
     var shift = den < 0 ? U.clamp(0.5 * (a0 - a2) / den, -0.5, 0.5) : 0;
-    res.bpm = Math.round(600 / ((best + shift) * hopS)) / 10;
+    res.bpmCandidate = Math.round(600 / ((best + shift) * hopS)) / 10;
     res.confidence = Math.round(U.clamp(1 - (sumR / nR) / a1, 0, 1) * 100) / 100;
+    // sans pulsation nette (nappe, note tenue), pas de tempo
+    res.bpm = res.confidence >= (opts.minConfidence || AUDIO.MIN_CONFIDENCE) ? res.bpmCandidate : null;
     return res;
   }
   // Navigateur : File, Blob ou ArrayBuffer → analyse (durée via decodeAudioData, tempo sur 60 s)
