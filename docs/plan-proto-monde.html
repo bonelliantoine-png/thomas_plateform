@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan · proto jouable « Monde des possibles »</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#07080b; --grid:#12151c;
+  --panel:#0e1015; --panel-2:#13161d; --hover:#161a23;
+  --line:#1d2029; --line-2:#2b2f3b;
+  --fg:#f2f4f8; --fg-2:#aeb4c2; --fg-3:#7c8394;
+  --accent:#5ee7ff; --accent-ink:#03141a;
+  --sent:#4f7dff; --int:#4dffb5; --no:#ff9ccb; --wait:#e6dcb4; --idle:#5d6477;
+  --f-display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --f-body:"Spectral",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:8px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--fg);font-family:var(--f-mono);font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding-inline:clamp(16px,3vw,32px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:grid;grid-template-columns:8px 8px;gap:2px}
+.logo i{width:8px;height:8px;border-radius:2px;border:1px solid var(--line-2)}
+.logo i:nth-child(1){background:var(--accent);border-color:var(--accent)}
+.logo i:nth-child(4){background:var(--int);border-color:var(--int)}
+.crumb{color:var(--fg-3)} .crumb b{color:var(--fg);font-weight:500}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--fg-2)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--wait)}
+.wrap{max-width:1280px;margin:0 auto;padding:36px clamp(16px,3vw,32px) 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:76px;align-self:start;font-size:12px}
+nav.toc .h{color:var(--fg-3);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+nav.toc a{display:block;color:var(--fg-2);padding:5px 0 5px 12px;border-left:1px solid var(--line)}
+nav.toc a:hover{color:var(--fg);text-decoration:none;border-left-color:var(--line-2)}
+nav.toc a.on{color:var(--fg);border-left:2px solid var(--accent);padding-left:11px}
+main{min-width:0}
+.eyebrow{color:var(--fg-3);font-size:11px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.15;margin:10px 0 12px}
+.lede{font-family:var(--f-body);font-style:italic;font-weight:300;color:var(--fg-2);font-size:17px;max-width:68ch;margin:0 0 26px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:40px}
+.meta div{background:var(--panel);padding:13px 15px}
+.meta span{display:flex;align-items:center;gap:6px;color:var(--fg-3);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.meta span i{width:6px;height:6px;border-radius:1px;background:var(--accent)}
+.meta b{display:block;font-weight:500;font-size:15px;margin-top:4px}
+.meta small{display:block;color:var(--fg-2);font-size:11px;margin-top:2px}
+section{margin:0 0 56px;scroll-margin-top:72px}
+.lab{color:var(--accent);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3vw,30px);margin:6px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h3{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);margin:28px 0 10px}
+p,li{font-family:var(--f-body);font-size:17px;line-height:1.6}
+p{max-width:68ch;margin:0 0 14px;color:var(--fg)}
+ul,ol{max-width:68ch;margin:0 0 16px;padding-left:20px}
+li{margin:4px 0}
+li::marker{color:var(--fg-3)}
+.quote{font-family:var(--f-body);font-style:italic;font-weight:300;color:var(--fg-2)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);padding:14px 18px;margin:18px 0;max-width:78ch}
+.note .nl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:500}
+.note p{margin:0 0 8px;font-size:16px} .note p:last-child{margin:0}
+.note.rec{border-left-color:var(--int)} .note.rec .nl{color:var(--int)}
+.note.warn{border-left-color:var(--wait)} .note.warn .nl{color:var(--wait)}
+.note.risk{border-left-color:var(--no)} .note.risk .nl{color:var(--no)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);display:flex;align-items:center;gap:6px}
+.card .k i{width:6px;height:6px;border-radius:1px}
+.card h4{font-family:var(--f-display);font-weight:400;font-size:20px;margin:6px 0 6px}
+.card p{font-size:15px;color:var(--fg-2);margin:0 0 6px}
+.card p:last-child{margin:0}
+.card.pick{border-color:color-mix(in srgb,var(--int) 38%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;border:1px solid;color:var(--fg);vertical-align:middle}
+.pill i{width:6px;height:6px;border-radius:50%}
+.p-int{background:color-mix(in srgb,var(--int) 14%,transparent);border-color:color-mix(in srgb,var(--int) 34%,transparent)} .p-int i{background:var(--int)}
+.p-acc{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 34%,transparent)} .p-acc i{background:var(--accent)}
+.p-wait{background:color-mix(in srgb,var(--wait) 14%,transparent);border-color:color-mix(in srgb,var(--wait) 34%,transparent)} .p-wait i{background:var(--wait)}
+.p-sent{background:color-mix(in srgb,var(--sent) 14%,transparent);border-color:color-mix(in srgb,var(--sent) 34%,transparent)} .p-sent i{background:var(--sent)}
+.p-no{background:color-mix(in srgb,var(--no) 14%,transparent);border-color:color-mix(in srgb,var(--no) 34%,transparent)} .p-no i{background:var(--no)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);margin:14px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{font-weight:500;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px;color:var(--fg-2)}
+td.t{font-family:var(--f-body);font-size:15px;color:var(--fg);line-height:1.5}
+td b{color:var(--fg);font-weight:500}
+tr:last-child td{border-bottom:0}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:16px 0 22px;overflow:hidden}
+.fig .fh{height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.fig .fh span{color:var(--fg-3);font-weight:400;letter-spacing:0;text-transform:none}
+.fig .fb{padding:16px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:560px}
+svg text{font-family:var(--f-mono)}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.tree .col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tree .col h4{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:400;font-size:20px}
+.lv{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line)}
+.lv:last-child{border-bottom:0}
+.lv .n{display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-size:11px;color:var(--fg-3);border-right:1px solid var(--line);background:var(--panel-2)}
+.lv .c{padding:10px 14px}
+.lv .c .room{font-size:11px;color:var(--accent);letter-spacing:.04em}
+.lv .c p{font-size:14.5px;color:var(--fg-2);margin:3px 0 0;line-height:1.5}
+.lv .c p b{color:var(--fg);font-weight:500}
+.steps{counter-reset:s;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0}
+.step{background:var(--panel);display:grid;grid-template-columns:120px minmax(0,1fr) 220px;gap:16px;padding:14px 16px;align-items:start}
+.step .w{font-size:11px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.step .w small{display:block;color:var(--fg-3);text-transform:none;letter-spacing:0;margin-top:3px}
+.step h4{margin:0 0 4px;font-family:var(--f-display);font-weight:400;font-size:19px}
+.step p{font-size:15px;color:var(--fg-2);margin:0}
+.step .out{font-size:11.5px;color:var(--fg-2)}
+.step .out b{display:block;color:var(--fg-3);font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:0 0 10px}
+.q .qn{font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.q h4{font-family:var(--f-display);font-weight:400;font-size:19px;margin:4px 0 8px}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.q p{font-size:15px;color:var(--fg-2);margin:4px 0 0}
+.foot{margin-top:40px;color:var(--fg-3);font-size:11.5px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:1040px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{position:static;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:4px 14px}nav.toc .h{width:100%}nav.toc a{border-left:0;padding:2px 0}nav.toc a.on{border-left:0;padding-left:0}.meta{grid-template-columns:repeat(2,1fr)}.cards.three{grid-template-columns:1fr}.step{grid-template-columns:1fr}}
+@media (max-width:640px){.state span{display:none}.cards,.tree{grid-template-columns:1fr}.meta{grid-template-columns:1fr}p,li{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="crumb">cordes / <b>proto monde des possibles</b></div>
+  <div class="state"><i class="dot"></i><span>Plan à valider · 8 déc. 2026</span></div>
+</div>
+<div class="wrap">
+<nav class="toc" aria-label="Sommaire">
+  <div class="h">Sommaire</div>
+  <a href="#s1">01 Synthèse</a>
+  <a href="#s2">02 Le modèle en 9 objets</a>
+  <a href="#s3">03 La boucle de jeu</a>
+  <a href="#s4">04 Règles proposées</a>
+  <a href="#s5">05 Les deux domaines</a>
+  <a href="#s6">06 Direction artistique</a>
+  <a href="#s7">07 Périmètre du proto</a>
+  <a href="#s8">08 Plan de réalisation</a>
+  <a href="#s9">09 Ce qu'on veut apprendre</a>
+  <a href="#s10">10 Risques</a>
+  <a href="#s11">11 Lien avec l'existant</a>
+  <a href="#s12">12 Décisions à prendre</a>
+</nav>
+<main>
+  <div class="eyebrow">cordes · nouvelle orientation · synthèse de discussion et plan</div>
+  <h1>Le monde des possibles : un premier proto jouable</h1>
+  <p class="lede">Restructuration de votre discussion du 8 décembre et proposition de plan pour un prototype web jouable sur deux domaines : la musique électronique et le trail.</p>
+
+  <div class="meta">
+    <div><span><i></i>Statut</span><b>Proposition</b><small>12 décisions en fin de page</small></div>
+    <div><span><i style="background:var(--int)"></i>Domaines</span><b>2</b><small>musique électronique · trail</small></div>
+    <div><span><i style="background:var(--sent)"></i>Profondeur</span><b>5 paliers</b><small>≈ 45 nœuds par domaine</small></div>
+    <div><span><i style="background:var(--wait)"></i>Nom</span><b>Monde des possibles</b><small>nom de travail</small></div>
+  </div>
+
+<section id="s1">
+  <div class="lab">01 · synthèse</div>
+  <h2>Ce que vous avez dit, en une page</h2>
+  <p><b>La promesse.</b> Une carte de la profondeur des domaines de la vie (musique, sport, cuisine, voyage…) dans laquelle on se promène, où l'on voit ce qu'on a déjà vécu, ce qui existe plus loin, et comment le vivre près de chez soi. Chaque expérience réelle fait grandir son monde et son avatar. Le jeu ne récompense ni le temps passé à l'écran ni l'argent : il récompense ce qu'on a vécu.</p>
+  <div class="cards three">
+    <div class="card"><div class="k"><i style="background:var(--accent)"></i>valeur 1</div><h4>Centraliser</h4><p>Rassembler tout ce qui se vit autour de soi (ateliers, cours, sorties, courses, ressources) et proposer le meilleur selon son niveau, ses envies, son lieu, son budget, seul ou à plusieurs.</p></div>
+    <div class="card"><div class="k"><i style="background:var(--int)"></i>valeur 2</div><h4>Faire découvrir</h4><p>Révéler des niches auxquelles on n'aurait jamais pensé, cohérentes avec son profil, accessibles et désirables.</p></div>
+    <div class="card"><div class="k"><i style="background:var(--wait)"></i>valeur 3</div><h4>Rendre visible</h4><p>Voir son évolution, s'inspirer de ses proches, de Paris, de profils proches du sien, et de leurs petits mondes.</p></div>
+  </div>
+  <p><b>L'idée forte.</b> Votre remarque sur l'effet Dunning-Kruger change tout : on ne voit la profondeur d'un domaine qu'après en avoir acquis un certain niveau. Le débutant voit un petit monde entouré d'inconnu, l'initié voit les sous-niches (ambient, synthèse modulaire, ultra de nuit). Le jeu peut rendre cette expérience littérale : <b>le brouillard recule à mesure qu'on vit des choses</b>, et chaque palier atteint ouvre des lieux où l'on croise les personnes du même palier.</p>
+  <p><b>Le sens, pour ne pas copier un jeu vidéo.</b> Le monde n'est pas un trophée : c'est la représentation de sa vision du monde et de son champ des possibles. Ce qu'on a créé jusque-là, et ce qu'on devine au loin.</p>
+  <div class="note rec"><div class="nl">Proposition de plan</div><p>Un proto web jouable sur deux domaines, en six étapes : décisions, direction artistique, contenu des deux arbres, moteur de règles, rendu jouable, puis test avec 6 à 8 personnes. L'objectif est de tester une seule chose : <b>est-ce que creuser un domaine et voir son monde grandir donne envie d'aller vivre l'expérience pour de vrai ?</b></p></div>
+</section>
+
+<section id="s2">
+  <div class="lab">02 · le modèle</div>
+  <h2>Le modèle en 9 objets</h2>
+  <p>Vos idées, rangées en objets que le proto doit faire exister. Les définitions sont des propositions à valider.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Objet</th><th>Définition proposée</th><th>Ce que vous avez dit</th></tr></thead>
+    <tbody>
+      <tr><td><b>Expérience</b></td><td class="t">L'unité de base. Une chose vécue, courte (un atelier couteau, une course de 20 km) ou longue (un an dans un pays étranger, trois ans en collectif de soirées). Elle porte une note de plaisir et une note d'utilité, et une restitution : ce que j'en ai tiré, ce que je pourrais transmettre.</td><td class="quote">« L'expérience, c'est le gros du truc. »</td></tr>
+      <tr><td><b>Compétence</b></td><td class="t">Ce que l'expérience a validé. Échelle déjà adoptée de 0 à 5 : je découvre, bases acquises, je consolide, je maîtrise, référent.</td><td class="quote">« Le fait d'avoir fait ça m'a apporté des compétences. »</td></tr>
+      <tr><td><b>Domaine et branches</b></td><td class="t">Un arbre à plusieurs niveaux de profondeur. Chaque nœud se franchit en trois marches : découvrir (un contenu court), approfondir (un contenu plus long ou un mini-défi), vivre (une expérience réelle : cours, atelier, sortie, course).</td><td class="quote">« Ça t'ouvre toutes les branches de l'arbre de ce domaine-là. »</td></tr>
+      <tr><td><b>Horizon</b></td><td class="t">Le brouillard qui cache la profondeur d'un domaine. Il recule quand on vit des nœuds. Au loin, des silhouettes intriguent.</td><td class="quote">« Un truc qui se dévoile un peu au fond : attends, c'est quoi ça ? »</td></tr>
+      <tr><td><b>Monde</b></td><td class="t">La représentation visuelle de tout ce qu'on a vécu : son village, son île. Il grandit avec les expériences, jamais avec l'argent ou le temps d'écran.</td><td class="quote">« Comme Clash of Clans, mais pas en fonction de à quel point j'ai farmé. »</td></tr>
+      <tr><td><b>Avatar</b></td><td class="t">Un personnage modulaire. Chaque domaine lui donne un objet signature qui évolue avec le niveau.</td><td class="quote">« T'as fait ton atelier couteau, ton personnage a un putain de beau couteau. »</td></tr>
+      <tr><td><b>Lieux par palier</b></td><td class="t">Des salles qui s'ouvrent quand on atteint un palier d'un domaine, peuplées des personnes du même palier.</td><td class="quote">« Les 15 geeks de France qui s'amusent sur de la synthèse modulaire. »</td></tr>
+      <tr><td><b>Quête</b></td><td class="t">Une expérience réelle proposée au bon moment : adaptée au niveau, aux envies, au lieu, au budget, seul ou à plusieurs. Réussir une quête fait grandir le monde.</td><td class="quote">« Des quêtes dans la vraie vie pour améliorer ton village. »</td></tr>
+      <tr><td><b>Voisins</b></td><td class="t">Les proches, les gens de Paris, les profils proches du sien, dont on visite le monde : leurs expériences, leurs envies du moment, ce qu'ils développent, demain ce qu'ils transmettent.</td><td class="quote">« Tu vois leur petit village avec toutes les conneries qu'ils ont faites. »</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><div class="nl">À retenir</div><p>Deux échelles coexistent et ne doivent pas se confondre : la <b>profondeur</b> d'un nœud dans l'arbre (où il se trouve) et le <b>niveau</b> d'une personne dans un domaine (ce qu'elle a vécu). Le niveau détermine jusqu'où elle voit la profondeur.</p></div>
+</section>
+
+<section id="s3">
+  <div class="lab">03 · la boucle</div>
+  <h2>La boucle de jeu</h2>
+  <p>Tout le proto sert cette boucle. Chaque tour doit prendre quelques minutes à l'écran et finir dans la vraie vie.</p>
+  <div class="fig">
+    <div class="fh">Boucle centrale <span>de la curiosité à l'expérience réelle, puis au monde qui grandit</span></div>
+    <div class="fb">
+      <svg viewBox="0 0 900 360" role="img" aria-label="Boucle : explorer, découvrir, approfondir, vivre une quête réelle, déclarer, le monde grandit et l'horizon recule, une salle s'ouvre, une nouvelle envie naît, retour à explorer">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c8394"/></marker></defs>
+        <g fill="none" stroke="#2b2f3b" stroke-width="1.5" marker-end="url(#ar)">
+          <path d="M190 70 L300 70"/><path d="M450 70 L560 70"/><path d="M710 70 L780 120"/>
+          <path d="M800 190 L760 250"/><path d="M600 290 L500 290"/><path d="M340 290 L250 290"/>
+          <path d="M110 250 L110 110"/>
+        </g>
+        <g font-size="11" fill="#f2f4f8">
+          <rect x="30" y="40" width="160" height="60" rx="6" fill="#13161d" stroke="#2b2f3b"/>
+          <text x="110" y="66" text-anchor="middle" fill="#5ee7ff">1 · EXPLORER</text><text x="110" y="84" text-anchor="middle" fill="#aeb4c2">mot-clé, zoom, branches</text>
+          <rect x="300" y="40" width="150" height="60" rx="6" fill="#13161d" stroke="#2b2f3b"/>
+          <text x="375" y="66" text-anchor="middle" fill="#5ee7ff">2 · DÉCOUVRIR</text><text x="375" y="84" text-anchor="middle" fill="#aeb4c2">vidéo, article · 3 min</text>
+          <rect x="560" y="40" width="150" height="60" rx="6" fill="#13161d" stroke="#2b2f3b"/>
+          <text x="635" y="66" text-anchor="middle" fill="#5ee7ff">3 · APPROFONDIR</text><text x="635" y="84" text-anchor="middle" fill="#aeb4c2">ressource, mini-défi</text>
+          <rect x="720" y="125" width="160" height="64" rx="6" fill="#13161d" stroke="#4dffb5"/>
+          <text x="800" y="151" text-anchor="middle" fill="#4dffb5">4 · VIVRE</text><text x="800" y="169" text-anchor="middle" fill="#aeb4c2">quête réelle près de soi</text>
+          <rect x="600" y="258" width="200" height="64" rx="6" fill="#13161d" stroke="#2b2f3b"/>
+          <text x="700" y="284" text-anchor="middle" fill="#5ee7ff">5 · DÉCLARER</text><text x="700" y="302" text-anchor="middle" fill="#aeb4c2">plaisir, utilité, preuve</text>
+          <rect x="340" y="258" width="160" height="64" rx="6" fill="#13161d" stroke="#e6dcb4"/>
+          <text x="420" y="284" text-anchor="middle" fill="#e6dcb4">6 · LE MONDE GRANDIT</text><text x="420" y="302" text-anchor="middle" fill="#aeb4c2">l'horizon recule</text>
+          <rect x="30" y="258" width="220" height="64" rx="6" fill="#13161d" stroke="#2b2f3b"/>
+          <text x="140" y="284" text-anchor="middle" fill="#5ee7ff">7 · UNE SALLE S'OUVRE</text><text x="140" y="302" text-anchor="middle" fill="#aeb4c2">habitants du même palier</text>
+          <text x="124" y="185" fill="#7c8394" font-size="10">nouvelle envie</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p>Les marches 2 et 3 se valident sur l'honneur : on ne contrôle pas qu'une vidéo a été vue, et ce n'est pas grave, elles ne font que préparer. Seule la marche 4, vivre, fait vraiment grandir le monde et monter le niveau. C'est votre idée : « à la fin, tu leur montres les trucs de niveau 3 ».</p>
+</section>
+
+<section id="s4">
+  <div class="lab">04 · règles</div>
+  <h2>Huit règles de jeu proposées</h2>
+  <p>Des règles simples, assez précises pour être codées et testées. Chacune est un choix à valider.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Règle</th><th>Pourquoi</th></tr></thead>
+    <tbody>
+      <tr><td><b>R1</b></td><td class="t"><b>Trois marches par nœud.</b> Découvrir (≈ 3 min), approfondir (≈ 20 min), vivre (une expérience réelle). Les deux premières allument le nœud, la troisième l'ancre dans le monde.</td><td>Apprendre en ligne prépare, vivre transforme.</td></tr>
+      <tr><td><b>R2</b></td><td class="t"><b>Révélation de l'horizon.</b> Vivre un nœud révèle ses enfants en clair et ses petits-enfants en silhouettes « ? ». Au-delà, brouillard, sauf une ou deux « lueurs » choisies par le moteur pour intriguer.</td><td>L'effet Dunning-Kruger rendu visible : plus on sait, plus on voit loin.</td></tr>
+      <tr><td><b>R3</b></td><td class="t"><b>Niveau de domaine de 0 à 5</b>, calculé à partir des nœuds vécus, de la profondeur atteinte et des expériences longues. Chaque palier ouvre une salle.</td><td>Réutilise l'échelle déjà adoptée et la règle « le niveau n anime le niveau n-1 » pour demain.</td></tr>
+      <tr><td><b>R4</b></td><td class="t"><b>Le monde traduit le vécu.</b> Chaque nœud vécu pose un élément dans le quartier du domaine. La note de plaisir colore et fait pousser la végétation, la note d'utilité construit les bâtiments. Une expérience longue érige un monument. Les éléments s'améliorent avec le niveau.</td><td>Le monde a un sens : il montre ce qui a compté, pas ce qui a été accumulé.</td></tr>
+      <tr><td><b>R5</b></td><td class="t"><b>Avatar modulaire.</b> Une base (animal ou personnage), six emplacements (tête, mains, dos, pieds, compagnon, aura). Chaque domaine donne un objet signature en 5 stades.</td><td>Le couteau qui devient de plus en plus stylé.</td></tr>
+      <tr><td><b>R6</b></td><td class="t"><b>Confiance en trois états.</b> Déclaré, étayé (photo, lien Strava, billet, dossard), certifié (hôte, organisateur, pair). Au-delà du niveau 3, au moins une expérience étayée est nécessaire. L'état se voit sur le profil des autres. Pas de sanction, de la transparence.</td><td>Mentir un peu reste possible, beaucoup mentir se voit.</td></tr>
+      <tr><td><b>R7</b></td><td class="t"><b>Rien ne s'achète, rien ne se farme.</b> Aucune monnaie, aucun classement global. Des comparaisons seulement entre proches ou dans une salle.</td><td>Leçon de l'Atlas : les ligues en petit groupe valent mieux que le classement mondial.</td></tr>
+      <tr><td><b>R8</b></td><td class="t"><b>Cohérent, voisin, surprise.</b> Les propositions mélangent 70 % de cohérent (profil, niveau, envies, contraintes), 20 % de branches voisines, 10 % de ponts surprenants entre domaines.</td><td>Ne pas perdre les gens dans un domaine qui ne leur parle pas, tout en stimulant la curiosité.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig">
+    <div class="fh">Règle R2 <span>ce que voit une personne de niveau 2 en trail</span></div>
+    <div class="fb">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Schéma de révélation : nœuds vécus en clair, enfants visibles, petits-enfants en silhouettes, profondeur au-delà dans le brouillard avec une lueur">
+        <g font-size="10.5">
+          <rect x="20" y="20" width="160" height="210" rx="6" fill="#13161d" stroke="#1d2029"/>
+          <text x="100" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 1-2</text>
+          <rect x="40" y="70" width="120" height="34" rx="5" fill="#13161d" stroke="#4dffb5"/><text x="100" y="91" text-anchor="middle" fill="#f2f4f8">Courir 30 min</text>
+          <rect x="40" y="130" width="120" height="34" rx="5" fill="#13161d" stroke="#4dffb5"/><text x="100" y="151" text-anchor="middle" fill="#f2f4f8">Trail forêt 15 km</text>
+          <text x="100" y="200" text-anchor="middle" fill="#4dffb5">vécus</text>
+
+          <rect x="240" y="20" width="200" height="210" rx="6" fill="#13161d" stroke="#1d2029"/>
+          <text x="340" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 3</text>
+          <rect x="260" y="62" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="81" text-anchor="middle" fill="#f2f4f8">Plan d'entraînement</text>
+          <rect x="260" y="102" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="121" text-anchor="middle" fill="#f2f4f8">Nutrition d'effort</text>
+          <rect x="260" y="142" width="160" height="30" rx="5" fill="#13161d" stroke="#5ee7ff"/><text x="340" y="161" text-anchor="middle" fill="#f2f4f8">Trail 30 km</text>
+          <text x="340" y="200" text-anchor="middle" fill="#5ee7ff">visibles</text>
+
+          <rect x="500" y="20" width="180" height="210" rx="6" fill="#0e1015" stroke="#1d2029"/>
+          <text x="590" y="42" text-anchor="middle" fill="#7c8394">PROFONDEUR 4</text>
+          <rect x="520" y="70" width="140" height="30" rx="5" fill="none" stroke="#2b2f3b" stroke-dasharray="4 3"/><text x="590" y="89" text-anchor="middle" fill="#7c8394">? · silhouette</text>
+          <rect x="520" y="115" width="140" height="30" rx="5" fill="none" stroke="#2b2f3b" stroke-dasharray="4 3"/><text x="590" y="134" text-anchor="middle" fill="#7c8394">? · silhouette</text>
+          <text x="590" y="200" text-anchor="middle" fill="#7c8394">devinés</text>
+
+          <rect x="740" y="20" width="140" height="210" rx="6" fill="#0a0b0f" stroke="#1d2029"/>
+          <text x="810" y="42" text-anchor="middle" fill="#5d6477">PROFONDEUR 5</text>
+          <circle cx="810" cy="110" r="5" fill="#e6dcb4"/><text x="810" y="132" text-anchor="middle" fill="#e6dcb4">lueur</text>
+          <text x="810" y="150" text-anchor="middle" fill="#7c8394">« sortie alpiniste »</text>
+          <text x="810" y="200" text-anchor="middle" fill="#5d6477">brouillard</text>
+        </g>
+        <g stroke="#2b2f3b" fill="none"><path d="M160 87 L260 77"/><path d="M160 147 L260 117"/><path d="M160 147 L260 157"/><path d="M420 157 L520 85"/><path d="M420 117 L520 130"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="lab">05 · contenu</div>
+  <h2>Les deux domaines du proto</h2>
+  <p>Esquisse des arbres sur 5 paliers, à détailler en environ 45 nœuds par domaine. Chaque palier ouvre une salle. Les noms de salles sont des propositions.</p>
+  <div class="tree">
+    <div class="col"><h4>Musique électronique</h4>
+      <div class="lv"><div class="n">N1</div><div class="c"><div class="room">salle · le bar d'écoute</div><p><b>Écouter</b> les grands genres (house, techno, ambient, electronica, drum and bass, IDM). <b>Sortir</b> : clubs, raves, festivals. Trois notes de piano et une guitare au mur.</p></div></div>
+      <div class="lv"><div class="n">N2</div><div class="c"><div class="room">salle · la cabine</div><p><b>Mixer</b> : contrôleur, beatmatching, premier set. <b>Produire</b> : prise en main d'un logiciel, premier beat, première boucle.</p></div></div>
+      <div class="lv"><div class="n">N3</div><div class="c"><div class="room">salle · le studio</div><p><b>Le son</b> : sound design, synthèse soustractive, sampling, field recording. <b>La scène</b> : live set, collectifs, radios associatives.</p></div></div>
+      <div class="lv"><div class="n">N4</div><div class="c"><div class="room">salle · le labo</div><p>Synthèse FM et granulaire, mixage et mastering, boîtes à rythmes et machines, programmation sonore.</p></div></div>
+      <div class="lv"><div class="n">N5</div><div class="c"><div class="room">salle · le vaisseau modulaire</div><p>Synthèse modulaire, lutherie électronique à fabriquer soi-même, composition générative, performance audiovisuelle. Les quinze passionnés de France y traînent.</p></div></div>
+    </div>
+    <div class="col"><h4>Trail</h4>
+      <div class="lv"><div class="n">N1</div><div class="c"><div class="room">salle · le parc</div><p><b>Courir</b> 30 minutes, rejoindre un run club, choisir ses chaussures. <b>Marcher</b> en nature, première randonnée.</p></div></div>
+      <div class="lv"><div class="n">N2</div><div class="c"><div class="room">salle · le sentier de forêt</div><p><b>Trail découverte</b> : sentiers d'Île-de-France, côtes, 10 à 20 km. <b>Matériel</b> : chaussures de trail, sac, flasques.</p></div></div>
+      <div class="lv"><div class="n">N3</div><div class="c"><div class="room">salle · le ravito</div><p><b>Préparer</b> : plan d'entraînement, renforcement, nutrition d'effort, récupération. <b>Courir</b> un trail de 30 à 50 km. Lire une carte.</p></div></div>
+      <div class="lv"><div class="n">N4</div><div class="c"><div class="room">salle · le refuge</div><p>Montagne et dénivelé, descente technique, bâtons, course de nuit à la frontale, premier ultra, météo et sécurité.</p></div></div>
+      <div class="lv"><div class="n">N5</div><div class="c"><div class="room">salle · le col de nuit</div><p>Ultra en montagne, skyrunning, traversées en autonomie. Lueurs vers d'autres domaines : alpinisme, orientation, encadrement diplômé.</p></div></div>
+    </div>
+  </div>
+  <h3>Ponts entre les deux domaines (la part surprise)</h3>
+  <ul>
+    <li>Courir au bon tempo : construire une playlist au BPM de sa foulée.</li>
+    <li>Field recording en montagne : enregistrer les sons d'un sentier pour en faire une nappe ambient.</li>
+    <li>Festivals électroniques en pleine nature, raves en montagne.</li>
+    <li>Créer le podcast sonore de sa course.</li>
+  </ul>
+  <div class="note warn"><div class="nl">Point de vigilance</div><p>En trail, les quêtes « vivre » doivent passer par des run clubs, des courses officielles ou des coachs diplômés : enseigner un sport contre rémunération exige un diplôme (Code du sport, L212-1). Les sorties entre pairs restent possibles.</p></div>
+</section>
+
+<section id="s6">
+  <div class="lab">06 · direction artistique</div>
+  <h2>Trois directions artistiques</h2>
+  <p>La DA porte la moitié de l'intention. Trois pistes, à transformer en mini-écrans jouables avant de choisir.</p>
+  <div class="cards three">
+    <div class="card"><div class="k"><i style="background:var(--accent)"></i>piste A</div><h4>Le village cosy</h4><p>Un village en vue isométrique, chaque domaine est un quartier qui se construit. Proche de votre image de Clash of Clans, en plus doux.</p><p>Fort pour la fierté du « chez moi ». Faible pour exprimer la profondeur et l'inconnu.</p></div>
+    <div class="card pick"><div class="k"><i style="background:var(--int)"></i>piste B · recommandée</div><h4>L'archipel</h4><p>Ton île natale porte ton village. Chaque domaine est une île qui émerge du brouillard marin. Creuser, c'est monter dans les terres et vers les sommets. Les salles sont des bâtiments sur les îles.</p><p>Fusionne le village, l'univers qui s'ouvre et l'horizon. S'étend à des dizaines de domaines sans changer de métaphore.</p></div>
+    <div class="card"><div class="k"><i style="background:var(--wait)"></i>piste C</div><h4>Le carnet d'explorateur</h4><p>Une carte dessinée à la main qui se colorie et se complète à mesure qu'on vit des choses. Encre et aquarelle.</p><p>Très singulier et peu coûteux à produire. Moins « jeu », moins social.</p></div>
+  </div>
+  <p><b>Avatar.</b> Recommandation : des animaux à choisir (renard, ourse, loutre, chouette, bouquetin, raie manta…), parce qu'ils sont attachants, neutres en âge et en genre, et plus simples à dessiner en éléments modulaires que des humains. Objets signatures proposés :</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stade</th><th>Musique électronique</th><th>Trail</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>Écouteurs filaires</td><td>Chaussures de running</td></tr>
+      <tr><td><b>2</b></td><td>Casque de DJ autour du cou</td><td>Chaussures de trail crantées et flasque</td></tr>
+      <tr><td><b>3</b></td><td>Petit synthé sous le bras</td><td>Gilet de course et dossard</td></tr>
+      <tr><td><b>4</b></td><td>Boîte à rythmes qui clignote</td><td>Frontale et bâtons</td></tr>
+      <tr><td><b>5</b></td><td>Module Eurorack dorsal avec câbles lumineux</td><td>Cape de nuit et dossard de finisher d'ultra</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <div class="lab">07 · périmètre</div>
+  <h2>Ce que le proto contient, et ce qu'il laisse de côté</h2>
+  <div class="cards">
+    <div class="card"><div class="k"><i style="background:var(--int)"></i>dedans</div>
+      <ol>
+        <li><b>Arrivée</b> : choisir son animal, déclarer trois à six expériences passées dans les deux domaines, dont une longue. Le monde apparaît déjà habité.</li>
+        <li><b>Carte d'exploration</b> zoomable des deux domaines, avec recherche par mot-clé et brouillard.</li>
+        <li><b>Fiche de nœud</b> : les trois marches, de vraies ressources (vidéos, articles), de vraies quêtes à Paris.</li>
+        <li><b>Déclarer une expérience</b> : plaisir, utilité, restitution, preuve facultative.</li>
+        <li><b>Monde et avatar</b> qui évoluent avec une animation à chaque expérience.</li>
+        <li><b>Salles</b> par palier, avec 20 à 30 habitants fictifs.</li>
+        <li><b>Visiter le monde</b> d'un habitant proche de son profil.</li>
+        <li><b>Quêtes recommandées</b> selon niveau, envies, lieu, budget, seul ou à plusieurs.</li>
+        <li>Sauvegarde, sur mobile d'abord.</li>
+      </ol></div>
+    <div class="card"><div class="k"><i style="background:var(--idle)"></i>dehors, pour plus tard</div>
+      <ul>
+        <li>Comptes, vrai réseau social, messagerie.</li>
+        <li>Paiement, réservation, ateliers de la plateforme.</li>
+        <li>Modération et vérification par des tiers.</li>
+        <li>Autres domaines (les 1 034 niches attendront).</li>
+        <li>Génération de contenu par IA (option possible pour les lueurs).</li>
+        <li>Notifications, application installable.</li>
+      </ul></div>
+  </div>
+  <h3>Architecture technique proposée</h3>
+  <p>Une page web statique, sans serveur, ouvrable en local et publiable comme page claude.ai. Un moteur de règles pur et testé (révélation, niveaux, recommandations, confiance). Un rendu en SVG animé pour la carte, le monde et l'avatar, assemblé à partir de pièces modulaires. Les contenus dans des fichiers de données : arbres, ressources, quêtes, objets, habitants. Sauvegarde par personne avec la capacité <code>db</code> de claude.ai, sinon dans le navigateur.</p>
+</section>
+
+<section id="s8">
+  <div class="lab">08 · réalisation</div>
+  <h2>Plan de réalisation en six étapes</h2>
+  <div class="steps">
+    <div class="step"><div class="w">Étape 0<small>vous · 1 échange</small></div><div><h4>Trancher</h4><p>Répondre aux décisions de la section 12, surtout la DA, l'avatar, le niveau de confiance et le réel contre le fictif.</p></div><div class="out"><b>Sortie</b>Brief validé</div></div>
+    <div class="step"><div class="w">Étape 1<small>1 agent · DA</small></div><div><h4>Direction artistique</h4><p>Trois mini-écrans jouables (monde, avatar, carte) pour les pistes retenues, puis la charte : palette, formes, pièces modulaires, animations.</p></div><div class="out"><b>Sortie</b>3 maquettes jouables, 1 choix, 1 charte</div></div>
+    <div class="step"><div class="w">Étape 2<small>2 agents en parallèle</small></div><div><h4>Contenu des deux arbres</h4><p>≈ 45 nœuds par domaine sur 5 paliers, ressources réelles vérifiées une à une, quêtes réelles à Paris, compétences, objets, ponts, 20 à 30 habitants fictifs.</p></div><div class="out"><b>Sortie</b>Fichiers de données validés par un script</div></div>
+    <div class="step"><div class="w">Étape 3<small>1 agent · moteur</small></div><div><h4>Règles du jeu</h4><p>Les huit règles codées et testées : révélation, niveaux, monde, confiance, recommandations 70-20-10.</p></div><div class="out"><b>Sortie</b>Moteur pur et tests</div></div>
+    <div class="step"><div class="w">Étape 4<small>1 agent · rendu</small></div><div><h4>Le proto jouable</h4><p>Arrivée, carte, fiches, déclaration, monde et avatar animés, salles, visite d'un voisin. Vérifié à 375 et 1440 px.</p></div><div class="out"><b>Sortie</b>Proto en ligne, lien partageable</div></div>
+    <div class="step"><div class="w">Étape 5<small>vous + 6 à 8 testeurs</small></div><div><h4>Test de jeu</h4><p>Trois coureurs, trois personnes de la musique, deux curieux sans pratique. Sessions de 30 minutes, à voix haute, avec un guide d'entretien fourni.</p></div><div class="out"><b>Sortie</b>Synthèse, décisions pour la v1</div></div>
+  </div>
+  <p>Les étapes 1 et 2 tournent en parallèle, puis 3 et 4 s'enchaînent. Avec la même organisation que pour les études, on peut viser un proto jouable en deux à trois sessions de travail après vos décisions.</p>
+</section>
+
+<section id="s9">
+  <div class="lab">09 · hypothèses</div>
+  <h2>Ce que le proto doit nous apprendre</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Hypothèse</th><th>Ce qu'on observe en test</th><th>Seuil de succès proposé</th></tr></thead>
+    <tbody>
+      <tr><td class="t"><b>H1</b> · Le brouillard donne envie de creuser</td><td>Ouvre-t-on un nœud inconnu ? Combien de temps avant le premier « c'est quoi ça ? »</td><td>6 testeurs sur 8 ouvrent une silhouette sans qu'on le leur demande</td></tr>
+      <tr><td class="t"><b>H2</b> · Voir son monde grandir donne envie de déclarer et de vivre</td><td>Nombre d'expériences déclarées à l'arrivée, envie d'en ajouter</td><td>4 expériences en moyenne, une quête retenue par personne</td></tr>
+      <tr><td class="t"><b>H3</b> · Les salles créent un désir social</td><td>Clics sur les habitants, envie de les contacter</td><td>La moitié des testeurs visitent un monde voisin</td></tr>
+      <tr><td class="t"><b>H4</b> · La confiance graduée suffit</td><td>Part de preuves fournies, sentiment de triche chez les autres</td><td>Aucun testeur ne juge les profils peu crédibles</td></tr>
+      <tr><td class="t"><b>H5</b> · L'équilibre cohérent et surprise est juste</td><td>Clics sur les ponts surprenants, réactions</td><td>Au moins une surprise jugée « je n'y aurais pas pensé » par testeur</td></tr>
+      <tr><td class="t"><b>H6</b> · Le sens passe</td><td>Comment les testeurs décrivent le monde en une phrase</td><td>Le mot « vécu » ou une idée proche revient, pas seulement « jeu »</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s10">
+  <div class="lab">10 · risques</div>
+  <h2>Risques et parades</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Risque</th><th>Parade</th></tr></thead>
+    <tbody>
+      <tr><td class="t">Copier un jeu vidéo sans sens</td><td>Chaque élément du monde correspond à une expérience réelle, rien ne s'achète, le monde se lit comme une vision du monde (R4, R7).</td></tr>
+      <tr><td class="t">Triche et profils gonflés</td><td>Trois états de confiance visibles, plafond au niveau 3 sans preuve, restitution exigée pour les expériences longues (R6).</td></tr>
+      <tr><td class="t">Contenu lourd à produire et à tenir à jour</td><td>Deux domaines faits à la main pour le proto. À l'échelle : les 1 034 niches et leurs 5 paliers comme squelette, l'IA pour proposer, la communauté pour compléter.</td></tr>
+      <tr><td class="t">Monde vide sans communauté</td><td>Habitants fictifs signalés comme tels dans le proto, puis invitations de proches, puis vraies salles.</td></tr>
+      <tr><td class="t">DA coûteuse</td><td>Pièces SVG modulaires et palette réduite. Une DA choisie sur maquette jouable, pas sur image.</td></tr>
+      <tr><td class="t">Se perdre dans un domaine qui ne parle pas</td><td>Recommandations 70 % cohérentes, carte filtrée par profil, surprises dosées (R8).</td></tr>
+      <tr><td class="t">Sport réglementé</td><td>Quêtes trail par run clubs, courses officielles, coachs diplômés.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s11">
+  <div class="lab">11 · existant</div>
+  <h2>Ce que l'on réutilise</h2>
+  <ul>
+    <li><b>Les 1 034 niches et leurs 5 paliers</b> deviennent la matière des futurs domaines et branches.</li>
+    <li><b>L'échelle de 0 à 5</b> et la règle « le niveau n anime le niveau n-1 » deviennent le niveau de domaine et, demain, qui peut transmettre quoi.</li>
+    <li><b>Le bilan</b> devient l'arrivée dans le jeu : déclarer ce qu'on a vécu fait apparaître son monde.</li>
+    <li><b>« Idées à vivre » et « Ta corde cachée »</b> deviennent des générateurs de quêtes et de lueurs.</li>
+    <li><b>Les lieux partenaires</b> deviennent les lieux des quêtes réelles.</li>
+  </ul>
+  <div class="note"><div class="nl">Ce qui change</div><p>La porte d'entrée n'est plus l'outil de bilan mais l'exploration ludique. Le bilan, les niches et la plateforme d'ateliers restent, au service du jeu.</p></div>
+</section>
+
+<section id="s12">
+  <div class="lab">12 · décisions</div>
+  <h2>Décisions à prendre avant de lancer</h2>
+  <p>Mes recommandations sont en vert. Les quatre premières bloquent le démarrage.</p>
+  <div class="q"><div class="qn">Q1 · bloquant</div><h4>Quelle direction artistique tester ?</h4><div class="opts"><span class="pill p-int"><i></i>Archipel</span><span class="pill p-acc"><i></i>Village cosy</span><span class="pill p-acc"><i></i>Carnet d'explorateur</span><span class="pill p-acc"><i></i>Les trois en maquette</span></div><p>Je recommande l'archipel, et sinon les trois en mini-maquettes jouables avant de choisir.</p></div>
+  <div class="q"><div class="qn">Q2 · bloquant</div><h4>Quel avatar ?</h4><div class="opts"><span class="pill p-int"><i></i>Animaux à choisir</span><span class="pill p-acc"><i></i>Personnages fictifs</span><span class="pill p-acc"><i></i>Au choix de la personne</span></div><p>Les animaux sont plus attachants et plus simples à rendre modulaires.</p></div>
+  <div class="q"><div class="qn">Q3 · bloquant</div><h4>Ressources et quêtes réelles ou fictives ?</h4><div class="opts"><span class="pill p-int"><i></i>Réelles et vérifiées</span><span class="pill p-acc"><i></i>Fictives mais crédibles</span><span class="pill p-acc"><i></i>Mixte</span></div><p>Des vidéos, articles, run clubs, courses et ateliers parisiens réels rendent le test bien plus parlant. Cela demande une vérification lien par lien.</p></div>
+  <div class="q"><div class="qn">Q4 · bloquant</div><h4>Quel niveau de confiance dans le proto ?</h4><div class="opts"><span class="pill p-int"><i></i>Trois états et plafond</span><span class="pill p-acc"><i></i>Tout déclaratif</span><span class="pill p-acc"><i></i>Preuve obligatoire</span></div><p>Les trois états montrent le mécanisme sans alourdir le test.</p></div>
+  <div class="q"><div class="qn">Q5</div><h4>Les deux domaines : deux îles d'un même monde, ou deux mondes séparés ?</h4><div class="opts"><span class="pill p-int"><i></i>Un seul monde</span><span class="pill p-acc"><i></i>Deux mondes</span></div><p>Un seul monde permet de montrer les ponts entre domaines.</p></div>
+  <div class="q"><div class="qn">Q6</div><h4>Combien de paliers jouables ?</h4><div class="opts"><span class="pill p-int"><i></i>Les 5, profondeur réduite en haut</span><span class="pill p-acc"><i></i>3 paliers seulement</span></div><p>Il faut au moins entrevoir le palier 5 pour ressentir la profondeur.</p></div>
+  <div class="q"><div class="qn">Q7</div><h4>Les habitants fictifs : comment les assumer ?</h4><div class="opts"><span class="pill p-int"><i></i>Signalés comme fictifs</span><span class="pill p-acc"><i></i>Vous deux et des proches en vrai</span><span class="pill p-acc"><i></i>Les deux</span></div><p>Vos propres mondes réels au milieu des fictifs rendraient le test plus vivant.</p></div>
+  <div class="q"><div class="qn">Q8</div><h4>Mobile d'abord ou ordinateur d'abord ?</h4><div class="opts"><span class="pill p-int"><i></i>Mobile d'abord</span><span class="pill p-acc"><i></i>Ordinateur d'abord</span></div><p>Une carte à explorer est plus riche sur grand écran, un monde à montrer vit sur téléphone.</p></div>
+  <div class="q"><div class="qn">Q9</div><h4>Expériences longues : quelle restitution demander ?</h4><div class="opts"><span class="pill p-int"><i></i>Trois questions courtes</span><span class="pill p-acc"><i></i>Texte libre</span></div><p>Par exemple : trois lieux que tu recommandes, ce que tu as appris, ce que tu pourrais transmettre.</p></div>
+  <div class="q"><div class="qn">Q10</div><h4>Plaisir et utilité : visibles par les autres ?</h4><div class="opts"><span class="pill p-int"><i></i>Visibles à travers le monde seulement</span><span class="pill p-acc"><i></i>Notes affichées</span><span class="pill p-acc"><i></i>Privées</span></div></div>
+  <div class="q"><div class="qn">Q11</div><h4>Du son dans le proto ?</h4><div class="opts"><span class="pill p-int"><i></i>Oui, discret</span><span class="pill p-acc"><i></i>Non</span></div><p>Pour un domaine musical, un monde qui sonne différemment selon le niveau marquerait les esprits.</p></div>
+  <div class="q"><div class="qn">Q12</div><h4>Le nom de travail</h4><div class="opts"><span class="pill p-acc"><i></i>Monde des possibles</span><span class="pill p-acc"><i></i>Horizon</span><span class="pill p-acc"><i></i>Archipel</span><span class="pill p-acc"><i></i>Cordes</span></div></div>
+  <p class="foot">Synthèse de la discussion du 8 déc. 2026 · plan v0.1 · préparé pour Antoine et son associé · s'appuie sur l'étude des niches v2, l'échelle de maîtrise en 5 paliers et le prototype Cordes V2.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('nav.toc a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function on(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+window.addEventListener('scroll',on,{passive:true});on();})();
+</script>
+</body>
+</html>
