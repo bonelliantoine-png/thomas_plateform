@@ -51,7 +51,7 @@
  *       'marker' au-dessus, pour que les lueurs percent la nuit.
  *       keys : {savoir:'certifie', vivre:'etaye', …} (clés obtenues et confiance).
  *       Les marqueurs gardent une taille écran constante si l'on règle la
- *       variable CSS --ms (≥ 1) sur le groupe caméra : --ms = clamp(0,68 / échelle).
+ *       variable CSS --ms (≥ 1) sur le groupe caméra : --ms = clamp(0,6 / échelle) entre 1 et 1,85.
  *       Changer de zone = changer l'attribut data-zone du <g> rendu
  *       ('known' | 'conscious' | 'unknown') : les transitions CSS font le reste
  *       (la brume dérive et se dissout, le marqueur éclot).

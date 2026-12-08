@@ -228,7 +228,7 @@
   K.use(B);
 
   window.DA = {
-    letter: 'B', name: 'Portulan', fogStep: 125, fogLabelSize: 30, lodScale: 0.95,
+    letter: 'B', name: 'Portulan', fogStep: 125, fogLabelSize: 30, lodScale: 1.75,
     sound: { pad: [110, 164.8, 220], wave: 'triangle', scale: [880, 987.8, 1174.7, 1318.5, 1568, 1760], cutoff: 1300, delay: 0.22, feedback: 0.25 },
     css: ':root{--z-known:#8e2f1c;--z-brume:#cbbf9f;--z-brume-ink:#54412b;--z-fog:#e6d6ae;--z-fog-ink:#6e5a40;--ui-accent-text:#8e2f1c;--ui-chip-on:#f1e1c0;--num-weight:400;' +
       '--stage-bg:radial-gradient(ellipse at 50% 60%,#f4e9cd 0%,#ead9b0 70%,#d9c391 100%);--btn-shadow:0 6px 16px -8px rgba(60,30,10,.6);--mk-trust-ink:#f6eedb}' +

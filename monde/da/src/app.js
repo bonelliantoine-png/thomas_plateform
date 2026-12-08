@@ -134,7 +134,7 @@
   var S = {
     animal: 'renard', stages: { musique: 2, trail: 2 }, slots: {}, step: 0, total: 180, busy: false,
     screen: 'map', room: { domain: 'musique', tier: 1 }, cam: { s: 1, tx: 0, ty: 0 }, fit: 1, poolIdx: { musique: 0, trail: 0 },
-    village: VILLAGE0.slice(), spotIdx: { musique: 0, trail: 0 }, sound: false
+    village: VILLAGE0.slice(), spotIdx: { musique: 0, trail: 0 }, sound: false, extra: 0
   };
   function counts() {
     var k = 0, c = 0;
@@ -225,11 +225,11 @@
   }
   function villageSvg(v, grow) {
     var p = vpos(v), inner = v.monument ? K.monument({ domain: v.domain }) : K.village({ kind: v.kind, level: v.level, domain: v.domain, pleasure: v.pl || 4 });
-    return '<g class="vil" data-v="' + v.id + '" transform="translate(' + K.util.f(p[0]) + ' ' + K.util.f(p[1]) + ')"><g' + (grow ? ' class="mk-grow"' : '') + '>' + inner + '</g></g>';
+    return '<g class="vil" data-v="' + v.id + '" transform="translate(' + K.util.f(p[0]) + ' ' + K.util.f(p[1]) + ')"><g class="vsc"><g' + (grow ? ' class="mk-grow"' : '') + '>' + inner + '</g></g></g>';
   }
   function avatarOnMap() {
     var p = K.project(632, 1182, K.tierZ(2));
-    return '<g id="mapav" transform="translate(' + K.util.f(p[0] - 17) + ' ' + K.util.f(p[1] - 40) + ') scale(.17)">' + K.avatar({ animal: S.animal, stages: S.stages, slots: S.slots, bare: true }) + '</g>';
+    return '<g id="mapav" transform="translate(' + K.util.f(p[0]) + ' ' + K.util.f(p[1]) + ')"><g class="vsc"><g transform="translate(-17 -40) scale(.17)">' + K.avatar({ animal: S.animal, stages: S.stages, slots: S.slots, bare: true }) + '</g></g></g>';
   }
   function buildMap() {
     var L = [];
@@ -242,7 +242,7 @@
       var pts = [K.project(start[0], start[1], K.tierZ(1))].concat(ids.map(function (id) { return BYID[id].p; }));
       L.push(K.depthPath(pts, { domain: d }));
     });
-    ROOMB.forEach(function (r) { L.push('<g class="roomb" transform="translate(' + K.util.f(r.p[0]) + ' ' + K.util.f(r.p[1]) + ')">' + K.roomBuilding({ domain: r.domain, tier: r.tier, open: true }) + '</g>'); });
+    ROOMB.forEach(function (r) { L.push('<g class="roomb" transform="translate(' + K.util.f(r.p[0]) + ' ' + K.util.f(r.p[1]) + ')"><g class="vsc">' + K.roomBuilding({ domain: r.domain, tier: r.tier, open: true }) + '</g></g>'); });
     L.push('<g id="village">' + S.village.slice().sort(function (a, b) { return a.y - b.y; }).map(function (v) { return villageSvg(v); }).join('') + avatarOnMap() + '</g>');
     var sorted = NODES.slice().sort(function (a, b) { return a.p[1] - b.p[1]; });
     L.push('<g id="cells-fog">' + sorted.map(function (n) { return K.cell({ id: n.id, x: n.p[0], y: n.p[1], zone: n.zone, domain: n.d, fogR: 62 + n.tier * 7, seed: n.seed, part: 'fog' }); }).join('') + '</g>');
@@ -292,9 +292,9 @@
   function applyCam(fly) {
     cam.classList.toggle('fly', !!fly && !RM.matches);
     cam.style.transform = 'translate(' + S.cam.tx + 'px,' + S.cam.ty + 'px) scale(' + S.cam.s + ')';
-    var ms = Math.max(1, Math.min(2, (DA.msBase || 0.68) / S.cam.s));
-    if (Math.abs(ms - (S.ms || 0)) > 0.01) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.min(ms, 1.45).toFixed(3)); }
-    svg.classList.toggle('lod-far', S.cam.s < (DA.lodScale || 0.9));
+    var ms = Math.max(1, Math.min(1.85, (DA.msBase || 0.6) / S.cam.s));
+    if (Math.abs(ms - (S.ms || 0)) > 0.01) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.min(ms, 1.45).toFixed(3)); cam.style.setProperty('--ms3', Math.min(ms, 1.35).toFixed(3)); }
+    svg.classList.toggle('lod-far', S.cam.s < (DA.lodScale || 1.75));
   }
   function bounds() {
     var pts = [[150, 270], [1085, 270], [150, 1320], [1085, 1320]].map(function (q) { return K.project(q[0], q[1], 0); });
@@ -472,23 +472,25 @@
   }
   function reset() {
     NODES.forEach(function (n) { n.zone = n.zone0; n.keys = n.keys0 ? Object.assign({}, n.keys0) : undefined; if (n.gen) { n.name = undefined; n.hint = undefined; n.size = undefined; } });
-    S.step = 0; S.total = 180; S.stages = { musique: 2, trail: 2 }; S.village = VILLAGE0.slice(); S.spotIdx = { musique: 0, trail: 0 }; S.poolIdx = { musique: 0, trail: 0 }; S.slots = {};
+    S.step = 0; S.extra = 0; S.total = 180; S.stages = { musique: 2, trail: 2 }; S.village = VILLAGE0.slice(); S.spotIdx = { musique: 0, trail: 0 }; S.poolIdx = { musique: 0, trail: 0 }; S.slots = {};
     buildMap(); renderGauge(); updateLiveBtn(); fit(true); renderAvatar();
   }
   NODES.forEach(function (n) { n.zone0 = n.zone; n.keys0 = n.keys ? Object.assign({}, n.keys) : null; });
 
   async function live(nodeId) {
     if (S.busy) return;
-    if (!nodeId && S.step >= SCRIPT.length) { reset(); return; }
-    var sc = SCRIPT.filter(function (x) { return x.node === nodeId; })[0];
-    if (!nodeId) sc = SCRIPT[S.step];
+    var sc;
+    if (!nodeId) {
+      while (S.step < SCRIPT.length && BYID[SCRIPT[S.step].node].zone === 'known') S.step++;
+      if (S.step >= SCRIPT.length) { reset(); return; }
+      sc = SCRIPT[S.step];
+    } else sc = SCRIPT.filter(function (x) { return x.node === nodeId; })[0];
     var n = BYID[nodeId || sc.node];
-    if (!sc) sc = { node: n.id, title: 'Une expérience autour de « ' + n.name + ' »', meta: 'plaisir 4 sur 5 · utilité 4 sur 5', keys: { vivre: 'declare' }, v: { kind: S.step % 2 ? 'plaisir' : 'utilite', level: 1, name: 'Un nouvel élément' } };
-    if (n.zone === 'known') return;
+    if (!n || n.zone === 'known') return;
+    if (!sc) sc = { node: n.id, title: 'Une expérience autour de « ' + n.name + ' »', meta: 'plaisir 4 sur 5 · utilité 4 sur 5', keys: { vivre: 'declare' }, v: { kind: S.extra++ % 2 ? 'plaisir' : 'utilite', level: 1, name: 'Un nouvel élément' } };
     S.busy = true; $('#live').disabled = true; closeSheet();
-    var dom = n.d, col = K.DOMAINS[dom].color;
-    if (SCRIPT.indexOf(sc) >= 0) { var idx = SCRIPT.indexOf(sc); if (idx >= S.step) { SCRIPT.splice(idx, 1); SCRIPT.splice(S.step, 0, sc); } }
-    S.step++;
+    var dom = n.d, col = K.DOMAINS[dom].color, idx = SCRIPT.indexOf(sc);
+    if (idx >= 0) { if (idx > S.step) { SCRIPT.splice(idx, 1); SCRIPT.splice(S.step, 0, sc); } S.step++; }
     toast('<div class="toast-k">' + (sc.long ? 'Expérience longue vécue' : 'Expérience vécue') + '</div><div class="toast-t">' + esc(sc.title) + '</div><div class="chips">' +
       Object.keys(sc.keys).map(function (k) { return K.keyChip(k, { got: true, trust: sc.keys[k] }); }).join('') + '</div>', 3400);
     flyTo(n.p, S.fit * 2.1);

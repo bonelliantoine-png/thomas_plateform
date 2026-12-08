@@ -101,7 +101,7 @@ Sur la carte, les étiquettes ont un halo de la couleur de la nuit (`paint-order
 - **Îles** (`MondeKit.islandGeo` + `MondeKit.island`) : un anneau par palier, deux courbes intermédiaires fines par palier, halo de rivage de la couleur du domaine (44 px à 10 %, 14 px à 16 %), trait de côte clair. Le sommet porte un petit triangle.
 - **Sentier de profondeur** (`depthPath`) : pointillés lumineux du rivage vers le sommet, qui entrent dans le brouillard.
 - **Brouillard** : deux couches (`fogBank` « back » puis « front ») autour des îles, avec entre les deux les contours devinés (`ghost`). Chaque nœud a sa propre cellule de brume et de brouillard (`cell`), ce qui permet de faire reculer la nuit nœud par nœud.
-- **Niveau de détail** : au zoom large, les marqueurs gardent une taille constante à l'écran (variable CSS `--ms`, de 1 à 2) et les noms des nœuds se masquent sous l'échelle 0,9 ; les noms d'îles restent.
+- **Niveau de détail** : au zoom large, les marqueurs gardent une taille constante à l'écran (variable CSS `--ms`, de 1 à 2) et les noms des nœuds se masquent sous l'échelle 1,75 ; les noms d'îles restent.
 - **Ordre des calques** : mer, îles lointaines, îles, sentiers, salles, village, brouillard des nœuds, brouillard de fond, contours devinés, brouillard de surface, mesure du brouillard, marqueurs, étiquettes d'îles, effets.
 
 ## 6. Village

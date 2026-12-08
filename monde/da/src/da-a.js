@@ -259,7 +259,7 @@
   K.use(A);
 
   window.DA = {
-    letter: 'A', name: 'Diorama', fogStep: 120, lodScale: 1.25, fogLabelSize: 40, fogZ: 70, fitTopExtra: 40,
+    letter: 'A', name: 'Diorama', fogStep: 120, lodScale: 1.8, fogLabelSize: 40, fogZ: 70, fitTopExtra: 40,
     sound: { pad: [130.8, 196, 261.6], wave: 'triangle', scale: [523.3, 587.3, 659.3, 784, 880, 1046.5], cutoff: 1100, delay: 0.18, feedback: 0.2 },
     css: ':root{--z-known:#5b46c9;--z-brume:#b8aee0;--z-brume-ink:#7d6fb0;--z-fog:#e9e5f3;--z-fog-ink:#a79ec4;--ui-accent-text:#4a37b0;--ui-chip-on:#efeafd;--title-weight:600;--num-weight:600;' +
       '--stage-bg:linear-gradient(180deg,#cfe9f5 0%,#bfe3ec 60%,#a9dce4 100%);--btn-shadow:0 10px 24px -10px rgba(91,70,201,.7)}' +
