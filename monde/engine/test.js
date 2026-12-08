@@ -882,8 +882,7 @@ if (RD) {
   });
   test('niveaux calculés des habitants = niveaux déclarés', () => {
     const diff = R.residents.filter(r => Object.keys(r.levels).some(d => (M.levels.levels(R, M.residents.stateOf(R, r))[d] || 0) !== r.levels[d]));
-    if (diff.length) console.log('  attention · niveaux déclarés non atteints par les clés : ' + diff.map(r => r.id).join(', '));
-    ok(diff.length <= Math.ceil(R.residents.length * 0.12), diff.map(r => r.id + ' ' + JSON.stringify(r.levels) + ' calc ' + JSON.stringify(M.levels.levels(R, M.residents.stateOf(R, r)))).join(' ; '));
+    ok(diff.length === 0, diff.map(r => r.id + ' ' + JSON.stringify(r.levels) + ' calc ' + JSON.stringify(M.levels.levels(R, M.residents.stateOf(R, r)))).join(' ; '));
   });
   sec('Données réelles : chaque défi et chaque production');
   test('chaque défi Savoir : réponse parfaite acceptée, réponse vide refusée', () => {
