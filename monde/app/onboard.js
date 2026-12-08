@@ -112,6 +112,7 @@
   // Révélation : l'île natale, puis les îles des domaines émergent de la brume, puis les silhouettes et la jauge
   function reveal(blank) {
     var o = $('#onb');
+    A.updateBrand();
     A.show('map');
     A.map.rebuild();
     var cam = $('#cam'), quick = A.RM.matches || A.fast;

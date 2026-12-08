@@ -19,6 +19,12 @@
     K.mount();
     return M.core.fetchData('data/').then(function (data) {
       A.world = M.load(data);
+      // animaux des habitants : « raie manta » dans les données, « manta » dans le kit
+      A.world.residents.forEach(function (r) {
+        if (K.ANIMALS[r.animal]) return;
+        var s = A.slug(r.animal), k = Object.keys(K.ANIMALS).filter(function (id) { return A.slug(K.ANIMALS[id].name) === s || s.indexOf(id) >= 0; })[0];
+        if (k) r.animal = k;
+      });
       if (A.world.issues.length) console.info('Monde : ' + A.world.issues.length + ' anomalie(s) tolérée(s)');
       A.store = M.store.open({ onStatus: function (mode) { A.storeMode = mode; } });
       return A.store.load();
