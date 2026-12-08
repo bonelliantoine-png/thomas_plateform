@@ -58,8 +58,9 @@
   // Manches : compte les bonnes réponses, réussite au seuil `pass` (80 % par défaut)
   function rounds(list, answers, judge, pass) {
     list = list || [];
-    var ans = Array.isArray(answers) ? answers : [];
-    var per = list.map(function (r, i) { var g = judge(r, ans[i], i); return { i: i, given: ans[i] === undefined ? null : ans[i], good: !!g }; });
+    // réponses en tableau (ordre des manches) ou en objet indexé par identifiant de manche
+    var get = function (r, i) { return Array.isArray(answers) ? answers[i] : answers && typeof answers === 'object' ? (r && r.id != null && answers[r.id] !== undefined ? answers[r.id] : answers[i]) : undefined; };
+    var per = list.map(function (r, i) { var a = get(r, i), g = judge(r, a, i); return { i: i, id: r && r.id, given: a === undefined ? null : a, good: !!g }; });
     var c = per.filter(function (p) { return p.good; }).length, score = list.length ? c / list.length : 0;
     return { ok: list.length > 0 && score + EPS >= (pass || QUIZ_PASS), score: score, correct: c, total: list.length, detail: per };
   }
@@ -124,7 +125,11 @@
     var active = p.tracks.filter(function (x) { return x.steps.some(Boolean); });
     if (cr.minTracks) t(active.length >= cr.minTracks, 'Au moins ' + cr.minTracks + ' pistes jouées');
     t(hits(p) >= (cr.minHits || 1), 'Au moins ' + (cr.minHits || 1) + ' notes');
-    (cr.requireSounds || []).forEach(function (s) { t(active.some(function (x) { return x.sound === s; }), 'Il manque le son ' + s); });
+    (cr.requireSounds || cr.tracks || []).forEach(function (s) { t(active.some(function (x) { return x.sound === s; }), 'Il manque le son ' + s); });
+    // pas imposés : { kickHits: [0, 4, 8, 12] } ou hits: { kick: [...] }
+    var req = Object.assign({}, cr.hits || {});
+    Object.keys(cr).forEach(function (k) { var m = /^(\w+)Hits$/.exec(k); if (m && Array.isArray(cr[k])) req[m[1]] = cr[k]; });
+    Object.keys(req).forEach(function (s) { var tr = p.tracks.filter(function (x) { return x.sound === s; })[0]; t(!!tr && req[s].every(function (i) { return tr.steps[i]; }), 'Piste ' + s + ' : pas ' + req[s].map(function (i) { return i + 1; }).join(', ') + ' attendus'); });
     var q = p.steps / 4;
     if (cr.fourOnFloor) { var k = p.tracks.filter(function (x) { return x.sound === 'kick'; })[0]; t(!!k && [0, 1, 2, 3].every(function (i) { return k.steps[i * q]; }), 'Un kick sur chaque temps'); }
     if (cr.offbeatHat) { var h = p.tracks.filter(function (x) { return /hat/.test(x.sound); })[0]; t(!!h && [0, 1, 2, 3].every(function (i) { return h.steps[i * q + q / 2]; }), 'Un charley sur chaque contretemps'); }
@@ -134,47 +139,143 @@
     return { ok: !reasons.length, score: tests ? pass / tests : 1, reasons: reasons, pattern: p, hits: hits(p) };
   }
 
-  /* Plan d'entraînement : { weeks: [ { sessions: [ { type: 'endurance'|'fractionne'|'long'|'cotes'|'renfo'|'repos', km } ] } ] }
-   * Paramètres : weeks, sessionsPerWeek [min, max], maxIncreasePct, recoveryEvery, recoveryDropPct, longRunMaxPct, peakLongRunKm */
-  function checkPlan(plan, P) {
-    P = Object.assign({ weeks: 8, sessionsPerWeek: [3, 5], maxIncreasePct: 10, recoveryEvery: 4, recoveryDropPct: 20, longRunMaxPct: 50 }, P || {});
-    var W = (plan && plan.weeks) || [], reasons = [], tests = 0, pass = 0;
-    function t(cond, msg) { tests++; if (cond) pass++; else if (reasons.indexOf(msg) < 0) reasons.push(msg); }
-    t(W.length >= P.weeks, P.weeks + ' semaines attendues');
-    var vol = W.map(function (w) { return (w.sessions || []).reduce(function (a, s) { return a + (s.type === 'repos' ? 0 : Number(s.km) || 0); }, 0); });
-    var lo = P.sessionsPerWeek[0], hi = P.sessionsPerWeek[1];
-    W.forEach(function (w, i) {
-      var ss = (w.sessions || []).filter(function (s) { return s.type !== 'repos' && (Number(s.km) > 0 || s.type === 'renfo'); });
-      t(ss.length >= lo && ss.length <= hi, 'Entre ' + lo + ' et ' + hi + ' séances par semaine (semaine ' + (i + 1) + ')');
-      var longest = ss.reduce(function (a, s) { return Math.max(a, Number(s.km) || 0); }, 0);
-      if (vol[i] > 0 && ss.length >= 2) t(longest <= vol[i] * P.longRunMaxPct / 100 + EPS, 'Sortie longue au plus ' + P.longRunMaxPct + ' % du volume (semaine ' + (i + 1) + ')');
-    });
-    // progression ≤ maxIncreasePct, comparée à la dernière semaine de charge ; semaines de récupération
-    var isRec = vol.map(function (v, i) { return i > 0 && v <= vol[i - 1] * (1 - P.recoveryDropPct / 100) + EPS; });
-    var ref = vol[0], run = 1, maxRun = 1;
-    for (var i = 1; i < vol.length; i++) {
-      if (isRec[i]) { run = 0; continue; }
-      t(vol[i] <= ref * (1 + P.maxIncreasePct / 100) + 0.5, 'Volume en hausse de ' + P.maxIncreasePct + ' % au plus d\'une semaine de charge à l\'autre (semaine ' + (i + 1) + ')');
-      ref = vol[i]; run++; maxRun = Math.max(maxRun, run);
-    }
-    // au plus recoveryEvery - 1 semaines de charge d'affilée
-    if (P.recoveryEvery && W.length >= P.recoveryEvery) t(maxRun <= P.recoveryEvery - 1, 'Une semaine allégée de ' + P.recoveryDropPct + ' % au moins toutes les ' + P.recoveryEvery + ' semaines');
-    if (P.peakLongRunKm) {
-      var peak = W.reduce(function (a, w) { return Math.max(a, (w.sessions || []).reduce(function (b, s) { return Math.max(b, Number(s.km) || 0); }, 0)); }, 0);
-      t(peak >= P.peakLongRunKm, 'Une sortie longue d\'au moins ' + P.peakLongRunKm + ' km');
-    }
-    return { ok: !reasons.length && W.length > 0, score: tests ? pass / tests : 0, reasons: reasons, volumes: vol, recovery: isRec };
+  /* ───── Plans (entraînement, nutrition, récupération) ─────
+   * Plan rempli par la personne :
+   *   { weeks: [ { days: [type | { type, km?, minutes? } | null] } | { sessions: [ { type, km?, minutes?, day? } ] } ],
+   *     include: ['sortie longue', …],   // éléments cochés parmi mustInclude
+   *     text: '…',                        // texte libre (cherché aussi pour mustInclude)
+   *     perHour: { carbs, water, sodium }, days: [ … ] }
+   * Contraintes typées (format des données réelles, plan-builder) :
+   *   countPerWeek { session, min, max } · minRestDays { min } · noConsecutive { sessions } · sessionsPerWeek { min, max }
+   *   deloadEvery { weeks, maxPct } · maxIncreasePct { pct } · taper { weeks, volumePct: [lo, hi] }
+   *   lastLongRunWeeksBefore { weeks } · keepIntensityTaper { minSessions, weeks? } · longRunMaxPct { pct } · peakLongRun { km } */
+  var SESSION_ALIASES = { 'long': 'sortie-longue', 'sortie-longue': 'sortie-longue', 'repos': 'repos', 'rest': 'repos', 'off': 'repos', 'cotes': 'cotes', 'seance-de-cotes': 'cotes',
+    'qualite': 'qualite', 'fractionne': 'qualite', 'intervalles': 'qualite', 'seuil': 'qualite', 'renfo': 'renforcement', 'renforcement': 'renforcement',
+    'facile': 'facile', 'endurance': 'facile', 'footing': 'facile', 'week-end-enchaine': 'week-end-enchaine' };
+  var SESSION_LOAD = { 'facile': 8, 'sortie-longue': 15, 'cotes': 8, 'qualite': 8, 'week-end-enchaine': 25, 'renforcement': 0, 'repos': 0 };
+  var INTENSE = ['qualite', 'cotes'];
+  function stype(t) { var s = U.slug(t && t.type !== undefined ? t.type : t); return SESSION_ALIASES[s] || s; }
+  function sload(s) {
+    if (s && typeof s === 'object') { if (Number(s.km) > 0) return Number(s.km); if (Number(s.minutes) > 0) return Number(s.minutes) / 6; }
+    var d = SESSION_LOAD[stype(s)]; return d === undefined ? 5 : d;
   }
+  // Semaine normalisée : liste ordonnée de jours (7) ou de séances
+  function weekSessions(w) {
+    if (Array.isArray(w)) w = { days: w };
+    var mn = function (s) { return s && typeof s === 'object' ? Number(s.minutes) || 0 : 0; };
+    if (w && Array.isArray(w.days)) return w.days.map(function (d, i) { return d ? { type: stype(d), load: sload(d), minutes: mn(d), day: i } : { type: 'repos', load: 0, minutes: 0, day: i }; });
+    return ((w && w.sessions) || []).map(function (s, i) { return { type: stype(s), load: sload(s), minutes: mn(s), day: s.day != null ? s.day : i }; });
+  }
+  function planConstraints(P) {
+    P = P || {};
+    var cs = (P.constraints || []).map(function (c) { return { id: c.id || (c.check && c.check.type), rule: c.rule || '', check: c.check || c }; });
+    var has = function (t) { return cs.some(function (c) { return c.check.type === t; }); };
+    var lo = num(P.minSessionsPerWeek, Array.isArray(P.sessionsPerWeek) ? P.sessionsPerWeek[0] : P.sessionsPerWeek), hi = num(P.maxSessionsPerWeek, Array.isArray(P.sessionsPerWeek) ? P.sessionsPerWeek[1] : P.sessionsPerWeek);
+    if ((lo || hi) && !has('sessionsPerWeek')) cs.push({ id: 'seances', rule: 'Entre ' + (lo || 0) + ' et ' + (hi || lo) + ' séances par semaine', check: { type: 'sessionsPerWeek', min: lo || 0, max: hi || 99 } });
+    var inc = num(P.maxIncreasePct, P.maxWeeklyVolumeIncreasePct);
+    if (inc && !has('maxIncreasePct')) cs.push({ id: 'prog', rule: 'Volume en hausse de ' + inc + ' % au plus', check: { type: 'maxIncreasePct', pct: inc } });
+    var dl = num(P.recoveryEvery, P.deloadEveryWeeks);
+    if (dl && !has('deloadEvery')) cs.push({ id: 'deload', rule: 'Une semaine allégée toutes les ' + dl + ' semaines', check: { type: 'deloadEvery', weeks: dl, maxPct: 100 - (P.recoveryDropPct || 20) } });
+    if (P.longRunMaxPct && !has('longRunMaxPct')) cs.push({ id: 'long', rule: 'Sortie longue au plus ' + P.longRunMaxPct + ' % du volume', check: { type: 'longRunMaxPct', pct: P.longRunMaxPct } });
+    if (P.taperVolumePct && !has('taper')) cs.push({ id: 'taper', rule: 'Affûtage final', check: { type: 'taper', weeks: P.taperWeeks || 2, volumePct: P.taperVolumePct } });
+    if (P.peakLongRunKm) cs.push({ id: 'peak', rule: 'Sortie longue d\'au moins ' + P.peakLongRunKm + ' km', check: { type: 'peakLongRun', km: P.peakLongRunKm } });
+    return cs;
+  }
+  function evaluatePlan(plan, P) {
+    P = P || {};
+    plan = plan || {};
+    var W = (plan.weeks || []).map(weekSessions), reasons = [], results = [], unknown = [];
+    var vol = W.map(function (ss) { return ss.reduce(function (a, s) { return a + (s.type === 'repos' ? 0 : s.load); }, 0); });
+    var run = function (ss) { return ss.filter(function (s) { return s.type !== 'repos'; }); };
+    var weeksWanted = num(P.weeks);
+    function res(id, rule, ok) { results.push({ id: id, rule: rule, ok: !!ok }); if (!ok) reasons.push(rule); }
+    if (weeksWanted) res('semaines', weeksWanted + ' semaines attendues', W.length >= weeksWanted);
+    var taperC = null;
+    planConstraints(P).forEach(function (c) {
+      var k = c.check, ok = true, i;
+      switch (k.type) {
+        case 'countPerWeek': {
+          var t = stype(k.session);
+          ok = W.length > 0 && W.every(function (ss) { var n = ss.filter(function (s) { return s.type === t; }).length; return n >= (k.min || 0) && (k.max == null || n <= k.max); });
+          break;
+        }
+        case 'sessionsPerWeek': ok = W.length > 0 && W.every(function (ss) { var n = run(ss).length; return n >= (k.min || 0) && n <= (k.max == null ? 99 : k.max); }); break;
+        case 'minRestDays': ok = W.length > 0 && W.every(function (ss) { return 7 - run(ss).length >= (k.min || 1); }); break;
+        case 'noConsecutive': {
+          var hard = (k.sessions || INTENSE).map(stype), flat = [];
+          W.forEach(function (ss, wi) { ss.forEach(function (s) { flat.push({ t: s.type, d: wi * 7 + s.day }); }); });
+          flat.sort(function (a, b) { return a.d - b.d; });
+          for (i = 1; i < flat.length; i++) if (hard.indexOf(flat[i].t) >= 0 && hard.indexOf(flat[i - 1].t) >= 0 && flat[i].d - flat[i - 1].d <= 1) ok = false;
+          break;
+        }
+        case 'maxIncreasePct': {
+          var ref = vol[0];
+          for (i = 1; i < vol.length; i++) {
+            if (vol[i] <= ref * 0.85) continue;                     // semaine allégée : la référence reste la dernière semaine de charge
+            if (vol[i] > ref * (1 + k.pct / 100) + 0.5) ok = false;
+            ref = vol[i];
+          }
+          break;
+        }
+        case 'deloadEvery': {
+          var maxPct = (k.maxPct || 80) / 100, last = vol[0], streak = 1, mx = 1;
+          var end = taperC ? vol.length - (taperC.weeks || 2) : vol.length;
+          for (i = 1; i < end; i++) { if (vol[i] <= last * maxPct + EPS) streak = 0; else { last = vol[i]; streak++; mx = Math.max(mx, streak); } }
+          ok = vol.length < k.weeks || mx <= k.weeks - 1;
+          break;
+        }
+        case 'taper': {
+          taperC = k;
+          var tw = k.weeks || 2, base = vol.slice(Math.max(0, vol.length - tw - 4), vol.length - tw), norm = base.length ? Math.max.apply(null, base) : 0;
+          ok = vol.length > tw && norm > 0 && vol.slice(-tw).every(function (v) { var p = 100 * v / norm; return p >= k.volumePct[0] - 0.5 && p <= k.volumePct[1] + 0.5; });
+          break;
+        }
+        case 'lastLongRunWeeksBefore': {
+          var best = -1, bw = -1;
+          W.forEach(function (ss, wi) { ss.forEach(function (s) { if (/sortie-longue|week-end/.test(s.type) && s.load >= best) { best = s.load; bw = wi; } }); });
+          var target = W.length - k.weeks;        // semaine (index 1) de la dernière grosse sortie
+          ok = bw >= 0 && bw + 1 <= target && bw + 1 >= target - 1;
+          break;
+        }
+        case 'keepIntensityTaper': {
+          var n = k.weeks || (taperC && taperC.weeks) || 2;
+          ok = W.length >= n && W.slice(-n).every(function (ss) { return ss.filter(function (s) { return INTENSE.indexOf(s.type) >= 0; }).length >= (k.minSessions || 1); });
+          break;
+        }
+        case 'longRunMaxPct': ok = W.every(function (ss, wi) { var r = run(ss); if (r.length < 2 || !vol[wi]) return true; return Math.max.apply(null, r.map(function (s) { return s.load; })) <= vol[wi] * k.pct / 100 + EPS; }); break;
+        case 'peakLongRun': ok = W.some(function (ss) { return ss.some(function (s) { return s.load >= k.km; }); }); break;
+        default: unknown.push(k.type); return;   // contrainte non reconnue : signalée, non bloquante
+      }
+      res(c.id, c.rule || k.type, ok);
+    });
+    // éléments obligatoires (cochés ou cités dans le texte)
+    var inc = (plan.include || []).map(nrm), txt = nrm(plan.text || '');
+    (P.mustInclude || []).forEach(function (m) { var s = nrm(m); res('inclure:' + s, 'Inclure : ' + m, inc.indexOf(s) >= 0 || (txt && txt.indexOf(s) >= 0)); });
+    // plans de nutrition et de récupération
+    var ph = plan.perHour || {};
+    var carbs = P.carbsGPerHour || P.carbsPerHour;
+    if (Array.isArray(carbs)) res('glucides', 'Glucides entre ' + carbs[0] + ' et ' + carbs[1] + ' g/h', ph.carbs >= carbs[0] && ph.carbs <= carbs[1]);
+    if (P.maxFluidMlPerHour) res('eau', 'Au plus ' + P.maxFluidMlPerHour + ' mL/h', ph.water > 0 && ph.water <= P.maxFluidMlPerHour);
+    if (P.days) res('jours', P.days + ' jours attendus', (plan.days || []).length >= P.days);
+    if (P.sessionMinutes && W.length) res('duree', 'Séances d\'au moins ' + P.sessionMinutes + ' min', W.every(function (ss) { return run(ss).every(function (s) { return s.minutes >= P.sessionMinutes; }); }));
+    var okCount = results.filter(function (r) { return r.ok; }).length;
+    return { ok: results.length > 0 && !reasons.length, score: results.length ? okCount / results.length : 0, reasons: reasons, results: results, unknown: unknown, volumes: vol };
+  }
+  function checkPlan(plan, P) { return evaluatePlan(plan, P); }
 
-  /* Contrats des mini-jeux : paramètres attendus dans les données (challenge.params), résultat fourni
-   * par le rendu (étape 4), règle de réussite. Des paramètres manquants sont complétés par defaults(). */
+  /* ───── Contrats des mini-jeux ─────
+   * Pour chaque jeu : paramètres attendus dans les données (challenge.params), résultat fourni par le rendu
+   * (étape 4) et règle de réussite. normalize() accepte aussi les formes trouvées dans les données réelles
+   * (alias de champs, seuils en nombre de bonnes réponses) et produit la forme canonique ; defaults()
+   * complète ce qui manque, de façon déterministe. Seuil : pass (ratio) ; passScore, passIfCorrect,
+   * passIfRoundsPassed (nombre) et challenge.passRate (ratio) sont convertis. */
   var STD_FOODS = [
-    { id: 'gel', name: 'Gel énergétique', carbs: 25, water: 0, sodium: 50 },
-    { id: 'boisson', name: 'Boisson d\'effort 500 mL', carbs: 30, water: 500, sodium: 400 },
-    { id: 'eau', name: 'Eau 500 mL', carbs: 0, water: 500, sodium: 0 },
-    { id: 'pate', name: 'Pâte de fruits', carbs: 20, water: 0, sodium: 10 },
-    { id: 'banane', name: 'Demi-banane', carbs: 12, water: 0, sodium: 0 },
-    { id: 'sel', name: 'Pastille de sel', carbs: 0, water: 0, sodium: 250 }
+    { id: 'gel', name: 'Gel énergétique', carbs: 25, water: 0, sodium: 50, solid: false },
+    { id: 'boisson', name: 'Boisson d\'effort 500 mL', carbs: 30, water: 500, sodium: 400, solid: false },
+    { id: 'eau', name: 'Eau 500 mL', carbs: 0, water: 500, sodium: 0, solid: false },
+    { id: 'pate', name: 'Pâte de fruits', carbs: 20, water: 0, sodium: 10, solid: true },
+    { id: 'banane', name: 'Demi-banane', carbs: 12, water: 0, sodium: 0, solid: true },
+    { id: 'sale', name: 'Biscuits salés', carbs: 15, water: 0, sodium: 200, solid: true }
   ];
   var STD_BAG = [
     { id: 'frontale', name: 'Lampe frontale', need: 'required', weight: 90 },
@@ -189,97 +290,160 @@
     { id: 'parapluie', name: 'Parapluie', need: 'wrong', weight: 350 }
   ];
   var WAVES = ['sine', 'square', 'sawtooth', 'triangle'];
+  var WAVE_ALIASES = { saw: 'sawtooth', 'dent-de-scie': 'sawtooth', sinus: 'sine', sinusoide: 'sine', carre: 'square', triangle: 'triangle', sine: 'sine', square: 'square', sawtooth: 'sawtooth' };
+  function wave(w) { var s = nrm(w); return WAVE_ALIASES[s] || s; }
+  // Seuil en ratio à partir des différentes écritures
+  function passRatio(P, total) {
+    if (P.passIfAll || P.passIfAllRules || P.passIfAllConstraints) return 1;
+    if (P.pass != null) return Number(P.pass);
+    var count = num(P.passIfCorrect, P.passIfRoundsPassed, P.passScore > 1 ? P.passScore : null);
+    if (count != null && total) return Math.min(1, count / total);
+    if (P.passScore != null) return Number(P.passScore);
+    if (P.passRate != null) return Number(P.passRate);
+    return QUIZ_PASS;
+  }
+  function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }
 
   var GAMES = {
     'tap-tempo': {
       label: 'Taper le tempo',
-      params: { bpm: 'tempo cible', tolerance: 'écart toléré en BPM (4)', minTaps: 'nombre minimal de frappes (8)', allowOctave: 'accepter le double ou la moitié (false)' },
-      result: { taps: 'horodatages des frappes en ms' },
-      rule: 'Tempo = 60000 / médiane des intervalles (intervalles à plus de 30 % de la médiane écartés) ; réussi si |tempo - cible| ≤ tolérance et frappes ≥ minTaps.',
-      defaults: function (r) { return { bpm: [90, 100, 120, 124, 128, 140, 170, 174][Math.floor(r() * 8)], tolerance: 4, minTaps: 8, allowOctave: false }; },
+      params: { rounds: '[{ bpm (alias targetBpm), tolerance (4), minTaps (8), label }] ou bpm, tolerance, minTaps à plat', allowOctave: 'accepter le double ou la moitié (false)' },
+      result: { taps: 'horodatages en ms (une manche)', rounds: 'ou [{ taps }] par manche' },
+      rule: 'Tempo = 60000 / médiane des intervalles (écarts de plus de 30 % écartés) ; une manche est réussie si |tempo - cible| ≤ tolérance avec au moins minTaps frappes ; seuil sur les manches.',
+      normalize: function (P) {
+        var rs = Array.isArray(P.rounds) ? P.rounds : P.bpm || P.targetBpm ? [{ bpm: P.bpm || P.targetBpm, tolerance: P.tolerance, minTaps: P.minTaps }] : null;
+        if (rs) P.rounds = rs.map(function (r) { return { bpm: Number(r.bpm || r.targetBpm), tolerance: Number(r.tolerance || P.tolerance) || 4, minTaps: Number(r.minTaps || P.minTaps) || 8, label: r.label || '' }; });
+        return P;
+      },
+      defaults: function (r) { return { rounds: [{ bpm: pick(r, [90, 100, 120, 124, 128, 140, 170, 174]), tolerance: 4, minTaps: 8 }], allowOctave: false }; },
       check: function (P, R) {
-        var taps = ((R && R.taps) || []).map(Number).filter(Number.isFinite).sort(function (a, b) { return a - b; });
-        if (taps.length < (P.minTaps || 8)) return { ok: false, score: 0, reason: 'Au moins ' + (P.minTaps || 8) + ' frappes' };
-        var iv = []; for (var i = 1; i < taps.length; i++) iv.push(taps[i] - taps[i - 1]);
-        var med = median(iv), kept = iv.filter(function (x) { return Math.abs(x - med) <= 0.3 * med; });
-        var bpm = 60000 / median(kept), target = Number(P.bpm), tol = Number(P.tolerance) || 4;
-        var cands = P.allowOctave ? [bpm, bpm * 2, bpm / 2] : [bpm];
-        var err = Math.min.apply(null, cands.map(function (b) { return Math.abs(b - target); }));
-        return { ok: err <= tol + EPS, score: U.clamp(1 - err / (tol * 3), 0, 1), bpm: Math.round(bpm * 10) / 10, error: err };
+        R = R || {};
+        var given = R.rounds ? R.rounds.map(function (x) { return x && (x.taps || x); }) : Array.isArray(R.taps) && Array.isArray(R.taps[0]) ? R.taps : [R.taps];
+        var out = rounds(P.rounds, given, function (q, taps) { var b = tapBpm(taps, q.minTaps); if (b === null) return false; var c = P.allowOctave ? [b, b * 2, b / 2] : [b]; return Math.min.apply(null, c.map(function (x) { return Math.abs(x - q.bpm); })) <= q.tolerance + EPS; }, passRatio(P, (P.rounds || []).length));
+        out.bpm = given.map(function (t, i) { var b = tapBpm(t, (P.rounds[i] || {}).minTaps); return b === null ? null : Math.round(b * 10) / 10; });
+        return out;
       }
     },
     'waveform': {
       label: 'Reconnaître une forme d\'onde',
-      params: { rounds: '[{ wave: sine|square|sawtooth|triangle, freq }]', choices: 'formes proposées (les quatre)', pass: 'seuil (0,8)' },
-      result: { answers: '[forme choisie par manche]' },
-      rule: 'Réussi si au moins 80 % des manches sont reconnues.',
-      defaults: function (r) { return { rounds: [0, 1, 2, 3, 4].map(function () { return { wave: WAVES[Math.floor(r() * 4)], freq: [110, 220, 440][Math.floor(r() * 3)] }; }), choices: WAVES.slice() }; },
-      check: function (P, R) { return rounds(P.rounds, R && R.answers, function (q, a) { return nrm(a) === nrm(q.wave); }, P.pass); }
+      params: { rounds: '[{ wave: sine|square|sawtooth|triangle, freq, askBy: ear|picture }] ou shapes + rounds (nombre) + frequencyHz', choices: 'formes proposées', pass: 'seuil' },
+      result: { answers: '[forme choisie par manche] (saw accepté pour sawtooth)' },
+      rule: 'Une manche est réussie si la forme choisie est la bonne ; seuil sur les manches (80 % par défaut, passScore en nombre accepté).',
+      normalize: function (P, r) {
+        var shapes = (P.shapes || P.choices || WAVES).map(wave);
+        if (!Array.isArray(P.rounds)) {
+          var n = Number(P.rounds) || 5, ask = P.askBy || ['ear'];
+          P.rounds = []; for (var i = 0; i < n; i++) P.rounds.push({ wave: shapes[Math.floor(r() * shapes.length)], freq: P.frequencyHz || 220, askBy: ask[i % ask.length] });
+        } else P.rounds = P.rounds.map(function (x) { return Object.assign({}, x, { wave: wave(x.wave), freq: x.freq || x.frequencyHz || P.frequencyHz || 220 }); });
+        P.choices = shapes;
+        return P;
+      },
+      defaults: function (r) { return { rounds: [0, 1, 2, 3, 4].map(function () { return { wave: pick(r, WAVES), freq: pick(r, [110, 220, 440]) }; }), choices: WAVES.slice() }; },
+      check: function (P, R) { return rounds(P.rounds, R && R.answers, function (q, a) { return wave(a) === q.wave; }, passRatio(P, P.rounds.length)); }
     },
     'filter-sweep': {
       label: 'Trouver la fréquence de coupure',
-      params: { rounds: '[{ targetHz, type: lowpass|highpass }]', toleranceOct: 'écart toléré en octaves (0,5)', pass: 'seuil (0,8)' },
-      result: { answers: '[fréquence choisie en Hz par manche]' },
-      rule: 'Une manche est réussie si |log2(choix / cible)| ≤ toleranceOct ; réussi si 80 % des manches le sont.',
-      defaults: function (r) { return { rounds: [0, 1, 2].map(function () { return { targetHz: [250, 500, 1000, 2000, 4000][Math.floor(r() * 5)], type: 'lowpass' }; }), toleranceOct: 0.5 }; },
+      params: { rounds: '[{ targetHz, type, sourceWave, sourceHz, resonance }] ou targetCutoffHz, filter, source { wave, frequencyHz } à plat', toleranceOct: 'tolérance en octaves (alias toleranceOctaves, 0,5)', attempts: 'essais par manche (1)' },
+      result: { answers: '[Hz par manche] ou [[essais en Hz] par manche]', attempts: 'ou [essais en Hz] pour une manche unique' },
+      rule: 'Une manche est réussie si l\'un des premiers essais vérifie |log2(choix / cible)| ≤ toleranceOct ; seuil sur les manches.',
+      normalize: function (P) {
+        var src = P.source || {};
+        if (!Array.isArray(P.rounds) && (P.targetCutoffHz || P.targetHz)) P.rounds = [{ targetHz: Number(P.targetCutoffHz || P.targetHz) }];
+        if (Array.isArray(P.rounds)) P.rounds = P.rounds.map(function (x) { return { targetHz: Number(x.targetHz || x.targetCutoffHz), type: x.type || P.filter || 'lowpass', sourceWave: wave(x.sourceWave || src.wave || 'sawtooth'), sourceHz: x.sourceHz || src.frequencyHz || 110, resonance: x.resonance != null ? x.resonance : P.resonance || 0 }; });
+        P.toleranceOct = Number(P.toleranceOct || P.toleranceOctaves) || 0.5;
+        P.attempts = Number(P.attempts) || 1;
+        return P;
+      },
+      defaults: function (r) { return { rounds: [0, 1, 2].map(function () { return { targetHz: pick(r, [250, 500, 1000, 2000, 4000]), type: 'lowpass', sourceWave: 'sawtooth', sourceHz: 110 }; }), toleranceOct: 0.5, attempts: 1 }; },
       check: function (P, R) {
-        var ans = R && (R.answers || (R.cutoffHz != null ? [R.cutoffHz] : null));
-        var tol = P.toleranceOct || 0.5;
-        var list = P.rounds || (P.targetHz ? [{ targetHz: P.targetHz }] : []);
-        return rounds(list, ans, function (q, a) { return Number(a) > 0 && Math.abs(Math.log2(Number(a) / q.targetHz)) <= tol + EPS; }, P.pass);
+        R = R || {};
+        var ans = R.answers || (R.attempts ? [R.attempts] : R.cutoffHz != null ? [R.cutoffHz] : []);
+        return rounds(P.rounds, ans, function (q, a) {
+          var tries = (Array.isArray(a) ? a : [a]).slice(0, P.attempts);
+          return tries.some(function (x) { return Number(x) > 0 && Math.abs(Math.log2(Number(x) / q.targetHz)) <= P.toleranceOct + EPS; });
+        }, passRatio(P, P.rounds.length));
       }
     },
     'genre-match': {
-      label: 'Associer un extrait à son genre',
-      params: { rounds: '[{ genre, bpm?, clip? (url ou préréglage audio.js) }]', choices: 'genres proposés', pass: 'seuil (0,8)' },
+      label: 'Associer un extrait ou une description à son genre',
+      params: { rounds: '[{ genre, description?, bpm?, clip? }] ou pairs [{ description, genre }] + rounds (nombre)', choices: 'genres proposés (alias : genres des paires + distractors)', pass: 'seuil' },
       result: { answers: '[genre choisi par manche]' },
-      rule: 'Réussi si au moins 80 % des extraits sont associés au bon genre (comparaison sans accents ni casse).',
+      rule: 'Une manche est réussie si le genre choisi est le bon (sans accents ni casse) ; seuil sur les manches (passScore en nombre accepté). Sans description ni clip, le rendu peut jouer le préréglage audio.js du genre.',
+      normalize: function (P) {
+        if (Array.isArray(P.pairs)) {
+          var n = Number(P.rounds) || P.pairs.length;
+          P.rounds = P.pairs.slice(0, n).map(function (x) { return { genre: x.genre, description: x.description || x.desc || '', clip: x.clip || x.url || null, bpm: x.bpm || null }; });
+          if (!P.choices) P.choices = P.pairs.map(function (x) { return x.genre; }).concat(P.distractors || []);
+        }
+        return P;
+      },
       defaults: function (r) {
         var g = (M.audio && M.audio.GENRE_IDS) || ['house', 'techno', 'ambient', 'drum-and-bass'];
-        return { rounds: [0, 1, 2, 3, 4].map(function () { return { genre: g[Math.floor(r() * g.length)] }; }), choices: g.slice() };
+        return { rounds: [0, 1, 2, 3, 4].map(function () { return { genre: pick(r, g) }; }), choices: g.slice() };
       },
-      check: function (P, R) { return rounds(P.rounds, R && R.answers, function (q, a) { return nrm(a) === nrm(q.genre); }, P.pass); }
+      check: function (P, R) { return rounds(P.rounds, R && R.answers, function (q, a) { return nrm(a) === nrm(q.genre); }, passRatio(P, P.rounds.length)); }
     },
     'step-sequencer': {
-      label: 'Reproduire un motif',
-      params: { target: 'motif cible (format séquenceur)', maxErrors: 'pas faux tolérés (1)', criteria: 'ou critères de motif libre' },
+      label: 'Reproduire ou composer un motif',
+      params: { target: 'motif cible : format séquenceur ou { son: [pas] }', tracks: 'sons du motif', steps: 'pas (16)', bpm: 'tempo', maxErrors: 'pas faux tolérés', pass: 'ou précision minimale (alias passScore ≤ 1)', criteria: 'sans target : critères de motif libre' },
       result: { pattern: 'motif joué (format séquenceur)' },
-      rule: 'Avec target : réussi si le nombre de pas différents ≤ maxErrors. Sans target : réussi si le motif respecte criteria.',
-      defaults: function () { return { target: { bpm: 124, steps: 16, tracks: [{ sound: 'kick', steps: 'x...x...x...x...' }, { sound: 'hat', steps: '..x...x...x...x.' }] }, maxErrors: 1 }; },
+      rule: 'Avec target : précision = 1 - pas faux / (pas × pistes) ; réussi si pas faux ≤ maxErrors ou précision ≥ seuil. Sans target : réussi si le motif respecte criteria.',
+      normalize: function (P) {
+        if (P.target && !Array.isArray(P.target.tracks)) {
+          var steps = Number(P.steps) || 16, sounds = P.tracks || Object.keys(P.target);
+          P.target = { bpm: P.bpm || 120, steps: steps, tracks: sounds.map(function (s) { var a = []; for (var i = 0; i < steps; i++) a.push((P.target[s] || []).indexOf(i) >= 0 ? 1 : 0); return { sound: s, steps: a }; }) };
+        }
+        return P;
+      },
+      defaults: function () { return { target: { bpm: 124, steps: 16, tracks: [{ sound: 'kick', steps: 'x...x...x...x...' }, { sound: 'hat', steps: '..x...x...x...x.' }] } }; },
       check: function (P, R) {
         var given = R && R.pattern;
         if (!given) return { ok: false, score: 0, reason: 'Motif absent' };
         if (!P.target) return checkPattern(given, P.criteria || { minHits: 4 });
-        var e = patternDiff(P.target, given), tot = validatePattern(P.target).pattern.steps * validatePattern(P.target).pattern.tracks.length;
-        var mx = P.maxErrors == null ? 1 : P.maxErrors;
-        return { ok: e <= mx, score: U.clamp(1 - e / Math.max(1, tot), 0, 1), errors: e };
+        var t = validatePattern(P.target).pattern, e = patternDiff(t, given), cells = t.steps * t.tracks.length, acc = U.clamp(1 - e / Math.max(1, cells), 0, 1);
+        var ok = P.maxErrors != null ? e <= P.maxErrors : acc + EPS >= (P.pass != null ? P.pass : P.passScore != null && P.passScore <= 1 ? P.passScore : 1 - 1 / cells - EPS);
+        return { ok: ok, score: acc, errors: e };
       }
     },
     'pace-estimate': {
       label: 'Estimer un temps de course',
-      params: { rounds: '[{ km, dplus, flatPaceMin (min/km sur le plat), answerMin? }]', tolerancePct: 'écart toléré en % (15)', dplusPerKm: 'mètres de D+ valant 1 km plat (100)', pass: 'seuil (0,8)' },
-      result: { answers: '[temps estimé en minutes par manche]' },
-      rule: 'Temps attendu = answerMin ou (km + dplus / dplusPerKm) × flatPaceMin ; une manche est réussie à ± tolerancePct ; réussi si 80 % des manches le sont.',
+      params: { rounds: '[{ km, dplus, flatPaceMin, answerMin?, range? }] ou distanceKm, elevationGainM, flatPaceMinPerKm, expectedMinutes, acceptedRangeMinutes à plat', tolerancePct: 'tolérance (15) si pas de fourchette', dplusPerKm: 'D+ valant 1 km plat (100)' },
+      result: { answers: '[minutes par manche]', minutes: 'ou une valeur pour une manche unique' },
+      rule: 'Attendu = answerMin ou (km + dplus / dplusPerKm) × flatPaceMin ; réussi dans la fourchette acceptée, sinon à ± tolerancePct ; seuil sur les manches.',
+      normalize: function (P) {
+        if (!Array.isArray(P.rounds) && P.distanceKm != null) P.rounds = [{ km: P.distanceKm, dplus: P.elevationGainM || 0, flatPaceMin: P.flatPaceMinPerKm, answerMin: P.expectedMinutes, range: P.acceptedRangeMinutes }];
+        return P;
+      },
       defaults: function (r) { return { rounds: [0, 1, 2].map(function () { return { km: 8 + Math.round(r() * 22), dplus: Math.round(r() * 15) * 100, flatPaceMin: 5 + Math.round(r() * 4) / 2 }; }), tolerancePct: 15, dplusPerKm: 100 }; },
       check: function (P, R) {
+        R = R || {};
         var tol = (P.tolerancePct || 15) / 100, per = P.dplusPerKm || 100;
-        var res = rounds(P.rounds, R && R.answers, function (q, a) { var exp = expectedPace(q, per); return Number(a) > 0 && Math.abs(Number(a) - exp) <= exp * tol + EPS; }, P.pass);
-        res.expected = (P.rounds || []).map(function (q) { return Math.round(expectedPace(q, per)); });
+        var ans = R.answers || (R.minutes != null ? [R.minutes] : []);
+        var res = rounds(P.rounds, ans, function (q, a) {
+          a = Number(a); if (!(a > 0)) return false;
+          if (Array.isArray(q.range)) return a >= q.range[0] - EPS && a <= q.range[1] + EPS;
+          var exp = expectedPace(q, per); return Math.abs(a - exp) <= exp * tol + EPS;
+        }, passRatio(P, P.rounds.length));
+        res.expected = P.rounds.map(function (q) { return Math.round(expectedPace(q, per)); });
         return res;
       }
     },
     'pack-bag': {
       label: 'Préparer son sac',
-      params: { items: '[{ id, name, need: required|optional|wrong, weight (g) }]', maxWeight: 'poids maximal en g (facultatif)', maxWrong: 'objets inutiles tolérés (0)' },
+      params: { items: '[{ id, name, need: required|optional|wrong, weight }] (alias required: true, useless: true, weightG)', maxWeight: 'g (alias maxWeightG)', maxWrong: 'objets inutiles tolérés (0)', scenario: 'texte' },
       result: { picked: '[id des objets mis dans le sac]' },
-      rule: 'Réussi si tous les objets obligatoires sont pris, aucun objet inutile (au-delà de maxWrong) et poids ≤ maxWeight.',
+      rule: 'Réussi si tous les objets obligatoires sont pris, pas plus de maxWrong objets inutiles et poids ≤ maxWeight.',
+      normalize: function (P) {
+        if (Array.isArray(P.items)) P.items = P.items.map(function (i) { return { id: i.id, name: i.name, need: i.need || (i.required ? 'required' : i.useless || i.wrong ? 'wrong' : 'optional'), weight: Number(i.weight != null ? i.weight : i.weightG) || 0 }; });
+        if (P.maxWeight == null && P.maxWeightG != null) P.maxWeight = P.maxWeightG;
+        return P;
+      },
       defaults: function () { return { items: STD_BAG.slice(), maxWeight: 2500, maxWrong: 0 }; },
       check: function (P, R) {
         var picked = {}; ((R && R.picked) || []).forEach(function (id) { picked[id] = true; });
-        var items = P.items || [], req = items.filter(function (i) { return i.need === 'required'; });
-        var missed = req.filter(function (i) { return !picked[i.id]; }), wrong = items.filter(function (i) { return i.need === 'wrong' && picked[i.id]; });
-        var weight = items.reduce(function (a, i) { return a + (picked[i.id] ? (i.weight || 0) : 0); }, 0);
-        var reasons = [];
+        var req = P.items.filter(function (i) { return i.need === 'required'; });
+        var missed = req.filter(function (i) { return !picked[i.id]; }), wrong = P.items.filter(function (i) { return i.need === 'wrong' && picked[i.id]; });
+        var weight = P.items.reduce(function (a, i) { return a + (picked[i.id] ? i.weight : 0); }, 0), reasons = [];
         if (missed.length) reasons.push('Oublié : ' + missed.map(function (i) { return i.name; }).join(', '));
         if (wrong.length > (P.maxWrong || 0)) reasons.push('Inutile : ' + wrong.map(function (i) { return i.name; }).join(', '));
         if (P.maxWeight && weight > P.maxWeight) reasons.push('Sac trop lourd : ' + weight + ' g');
@@ -288,68 +452,141 @@
     },
     'fuel-plan': {
       label: 'Plan de nutrition d\'effort',
-      params: { hours: 'durée de l\'effort', carbsPerHour: '[min, max] g', waterMlPerHour: '[min, max] mL', sodiumMgPerHour: '[min, max] mg (facultatif)', foods: '[{ id, name, carbs, water, sodium }]' },
-      result: { items: '[{ id, qty }] pris sur toute la durée', perHour: 'ou { carbs, water, sodium } directement' },
-      rule: 'Apports par heure = total / hours ; réussi si chaque apport demandé tombe dans sa fourchette.',
-      defaults: function () { return { hours: 3, carbsPerHour: [60, 90], waterMlPerHour: [400, 800], sodiumMgPerHour: [300, 700], foods: STD_FOODS.slice() }; },
+      params: { hours: 'durée (alias durationH)', carbsPerHour: '[min, max] g (alias targetCarbsGPerHour)', waterMlPerHour: '[min, max] mL (alias hydrationMlPerHour)', sodiumMgPerHour: '[min, max] (facultatif)', foods: '[{ id, name, carbs, water, sodium, solid }] (alias items avec carbsG, sodiumMg)', rules: 'règles en texte, reconnues par mots-clés', slotMinutes: 'pas de temps' },
+      result: { slots: '[{ minute, items: [id] }]', waterMlPerHour: 'boisson choisie', planB: 'id d\'un aliment de secours', items: 'ou [{ id, qty }]', perHour: 'ou { carbs, water, sodium }' },
+      rule: 'Apports par heure = total / durée ; chaque fourchette doit être respectée, ainsi que chaque règle reconnue : première prise avant 60 min, intervalle maximal entre prises, aliment salé (au moins un ou toutes les n heures), variété (3 aliments, solide et liquide), plan B, repas chaud. Règle non reconnue : signalée, non bloquante.',
+      normalize: function (P) {
+        if (P.hours == null && P.durationH != null) P.hours = P.durationH;
+        if (!P.carbsPerHour && P.targetCarbsGPerHour) P.carbsPerHour = P.targetCarbsGPerHour;
+        if (!P.waterMlPerHour && P.hydrationMlPerHour) P.waterMlPerHour = P.hydrationMlPerHour;
+        if (!P.foods && Array.isArray(P.items)) P.foods = P.items.map(function (i) { return { id: i.id, name: i.name, carbs: Number(i.carbs != null ? i.carbs : i.carbsG) || 0, water: Number(i.water != null ? i.water : i.waterMl) || 0, sodium: Number(i.sodium != null ? i.sodium : i.sodiumMg) || 0, solid: !!i.solid, decoy: !!i.decoy }; });
+        return P;
+      },
+      defaults: function () { return { hours: 3, carbsPerHour: [60, 90], waterMlPerHour: [400, 800], sodiumMgPerHour: [300, 700], foods: STD_FOODS.slice(), rules: [] }; },
       check: function (P, R) {
-        var h = Number(P.hours) || 1, per = R && R.perHour;
+        R = R || {};
+        var h = Number(P.hours) || 1, foods = {}, per = R.perHour, reasons = [], results = [], unknown = [];
+        P.foods.forEach(function (f) { foods[f.id] = f; });
+        var slots = (R.slots || []).map(function (s) { return { minute: Number(s.minute) || 0, items: (s.items || [s.item]).filter(function (id) { return foods[id]; }) }; })
+          .filter(function (s) { return s.items.length; }).sort(function (a, b) { return a.minute - b.minute; });
         if (!per) {
-          var foods = {}; (P.foods || STD_FOODS).forEach(function (f) { foods[f.id] = f; });
-          var tot = { carbs: 0, water: 0, sodium: 0 };
-          ((R && R.items) || []).forEach(function (it) { var f = foods[it.id]; if (!f) return; var q = Number(it.qty) || 0; tot.carbs += q * (f.carbs || 0); tot.water += q * (f.water || 0); tot.sodium += q * (f.sodium || 0); });
+          var tot = { carbs: 0, water: 0, sodium: 0 }, add = function (id, q) { var f = foods[id]; tot.carbs += q * f.carbs; tot.water += q * f.water; tot.sodium += q * f.sodium; };
+          slots.forEach(function (s) { s.items.forEach(function (id) { add(id, 1); }); });
+          (R.items || []).forEach(function (it) { if (foods[it.id]) add(it.id, Number(it.qty) || 0); });
           per = { carbs: tot.carbs / h, water: tot.water / h, sodium: tot.sodium / h };
+          if (R.waterMlPerHour != null) per.water = Number(R.waterMlPerHour);
         }
-        var checks = [['carbs', P.carbsPerHour, 'glucides (g/h)'], ['water', P.waterMlPerHour, 'eau (mL/h)'], ['sodium', P.sodiumMgPerHour, 'sodium (mg/h)']].filter(function (c) { return Array.isArray(c[1]); });
-        var reasons = [];
-        checks.forEach(function (c) { var v = per[c[0]] || 0; if (v < c[1][0] - EPS || v > c[1][1] + EPS) reasons.push(c[2] + ' : ' + Math.round(v) + ' hors de ' + c[1][0] + ' à ' + c[1][1]); });
-        return { ok: checks.length > 0 && !reasons.length, score: checks.length ? (checks.length - reasons.length) / checks.length : 0, reasons: reasons, perHour: per };
+        function res(rule, ok) { results.push({ rule: rule, ok: !!ok }); if (!ok) reasons.push(rule); }
+        [['carbs', P.carbsPerHour, 'Glucides (g/h)'], ['water', P.waterMlPerHour, 'Eau (mL/h)'], ['sodium', P.sodiumMgPerHour, 'Sodium (mg/h)']].forEach(function (c) {
+          if (Array.isArray(c[1])) { var v = per[c[0]] || 0; res(c[2] + ' entre ' + c[1][0] + ' et ' + c[1][1] + ' (' + Math.round(v) + ')', v >= c[1][0] - EPS && v <= c[1][1] + EPS); }
+        });
+        var salty = function (id) { var f = foods[id]; return f.sodium >= 150 || /sal/.test(nrm(f.name + ' ' + f.id)); };
+        var hot = function (id) { return /chaud|soupe|pates|bouillon|repas/.test(nrm(foods[id].name + ' ' + id)); };
+        (P.rules || []).forEach(function (rule) {
+          var r = nrm(rule), m;
+          if (/premiere-heure/.test(r)) res(rule, slots.length && slots[0].minute < 60);
+          else if (/sale/.test(r) && (m = /toutes-les-(\d+)-heures?/.exec(r))) {
+            var every = Number(m[1]) * 60, times = slots.filter(function (s) { return s.items.some(salty); }).map(function (s) { return s.minute; }), ok = true, last = 0;
+            times.concat([h * 60]).forEach(function (t) { if (t - last > every + EPS) ok = false; last = t; });
+            res(rule, times.length && ok);
+          } else if ((m = /toutes-les-(\d+)(?:-a-(\d+))?-minutes/.exec(r))) {
+            var gap = Number(m[2] || m[1]), ok2 = slots.length > 0, prev = 0;
+            slots.forEach(function (s) { if (s.minute - prev > gap + EPS) ok2 = false; prev = s.minute; });
+            if (h * 60 - prev > gap + EPS) ok2 = false;
+            res(rule, ok2);
+          } else if (/sale/.test(r)) res(rule, slots.some(function (s) { return s.items.some(salty); }) || (R.items || []).some(function (it) { return foods[it.id] && salty(it.id) && it.qty > 0; }));
+          else if (/varier/.test(r)) { var used = {}; slots.forEach(function (s) { s.items.forEach(function (id) { used[id] = true; }); }); var ids = Object.keys(used); res(rule, ids.length >= 3 && ids.some(function (id) { return foods[id].solid; }) && ids.some(function (id) { return !foods[id].solid; })); }
+          else if (/plan-b/.test(r)) res(rule, !!(R.planB && foods[R.planB]));
+          else if (/chaud/.test(r)) res(rule, slots.some(function (s) { return s.items.some(hot); }));
+          else unknown.push(rule);
+        });
+        return { ok: results.length > 0 && !reasons.length, score: results.length ? results.filter(function (x) { return x.ok; }).length / results.length : 0, reasons: reasons, results: results, unknown: unknown, perHour: per };
       }
     },
     'contour-read': {
       label: 'Lire les courbes de niveau',
-      params: { rounds: '[{ q, choices, answer } ou { q, value, tolerance }]', pass: 'seuil (0,8)' },
-      result: { answers: '[indice choisi ou valeur saisie par manche]' },
-      rule: 'Manche à choix : bonne réponse ; manche numérique : |valeur - attendu| ≤ tolerance ; réussi si 80 % des manches le sont.',
+      params: { rounds: '[{ id, q, choices?, answer?, value?, tolerance?, routes? }] (alias questions [{ id, prompt, routes, answer }])', mode: 'slope-compare | shapes | numeric', profiles: 'mode shapes : [{ id, label, formula: cone|saddle|valley|ridge|spur, peakM }]', equidistanceM: 'équidistance', pass: 'seuil (passIfCorrect en nombre accepté)' },
+      result: { answers: '[réponse par manche] ou { id de manche: réponse }' },
+      rule: 'Manche à choix : bonne réponse (indice ou identifiant) ; manche numérique : |valeur - attendu| ≤ tolerance ; mode shapes : chaque profil reconnu ; seuil sur les manches. contourGrid(formula) fournit la grille d\'altitudes à dessiner.',
+      normalize: function (P) {
+        if (!Array.isArray(P.rounds) && Array.isArray(P.questions)) P.rounds = P.questions.map(function (x, i) { return Object.assign({ id: x.id || 'q' + i, q: x.prompt || x.q }, x, { choices: x.choices || (x.routes ? x.routes.map(function (r) { return r.id; }) : undefined) }); });
+        else if (!Array.isArray(P.rounds) && Array.isArray(P.profiles)) P.rounds = P.profiles.map(function (p) { return { id: p.id, q: 'Quelle forme de relief ?', answer: p.id, formula: p.formula, peakM: p.peakM, choices: P.profiles.map(function (x) { return x.id; }) }; });
+        return P;
+      },
       defaults: function (r) {
-        return { rounds: [0, 1, 2, 3, 4].map(function () {
-          var c = 2 + Math.floor(r() * 11), e = [5, 10, 20][Math.floor(r() * 3)];
-          return { q: 'Entre A et B tu franchis ' + c + ' courbes, équidistance ' + e + ' m : quel dénivelé ?', value: c * e, tolerance: 0, lines: c, interval: e };
+        return { rounds: [0, 1, 2, 3, 4].map(function (i) {
+          var c = 2 + Math.floor(r() * 11), e = pick(r, [5, 10, 20]);
+          return { id: 'n' + i, q: 'Entre A et B tu franchis ' + c + ' courbes, équidistance ' + e + ' m : quel dénivelé ?', value: c * e, tolerance: 0, lines: c, interval: e };
         }) };
       },
       check: function (P, R) {
         return rounds(P.rounds, R && R.answers, function (q, a) {
           if (a === null || a === undefined || a === '') return false;
           if (q.value != null) return Math.abs(Number(a) - Number(q.value)) <= (q.tolerance || 0) + EPS;
-          return Number(a) === Number(q.answer);
-        }, P.pass);
+          if (typeof q.answer === 'number' && /^\d+$/.test(String(a))) return Number(a) === q.answer;
+          return nrm(a) === nrm(q.answer);
+        }, passRatio(P, P.rounds.length));
       }
     },
     'plan-builder': {
       label: 'Construire un plan d\'entraînement',
-      params: { weeks: 'nombre de semaines (8)', sessionsPerWeek: '[min, max] (3 à 5)', maxIncreasePct: 'hausse hebdomadaire maximale (10)', recoveryEvery: 'semaine allégée toutes les n (4)', recoveryDropPct: 'baisse d\'une semaine allégée (20)', longRunMaxPct: 'part maximale de la sortie longue (50)', peakLongRunKm: 'sortie longue visée (facultatif)' },
-      result: { plan: '{ weeks: [ { sessions: [ { type, km } ] } ] }' },
-      rule: 'Réussi si toutes les règles de checkPlan sont respectées (semaines, séances, progression, récupération, sortie longue).',
+      params: { weeks: 'semaines', constraints: '[{ id, rule, check: { type, … } }] (voir evaluatePlan)', sessionTypes: 'types proposés', goal: 'texte', 'sessionsPerWeek, maxIncreasePct, recoveryEvery, recoveryDropPct, longRunMaxPct, peakLongRunKm': 'forme numérique, convertie en contraintes' },
+      result: { plan: '{ weeks: [ { days: [type | { type, km, minutes } | null] } ] }' },
+      rule: 'Réussi si le nombre de semaines est atteint et si toutes les contraintes reconnues sont respectées (passIfAllConstraints). Contrainte inconnue : signalée, non bloquante.',
+      normalize: function (P) { return P; },
       defaults: function () { return { weeks: 8, sessionsPerWeek: [3, 5], maxIncreasePct: 10, recoveryEvery: 4, recoveryDropPct: 20, longRunMaxPct: 50 }; },
-      check: function (P, R) { return checkPlan(R && (R.plan || R), P); }
+      check: function (P, R) { return evaluatePlan(R && (R.plan || R), P); }
     }
   };
+  function tapBpm(taps, minTaps) {
+    taps = (taps || []).map(Number).filter(Number.isFinite).sort(function (a, b) { return a - b; });
+    if (taps.length < (minTaps || 8)) return null;
+    var iv = []; for (var i = 1; i < taps.length; i++) iv.push(taps[i] - taps[i - 1]);
+    var med = median(iv), kept = iv.filter(function (x) { return Math.abs(x - med) <= 0.3 * med; });
+    return kept.length ? 60000 / median(kept) : null;
+  }
   function expectedPace(q, per) { return q.answerMin != null ? Number(q.answerMin) : ((Number(q.km) || 0) + (Number(q.dplus) || 0) / (per || 100)) * (Number(q.flatPaceMin) || 6); }
   function median(a) { if (!a.length) return NaN; var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
 
-  // Paramètres effectifs d'un défi : ceux des données, complétés par les valeurs par défaut (déterministes)
+  // Grille d'altitudes pour le mode shapes de contour-read (à dessiner en courbes par le rendu)
+  function contourGrid(formula, size, peak) {
+    size = size || 9; peak = peak || 80;
+    var g = [], c = (size - 1) / 2;
+    for (var y = 0; y < size; y++) {
+      var row = [];
+      for (var x = 0; x < size; x++) {
+        var dx = (x - c) / c, dy = (y - c) / c, z;
+        if (formula === 'saddle') z = 0.5 + 0.5 * (dx * dx - dy * dy);
+        else if (formula === 'valley') z = Math.min(1, Math.abs(dx) * 1.2 + (dy + 1) / 4);
+        else if (formula === 'ridge') z = Math.max(0, 1 - Math.abs(dx) * 1.5) * (1 - Math.abs(dy) * 0.3);
+        else if (formula === 'spur') z = Math.max(0, 1 - Math.abs(dx) * 1.3 - Math.max(0, dy) * 0.6) * 0.8 + (1 - (dy + 1) / 2) * 0.2;
+        else z = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 1.2);   // cone : sommet
+        row.push(Math.round(z * peak));
+      }
+      g.push(row);
+    }
+    return g;
+  }
+
+  // Paramètres effectifs d'un défi : données normalisées, complétées par les valeurs par défaut (déterministes)
   function gameParams(challenge, nodeId, seed) {
     var g = GAMES[challenge && challenge.game];
     if (!g) return null;
-    var p = Object.assign({}, (challenge && challenge.params) || {});
-    var d = g.defaults(U.rng(U.mix(seed || 0, 'jeu', nodeId || '', challenge.game)));
+    var r = U.rng(U.mix(seed || 0, 'jeu', nodeId || '', challenge.game));
+    var p = U.clone((challenge && challenge.params) || {});
+    if (challenge.passRate != null && p.passRate == null) p.passRate = challenge.passRate;
+    p = g.normalize(p, r) || p;
+    var d = g.defaults(r);
     Object.keys(d).forEach(function (k) { if (p[k] === undefined || (Array.isArray(p[k]) && !p[k].length && Array.isArray(d[k]) && d[k].length)) p[k] = d[k]; });
     return p;
   }
   function checkGame(game, params, result) {
     var g = GAMES[game];
     if (!g) return { ok: false, score: 0, reason: 'Mini-jeu inconnu : ' + game };
-    return g.check(params || {}, result || {});
+    var P = g.normalize(U.clone(params || {}), U.rng(1)) || params;
+    var d = g.defaults(U.rng(1));
+    Object.keys(d).forEach(function (k) { if (P[k] === undefined) P[k] = d[k]; });
+    return g.check(P, result || {});
   }
 
   /* Savoir sur un nœud : quiz ou mini-jeu, selon le défi du nœud */
@@ -863,7 +1100,7 @@
     grant: grant, findKey: findKey, upgradeTrust: upgradeTrust,
     gradeQuiz: gradeQuiz, gameParams: gameParams, checkGame: checkGame, savoir: savoir,
     validatePattern: validatePattern, patternString: patternString, parsePatternString: parsePatternString, patternDiff: patternDiff, checkPattern: checkPattern,
-    checkPlan: checkPlan, parseGPX: parseGPX, analyzeGPX: analyzeGPX, checkGPX: checkGPX, gpxCriteria: gpxCriteria, haversine: haversine, elevationGain: elevationGain,
+    checkPlan: checkPlan, evaluatePlan: evaluatePlan, planConstraints: planConstraints, contourGrid: contourGrid, tapBpm: tapBpm, passRatio: passRatio, parseGPX: parseGPX, analyzeGPX: analyzeGPX, checkGPX: checkGPX, gpxCriteria: gpxCriteria, haversine: haversine, elevationGain: elevationGain,
     analyzePCM: analyzePCM, analyzeAudio: analyzeAudio, checkAudio: checkAudio, faire: faire,
     vivre: vivre, addProof: addProof, validProof: validProof, setRestitution: setRestitution,
     sha256: sha256, hmac: hmac, utf8: utf8, b64url: b64url, unb64url: unb64url, hex: hex,
