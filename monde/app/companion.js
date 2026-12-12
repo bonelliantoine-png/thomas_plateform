@@ -59,7 +59,7 @@
   CP.cue = function (nx) {
     var act = nx && nx.act; if (!act || A.current !== 'map') return;
     if (act.kind === 'islands') A.map.cueIslands();
-    else if (act.kind === 'node' && act.node) A.map.cue(act.node, { fly: !act.open });
+    else if (act.kind === 'node' && act.node) A.map.cue(act.node, { fly: false });   // la balise suffit ; « Me montrer » fait glisser la caméra
   };
   CP.run = function (nx) {
     var act = nx.act || {};

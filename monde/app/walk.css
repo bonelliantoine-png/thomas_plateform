@@ -100,3 +100,6 @@
 .walker.npc{z-index:0;transition:opacity .6s}
 .walker.npc .wk-body{left:-22px;top:-52px;width:44px;height:53px}
 .walker.npc.gone{opacity:0}
+.walker.land .wk-body{animation:wk-land .65s cubic-bezier(.3,.7,.4,1.3)}
+@keyframes wk-land{0%{transform:translateY(-30px)}70%{transform:translateY(3px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.walker.land .wk-body{animation:none}}

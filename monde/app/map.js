@@ -354,7 +354,8 @@
       build(o.at || 'dock'); snapCam();
       if (!o.silent) { banner('Tu accostes', A.island(d)); A.say('Tu accostes sur ' + A.island(d) + '. Touche un lieu ou un sentier pour y marcher.'); }
       saveWalkSoon();
-      if (S.cue && A.world.nodes[S.cue] && A.world.nodes[S.cue].domain === d) MP.cue(S.cue, { fly: true });
+      if (S.cue && A.world.nodes[S.cue] && A.world.nodes[S.cue].domain === d) MP.cue(S.cue, { fly: false });
+      if (!quick()) { E.walker.classList.add('land'); setTimeout(function () { E.walker.classList.remove('land'); }, 700); }
       if (A.companion) setTimeout(A.companion.update, 60);
     }).then(function () { if (o.then) o.then(); });
   };
