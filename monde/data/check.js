@@ -47,5 +47,24 @@ for (const d of want) {
   if (tiers.slice(1).some(x => x < 4)) W('paliers peu fournis ' + tiers.slice(1).join('/'));
   console.log(d.padEnd(8), 'nœuds', N.length, '· paliers', tiers.slice(1).join('/'), '· Faire', make, '· quêtes', live, '· URLs vérifiées', ver + '/' + urls);
 }
+// Répliques des habitants : 4 par habitant, 6 à 30 mots, sans emoji ni tiret d'incise
+(function () {
+  const f = path.join(__dirname, 'residents.json');
+  if (!fs.existsSync(f)) return;
+  let R; try { R = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { errs.push('residents : JSON invalide ' + e.message); return; }
+  const list = R.residents || [], EMOJI = /\p{Extended_Pictographic}/u;
+  list.forEach(r => {
+    const e = m => errs.push('residents · ' + r.id + ' : ' + m), L = r.lines;
+    if (!Array.isArray(L) || L.length !== 4) return e('lines : 4 répliques attendues');
+    L.forEach((t, i) => {
+      if (typeof t !== 'string' || !t.trim()) return e('réplique ' + (i + 1) + ' vide');
+      const n = t.trim().split(/\s+/).length;
+      if (n < 6 || n > 30) e('réplique ' + (i + 1) + ' : ' + n + ' mots (6 à 30 attendus)');
+      if (EMOJI.test(t)) e('réplique ' + (i + 1) + ' : emoji');
+      if (/[—–]/.test(t)) e('réplique ' + (i + 1) + ' : tiret d’incise');
+    });
+  });
+  console.log('habitants'.padEnd(8), list.length, '· répliques', list.reduce((a, r) => a + ((r.lines || []).length), 0));
+})();
 warns.forEach(w => console.log('  attention · ' + w));
 if (errs.length) { console.log(errs.length + ' erreur(s)'); errs.slice(0, 60).forEach(e => console.log('  ' + e)); process.exit(1); } else console.log('0 erreur');

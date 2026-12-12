@@ -148,6 +148,12 @@
       "canTeach": [
         "musique-ecouter",
         "musique-dj-bases"
+      ],
+      "lines": [
+        "Je rêve de passer à Vinyle et platines : le poids du disque sous la main, c'est une autre façon d'écouter.",
+        "Viens, je te fais entendre Beatmatching et tempo : on cale deux morceaux à l'oreille, sans toucher au moindre bouton de synchro.",
+        "Le dimanche matin, dans le 11e, je cours avec un mix en tête et mon tempo se cale tout seul.",
+        "Enregistre ton mix de la semaine et réécoute-le le lendemain : les raccords ratés s'entendent mieux à froid."
       ]
     },
     {
@@ -312,6 +318,12 @@
         "musique-generative",
         "musique-synthese-granulaire",
         "musique-perf-av"
+      ],
+      "lines": [
+        "Ce soir j'attaque French touch : comment un filtre et un sample réussissent-ils à faire sourire tout un club ?",
+        "Avec Composition générative, tu fixes des règles de hasard, puis tu laisses la machine jouer seule. Ça se montre bien.",
+        "Ce matin, dans le 10e, j'ai débranché un patch parfait par erreur, et je cherche encore comment le retrouver.",
+        "Branche un module à la fois et note ce qu'il change. Un patch que tu sais refaire vaut mieux qu'un hasard."
       ]
     },
     {
@@ -533,6 +545,12 @@
         "musique-modulaire",
         "musique-generative",
         "plantes-collection-aroides-rares"
+      ],
+      "lines": [
+        "J'aimerais passer à Radios et émissions : une heure de sons choisis, sans image, pour des gens que je ne verrai jamais.",
+        "Côté Lutherie électronique DIY, on prend un fer à souder, un circuit simple, et tu entends ton premier bruit bien à toi.",
+        "Ce matin, dans le 5e, je mesure l'écart entre mes quatre enceintes avec un mètre de couturière. Le ruisseau viendra après.",
+        "Écris en une phrase ce que tu veux entendre avant de patcher. Sans intention, un modulaire devient vite du bruit de fond."
       ]
     },
     {
@@ -749,6 +767,12 @@
         "musique-generative",
         "trail-terrain-cotes",
         "plantes-composer-terrarium"
+      ],
+      "lines": [
+        "Avant d'enregistrer là-haut, il me faut Lire une carte sans hésiter : le meilleur micro est inutile si je me perds.",
+        "Pour Synthèse granulaire, imagine un son découpé en poussières de quelques millisecondes, qu'on rejoue ensuite autrement. Je t'explique.",
+        "Dans le 13e, mes cartes d'état-major recouvrent la table, et mon enregistreur attend dans sa housse, un peu vexé.",
+        "Garde trois versions datées de chaque projet. Quand tu pousses une idée de synthèse trop loin, revenir en arrière doit rester possible."
       ]
     },
     {
@@ -941,6 +965,12 @@
         "trail-terrain-skyrunning",
         "trail-courses-ultra-montagne",
         "trail-securite"
+      ],
+      "lines": [
+        "Les sommets, je connais. Mais Sous-mondes de la techno, c'est un territoire nocturne que je n'ai presque jamais exploré.",
+        "Skyrunning et verticaux, ça s'enseigne : on apprend d'abord à monter lentement, mains sur les cuisses, avant de chercher la vitesse.",
+        "Dans le 19e, j'ai une carte au mur et une playlist de synthés. Je ne sais pas laquelle me manque le plus.",
+        "Pour ta première course en montagne, relis la liste du matériel obligatoire la veille et pose chaque pièce sur ton lit."
       ]
     },
     {
@@ -1076,6 +1106,12 @@
         "trail-preparer-periodisation",
         "trail-aliment-ultra",
         "trail-preparer-ultra"
+      ],
+      "lines": [
+        "Mon prochain chantier, c'est Montagne et dénivelé : trois semaines de bosses avant d'oser reparler de traversée.",
+        "Je t'explique Nourrir un ultra : manger avant d'avoir faim, par petites quantités, et tester chaque produit pendant les sorties longues.",
+        "Troisième traversée en vue, dans le 14e : ma table de cuisine disparaît sous les cartes et les tableaux de ravitaillement.",
+        "Teste ton alimentation de course à l'entraînement, jamais le jour J. Note ce qui passe encore bien après trois heures d'effort."
       ]
     },
     {
@@ -1234,6 +1270,12 @@
         "musique-free-party",
         "musique-beat-rythme",
         "trail-courir-allures"
+      ],
+      "lines": [
+        "J'ai envie de Field recording : capter le bruit d'un marché ou d'un métro, puis le glisser dans mon prochain set.",
+        "Parlons de Warehouses, free parties et rave : d'où vient cette culture, et comment y aller en prenant soin de toi.",
+        "Il est midi dans le 18e et j'ai encore l'écho de la nuit dans les oreilles. Mes jambes veulent courir quand même.",
+        "Écris l'ordre de ton set, mais garde trois titres de secours pour le moment où la salle ne suit plus."
       ]
     },
     {
@@ -1413,6 +1455,12 @@
         "musique-collectifs",
         "musique-dj-set",
         "plantes-composer-bonsai"
+      ],
+      "lines": [
+        "Live électronique, voilà ma prochaine marche : jouer mes propres morceaux en direct au lieu d'enchaîner seulement ceux des autres.",
+        "Collectifs et communautés, c'est mon rayon : comment trouver ta bande, proposer une soirée et partager les tâches.",
+        "Dans le 3e, mon tableau de morceaux est couvert de flèches. Aujourd'hui je teste un enchaînement très lent, presque ambient.",
+        "Répète ton set en entier, debout, au casque, chronomètre lancé. Tenir deux heures d'attention, ça se prépare comme un effort."
       ]
     },
     {
@@ -1646,6 +1694,12 @@
         "trail-courses-10km",
         "trail-courir-allures",
         "plantes-multiplier-boutures"
+      ],
+      "lines": [
+        "Je me forme à Mastering : faire sonner un disque aussi bien sur un petit haut-parleur que sur une grande sono.",
+        "Pour Boîtes à rythmes et machines, je conseille huit pas, un kick, un charleston, puis un seul réglage mobile.",
+        "Label d'un côté, trail de quarante kilomètres de l'autre : dans le 12e, mon agenda ressemble à un plan de chantier.",
+        "Avant d'envoyer un morceau à un label, écoute-le sur trois systèmes : un casque, un téléphone et une enceinte de cuisine."
       ]
     },
     {
@@ -1786,6 +1840,12 @@
         "trail-materiel-sac",
         "trail-terrain-descente-technique",
         "trail-terrain-nuit"
+      ],
+      "lines": [
+        "Les grandes familles de la musique électronique restent floues pour moi : je ne sais pas encore distinguer une house d'une techno.",
+        "Je te montre Courir de nuit : une frontale bien réglée, une allure plus lente que de jour, une lumière de secours.",
+        "Quand le 9e s'endort, je file en forêt, frontale sur le front. Dans le noir, ma tête se vide enfin.",
+        "Règle ton gilet à l'arrêt, puis cours cinq minutes avant de le resserrer : un sac qui ballotte abîme vite les épaules."
       ]
     },
     {
@@ -2004,6 +2064,12 @@
         "trail-courir-fractionne",
         "trail-preparer-periodisation",
         "plantes-collection-orchidees"
+      ],
+      "lines": [
+        "Vinyle et platines me tentent, ne serait-ce que pour faire tourner les disques de mon père sans les abîmer.",
+        "Fractionné et VMA, je t'en parle volontiers : des efforts courts et soutenus, de vraies récupérations, jamais deux séances dures d'affilée.",
+        "Dans le 15e, les disques sont encore dans leurs cartons, mais le gilet est déjà accroché. L'ordre des priorités a changé.",
+        "Ne change qu'une chose à la fois dans ton entraînement : durée, fréquence ou allure. Sinon, impossible de savoir laquelle aide."
       ]
     },
     {
@@ -2210,6 +2276,12 @@
         "trail-communaute-encadrer",
         "trail-aliment-hydratation",
         "plantes-botanique-bourses-animer"
+      ],
+      "lines": [
+        "J'aimerais maîtriser Naviguer avec une trace GPX : mes débutants me suivent partout, il ne faudrait surtout pas les perdre.",
+        "Pour Animer une bourse aux plantes, je te dis tout : une table pour les débutants, des étiquettes partout, du thé chaud.",
+        "Samedi dernier, dans le 16e, un débutant du club m'a posé une question que je n'avais jamais osé me poser.",
+        "Étiquette chaque bouture avec la date et le nom, puis contrôle la reprise chaque semaine. Tu repères ce qui marche chez toi."
       ]
     },
     {
@@ -2365,6 +2437,12 @@
         "musique-techno-sous",
         "musique-dnb-jungle",
         "trail-courir-allures"
+      ],
+      "lines": [
+        "Rythmes et grooves m'intriguent : pourquoi un break de jungle me fait-il accélérer sans que je m'en rende compte ?",
+        "Je te présente Jungle et drum and bass : des breaks découpés, une basse lourde, et un tempo autour de cent soixante-dix.",
+        "Dans le 17e, je refais ma playlist de course chaque semaine, et les titres trop mous sont éliminés sans pitié.",
+        "Écoute un morceau trois fois : la première pour le plaisir, puis la basse seule, puis la batterie seule."
       ]
     },
     {
@@ -2510,6 +2588,12 @@
       "canTeach": [
         "musique-genres",
         "musique-histoire-origines"
+      ],
+      "lines": [
+        "Maladies et pourritures, voilà mon casse-tête : ma plante la plus chère a perdu trois feuilles et je ne sais pas pourquoi.",
+        "Je transmets Les grandes familles : house, techno, jungle, ambient. On s'entraîne à les reconnaître en dix secondes d'écoute.",
+        "La jungle m'a eue cette année. Dans le 13e, mes voisins connaissent mes breaks par cœur, désolée pour eux.",
+        "Tiens un carnet d'écoute : trois lignes par morceau, avec le tempo approximatif et ce que tu as ressenti."
       ]
     },
     {
@@ -2691,6 +2775,12 @@
         "musique-ecoute-critique",
         "trail-preparer-renfo",
         "trail-courir-fractionne"
+      ],
+      "lines": [
+        "Beatmatching et tempo, voilà ce qu'il me faut pour expliquer enfin pourquoi un kick à cent soixante-quinze me fait courir plus vite.",
+        "Renforcement et prévention, ça tient en deux séances de gainage par semaine, vingt minutes, et les genoux souffrent moins dans les descentes.",
+        "Je teste mes playlists dans les rues du 20e : si ma foulée suit le kick, le titre reste, sinon il part.",
+        "Compare deux versions d'un même morceau à des tempos différents et note laquelle te donne envie de bouger. Ton oreille s'entraîne."
       ]
     },
     {
@@ -2789,6 +2879,12 @@
       "canTeach": [
         "musique-ecouter",
         "musique-synthese-sous"
+      ],
+      "lines": [
+        "J'aimerais aborder Synthèse granulaire : prendre dix secondes de pluie et les transformer en nappe qui ne ressemble plus à rien.",
+        "Synthèse soustractive, c'est simple à poser : on part d'un son riche, puis un filtre retire ce qui gêne, comme un sculpteur.",
+        "Dans le 10e, j'ai laissé un filtre tourner toute la nuit : au réveil, j'écoute ce qu'il a fabriqué sans moi.",
+        "Passe un même son dans un filtre passe-bas et bouge la fréquence lentement. Tu entends ce que fait une coupure."
       ]
     },
     {
@@ -2900,6 +2996,12 @@
       "canTeach": [
         "musique-free-party",
         "musique-genres"
+      ],
+      "lines": [
+        "Je prépare Fractionné et VMA pour mon premier dix kilomètres : trente secondes vite, une minute lente, et je recommence.",
+        "Warehouses, free parties et rave : demande-moi d'où vient cette culture et ce qu'elle a changé dans la fête.",
+        "Mon premier dix kilomètres approche, dans le 19e, et je règle ma playlist pour qu'elle monte quand je faiblis.",
+        "Note le tempo de chaque morceau de ta playlist et range-les du plus lent au plus rapide. Tu construis déjà un set."
       ]
     },
     {
@@ -3033,6 +3135,12 @@
       "canTeach": [
         "musique-ambient",
         "plantes-botanique-histoire"
+      ],
+      "lines": [
+        "Des pionniers à la musique concrète : j'ai envie de savoir comment on a un jour composé avec un bruit de train.",
+        "Histoire des plantes d'intérieur, c'est mon rayon : comment serres et voyageurs ont fini par mettre des palmiers dans nos salons.",
+        "Dans le 6e, mon piano reste ouvert à côté du synthé. Ce matin ils se sont répondu, très poliment.",
+        "Note sur une fiche la date de chaque rempotage et de chaque nouvelle feuille. En trois mois, le rythme apparaît."
       ]
     },
     {
@@ -3097,6 +3205,12 @@
       ],
       "canTeach": [
         "musique-produire"
+      ],
+      "lines": [
+        "Structure et arrangement, c'est mon mur : mes boucles durent huit mesures et ensuite je ne sais plus quoi ajouter.",
+        "Produire ses premiers sons, je sais t'aider : ouvre un logiciel, pose un kick sur chaque temps, et ça démarre.",
+        "Dans ma chambre du 14e, sur l'ordinateur de mon grand frère, je fabrique des beats en espérant qu'il ne les entende pas.",
+        "Termine un morceau de trente secondes avant d'en commencer un autre. Chaque morceau fini t'apprend quelque chose de précis."
       ]
     },
     {
@@ -3268,6 +3382,12 @@
         "trail-terrain-descente",
         "trail-terrain-foret",
         "plantes-collection-carnivores"
+      ],
+      "lines": [
+        "J'aimerais maîtriser Descente technique : je monte sans peine, mais les pierres mouillées me font encore ralentir.",
+        "Plantes carnivores, ça se joue à trois choses : une eau peu minérale, beaucoup de lumière, et pas d'engrais, surtout pas.",
+        "Il pleut dans le 7e, et je pense déjà au silence d'un col, là où seul le souffle reste.",
+        "Descends en gardant les genoux pliés et le regard trois mètres devant tes pieds. Ralentir fait partie de la technique."
       ]
     },
     {
@@ -3349,6 +3469,12 @@
       ],
       "canTeach": [
         "musique-festivals"
+      ],
+      "lines": [
+        "Techno de l'intérieur, voilà ce que je cherche : pourquoi des heures de kick régulier peuvent donner une impression de calme.",
+        "Pour Festivals, mon truc : repère la programmation, choisis tes deux scènes prioritaires et garde des plages de repos.",
+        "Ce vendredi, dans le 11e, j'ai laissé mon téléphone chez moi. Je veux voir ce qu'une soirée sans écran m'apprend.",
+        "Va à ta prochaine soirée avec des bouchons d'oreille : tu entends la musique plus nettement et tu protèges ton audition."
       ]
     },
     {
@@ -3408,7 +3534,13 @@
         "musique-free-party",
         "musique-soirees-risques"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "House m'attire : qu'est-ce qui me fait lever les bras dès le premier kick, avant même la mélodie ?",
+        "Ma dernière sortie, Écoute analytique : on s'arrête sur un morceau, on suit la basse, et je n'entends plus pareil.",
+        "Dans les clubs du 2e, la house me reprend à chaque fois : je jure d'être raisonnable et je reviens.",
+        "Pour une première sortie, Une nuit au Rex Club est un bon départ. Arrive tôt pour repérer la salle."
+      ]
     },
     {
       "id": "r-gaspard",
@@ -3459,7 +3591,13 @@
         "musique-histoire-origines",
         "musique-synthese-sous"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "Je rêve de Mixage harmonique : enchaîner deux morceaux dans la même tonalité sans que mes petits-enfants grimacent.",
+        "Au dernier cours, Mixer (DJing), j'ai lancé deux disques en même temps et j'ai compris pourquoi il faut de l'oreille.",
+        "Dans le 8e, mes petits-enfants m'ont prêté un contrôleur de mixage, et ils s'assoient devant moi comme devant un spectacle.",
+        "Essaie Stage DJ : découverte derrière les platines, une séance de deux à trois heures. D'abord, tape les temps d'un morceau connu."
+      ]
     },
     {
       "id": "r-salome",
@@ -3509,7 +3647,13 @@
         "musique-sound-design",
         "musique-son"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "Le son et ses ingrédients m'intrigue : pourquoi un piano et une flûte, sur la même note, ne se ressemblent-ils pas ?",
+        "Ma dernière soirée, House, m'a appris à écouter la grosse caisse seule, puis la ligne de basse qui danse avec.",
+        "Dans le 4e, j'ai passé la soirée sur une même nappe d'ambient, casque aux oreilles, sans voir l'heure passer.",
+        "Écoute dix minutes d'ambient les yeux fermés, puis note trois sons que tu as remarqués. Ça entraîne l'attention."
+      ]
     },
     {
       "id": "r-tom",
@@ -3582,7 +3726,13 @@
         "trail-terrain-foret",
         "musique-free-party"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "J'aimerais me lancer dans Le sentier de forêt : une heure sur terre souple, sans regarder ma montre.",
+        "Mon dernier souvenir, Sortie : Terrain et technique, c'est des racines partout et l'apprentissage de lever les pieds.",
+        "Dans le 18e, mon corps hésite entre noctambule et randonneur : une soirée techno un jour, des racines le suivant.",
+        "Compte les temps du morceau qui te fait bouger, puis cherche le suivant à la même vitesse. Ton oreille se forme."
+      ]
     },
     {
       "id": "r-aicha",
@@ -3677,6 +3827,12 @@
       "canTeach": [
         "trail-courir",
         "trail-communaute-club"
+      ],
+      "lines": [
+        "Je rêve de Bénévolat sur une course : tenir un ravitaillement et encourager les derniers coureurs, c'est ma façon de remercier.",
+        "Pour choisir parmi Clubs d'athlétisme et sections trail, regarde les horaires, le coach, et essaie deux séances avant de t'inscrire.",
+        "Avec mes collègues du 20e, on prépare notre premier trail de trente kilomètres, en riant plus qu'on ne court.",
+        "Cours à une allure où tu peux encore parler. Si tu n'arrives plus à finir une phrase, ralentis."
       ]
     },
     {
@@ -3774,6 +3930,12 @@
       "canTeach": [
         "trail-courir-fractionne",
         "trail-terrain-descente"
+      ],
+      "lines": [
+        "Courir de nuit, c'est pour bientôt : ma frontale est prête, il me manque quelqu'un pour la première fois en forêt.",
+        "Descendre, ça s'apprend : buste légèrement penché vers l'avant, pas courts, et les bras ouverts pour l'équilibre.",
+        "Dans le 12e, j'ai punaisé la carte des cols au-dessus du radiateur et je marque chaque sommet franchi d'un point.",
+        "Marche les côtes raides sans honte. Les coureurs d'ultra le font aussi, et tu gardes de l'énergie pour la suite."
       ]
     },
     {
@@ -3841,6 +4003,12 @@
       ],
       "canTeach": [
         "trail-terrain-cotes"
+      ],
+      "lines": [
+        "Avant l'automne, je voudrais dompter Descente technique : jusqu'ici je freine sur chaque racine et mes cuisses le sentent.",
+        "Monter : les côtes, je te montre. Petits pas, buste droit, et les mains sur les cuisses quand ça pique.",
+        "Depuis le 1er, je trace sur ma carte les forêts à moins d'une heure de chez moi, pour mes matins libres.",
+        "Choisis une boucle courte et refais-la plusieurs semaines de suite. Tu mesures tes progrès sur un terrain que tu connais."
       ]
     },
     {
@@ -3907,6 +4075,12 @@
       ],
       "canTeach": [
         "trail-courir-allures"
+      ],
+      "lines": [
+        "Maintenant que j'ai mes chaussures, je veux réussir Courir 30 minutes d'une traite, sans m'arrêter au premier point de côté.",
+        "Pour Allures et cadence, vise environ cent soixante-dix pas par minute, plus petits et plus légers. Je t'explique comment.",
+        "Mes chaussures crantées dorment près de la porte, dans le 17e, et je souris chaque fois que je les croise.",
+        "Pour ta première course continue, alterne une minute de course et une minute de marche, puis allonge la course chaque semaine."
       ]
     },
     {
@@ -3966,7 +4140,13 @@
         "trail-securite",
         "trail-courses-10km"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "Courir 30 minutes sans m'arrêter, voilà mon but. Pour l'instant je tiens vingt minutes et je compte les lampadaires.",
+        "Ma dernière sortie, Allures et cadence, m'a appris à raccourcir mes pas, et mes mollets protestent beaucoup moins.",
+        "Dans le 15e je débute, et chaque kilomètre gagné mérite un coup de fil à ma sœur.",
+        "Le Social run gratuit du mercredi soir est ouvert à tous les niveaux : c'est une bonne première sortie en groupe."
+      ]
     },
     {
       "id": "r-leonie",
@@ -4021,7 +4201,13 @@
         "plantes-substrat-rempoter",
         "plantes-composer-terrarium"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "Rempoter me fait peur : mon pothos est à l'étroit et je n'ose pas encore toucher à ses racines.",
+        "À la sortie Lumière et exposition, j'ai appris qu'une fenêtre au nord donne peu de lumière, même en plein jour.",
+        "Dans le 5e, j'ai tourné mon pothos vers une lumière plus généreuse, et je guette le moindre bourgeon.",
+        "Avant d'acheter une plante, observe la lumière de ta pièce à trois heures de la journée. Choisis ensuite selon ce constat."
+      ]
     },
     {
       "id": "r-anouk",
@@ -4081,7 +4267,13 @@
         "plantes-botanique-bourses",
         "plantes-multiplier-marcottage"
       ],
-      "canTeach": []
+      "canTeach": [],
+      "lines": [
+        "Marcottage aérien me fascine : faire raciner une branche encore attachée à la plante mère, c'est de la magie lente.",
+        "À l'atelier Boutures de tige et de feuille, j'ai appris à couper sous un nœud : c'est là que naissent les racines.",
+        "Dans le 12e, trois pots de confiture attendent sur le palier : les racines sortent, et les voisins viennent les regarder pousser.",
+        "Coupe une tige juste sous un nœud et plonge-la dans l'eau claire. Change l'eau chaque semaine et patiente."
+      ]
     },
     {
       "id": "r-basile",
@@ -4160,6 +4352,12 @@
       ],
       "canTeach": [
         "plantes-botanique-bourses"
+      ],
+      "lines": [
+        "J'aimerais Animer une bourse aux plantes un jour : réserver une salle, prévoir des tables, accueillir cent personnes avec leurs boutures.",
+        "Aux Bourses et trocs de plantes, emporte des boutures étiquetées, échange à égalité et note le nom de chacune. Je t'explique.",
+        "Dans le 11e, mon cahier de trocs déborde : j'y note qui a pris quoi, et la couleur de chaque feuille donnée.",
+        "Va au Troc de graines et de boutures avec deux boutures étiquetées. C'est la manière la plus simple d'entrer dans le milieu."
       ]
     },
     {
@@ -4263,6 +4461,12 @@
       ],
       "canTeach": [
         "plantes-autrement-led"
+      ],
+      "lines": [
+        "Je me lance dans Hybridation : croiser deux plantes, attendre des mois, puis découvrir ce qui sort du pot.",
+        "Culture sous lampe LED, je transmets : règle la distance de la lampe, installe une minuterie et note la croissance chaque semaine.",
+        "Dans mon placard du 14e, les lampes font mieux que mon balcon : le basilic y pousse même en plein hiver.",
+        "Garde un carnet de croissance avec une photo par semaine. Une série de photos datées montre ce que l'œil rate au quotidien."
       ]
     },
     {
@@ -4377,6 +4581,12 @@
       "canTeach": [
         "plantes-botanique-bourses-animer",
         "plantes-multiplier-invitro"
+      ],
+      "lines": [
+        "Je cherche encore Aroïdées rares et panachées : une feuille bicolore m'a échappé de justesse à la dernière bourse.",
+        "Culture in vitro demande surtout de la propreté : des outils flambés, un plan de travail désinfecté. Je te montre le geste.",
+        "Dans le 15e, ma boîte de graines pour les espèces menacées est étiquetée, datée et rangée. J'en suis fière.",
+        "Avant d'acheter une plante rare, demande d'où elle vient et vérifie qu'elle n'a pas été prélevée dans la nature."
       ]
     }
   ]
