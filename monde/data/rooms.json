@@ -1,0 +1,198 @@
+{
+  "notice": "Salles v2 : ambiance, aperçu depuis la brume, ce qui s'y débloque et objets à toucher. Chaque objet est posé (x, y dans la toile 400 × 260 de la scène) sur un élément dessiné et mène à un nœud, une ressource ou une quête réelle du domaine.",
+  "rooms": [
+    {
+      "domain": "musique", "tier": 1,
+      "ambiance": "Une platine tourne doucement, quelqu'un tend un disque : ici on écoute des albums entiers, sans se presser.",
+      "teaser": "Une musique filtre sous la porte : un petit bar où l'on écoute des albums entiers.",
+      "unlocks": "Les premiers territoires : écouter, les grandes familles, sortir danser.",
+      "objects": [
+        { "id": "platine", "name": "La platine", "say": "Pose l'aiguille et écoute un morceau en entier, les yeux fermés.", "node": "musique-ecouter", "resource": "discover", "x": 318, "y": 134 },
+        { "id": "etagere", "name": "L'étagère de disques", "say": "Chaque rangée, une famille : house, techno, ambient. Va fouiller les bacs d'un vrai disquaire.", "node": "musique-genres", "quest": "q-genres-disquaire", "x": 64, "y": 92 },
+        { "id": "fenetre", "name": "La fenêtre sur la ville", "say": "La ville s'allume. Ce soir, quelque part, on danse.", "node": "musique-clubs", "quest": "q-clubs-rex", "x": 196, "y": 86 },
+        { "id": "enceinte", "name": "L'enceinte", "say": "Le son te traverse. Protège tes oreilles pour danser longtemps.", "node": "musique-sortir", "resource": "discover", "x": 136, "y": 150 },
+        { "id": "guitare", "name": "La vieille guitare", "say": "Avant les machines, il y avait des pionniers. Leur histoire tient en une playlist.", "node": "musique-culture", "resource": "deepen-1", "x": 271, "y": 88 }
+      ]
+    },
+    {
+      "domain": "musique", "tier": 2,
+      "ambiance": "Deux platines, un mixeur, des faisceaux qui balaient la piste : ici on apprend à caler deux morceaux.",
+      "teaser": "Des basses sourdes et des faisceaux colorés : une cabine où l'on apprend à mixer.",
+      "unlocks": "Les styles qu'on mixe et les premiers pas de DJ : house, techno, beatmatching, premiers sons.",
+      "objects": [
+        { "id": "platine-g", "name": "La platine de gauche", "say": "Cale le tempo d'un morceau sur l'autre, à l'oreille d'abord.", "node": "musique-dj-bases", "resource": "discover", "x": 160, "y": 120 },
+        { "id": "platine-d", "name": "La platine de droite", "say": "Un disque de house tourne. Écoute d'où vient ce groove.", "node": "musique-house", "resource": "deepen-0", "x": 240, "y": 120 },
+        { "id": "faisceau", "name": "Le faisceau bleu", "say": "La techno a ses festivals, en ville comme en plein air.", "node": "musique-techno", "quest": "q-techno-peacock", "x": 200, "y": 58 },
+        { "id": "enceinte-g", "name": "L'enceinte de gauche", "say": "Collée au caisson toute la nuit ? Tes oreilles s'en souviendront.", "node": "musique-soirees-risques", "resource": "discover", "x": 33, "y": 148 },
+        { "id": "enceinte-d", "name": "L'enceinte de droite", "say": "Un festival dans un bois, à deux pas du métro.", "node": "musique-festivals", "quest": "q-festivals-wlg", "x": 367, "y": 148 }
+      ]
+    },
+    {
+      "domain": "musique", "tier": 3,
+      "ambiance": "Les enceintes ronronnent, une onde danse sur l'écran : ici on fabrique ses premiers morceaux.",
+      "teaser": "Une onde verte sur un écran, un clavier qui attend : un studio où naissent des morceaux.",
+      "unlocks": "Fabriquer ses sons : synthèse, sampling, arrangement, mixage harmonique.",
+      "objects": [
+        { "id": "ecran", "name": "L'écran", "say": "Intro, montée, drop, respiration : un morceau se construit comme une histoire.", "node": "musique-arrangement", "resource": "discover", "x": 220, "y": 106 },
+        { "id": "clavier", "name": "Le clavier", "say": "Trois notes ensemble et voilà un accord. Essaie, rien ne casse.", "node": "musique-harmonie", "resource": "discover", "x": 72, "y": 172 },
+        { "id": "moniteurs", "name": "Les enceintes de proximité", "say": "Un oscillateur, un filtre, une enveloppe : tout son de synthé commence là.", "node": "musique-synthese-sous", "quest": "q-synthese-sous-audiocamp", "x": 143, "y": 120 },
+        { "id": "fenetre", "name": "La fenêtre de nuit", "say": "Dehors aussi, la nuit a un son. Va l'enregistrer.", "node": "musique-field-recording", "resource": "discover", "x": 322, "y": 52 },
+        { "id": "mousse", "name": "Les panneaux de mousse", "say": "Une pièce sourde comme un studio de radio. Écoute ce qu'on y diffuse.", "node": "musique-radio", "resource": "discover", "x": 40, "y": 70 }
+      ]
+    },
+    {
+      "domain": "musique", "tier": 4,
+      "ambiance": "Des machines clignotent dans la pénombre, les câbles relient tout : on cherche ici des sons que personne n'a encore entendus.",
+      "teaser": "Des voyants qui clignotent et des câbles partout : un labo de recherche sonore.",
+      "unlocks": "Les machines et le métier : boîtes à rythmes, mixage studio, mastering, sortir un disque.",
+      "objects": [
+        { "id": "boite", "name": "La boîte à rythmes", "say": "Deux numéros ont changé la musique de danse : 808 et 909.", "node": "musique-machines", "resource": "discover", "x": 55, "y": 72 },
+        { "id": "grains", "name": "Le module à grains", "say": "Coupe un son en milliers de grains, puis fais-en un nuage.", "node": "musique-synthese-granulaire", "resource": "discover", "x": 155, "y": 72 },
+        { "id": "oscillo", "name": "L'oscilloscope", "say": "Deux ondes qui se modulent, et le son devient cloche ou métal.", "node": "musique-synthese-fm", "resource": "discover", "x": 172, "y": 172 },
+        { "id": "vumetre", "name": "Le vumètre", "say": "Fort ne veut pas dire bien. Apprends à mesurer en LUFS.", "node": "musique-mastering", "resource": "deepen-0", "x": 230, "y": 170 },
+        { "id": "patches", "name": "Le rack de patches", "say": "Ici, on écrit le son en code : quelques boîtes reliées et ça sonne.", "node": "musique-prog-sonore", "resource": "discover", "x": 355, "y": 72 }
+      ]
+    },
+    {
+      "domain": "musique", "tier": 5,
+      "ambiance": "Les racks respirent, une planète tourne dans le hublot, et la musique se joue presque seule.",
+      "teaser": "Un hublot sur les étoiles et des murs de câbles : le vaisseau des référents.",
+      "unlocks": "Les profondeurs : modulaire, lutherie électronique, musique générative, performance audiovisuelle.",
+      "objects": [
+        { "id": "rack-g", "name": "Le mur de modules", "say": "Un câble, un module, encore un câble : le patch de Krell joue tout seul.", "node": "musique-modulaire", "resource": "deepen-1", "x": 60, "y": 92 },
+        { "id": "hublot", "name": "Le hublot", "say": "Pose des règles, laisse tourner : la musique générative s'écrit ainsi.", "node": "musique-generative", "resource": "discover", "x": 218, "y": 96 },
+        { "id": "console", "name": "La console de projection", "say": "Le son pilote l'image. Va voir un lieu qui vit de ça.", "node": "musique-perf-av", "quest": "q-gaite-lyrique", "x": 200, "y": 216 },
+        { "id": "rack-d", "name": "Le rack fait main", "say": "Un fer à souder, une carte, et ton propre instrument.", "node": "musique-lutherie-diy", "quest": "q-carrefour-numerique", "x": 340, "y": 92 }
+      ]
+    },
+    {
+      "domain": "trail", "tier": 1,
+      "ambiance": "Un banc, une fontaine, une boucle de terre battue : c'est ici que tout le monde a couru son premier tour.",
+      "teaser": "Une boucle de terre battue autour d'une fontaine : le parc des premières sorties.",
+      "unlocks": "Les premiers territoires : courir, marcher en nature, le matériel, la communauté.",
+      "objects": [
+        { "id": "banc", "name": "Le banc de départ", "say": "Trente minutes sans t'arrêter, c'est possible, en alternant d'abord.", "node": "trail-courir-30min", "resource": "deepen-0", "x": 70, "y": 160 },
+        { "id": "fanion", "name": "Le fanion du run club", "say": "Le mercredi soir, on court ensemble, sans chrono ni inscription.", "node": "trail-communaute-runclub", "quest": "q-paris11-communaute-runclub", "x": 142, "y": 122 },
+        { "id": "fontaine", "name": "La fontaine", "say": "Une gorgée avant de partir : bien manger et bien boire, ça s'apprend.", "node": "trail-aliment", "resource": "discover", "x": 170, "y": 206 },
+        { "id": "table", "name": "La table du samedi", "say": "Cinq kilomètres chronométrés chaque samedi matin, gratuits.", "node": "trail-courir", "quest": "q-leparcrun-courir", "x": 248, "y": 166 },
+        { "id": "soleil", "name": "Le soleil", "say": "Beau temps pour marcher en forêt, sur des sentiers balisés.", "node": "trail-terrain-marche", "quest": "q-fontainebleau-terrain-marche", "x": 328, "y": 46 }
+      ]
+    },
+    {
+      "domain": "trail", "tier": 2,
+      "ambiance": "Les racines affleurent, l'air sent la résine : premiers vrais sentiers, premiers dix kilomètres.",
+      "teaser": "Des sapins et un sentier qui s'enfonce : la forêt attend tes premiers trails.",
+      "unlocks": "Les territoires du palier 2 : côtes, allures, premier trail de 10 à 20 km, clubs.",
+      "objects": [
+        { "id": "panneau", "name": "Le panneau Forêt · 12 km", "say": "Dix kilomètres en forêt : une première course à portée de RER.", "node": "trail-courses-10km", "quest": "q-meudon-courses-10km", "x": 82, "y": 190 },
+        { "id": "sentier", "name": "Le sentier", "say": "Trouve ton allure : celle où tu peux encore parler.", "node": "trail-courir-allures", "resource": "discover", "x": 292, "y": 172 },
+        { "id": "sapin", "name": "Le grand sapin", "say": "Sous les arbres, on court autrement. Un premier trail t'attend.", "node": "trail-terrain-foret", "quest": "q-meudon-terrain-foret", "x": 250, "y": 92 },
+        { "id": "cote", "name": "La côte", "say": "Petits pas, buste droit, et marcher n'est pas tricher.", "node": "trail-terrain-cotes", "resource": "discover", "x": 200, "y": 114 },
+        { "id": "sapins-g", "name": "Les sapins de gauche", "say": "Derrière les arbres, un club s'entraîne chaque mercredi.", "node": "trail-communaute-club", "quest": "q-trailinparis-communaute-club", "x": 90, "y": 84 }
+      ]
+    },
+    {
+      "domain": "trail", "tier": 3,
+      "ambiance": "Soupe chaude, ravito sucré, gourdes alignées : ici on apprend à manger en courant et à suivre un plan.",
+      "teaser": "Une tente orange et des tables chargées : le ravito des coureurs qui vont loin.",
+      "unlocks": "Tenir la distance : nutrition d'effort, plan d'entraînement, descente, trail de 30 à 50 km.",
+      "objects": [
+        { "id": "banderole", "name": "La banderole", "say": "De Versailles à la tour Eiffel, choisis ta distance.", "node": "trail-courses-30-50", "quest": "q-ecotrail-courses-30-50", "x": 200, "y": 90 },
+        { "id": "sucre", "name": "Le ravito sucré", "say": "Mange avant d'avoir faim, bois avant d'avoir soif.", "node": "trail-aliment-effort", "resource": "discover", "x": 186, "y": 146 },
+        { "id": "gourdes", "name": "Les gourdes", "say": "Gilet ou sac, flasques ou poche : choisis comment porter ton eau.", "node": "trail-materiel-sac", "resource": "discover", "x": 262, "y": 140 },
+        { "id": "fanion-b", "name": "Le fanion bleu", "say": "Des bénévoles tiennent ce ravito. Et si tu donnais un coup de main ?", "node": "trail-communaute-benevole", "quest": "q-benevole-communaute-benevole", "x": 44, "y": 130 },
+        { "id": "fanion-v", "name": "Le fanion vert", "say": "Douze semaines, une séance à la fois : un plan t'amène au départ.", "node": "trail-preparer-plan", "resource": "discover", "x": 356, "y": 128 }
+      ]
+    },
+    {
+      "domain": "trail", "tier": 4,
+      "ambiance": "Le poêle ronronne, les sommets rosissent : on part d'ici de nuit, frontale au front, en regardant le ciel.",
+      "teaser": "Une lumière chaude sous les sommets : le refuge de ceux qui montent haut.",
+      "unlocks": "La montagne : dénivelé, descente technique, nuit, météo, premier ultra.",
+      "objects": [
+        { "id": "fenetre", "name": "La fenêtre éclairée", "say": "Courir la nuit, c'est voir le monde dans un cercle de lumière.", "node": "trail-terrain-nuit", "resource": "discover", "x": 263, "y": 147 },
+        { "id": "cheminee", "name": "La cheminée", "say": "La fumée penche, le vent tourne. En montagne, la météo décide.", "node": "trail-securite-meteo", "resource": "discover", "x": 336, "y": 84 },
+        { "id": "sommet", "name": "Le grand sommet", "say": "Un week-end encadré pour apprendre le dénivelé, le vrai.", "node": "trail-terrain-montagne", "quest": "q-stage-cie-terrain-montagne", "x": 190, "y": 52 },
+        { "id": "banc", "name": "Le banc", "say": "Souffler fait partie de l'entraînement : la décharge aussi te fait progresser.", "node": "trail-preparer-periodisation", "resource": "discover", "x": 168, "y": 200 },
+        { "id": "col", "name": "Le sommet de gauche", "say": "Derrière ce col, ton premier ultra. On y va doucement.", "node": "trail-courses-ultra", "quest": "q-eco80-courses-ultra", "x": 70, "y": 82 }
+      ]
+    },
+    {
+      "domain": "trail", "tier": 5,
+      "ambiance": "Les lanternes balisent le sentier sous les étoiles, on se raconte les traversées : ici se retrouvent celles et ceux qui ont tout couru.",
+      "teaser": "Un cairn, un fanion, une lumière tout là-haut : le col où l'on se raconte les ultras.",
+      "unlocks": "Les profondeurs : ultras en montagne, traversées, skyrunning, vers l'alpinisme.",
+      "objects": [
+        { "id": "cairn", "name": "Le cairn", "say": "Chaque pierre, un pas. Le tour du Mont-Blanc se fait en autonomie.", "node": "trail-courses-traversee", "quest": "q-tmb-courses-traversee", "x": 200, "y": 148 },
+        { "id": "fanion", "name": "Le fanion du col", "say": "La Diagonale des Fous traverse une île entière. Lis son histoire.", "node": "trail-courses-ultra-montagne", "resource": "discover", "x": 258, "y": 150 },
+        { "id": "cabane", "name": "La cabane éclairée", "say": "Sur un ultra, on mange salé, sucré, souvent, et toute la nuit.", "node": "trail-aliment-ultra", "resource": "discover", "x": 332, "y": 138 },
+        { "id": "lune", "name": "La lune", "say": "Une nuit entière à courir : la tête se prépare autant que les jambes.", "node": "trail-preparer-ultra", "resource": "deepen-2", "x": 328, "y": 54 },
+        { "id": "sommet", "name": "Le sommet enneigé", "say": "Courir là où l'air se fait rare : c'est le skyrunning.", "node": "trail-terrain-skyrunning", "resource": "discover", "x": 168, "y": 66 }
+      ]
+    },
+    {
+      "domain": "plantes", "tier": 1,
+      "ambiance": "Le soleil entre par la fenêtre, les premiers pots s'alignent : on apprend à regarder la lumière avant d'arroser.",
+      "teaser": "Des pots alignés au soleil : le rebord où poussent les premières plantes.",
+      "unlocks": "Les premiers territoires : lumière, arrosage, pots, identifier ses plantes.",
+      "objects": [
+        { "id": "soleil", "name": "Le soleil de la fenêtre", "say": "Nord, sud, est, ouest : chaque plante a sa fenêtre préférée.", "node": "plantes-soigner-lumiere", "resource": "discover", "x": 244, "y": 48 },
+        { "id": "cactus", "name": "Le petit cactus", "say": "Lui boit peu. Touche la terre avant d'arroser.", "node": "plantes-soigner-arrosage", "resource": "discover", "x": 142, "y": 114 },
+        { "id": "fougere", "name": "La plante sans nom", "say": "Tu ne connais pas son nom ? Une photo suffit pour le trouver.", "node": "plantes-botanique-identifier", "resource": "discover", "x": 222, "y": 120 },
+        { "id": "suspendues", "name": "Les plantes suspendues", "say": "Un atelier pour apprendre à rempoter et entretenir tes plantes vertes.", "node": "plantes-soigner", "quest": "q-funbooker-12-soigner", "x": 40, "y": 32 },
+        { "id": "grand-pot", "name": "Le grand pot blanc", "say": "Un cache-pot sans trou ? Les racines n'aiment pas les pieds dans l'eau.", "node": "plantes-substrat-pots", "resource": "discover", "x": 358, "y": 146 }
+      ]
+    },
+    {
+      "domain": "plantes", "tier": 2,
+      "ambiance": "Ça sent la terre humide, les pots s'empilent : on dépote, on démêle les racines, on rempote.",
+      "teaser": "Un sac de terreau et des outils au mur : l'atelier où l'on rempote et bouture.",
+      "unlocks": "Les mains dans la terre : rempoter, bouturer, diagnostiquer, terrariums.",
+      "objects": [
+        { "id": "terreau", "name": "Le sac de terreau", "say": "Les racines tournent en rond ? Il est temps de rempoter.", "node": "plantes-substrat-rempoter", "resource": "discover", "x": 135, "y": 120 },
+        { "id": "outils", "name": "Les outils au mur", "say": "Un sécateur propre, une tige, un verre d'eau : la bouture commence là.", "node": "plantes-multiplier-boutures", "resource": "discover", "x": 100, "y": 48 },
+        { "id": "pots", "name": "La pile de pots", "say": "Trop de boutures ? Un troc leur trouvera une maison.", "node": "plantes-multiplier", "quest": "q-troc-paris-multiplier", "x": 310, "y": 128 },
+        { "id": "bac", "name": "Le bac de terre", "say": "Une petite bête dans le terreau ? Apprends à la reconnaître.", "node": "plantes-diagnostic-ravageurs", "resource": "discover", "x": 196, "y": 136 },
+        { "id": "fenetre", "name": "La fenêtre de l'atelier", "say": "L'hiver, l'air sèche : certaines feuilles ont soif d'humidité.", "node": "plantes-soigner-humidite", "resource": "discover", "x": 300, "y": 52 }
+      ]
+    },
+    {
+      "domain": "plantes", "tier": 3,
+      "ambiance": "Une buée légère sur les vitres, des feuilles larges comme des mains : la serre où l'on bouture et soigne ensemble.",
+      "teaser": "Des feuilles immenses derrière une vitre embuée : la serre partagée du quartier.",
+      "unlocks": "Soigner et multiplier : saisons, maladies, marcottage, aroïdées, orchidées.",
+      "objects": [
+        { "id": "monstera", "name": "Les grandes feuilles", "say": "Les aroïdées géantes ont leur palais : va les voir sous verre.", "node": "plantes-collection-aroides", "quest": "q-jdp-serres-collectionaroides", "x": 60, "y": 112 },
+        { "id": "fougere", "name": "La touffe du milieu", "say": "Trop serrée dans son pot ? Divise-la en deux plantes.", "node": "plantes-multiplier-division", "resource": "discover", "x": 200, "y": 170 },
+        { "id": "tige", "name": "La longue tige", "say": "Une tige trop longue ? Marcotte-la sans la couper.", "node": "plantes-multiplier-marcottage", "resource": "discover", "x": 300, "y": 124 },
+        { "id": "verriere", "name": "La verrière", "say": "En hiver, la lumière baisse : on arrose moins et on attend.", "node": "plantes-soigner-saisons", "resource": "discover", "x": 200, "y": 40 },
+        { "id": "troc", "name": "Le pot du fond", "say": "Une bouture contre une autre : le troc fait voyager les plantes.", "node": "plantes-botanique-bourses", "quest": "q-troc-paris-botaniquebourses", "x": 376, "y": 150 }
+      ]
+    },
+    {
+      "domain": "plantes", "tier": 4,
+      "ambiance": "Sous les rampes violettes, chaque pot a son étiquette : ici on cultive l'exception, à la lumière près.",
+      "teaser": "Des lampes violettes et un bonsaï sur un piédestal : le cabinet des plantes rares.",
+      "unlocks": "Les raretés : aroïdées panachées, épiphytes, bonsaï formé, lumière réglée au PPFD.",
+      "objects": [
+        { "id": "bonsai", "name": "Le bonsaï", "say": "Une ligature, une taille en vert, et des années de patience partagée.", "node": "plantes-composer-bonsai-formation", "quest": "q-afab-composerbonsaiformation", "x": 200, "y": 104 },
+        { "id": "rampe", "name": "La rampe de lumière", "say": "PPFD, DLI, distance : régler sa lampe, enfin expliqué simplement.", "node": "plantes-autrement-ppfd", "resource": "discover", "x": 88, "y": 38 },
+        { "id": "panachees", "name": "L'étagère du haut", "say": "Une feuille mi-verte mi-blanche : la panachure demande des soins à part.", "node": "plantes-collection-aroides-rares", "resource": "discover", "x": 330, "y": 78 },
+        { "id": "petits-pots", "name": "Les petits pots blancs", "say": "Certaines racines veulent de l'air : la sphaigne leur va mieux que le terreau.", "node": "plantes-substrat-epiphytes", "resource": "discover", "x": 65, "y": 150 },
+        { "id": "rangee", "name": "La rangée du bas", "say": "Un thrips sur une feuille rare ? Des insectes auxiliaires s'en chargent.", "node": "plantes-diagnostic-bio", "resource": "discover", "x": 330, "y": 150 }
+      ]
+    },
+    {
+      "domain": "plantes", "tier": 5,
+      "ambiance": "Sous la verrière étoilée, les lucioles veillent une fleur rare : ici on croise, on conserve, on transmet.",
+      "teaser": "Une verrière sous les étoiles et une fleur rose qui luit : la jungle des référents.",
+      "unlocks": "Les profondeurs : hybridation, culture in vitro, conservation, animer une bourse aux plantes.",
+      "objects": [
+        { "id": "fleur", "name": "La fleur rose", "say": "Deux plantes, un pinceau, et peut-être une fleur que personne n'a vue.", "node": "plantes-multiplier-hybridation", "resource": "discover", "x": 200, "y": 164 },
+        { "id": "dome", "name": "Le dôme", "say": "Certaines espèces ne vivent plus qu'à l'abri des jardins botaniques.", "node": "plantes-collection-conservation", "quest": "q-chevreloup-collectionconservation", "x": 200, "y": 98 },
+        { "id": "cactus", "name": "Le cactus en fleur", "say": "Quelques cellules peuvent redonner une plante entière : c'est la culture in vitro.", "node": "plantes-multiplier-invitro", "resource": "discover", "x": 256, "y": 145 },
+        { "id": "monstera", "name": "La grande monstera", "say": "Elle a donné cent boutures. Et si tu animais le prochain troc ?", "node": "plantes-botanique-bourses-animer", "quest": "q-troc-paris-botaniqueboursesanimer", "x": 70, "y": 130 }
+      ]
+    }
+  ]
+}

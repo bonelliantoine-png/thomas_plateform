@@ -66,5 +66,48 @@ for (const d of want) {
   });
   console.log('habitants'.padEnd(8), list.length, '· répliques', list.reduce((a, r) => a + ((r.lines || []).length), 0));
 })();
+// Salles v2 (data/rooms.json, facultatif) : 5 salles par domaine, 3 à 5 objets posés dans la toile 400 × 260,
+// chacun vers un nœud du domaine (palier proche), et le cas échéant une ressource ou une quête réelle de ce nœud.
+(function checkRooms() {
+  const f = path.join(__dirname, 'rooms.json');
+  if (!fs.existsSync(f)) return;
+  const E = m => errs.push('rooms · ' + m), W = m => warns.push('rooms · ' + m);
+  let J; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { E('JSON invalide ' + e.message); return; }
+  const doms = ['musique', 'trail', 'plantes'].filter(d => fs.existsSync(path.join(__dirname, d + '.json')));
+  const nodes = new Map();
+  doms.forEach(d => { try { JSON.parse(fs.readFileSync(path.join(__dirname, d + '.json'), 'utf8')).nodes.forEach(n => nodes.set(n.id, Object.assign({ dom: d }, n))); } catch (e) { /* signalé plus haut */ } });
+  const R = Array.isArray(J) ? J : J.rooms || [], seen = new Set();
+  let objs = 0;
+  R.forEach((r, i) => {
+    const tag = (r.domain || '?') + '-' + (r.tier || '?'), e = m => E(tag + ' : ' + m);
+    if (!doms.includes(r.domain)) return e('domaine inconnu');
+    if (!(r.tier >= 1 && r.tier <= 5)) return e('palier');
+    if (seen.has(tag)) e('salle en double'); seen.add(tag);
+    for (const k of ['ambiance', 'teaser', 'unlocks']) if (!r[k] || typeof r[k] !== 'string') e(k);
+    const O = r.objects || [];
+    if (O.length < 3 || O.length > 5) e(O.length + ' objets (3 à 5 attendus)');
+    const ids = new Set();
+    O.forEach(o => {
+      objs++;
+      const eo = m => e('objet ' + (o.id || '?') + ' : ' + m);
+      if (!o.id) eo('id'); else if (ids.has(o.id)) eo('id en double'); else ids.add(o.id);
+      if (!o.name) eo('name'); if (!o.say) eo('say');
+      if (!(typeof o.x === 'number' && o.x >= 0 && o.x <= 400 && typeof o.y === 'number' && o.y >= 0 && o.y <= 260)) eo('x, y hors de la toile 400 × 260');
+      const n = nodes.get(o.node);
+      if (!n) return eo('nœud inconnu ' + o.node);
+      if (n.dom !== r.domain) eo('nœud d’un autre domaine ' + o.node);
+      if (Math.abs(n.tier - r.tier) > 2) eo('nœud de palier ' + n.tier + ', trop loin du palier ' + r.tier);
+      if (o.resource) {
+        const m = /^deepen-(\d+)$/.exec(o.resource), res = o.resource === 'discover' ? n.discover : m ? ((n.deepen && n.deepen.resources) || [])[+m[1]] : null;
+        if (!res || !/^https:\/\//.test(res.url || '')) eo('ressource absente ' + o.resource + ' sur ' + o.node);
+      }
+      if (o.quest && !((n.live && n.live.quests) || []).some(q => q.id === o.quest)) eo('quête ' + o.quest + ' absente de ' + o.node);
+    });
+    O.forEach((a, k) => O.slice(k + 1).forEach(b => { if (Math.hypot(a.x - b.x, a.y - b.y) < 44) W(tag + ' : objets ' + a.id + ' et ' + b.id + ' trop proches pour le doigt'); }));
+    const t = JSON.stringify(r); if (/ — | – /.test(t)) e('tiret d’incise');
+  });
+  doms.forEach(d => { for (let t = 1; t <= 5; t++) if (!seen.has(d + '-' + t)) E('salle ' + d + '-' + t + ' manquante'); });
+  console.log('rooms'.padEnd(8), 'salles', seen.size, '· objets', objs);
+})();
 warns.forEach(w => console.log('  attention · ' + w));
 if (errs.length) { console.log(errs.length + ' erreur(s)'); errs.slice(0, 60).forEach(e => console.log('  ' + e)); process.exit(1); } else console.log('0 erreur');
