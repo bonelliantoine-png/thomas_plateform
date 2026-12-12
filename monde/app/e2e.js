@@ -83,7 +83,9 @@ async function playQuiz(page, node) {
   await page.click('#g-ok');
   await page.waitForSelector('#verdict.ok');
 }
-async function grow(page) { await page.click('#g-go, #f-go'); await idle(page); await closeCards(page); }
+async function calm(page) { await closeCards(page); await page.evaluate(() => document.querySelectorAll('#toasts .toast').forEach(t => t.kill && t.kill())); await page.waitForTimeout(80); }
+async function grow(page) { await page.click('#g-go, #f-go'); await idle(page); await calm(page); }
+async function demo(page) { await page.click('#o-demo'); await page.waitForFunction(() => { const o = document.getElementById('onb'); return (!o || o.hidden) && !document.querySelector('#cam.revealing'); }, null, { timeout: 20000 }); await idle(page); }
 
 async function figures(page) {
   const f = await page.evaluate(() => {
@@ -114,53 +116,69 @@ async function labels(page, tag) {
   /* ═════ 1. mobile 375 px ═════ */
   console.log('\n· Mobile 375 px');
   let { ctx, page, errors } = await open(browser, { w: 375, h: 760, query: '?fast=1' });
-  await step('arrivée : promesse, animal, 4 expériences dont une longue restituée, révélation', async () => {
+  await step('arrivée en deux étapes : animal, îles qui attirent, 4 expériences dont une longue restituée, révélation', async () => {
     await page.waitForSelector('#o-go'); await shot(page, 'arrivee');
+    ok(!(await page.isVisible('#tabs .tab:not([hidden])')) || (await page.locator('#tabs .tab:not([hidden])').count()) <= 1, 'aucun onglet avant l’arrivée');
     await page.click('#o-go');
     await page.click('.o-an[data-a="ourse"]'); await page.fill('#o-n', 'Camille'); await shot(page, 'animal');
     await page.click('#o-next');
+    ok(await page.isDisabled('#o-next'), 'il faut choisir au moins une île');
+    await page.click('.o-isl-b[data-d="trail"]'); await page.click('.o-isl-b[data-d="musique"]');
     const add = async (id, long) => {
       await page.click(`.o-chip[data-n="${id}"]`);
       await page.click('label:has(input[name="o-p"][value="5"])');
       if (long) { await page.click('#o-long'); await page.fill('#o-m', '6'); await page.fill('#o-r-l', 'Le bois de Vincennes, le canal, les buttes Chaumont'); await page.fill('#o-r-a', 'Courir lentement pour durer'); await page.fill('#o-r-t', 'Les premières sorties en groupe'); }
       await page.click('#o-add');
     };
-    await add('trail-courir-30min'); await add('trail-communaute-runclub', true); await add('musique-ecouter'); await shot(page, 'experiences'); await add('plantes-multiplier-boutures');
-    ok(await page.isEnabled('#o-next'), 'bouton actif à 3 expériences et plus');
+    await add('trail-courir-30min'); await add('trail-communaute-runclub', true); await add('musique-ecouter'); await shot(page, 'experiences');
+    await page.click('.o-isl-b[data-d="plantes"]'); await add('plantes-multiplier-boutures');
     await page.click('#o-next');
-    await page.waitForSelector('#rv-go', { timeout: 15000 }); await shot(page, 'revelation');
-    await page.click('#rv-go');
-    const st = await page.evaluate(() => ({ k: window.MondeApp.state.keys.length, an: window.MondeApp.state.profile.animal, long: window.MondeApp.state.keys.some(k => k.long && k.restitution && k.restitution.appris) }));
-    ok(st.k === 4 && st.an === 'ourse' && st.long, JSON.stringify(st));
-    ok(/Tu connais/.test(await page.textContent('#gauge')), 'jauge');
+    await page.waitForFunction(() => document.body.classList.contains('cp-on') || document.querySelector('.toast.on'), null, { timeout: 15000 });
+    await idle(page); await shot(page, 'revelation');
+    const st = await page.evaluate(() => ({ k: window.MondeApp.state.keys.length, an: window.MondeApp.state.profile.animal, long: window.MondeApp.state.keys.some(k => k.long && k.restitution && k.restitution.appris), isl: window.MondeApp.prog().islands }));
+    ok(st.k === 4 && st.an === 'ourse' && st.long && st.isl.length === 3, JSON.stringify(st));
+    ok(/connu/.test(await page.textContent('#gauge')), 'jauge en une phrase');
     ok(await page.locator('.mk-cell-marker[data-zone=known]').count() >= 4, 'territoires connus sur la carte');
-    await shot(page, 'carte');
+  });
+  await step('progressivité au premier écran : peu d’onglets, un seul conseil, une seule notification, fiche à une action', async () => {
+    const v = await page.evaluate(() => {
+      const A = window.MondeApp, vis = s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== 'hidden');
+      const box = document.getElementById('map').getBoundingClientRect();
+      const q = vis('#cells-mark .mk-cell-marker[data-zone=conscious]').filter(e => { const r = e.getBoundingClientRect(); return r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < box.bottom; }).length;
+      return { tabs: vis('#tabs .tab').map(t => t.dataset.screen), search: vis('#b-search').length, toasts: vis('#toasts .toast').length, cards: vis('.stagecard').length, q, gaugeLines: Math.round(document.getElementById('gauge').getBoundingClientRect().height), legend: vis('.map-legend').length };
+    });
+    ok(v.tabs.join() === 'map,village', 'onglets ' + v.tabs.join());
+    ok(!v.search, 'loupe pas encore ouverte');
+    ok(v.toasts <= 1 && !v.cards, 'au plus une notification');
+    ok(v.q <= 12, v.q + ' « ? » visibles à 375 px');
+    ok(!v.legend && v.gaugeLines < 80, 'jauge compacte, pas de légende permanente');
+    if (await page.isVisible('.toast.feat-t')) { ok(/Nouveau/.test(await page.textContent('.toast.feat-t')), 'micro-présentation'); await shot(page, 'presentation'); await page.click('.toast.feat-t [data-act="ok"]'); await page.waitForTimeout(400); }
+    await page.waitForSelector('#companion:not([hidden]) .cp-t'); await shot(page, 'compagnon');
+    ok(await page.locator('#companion .btn-p').count() === 1, 'une action dans la bulle');
+    await page.click('#cp-go'); await page.waitForSelector('#sheet.on .next');
+    const f = await page.evaluate(() => ({ next: document.querySelectorAll('#sheet .next').length, prim: document.querySelectorAll('#sheet .next .btn-p').length, open: document.querySelectorAll('#sheet details.fold[open]').length, folds: document.querySelectorAll('#sheet details.fold').length, faire: !!document.querySelector('#sheet [data-k=faire]'), tra: !!document.querySelector('#sheet [data-k=transmettre]') }));
+    ok(f.next === 1 && f.prim === 1, 'une prochaine marche, une action principale');
+    ok(f.folds >= 2 && f.open === 0, 'le reste replié');
+    ok(!f.faire && !f.tra, 'clés Faire et Transmettre pas encore montrées');
+    const r = await page.$eval('#sheet .next .btn-p', e => e.getBoundingClientRect().bottom); ok(r < 760, 'action principale visible sans défiler');
+    await shot(page, 'fiche-v2');
+    await page.click('#sheet .close');
   });
   await step('exploration : zoom au bouton, à la molette, déplacement au clavier, fiche d’une silhouette', async () => {
     const tr = () => page.evaluate(() => document.getElementById('camw').style.transform);
-    const a = await tr(); await page.click('#zin'); await page.waitForTimeout(300); ok(await tr() !== a, 'zoom bouton');
+    const a = await tr(); await page.focus('#map'); await page.keyboard.press('+'); await page.waitForTimeout(300); ok(await tr() !== a, 'zoom au clavier');
     await page.mouse.move(180, 400); await page.mouse.wheel(0, -300); await page.waitForTimeout(200);
     await page.focus('#map'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('-'); await page.waitForTimeout(200);
     await page.click('#zfit');
     const id = await page.evaluate(() => Object.keys(window.MondeApp.view().zones).find(k => window.MondeApp.view().zones[k] === 'conscious' && k.startsWith('trail')));
     await page.focus(`.mk-cell-marker[data-id="${id}"]`); await page.keyboard.press('Enter');
-    await page.waitForSelector('#sheet.on'); ok(/brume/.test(await page.textContent('#sheet')), 'fiche dans la brume'); await shot(page, 'fiche-brume');
+    await page.waitForSelector('#sheet.on'); ok(/brume/.test(await page.textContent('#sheet')), 'fiche dans la brume'); await page.click('#sheet [data-tipx]').catch(() => {}); await shot(page, 'fiche-brume');
     await page.keyboard.press('Escape'); ok(!(await page.isVisible('#sheet.on')), 'fiche fermée');
-  });
-  await step('recherche : « bouture », « synthé », « alimentation » zooment sur le nœud', async () => {
-    for (const q of ['bouture', 'synthé', 'alimentation']) {
-      await page.click('#b-search'); await page.fill('#search-in', q);
-      await page.waitForSelector('.sres'); if (q === 'synthé') await shot(page, 'recherche');
-      await page.click('.sres >> nth=0');
-      await page.waitForSelector('#sheet.on');
-      ok(/palier/.test(await page.textContent('#sheet')), 'fiche ouverte pour ' + q);
-      await page.click('#sheet .close');
-    }
   });
   await step('quiz réussi sur un territoire de trail, la carte grandit', async () => {
     await page.evaluate(() => window.MondeApp.map.goto('trail-courir'));
     await page.waitForSelector('#b-chal'); await shot(page, 'fiche-marches');
-    await page.click('#b-chal');
+    await page.click('#b-chal >> nth=0');
     const answers = await page.evaluate(() => window.MondeApp.world.nodes['trail-courir'].deepen.challenge.questions.map(q => q.answer));
     await page.click(`#game .choice[data-k="${(answers[0] + 1) % 4}"]`); await shot(page, 'quiz-retour');   // une erreur volontaire
     for (let i = 1; i < answers.length; i++) { await page.click('#qn'); await page.click(`#game .choice[data-k="${answers[i]}"]`); }
@@ -170,6 +188,17 @@ async function labels(page, tag) {
     await shot(page, 'quiz-verdict');
     await grow(page);
     ok(await page.evaluate(() => window.MondeApp.state.keys.some(k => k.node === 'trail-courir' && k.type === 'savoir')), 'clé Savoir');
+  });
+  await step('recherche ouverte par le premier défi : « bouture », « synthé », « alimentation »', async () => {
+    await page.waitForSelector('#b-search:not([hidden])');
+    for (const q of ['bouture', 'synthé', 'alimentation']) {
+      await page.click('#b-search'); await page.fill('#search-in', q);
+      await page.waitForSelector('.sres'); if (q === 'synthé') await shot(page, 'recherche');
+      await page.click('.sres >> nth=0');
+      await page.waitForSelector('#sheet.on');
+      ok(/palier/.test(await page.textContent('#sheet')), 'fiche ouverte pour ' + q);
+      await page.click('#sheet .close');
+    }
   });
   await step('mini-jeu musique : genre-match', async () => {
     await page.evaluate(() => window.MondeApp.games.open('musique-genres'));
@@ -274,7 +303,7 @@ async function labels(page, tag) {
     ok(await page.evaluate(() => window.MondeApp.state.keys.some(k => k.certifiedBy && k.certifiedBy.kind === 'pair' && k.certifiedBy.fictional)), 'attestation d’un habitant fictif');
   });
   await step('montée au niveau 3 en trail : « ce qu’il te manque », derniers défis, salle ouverte', async () => {
-    await page.click('#tab-me'); await page.click('[data-lv="trail"]'); await page.waitForSelector('#sheet.on .missing, #sheet.on .lvbar'); await shot(page, 'niveau-manque');
+    await page.click('#b-me'); await page.click('[data-lv="trail"]'); await page.waitForSelector('#sheet.on .missing, #sheet.on .lvbar'); await shot(page, 'niveau-manque');
     await page.click('#sheet .close');
     for (const id of ['trail-terrain-foret', 'trail-preparer', 'trail-securite', 'trail-materiel-crantees']) {
       if ((await lv(page, 'trail')) >= 3) break;
@@ -285,7 +314,7 @@ async function labels(page, tag) {
     ok((await lv(page, 'trail')) >= 3, 'niveau trail ' + await lv(page, 'trail'));
     const room = await page.evaluate(() => window.MondeApp.view().rooms.trail.find(r => r.tier === 3));
     ok(room && room.open, 'salle du palier 3 ouverte');
-    await page.click('#tab-me'); await shot(page, 'moi');
+    await page.click('#b-me'); await shot(page, 'moi');
   });
   await step('salle du palier 3, profil d’un habitant fictif, visite de son monde', async () => {
     await page.evaluate(() => window.MondeApp.openRoom('trail', 3));
@@ -313,7 +342,7 @@ async function labels(page, tag) {
   await step('village : éléments racontés, avatar : objet signature au stade du niveau', async () => {
     await page.click('#tab-village'); await page.waitForSelector('.el'); await shot(page, 'village');
     await page.click('.el >> nth=0'); await page.waitForSelector('#sheet.on .story'); ok(/Plaisir/.test(await page.textContent('#sheet')), 'plaisir et utilité'); await page.click('#sheet .close');
-    await page.click('#tab-me'); ok(await page.locator('.domc .stages li.cur').count() >= 2, 'stades courants');
+    await page.click('#b-me'); ok(await page.locator('.domc .stages li.cur').count() >= 2, 'stades courants');
     await page.click('.slot[data-s="tete"]');
   });
   await step('persistance après rechargement', async () => {
@@ -343,7 +372,7 @@ async function labels(page, tag) {
   })();`;
   ({ ctx, page, errors } = await open(browser, { w: 390, h: 800, query: '?fast=1', claude: FAKE }));
   await step('sauvegarde sur le compte (db), export par la capacité downloads', async () => {
-    await page.click('#o-demo'); await page.waitForSelector('#rv-go', { timeout: 15000 }); await page.click('#rv-go');
+    await demo(page);
     await page.evaluate(() => window.MondeApp.store.flush()); await page.waitForTimeout(300);
     const st = await page.evaluate(() => ({ mode: window.MondeApp.store.mode, writes: window.__claudeLog.writes }));
     ok(st.mode === 'db' && st.writes >= 1, JSON.stringify(st));
@@ -361,8 +390,7 @@ async function labels(page, tag) {
   ({ ctx, page, errors } = await open(browser, { w: 1440, h: 900 }));
   await step('profil de démonstration : révélation animée, carte à trois îles', async () => {
     await shot(page, 'd-arrivee');
-    await page.click('#o-demo'); await page.waitForSelector('#rv-go', { timeout: 20000 }); await shot(page, 'd-revelation');
-    await page.click('#rv-go'); await page.waitForTimeout(400); await shot(page, 'd-carte');
+    await demo(page); await shot(page, 'd-carte');
     ok(await page.locator('.isl').count() === 4, 'île natale et trois îles');
   });
   await step('fiche latérale, défi Savoir avec animation complète des déblocages', async () => {
@@ -384,7 +412,7 @@ async function labels(page, tag) {
     await page.click('.resident >> nth=1'); await page.click('#rs-visit'); await page.waitForSelector('.mini-world'); await shot(page, 'd-visite'); await page.click('#v-close');
     await page.click('#tab-village'); await shot(page, 'd-village');
     await page.click('#tab-reco'); await shot(page, 'd-pour-toi');
-    await page.click('#tab-me'); await shot(page, 'd-moi');
+    await page.click('#b-me'); await shot(page, 'd-moi');
   });
   await step('chiffres d’ignorance cohérents à 1440 px', async () => { await page.click('#tab-map'); await figures(page); });
   await step('étiquettes lisibles à 1440 px : aucun recouvrement à trois niveaux de zoom', async () => { await labels(page, '1440'); });
@@ -395,7 +423,7 @@ async function labels(page, tag) {
   console.log('\n· Mesure');
   ({ ctx, page, errors } = await open(browser, { w: 375, h: 760 }));
   await step('images par seconde pendant un déplacement de carte (mobile, processeur ×4)', async () => {
-    await page.click('#o-demo'); await page.waitForSelector('#rv-go', { timeout: 20000 }); await page.click('#rv-go'); await idle(page);
+    await demo(page);
     const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const n = await page.evaluate(() => document.querySelectorAll('#cam *').length);
     await page.evaluate(() => { window.__f = 0; window.__run = true; const loop = () => { window.__f++; if (window.__run) requestAnimationFrame(loop); }; requestAnimationFrame(loop); });

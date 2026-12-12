@@ -311,7 +311,7 @@
   }
   MP.fit = function (fly, o) {
     if (!svg) return;
-    var W = svg.clientWidth, H = svg.clientHeight, b = bounds(!!o || !A.prog().islands.length), g = $('#gauge'), top = (g ? g.offsetHeight + g.offsetTop : 60) + 10, bot = (W < 700 ? 20 : 30) + (document.body.classList.contains('cp-on') && W < 900 ? 90 : 0);
+    var W = svg.clientWidth, H = svg.clientHeight, b = bounds(!!o || !A.prog().islands.length || svg.clientWidth >= 900), g = $('#gauge'), top = (g ? g.offsetHeight + g.offsetTop : 60) + 10, bot = (W < 700 ? 20 : 30) + (document.body.classList.contains('cp-on') && W < 900 ? 90 : 0);
     var s = Math.min(W / (b[2] - b[0]), (H - top - bot) / (b[3] - b[1]));
     S.fit = s; S.cam.s = s;
     S.cam.tx = (W - (b[2] - b[0]) * s) / 2 - b[0] * s;
