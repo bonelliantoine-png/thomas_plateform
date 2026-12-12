@@ -197,11 +197,12 @@
 
   /* ───── le brouillard ───── */
   SH.fog = function (d, nodeId) {
-    var v = A.view(), g = d ? v.gauges.domains[d] : v.gauges.global, where = d ? esc(A.island(d)) : 'ton monde';
+    var v = A.view(), g = d ? v.gauges.domains[d] : v.gauges.global, where = d ? esc(A.lower(A.island(d))) : 'ton monde';
     var h = A.sheetHead('Inconnu inconscient', 'Le brouillard', '<span class="zpill">' + A.zsw('fog') + 'Brouillard opaque</span>');
     if (nodeId) {
       var n = A.world.nodes[nodeId], q = A.$('#search-in') ? A.$('#search-in').value : '';
-      h += '<p class="hint">Ta recherche touche un territoire encore invisible.</p><p>Il se trouve quelque part sous la brume de ' + esc(A.island(n.domain)) + ', au palier ' + n.tier + '. Tu n’en verras le nom qu’en éclairant un territoire voisin.</p>';
+      var fromSearch = q && q.trim() && A.$('#search.on');
+      h += '<p class="hint">' + (fromSearch ? 'Ta recherche touche un territoire encore invisible.' : 'Ce lieu dort encore sous le brouillard : porte close, nom effacé.') + '</p><p>Il se trouve sous la brume de ' + esc(A.lower(A.island(n.domain))) + ', au palier ' + n.tier + ', avec environ ' + n.size + ' niches derrière sa porte. Tu n’en verras le nom qu’en éclairant un territoire voisin.</p>';
     } else h += '<p class="hint">Ce que tu ne sais pas encore que tu ignores.</p>';
     h += '<p>Sous le brouillard de ' + where + ' : environ <b>' + A.num(g.display.unconscious) + '</b> niches réparties sur ' + A.plural(g.unconscious, 'territoire') + ' dont tu ne vois que la masse, le contour des îles et le relief deviné.</p>' +
       '<p>Il recule quand une clé éclaire un territoire voisin. Plus tu en sais, plus il paraît grand : chaque territoire éclairé révèle ses propres profondeurs.</p>';
