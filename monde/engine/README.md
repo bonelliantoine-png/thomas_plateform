@@ -2,7 +2,7 @@
 
 Moteur pur, sans dépendance, en scripts classiques (pas de modules ES) qui exposent `window.Monde`.
 Il se charge dans le navigateur, y compris en `file://`, et sous Node grâce à `node.js`.
-Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (85 tests, fixtures puis données réelles si `monde/data/check.js` passe). N domaines : `readData` lit tous les fichiers de domaine de `monde/data` (musique, trail, plantes).
+Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (89 tests, fixtures puis données réelles si `monde/data/check.js` passe). N domaines : `readData` lit tous les fichiers de domaine de `monde/data` (musique, trail, plantes).
 
 ## Chargement
 
@@ -17,6 +17,7 @@ Contrat : `monde/SPEC.md`. Tests : `node monde/engine/test.js` (85 tests, fixtur
 <script src="engine/reco.js"></script>
 <script src="engine/residents.js"></script>
 <script src="engine/store.js"></script>
+<script src="engine/progress.js"></script>
 ```
 
 ```js
@@ -46,6 +47,7 @@ Sous Node : `const Monde = require('./monde/engine/node.js')(); const data = req
 | `reco.js` | recommandations 55 / 35 / 10, filtres durs, lecture des prix, lieux et modes |
 | `residents.js` | habitants fictifs, salles, profils proches, visite en lecture seule, candidats attestation et transmission |
 | `store.js` | persistance locale et db claude.ai, écritures regroupées, une à la fois |
+| `progress.js` | v2 : progression de l'interface dérivée de l'état (fonctions ouvertes, onglets, îles abordées, jalons, conseil du compagnon, fonctions à présenter) ; voir `SPEC.md` § 10 |
 | `test.js`, `fixtures/` | tests Node ; mini-domaines (trail 19 nœuds, musique 10), ponts, 6 habitants |
 
 ## Actions (`Monde.act(world, state, action, opts)`)
