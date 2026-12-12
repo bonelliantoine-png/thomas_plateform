@@ -164,6 +164,11 @@
     var ms = M.levels.missing(world, state, d);
     if (ms && !ms.complete && ms.items.length) {
       var it = ms.items.filter(function (x) { return (x.nodes && x.nodes.length) || (x.upgrade && x.upgrade.length); })[0] || ms.items[0];
+      if (it.type === 'known' || (ms.items[0].type === 'known')) {
+        var kc = withChallenge(world, state, d, z);
+        var miss = ms.items.filter(function (x) { return x.type === 'known'; })[0];
+        if (kc && miss) return { id: 'level', text: 'Pour le niveau ' + ms.next + ' : éclaire encore ' + (miss.missing > 1 ? miss.missing + ' territoires' : 'un territoire') + '. Le défi de ' + name(world, z, kc) + ' t’attend.', act: { kind: 'node', node: kc, open: 'challenge' } };
+      }
       var nd = it.nodes && it.nodes[0], up = it.upgrade && it.upgrade[0];
       var txt = 'Pour le niveau ' + ms.next + ' en ' + world.domains[d].name.toLowerCase() + ' : ' + (nd ? nd.why.charAt(0).toLowerCase() + nd.why.slice(1) : ms.text[0].charAt(0).toLowerCase() + ms.text[0].slice(1));
       if (up) return { id: 'level', text: txt, act: { kind: 'upgrade', key: up.key, node: up.node } };

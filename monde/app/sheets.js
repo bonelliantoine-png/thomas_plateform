@@ -44,92 +44,156 @@
       (done ? '<span class="pill ok">' + A.ICO.check + 'vécue</span>' : '<button class="btn btn-s btn-p" data-live="' + esc(q.id) + '">Je l’ai vécu</button>') + '</div></div>';
   }
 
-  /* ───── fiche d'un territoire ───── */
+  /* ───── fiche d'un territoire (v2) ─────
+   * En haut : nom, zone, une phrase. Puis UNE prochaine marche mise en avant (une action principale).
+   * Le reste est replié : les trois marches, tes clés ici, ce que la clé débloquera, les ponts.
+   * Les clés Faire et Transmettre et les preuves n'apparaissent qu'une fois ouvertes par la progression. */
+  function nextStep(n, keys, ex, known) {
+    var sav = best(keys, 'savoir'), viv = keys.filter(function (k) { return k.type === 'vivre'; }), fai = best(keys, 'faire');
+    var ch = n.deepen && n.deepen.challenge;
+    if (!sav && ch) return 'savoir';
+    if (!viv.length && M.core.quests(A.world, n.id).length) return 'vivre';
+    if (A.has('proofs') && viv.some(function (k) { return k.trust === 'declare'; })) return 'proof';
+    if (A.has('faire') && n.make && !fai) return 'faire';
+    if (!viv.length) return 'vivre';
+    return 'done';
+  }
+  function fold(id, title, body, open) {
+    return '<details class="fold" data-fold="' + id + '"' + (open ? ' open' : '') + '><summary><span>' + title + '</span>' + A.ICO.next + '</summary><div class="fold-b">' + body + '</div></details>';
+  }
   SH.node = function (id, o) {
     o = o || {};
-    var n = A.world.nodes[id], v = A.view(), z = v.zones[id], d = n.domain, dom = A.world.domains[d];
+    var n = A.world.nodes[id], v = A.view(), z = v.zones[id];
     if (!n) return;
+    var d = n.domain;
     if (z === 'unconscious') return SH.fog(d, id);
+    if (A.map.onIsland && !A.map.onIsland(d) && z !== 'known') return SH.island(d);
     var keys = myKeys(id), gl = v.glimmers.indexOf(id) >= 0, known = z === 'known';
     var branch = M.reco.branchName(A.world, d, n.branch);
     var kicker = esc(A.island(d)) + ' · palier ' + n.tier + (known ? ' · ' + esc(branch) : '') + (gl ? ' · lueur' : '');
     var title = known ? esc(n.name) : '? <span class="blur" aria-hidden="true">' + esc(M.knowledge.fuzzy(n.name)) + '</span><span class="sr">nom encore flou</span>';
-    var h = A.sheetHead(kicker, title, '<span class="zpill">' + A.zsw(known ? 'known' : 'brume') + (known ? 'Connu' : 'Inconnu conscient · dans la brume') + '</span>');
-    if (known) {
-      h += '<p class="lead">' + esc(n.desc) + '</p>';
-      var nv = M.knowledge.nodeView(A.world, A.state, id);
-      if (n.children.length) h += '<p class="note">' + A.plural(n.children.length, 'sous-territoire') + ' plus loin' + (nv.opaqueGrandchildren ? ', et ' + nv.opaqueGrandchildren + ' encore dans le brouillard au-delà.' : '.') + ' Environ ' + n.size + ' niches réelles derrière ce nom.</p>';
-    } else {
-      h += '<p class="hint">' + esc(n.hint) + '</p><p class="note">≈ ' + n.size + ' sous-territoires se cachent derrière ce nom. Une seule clé suffit pour l’éclairer.</p>';
-    }
-    if (n.skills && n.skills.length && known) h += '<div class="tags">' + n.skills.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join('') + '</div>';
+    var wished = A.wish && A.wish.has ? A.wish.has(id) : false;
+    var h = A.sheetHead(kicker, title, '<span class="zpill">' + A.zsw(known ? 'known' : 'brume') + (known ? 'Connu' : 'Dans la brume') + '</span>');
+    h += known ? A.tip('connu', 'Territoire <b>connu</b> : tu y as au moins une clé. Ses voisins sortent de la brume.') : A.tip('brume', 'Un « ? » est un territoire que tu devines sans le connaître. <b>Une seule clé</b> suffit pour l’éclairer.');
+    h += known ? '<p class="lead">' + esc(n.desc) + '</p>' : '<p class="hint">' + esc(n.hint) + '</p><p class="note">≈ ' + n.size + ' sous-territoires derrière ce nom.</p>';
 
-    // les trois marches
-    var ex = A.state.explored[id] || {};
-    h += '<h3 class="step-h"><span class="step-n">1</span>Découvrir' + (ex.discover ? '<span class="pill ok">' + A.ICO.check + 'fait</span>' : '') + '</h3>';
-    h += resCard(n.discover) + (ex.discover ? '' : '<button class="btn btn-s" id="b-disc">J’ai découvert cette ressource</button>');
-    var ch = n.deepen && n.deepen.challenge, sav = best(keys, 'savoir');
-    h += '<h3 class="step-h"><span class="step-n">2</span>Approfondir' + (sav ? '<span class="pill ok">' + A.ICO.check + 'défi réussi</span>' : '') + '</h3>';
-    ((n.deepen && n.deepen.resources) || []).forEach(function (r) { h += resCard(r); });
-    if (ch) {
-      var lab = ch.type === 'quiz' ? 'Quiz · ' + ch.questions.length + ' questions · 75 % pour réussir' : 'Mini-jeu · ' + (GAME_L[ch.game] || ch.game);
-      h += '<div class="chal"><div><b>Défi Savoir</b><small>' + esc(lab) + (sav ? ' · score ' + Math.round((sav.score || 1) * 100) + ' %' : '') + '</small>' + (ch.intro ? '<small>' + esc(ch.intro) + '</small>' : '') + '</div>' +
-        '<button class="btn btn-p" id="b-chal">' + (sav ? 'Rejouer' : 'Relever le défi') + '</button></div>';
-    }
-    h += '<h3 class="step-h"><span class="step-n">3</span>Vivre</h3>';
-    var qs = M.core.quests(A.world, id), lvl = A.levelOf(d), pf = A.state.profile, filt = { budgetMax: pf.budgetMax, where: pf.where, mode: pf.mode };
-    var shown = o.allQuests ? qs : qs.filter(function (q) { return !M.reco.questPasses(q, filt, lvl); });
-    if (!qs.length) h += '<p class="note">Pas de quête réelle recensée ici pour l’instant : tu peux déclarer ta propre expérience.</p>';
-    shown.forEach(function (q) { h += questCard(q, n); });
-    if (shown.length < qs.length) h += '<button class="link" id="b-allq">Voir ' + A.plural(qs.length - shown.length, 'autre quête', 'autres quêtes') + ' hors de tes filtres (budget, lieu, seul ou à plusieurs)</button>';
-    h += '<button class="btn btn-s" id="b-own">Déclarer une autre expérience ici</button>';
-
-    // les quatre clés
-    h += '<h3>Tes clés sur ce territoire</h3><div class="keys">';
-    h += SH.keyRow('savoir', sav, sav && sav.trust, sav ? '<small>' + (sav.source === 'quiz' ? 'quiz' : 'mini-jeu') + ' réussi</small>' : ch ? '<button class="link" data-go="chal">Relever le défi</button>' : '');
-    var fai = best(keys, 'faire');
-    if (n.make) h += SH.keyRow('faire', fai, fai && fai.trust, '<small>' + esc(MAKE_L[n.make.type] || n.make.type) + ' · ' + esc(n.make.label || '') + (fai && fai.weak ? ' · preuve faible' : '') + '</small>' + (fai ? '' : '<button class="link" data-go="faire">Produire</button>'));
+    var ex = A.state.explored[id] || {}, ch = n.deepen && n.deepen.challenge, sav = best(keys, 'savoir'), fai = best(keys, 'faire');
     var viv = keys.filter(function (k) { return k.type === 'vivre'; });
-    h += SH.keyRow('vivre', viv.length, viv.length ? viv.reduce(function (t, k) { return M.util.trustRank(k.trust) > M.util.trustRank(t) ? k.trust : t; }, 'declare') : null,
-      viv.length ? '<small>' + A.plural(viv.length, 'expérience') + '</small>' : '<small>une expérience réelle, déclarée, étayée ou certifiée</small>');
+    var qs = M.core.quests(A.world, id), lvl = A.levelOf(d), pf = A.state.profile, filt = { budgetMax: pf.budgetMax, where: pf.where, mode: pf.mode };
+    var okQs = qs.filter(function (q) { return !M.reco.questPasses(q, filt, lvl); });
+    var step = o.focus === 'vivre' ? 'vivre' : o.focus === 'faire' && A.has('faire') && n.make ? 'faire' : o.focus === 'challenge' && ch ? 'savoir' : nextStep(n, keys, ex, known);
+    var chLab = ch ? (ch.type === 'quiz' ? 'Quiz · ' + ch.questions.length + ' questions' : 'Mini-jeu · ' + (GAME_L[ch.game] || ch.game)) : '';
+
+    // la prochaine marche
+    var nx = '<section class="next" data-step="' + step + '">';
+    if (step === 'savoir') {
+      nx += '<div class="next-k">' + K.keyIcon('savoir', { got: false }) + '<span>Prochaine marche · Savoir</span></div><h3 class="next-t">' + (known ? 'Approfondir avec un défi' : 'Éclairer ce territoire') + '</h3>' +
+        '<p class="note">' + esc(chLab) + (ch.type === 'quiz' ? ' · 3 bonnes réponses sur 4 suffisent' : '') + '</p>' +
+        '<button class="btn btn-p btn-l" id="b-chal">Relever le défi</button>' +
+        (n.discover && !ex.discover ? '<p class="note prep">Pour te préparer, si tu veux :</p>' + resCard(n.discover) : '');
+    } else if (step === 'vivre') {
+      var q0 = okQs[0] || qs[0];
+      nx += '<div class="next-k">' + K.keyIcon('vivre', { got: false }) + '<span>Prochaine marche · Vivre</span></div><h3 class="next-t">Le vivre pour de vrai</h3>' +
+        (q0 ? questCard(q0, n) : '<p class="note">Pas de quête réelle recensée ici : raconte ta propre expérience.</p>') +
+        '<button class="btn ' + (q0 ? 'btn-s' : 'btn-p btn-l') + '" id="b-own">' + (q0 ? 'J’ai vécu autre chose ici' : 'Raconter mon expérience') + '</button>';
+    } else if (step === 'proof') {
+      var kd = viv.filter(function (k) { return k.trust === 'declare'; })[0];
+      nx += '<div class="next-k">' + K.trustChip('etaye') + '<span>Prochaine marche · Preuve</span></div><h3 class="next-t">Étayer « ' + esc(kd.title) + ' »</h3>' +
+        '<p class="note">Une photo, un billet, un dossard ou un lien de résultats. Sans preuve, un domaine plafonne au niveau 2.</p><button class="btn btn-p btn-l" data-up="' + kd.id + '">Ajouter une preuve</button>';
+    } else if (step === 'faire') {
+      nx += '<div class="next-k">' + K.keyIcon('faire', { got: false }) + '<span>Prochaine marche · Faire</span></div><h3 class="next-t">' + esc(n.make.label || 'Produire') + '</h3>' +
+        '<p class="note">' + esc(MAKE_L[n.make.type] || n.make.type) + ' · analysé dans ton navigateur, rien n’est envoyé.</p><button class="btn btn-p btn-l" data-go="faire">Produire</button>';
+    } else {
+      var kid = n.children.filter(function (c) { return v.zones[c] === 'conscious'; })[0];
+      nx += '<div class="next-k">' + A.ICO.check + '<span>Ce territoire est à toi</span></div><p class="note">Tu y as déjà ce qu’il y a à prendre pour l’instant.</p>' +
+        (kid ? '<button class="btn btn-p" data-goto="' + kid + '">Aller au « ? » suivant</button>' : '<button class="btn btn-p" id="b-near">Revenir à la carte</button>');
+    }
+    nx += '</section>';
+    h += nx;
+    if (A.wish) h += '<button class="link wish" id="b-wish" aria-pressed="' + wished + '">' + A.ICO.heart + (wished ? 'Dans tes envies' : 'Garder dans mes envies') + '</button>';
+
+    // les trois marches (repliées)
+    var steps = '<h4 class="step-h"><span class="step-n">1</span>Découvrir' + (ex.discover ? '<span class="pill ok">' + A.ICO.check + 'fait</span>' : '') + '</h4>' + resCard(n.discover) + (ex.discover ? '' : '<button class="btn btn-s" id="b-disc">J’ai découvert cette ressource</button>');
+    steps += '<h4 class="step-h"><span class="step-n">2</span>Approfondir' + (sav ? '<span class="pill ok">' + A.ICO.check + 'défi réussi</span>' : '') + '</h4>';
+    ((n.deepen && n.deepen.resources) || []).forEach(function (r) { steps += resCard(r); });
+    if (ch && step !== 'savoir') steps += '<div class="chal"><div><b>Défi Savoir</b><small>' + esc(chLab) + (sav ? ' · score ' + Math.round((sav.score || 1) * 100) + ' %' : '') + '</small></div><button class="btn btn-s" id="b-chal">' + (sav ? 'Rejouer' : 'Relever le défi') + '</button></div>';
+    steps += '<h4 class="step-h"><span class="step-n">3</span>Vivre</h4>';
+    var shownQ = o.allQuests ? qs : okQs;
+    if (!qs.length) steps += '<p class="note">Pas de quête réelle recensée ici pour l’instant.</p>';
+    shownQ.forEach(function (q) { if (!(step === 'vivre' && q === (okQs[0] || qs[0]))) steps += questCard(q, n); });
+    if (shownQ.length < qs.length) steps += '<button class="link" id="b-allq">Voir ' + A.plural(qs.length - shownQ.length, 'autre quête', 'autres quêtes') + ' hors de tes filtres</button>';
+    if (step !== 'vivre') steps += '<button class="btn btn-s" id="b-own">Déclarer une expérience ici</button>';
+    h += fold('steps', 'Les trois marches', steps, o.allQuests);
+
+    // tes clés ici (seulement les clés ouvertes par la progression)
+    var kr = SH.keyRow('savoir', sav, sav && sav.trust, sav ? '<small>' + (sav.source === 'quiz' ? 'quiz' : 'mini-jeu') + ' réussi</small>' : ch ? '<small>un défi dans l’app</small>' : '');
+    if (n.make && (A.has('faire') || fai)) kr += SH.keyRow('faire', fai, fai && fai.trust, '<small>' + esc(MAKE_L[n.make.type] || n.make.type) + (fai && fai.weak ? ' · preuve faible' : '') + '</small>' + (fai ? '' : '<button class="link" data-go="faire">Produire</button>'));
+    kr += SH.keyRow('vivre', viv.length, viv.length ? viv.reduce(function (t, k) { return M.util.trustRank(k.trust) > M.util.trustRank(t) ? k.trust : t; }, 'declare') : null,
+      viv.length ? '<small>' + A.plural(viv.length, 'expérience') + '</small>' : '<small>une expérience réelle</small>');
     viv.forEach(function (k) {
-      h += '<div class="exp"><div><b>' + esc(k.title) + '</b><small>' + A.fmtDate(k.at) + ' · plaisir ' + k.pleasure + ' sur 5 · utilité ' + k.utility + ' sur 5' + (k.long ? ' · longue (' + (k.months || 1) + ' mois)' : '') + '</small></div>' + K.trustChip(k.trust) +
-        (k.trust !== 'certifie' ? '<button class="btn btn-s" data-up="' + k.id + '">' + (k.trust === 'declare' ? 'Étayer ou faire certifier' : 'Faire certifier') + '</button>' : '<small class="ok-t">' + (k.certifiedBy && k.certifiedBy.kind === 'pair' ? 'attestée par ' + esc(k.certifiedBy.name || 'un pair') + (k.certifiedBy.fictional ? ' (habitant fictif)' : '') : 'certifiée par l’hôte') + '</small>') + '</div>';
+      kr += '<div class="exp"><div><b>' + esc(k.title) + '</b><small>' + A.fmtDate(k.at) + ' · plaisir ' + k.pleasure + ' sur 5 · utilité ' + k.utility + ' sur 5' + (k.long ? ' · longue (' + (k.months || 1) + ' mois)' : '') + '</small></div>' + K.trustChip(k.trust) +
+        (k.trust !== 'certifie' && A.has('proofs') && !(step === 'proof' && viv.filter(function (x) { return x.trust === 'declare'; })[0] === k) ? '<button class="btn btn-s" data-up="' + k.id + '">' + (k.trust === 'declare' ? 'Étayer ou faire certifier' : 'Faire certifier') + '</button>' :
+          k.trust === 'certifie' ? '<small class="ok-t">' + (k.certifiedBy && k.certifiedBy.kind === 'pair' ? 'attestée par ' + esc(k.certifiedBy.name || 'un pair') + (k.certifiedBy.fictional ? ' (habitant fictif)' : '') : 'certifiée par l’hôte') + '</small>' : '') + '</div>';
     });
     var tra = keys.filter(function (k) { return k.type === 'transmettre'; });
-    h += SH.keyRow('transmettre', tra.some(M.core.counts), 'certifie', tra.length ? '<small>' + tra.map(function (k) { return 'aide à ' + esc(k.helped.name) + (k.trust === 'certifie' ? ' (confirmée)' : ' (en attente de confirmation)'); }).join(', ') + '</small>' :
-      known && lvl >= 2 ? '<button class="link" data-go="transmettre">Aider un habitant du niveau ' + (lvl - 1) + '</button>' : '<small>' + (known ? 'possible à partir du niveau 2 dans ce domaine' : 'quand ce territoire sera connu') + '</small>');
-    h += '</div>';
+    if (A.has('transmit') || tra.length) kr += SH.keyRow('transmettre', tra.some(M.core.counts), 'certifie', tra.length ? '<small>' + tra.map(function (k) { return 'aide à ' + esc(k.helped.name) + (k.trust === 'certifie' ? ' (confirmée)' : ' (en attente)'); }).join(', ') + '</small>' :
+      known && lvl >= 2 ? '<button class="link" data-go="transmettre">Aider un habitant du niveau ' + (lvl - 1) + '</button>' : '<small>' + (known ? 'à partir du niveau 2 dans ce domaine' : 'quand ce territoire sera connu') + '</small>');
+    h += fold('keys', 'Tes clés ici' + (keys.filter(M.core.counts).length ? ' · ' + keys.filter(M.core.counts).length : ''), '<div class="keys">' + kr + '</div>', false);
 
     // ce que la clé débloquera
     var un = [];
-    if (n.item) un.push('<li>' + A.itemIco(n.item) + '<span><b>Accessoire · ' + esc(K.SLOT_LABELS[n.item.slot] || n.item.slot) + '</b>' + esc(n.item.name) + (n.item.desc ? '<small>' + esc(n.item.desc) + '</small>' : '') + '<small>avec une clé Vivre ou Faire</small></span></li>');
-    if (n.building) un.push('<li><svg class="mini-v" viewBox="-30 -50 60 56" aria-hidden="true">' + K.village({ kind: 'utilite', level: 2, domain: d }) + '</svg><span><b>Élément de village</b>' + esc(n.building.name) + (n.building.desc ? '<small>' + esc(n.building.desc) + '</small>' : '') + '<small>coloré par ton plaisir, construit par ton utilité</small></span></li>');
-    var reveal = n.children.filter(function (c) { return v.zones[c] === 'unconscious'; }).length + (A.world.bridgesByNode[id] || []).filter(function (b) { var oth = b.a === id ? b.b : b.a; return v.zones[oth] === 'unconscious'; }).length;
+    if (n.item) un.push('<li>' + A.itemIco(n.item) + '<span><b>Accessoire · ' + esc(K.SLOT_LABELS[n.item.slot] || n.item.slot) + '</b>' + esc(n.item.name) + '<small>avec une clé Vivre' + (A.has('faire') ? ' ou Faire' : '') + '</small></span></li>');
+    if (n.building) un.push('<li><svg class="mini-v" viewBox="-30 -50 60 56" aria-hidden="true">' + K.village({ kind: 'utilite', level: 2, domain: d }) + '</svg><span><b>Élément de village</b>' + esc(n.building.name) + '<small>coloré par ton plaisir, construit par ton utilité</small></span></li>');
+    var reveal = n.children.filter(function (c) { return v.zones[c] === 'unconscious'; }).length;
     if (!known && reveal) un.push('<li><span class="mini-fog">' + A.zsw('fog') + '</span><span><b>Le brouillard recule</b>' + A.plural(reveal, 'territoire voisin sort', 'territoires voisins sortent') + ' de la brume.</span></li>');
-    if (un.length) h += '<h3>Ce que la clé débloquera</h3><ul class="unlocks">' + un.join('') + '</ul>';
-    var brs = (A.world.bridgesByNode[id] || []);
+    if (un.length) h += fold('unlocks', 'Ce que ça débloque', '<ul class="unlocks">' + un.join('') + '</ul>', false);
+    var brs = A.has('bridges') ? (A.world.bridgesByNode[id] || []) : [];
     if (brs.length) {
-      h += '<h3>Ponts depuis ce territoire</h3>' + brs.map(function (b) {
-        var oth = A.world.nodes[b.a === id ? b.b : b.a], oz = v.zones[oth.id];
-        return '<div class="bridge-c"><b>' + esc(b.title || 'Un pont') + '</b><small>' + esc(b.text) + '</small><small>vers ' + esc(A.island(oth.domain)) + ' · ' + (oz === 'known' ? esc(oth.name) : oz === 'conscious' ? 'un territoire dans la brume' : 'un territoire encore sous le brouillard') + '</small>' +
-          (oz !== 'unconscious' ? '<button class="link" data-goto="' + oth.id + '">Voir l’autre rive</button>' : '') + '</div>';
-      }).join('');
+      h += fold('bridges', 'Ponts vers d’autres îles', brs.map(function (b) {
+        var oth = A.world.nodes[b.a === id ? b.b : b.a], oz = v.zones[oth.id], oi = !A.map.onIsland || A.map.onIsland(oth.domain);
+        return '<div class="bridge-c"><b>' + esc(b.title || 'Un pont') + '</b><small>' + esc(b.text) + '</small><small>vers ' + (oi ? esc(A.island(oth.domain)) + ' · ' + (oz === 'known' ? esc(oth.name) : oz === 'conscious' ? 'un territoire dans la brume' : 'un territoire sous le brouillard') : 'une île encore sans nom') + '</small>' +
+          (oz !== 'unconscious' && oi ? '<button class="link" data-goto="' + oth.id + '">Voir l’autre rive</button>' : '') + '</div>';
+      }).join(''), false);
     }
     var sh = A.openSheet(h, { cls: 'node-sheet' });
-    A.map.select(id);
+    A.bindTips(sh);
+    A.map.select(id); if (A.map.clearCue) A.map.clearCue();
     if (A.current === 'map' && !o.noFly) A.map.flyToNode(id, 2.4);
+    if (!A.seen('act:sheet')) A.markSeen('act:sheet');
+    if (o.focus) setTimeout(function () { var nb = $('.next .btn-p', sh); if (nb) { nb.focus({ preventScroll: true }); nb.classList.add('glow'); } }, 120);
     // gestes
     var b;
-    if ((b = $('#b-disc', sh))) b.onclick = function () { A.commit({ type: 'explore', node: id, step: 'discover' }, { silent: true }).then(function () { A.toast('<b>Marche 1 franchie</b> · sur l’honneur. Le défi t’attend dans « Approfondir ».'); SH.node(id, { noFly: true }); }); };
-    $$('.res', sh).forEach(function (a) { a.addEventListener('click', function () { if (!ex.discover && a === $('.res', sh)) setTimeout(function () { A.commit({ type: 'explore', node: id, step: 'discover' }, { silent: true }); }, 50); }); });
-    if ((b = $('#b-chal', sh))) b.onclick = function () { A.games.open(id); };
-    if ((b = $('#b-allq', sh))) b.onclick = function () { SH.node(id, { allQuests: true, noFly: true }); };
+    if ((b = $('#b-disc', sh))) b.onclick = function () { A.commit({ type: 'explore', node: id, step: 'discover' }, { silent: true }).then(function () { A.toast('<b>Marche 1 franchie</b> · sur l’honneur.'); SH.node(id, { noFly: true }); }); };
+    $$('.res', sh).forEach(function (a) { a.addEventListener('click', function () { if (!ex.discover && a.href === (n.discover && n.discover.url)) setTimeout(function () { A.commit({ type: 'explore', node: id, step: 'discover' }, { silent: true, quiet: true }); }, 50); }); });
+    $$('#b-chal', sh).forEach(function (x) { x.onclick = function () { A.games.open(id); }; });
+    if ((b = $('#b-allq', sh))) b.onclick = function () { SH.node(id, { allQuests: true, noFly: true, focus: o.focus }); };
     if ((b = $('#b-own', sh))) b.onclick = function () { A.flows.vivre(id, null); };
+    if ((b = $('#b-near', sh))) b.onclick = function () { A.closeSheet(); };
+    if ((b = $('#b-wish', sh))) b.onclick = function () { A.wish.toggle(id); var on = A.wish.has(id); b.setAttribute('aria-pressed', on); b.innerHTML = A.ICO.heart + (on ? 'Dans tes envies' : 'Garder dans mes envies'); };
     $$('[data-live]', sh).forEach(function (x) { x.onclick = function () { A.flows.vivre(id, x.getAttribute('data-live')); }; });
     $$('[data-up]', sh).forEach(function (x) { x.onclick = function () { A.flows.upgrade(x.getAttribute('data-up')); }; });
     $$('[data-go]', sh).forEach(function (x) { x.onclick = function () { var g = x.getAttribute('data-go'); if (g === 'chal') A.games.open(id); else if (g === 'faire') A.flows.faire(id); else A.flows.transmettre(id); }; });
     $$('[data-goto]', sh).forEach(function (x) { x.onclick = function () { SH.node(x.getAttribute('data-goto')); }; });
+  };
+
+  /* ───── une île sans nom : on l'aborde ───── */
+  SH.island = function (d) {
+    var v = A.view(), g = v.gauges.domains[d];
+    var h = A.sheetHead('Sous le brouillard', 'Une île sans nom', '<span class="zpill">' + A.zsw('fog') + 'Pas encore abordée</span>') +
+      '<p class="hint">' + esc(A.map.tease(d)) + '</p>' +
+      '<p class="note">Environ <b>' + A.num(g.display.total) + '</b> niches dorment ici. En l’abordant, tu verras ses premiers « ? » sur le rivage.</p>' +
+      '<button class="btn btn-p btn-l" id="b-land">Aborder cette île</button>';
+    var sh = A.openSheet(h);
+    $('#b-land', sh).onclick = function () {
+      var isl = (A.state.profile.islands || []).slice(); if (isl.indexOf(d) < 0) isl.push(d);
+      var doms = (A.state.profile.domains || []).slice(); if (doms.indexOf(d) < 0) doms.push(d);
+      A.closeSheet();
+      A.commit({ type: 'profile', patch: { islands: isl, domains: doms } }, { silent: true }).then(function () {
+        A.Snd.chime(4);
+        A.map.flyToIsland(d);
+        A.toast('<div class="toast-k">Île abordée</div><div class="toast-t">' + esc(A.island(d)) + '</div><p class="note">' + esc(A.domName(d)) + ' · ses premiers « ? » t’attendent sur le rivage.</p>', { ms: 5200 });
+      });
+    };
   };
 
   /* ───── le brouillard ───── */

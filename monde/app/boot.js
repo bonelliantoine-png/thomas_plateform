@@ -37,8 +37,11 @@
       if (A.prefs.sound) { /* le son ne démarre qu'après un geste : on le propose sans l'imposer */ }
       A.show('map');
       A.updateBrand();
+      A.updateNav();
       if (fresh) A.onboard.start();
       document.documentElement.classList.add('ready');
+      A.booted = true;
+      if (!fresh) setTimeout(function () { if (A.companion) A.companion.update(); A.present(); }, 1200);
       window.MondeApp = A;
     }).catch(function (e) { console.error(e); fail(e && e.message || String(e)); });
   };

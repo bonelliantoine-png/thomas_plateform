@@ -4,15 +4,16 @@
  * accessoire, niveau, objet signature (avant, après), salle qui s'ouvre. Mouvement réduit : tout s'applique d'un coup. */
 (function () {
   'use strict';
-  var A = window.App, K = A.K, M = A.M, $ = A.$, esc = A.esc;
+  var A = window.App, K = A.K, M = A.M, $ = A.$, $$ = A.$$, esc = A.esc;
   var AN = A.anim = { busy: false };
   var queue = Promise.resolve();
 
   function by(evs, t) { return evs.filter(function (e) { return e.type === t; }); }
   function card(html, cls, ms) {
+    $$('.stagecard').forEach(function (c) { if (c.parentNode) c.parentNode.removeChild(c); });   // une seule carte à la fois
     var el = document.createElement('div'); el.className = 'stagecard ' + (cls || ''); el.setAttribute('role', 'status'); el.innerHTML = html;
     document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); });
-    var kill = function () { el.classList.remove('on'); setTimeout(function () { el.remove(); }, 450); };
+    var kill = function () { el.classList.remove('on'); setTimeout(function () { el.remove(); if (A.companion) A.companion.update(); }, 450); };
     el.addEventListener('click', kill);
     setTimeout(kill, ms || 3600);
     return el;
@@ -31,7 +32,7 @@
 
   function run(evs, o) {
     var before = o.before || A.view(), after = A.view();
-    if (!evs.length) { A.refresh(); return Promise.resolve(); }
+    if (!evs.length) { A.refresh(); setTimeout(function () { A.present(); }, 600); return Promise.resolve(); }
     var gains = by(evs, 'key-gain'), ups = by(evs, 'trust-upgrade'), unl = by(evs, 'unlock-node'), rec = [];
     by(evs, 'fog-recede').forEach(function (e) { rec = rec.concat(e.nodes); });
     var vil = by(evs, 'village-grow').concat(by(evs, 'monument-raise')).concat(by(evs, 'village-upgrade')), items = by(evs, 'item-unlock'), lvs = by(evs, 'level-up'), stg = by(evs, 'avatar-stage').filter(function (e) { return e.to > e.from; }), rooms = by(evs, 'room-open');
@@ -85,7 +86,7 @@
         A.Snd.level();
         card('<div class="sc-k">' + esc(A.island(e.domain)) + '</div><div class="sc-t">Niveau ' + e.to + ' · ' + esc(e.name) + '</div><div class="lvbar mini" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (k) { return '<span class="' + (k <= e.to ? 'on' : '') + '"><b>' + k + '</b></span>'; }).join('') + '</div>', 'level', 3400);
         A.say('Niveau ' + e.to + ' atteint en ' + A.short(e.domain));
-      }, 2400);
+      }, 2900);
     });
     // 8. objet signature : avant, après
     stg.forEach(function (e) {
@@ -108,6 +109,9 @@
     return chain.then(function () {
       AN.busy = false;
       A.refresh();
+      // v2 : fin des premiers pas, puis au plus une micro-présentation (après la dernière notification)
+      if (A.companion) A.companion.check();
+      setTimeout(function () { if (!A.present()) setTimeout(function () { A.present(); }, 4600); }, 900);
     });
   }
 })();

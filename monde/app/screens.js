@@ -57,7 +57,7 @@
         '<p class="note">Prototype de test. Les habitants sont fictifs ; les ressources et les quêtes sont réelles et vérifiées. Le QR d’hôte et les attestations sont simulés.</p>',
       foot: '<button class="btn btn-p" id="s-ok">Enregistrer</button>',
       mount: function (b, foot) {
-        $('#s-snd', b).onclick = function () { $('#b-snd').click(); this.textContent = A.Snd.on ? 'Couper le son' : 'Activer le son'; this.setAttribute('aria-pressed', A.Snd.on); };
+        $('#s-snd', b).onclick = function () { A.toggleSound(); this.textContent = A.Snd.on ? 'Couper le son' : 'Activer le son'; this.setAttribute('aria-pressed', A.Snd.on); };
         $('#s-fast', b).onclick = function () { A.prefs.fast = !A.prefs.fast; A.fast = A.prefs.fast; A.savePrefs(); document.documentElement.classList.toggle('reduce', A.fast); this.textContent = A.fast ? 'Réactiver les animations' : 'Réduire les animations'; this.setAttribute('aria-pressed', A.fast); };
         var dump = function () { return JSON.stringify(JSON.parse(M.core.serialize(A.state)), null, 1); };
         $('#s-exp', b).onclick = function () { A.download('monde-des-possibles-' + A.today() + '.json', dump()).then(function (ok) { A.toast(ok ? 'Sauvegarde exportée.' : 'Export refusé par le navigateur : utilise « Copier ».'); }); };

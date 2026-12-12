@@ -71,7 +71,9 @@
     refresh: ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
     people: ic('<circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.4 2 5 4.9"/>'),
     heart: ic('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
-    level: ic('<path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/>')
+    level: ic('<path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/>'),
+    help: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>'),
+    path: ic('<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/>')
   };
 
   /* ───── son (coupé par défaut) ───── */
@@ -116,36 +118,33 @@
   A.stopAudio = function () { if (player) player.stopAll(); };
 
   /* ───── squelette ───── */
+  // Onglets possibles ; ils apparaissent un à un (A.prog().tabs). Moi est toujours dans l'en-tête (avatar).
+  A.TABS = [['map', 'Carte', A.ICO.map], ['village', 'Village', A.ICO.village], ['rooms', 'Salles', A.ICO.rooms], ['reco', 'Pour toi', A.ICO.reco]];
   A.mountShell = function () {
     var app = document.getElementById('app');
-    var tabs = [['map', 'Carte', A.ICO.map], ['reco', 'Pour toi', A.ICO.reco], ['village', 'Village', A.ICO.village], ['me', 'Moi', A.ICO.me], ['rooms', 'Salles', A.ICO.rooms]];
     app.innerHTML =
       '<a class="skip" href="#main">Aller au contenu</a>' +
-      '<header class="top"><div class="brand">' + (DA.mark ? DA.mark() : '') + '<div class="brand-t"><b>Monde des possibles</b><span id="brand-sub">prototype de test</span></div></div>' +
-      '<div class="top-r"><button class="ibtn" id="b-search" aria-label="Chercher un territoire" title="Chercher">' + A.ICO.search + '</button>' +
-      '<button class="ibtn" id="b-snd" aria-pressed="false" aria-label="Activer le son discret" title="Son discret">' + A.ICO.soundOff + '</button>' +
-      '<button class="ibtn" id="b-set" aria-label="Réglages" title="Réglages">' + A.ICO.gear + '</button></div></header>' +
+      '<header class="top"><button class="brand" id="b-me" aria-label="Ton personnage, tes niveaux et ton journal"><span class="brand-av" id="brand-av" aria-hidden="true"></span><span class="brand-t"><b id="brand-name">Monde des possibles</b><span id="brand-sub">prototype de test</span></span></button>' +
+      '<nav class="tabs" id="tabs" role="tablist" aria-label="Écrans">' + A.TABS.map(function (t) {
+        return '<button class="tab" role="tab" id="tab-' + t[0] + '" data-screen="' + t[0] + '" aria-selected="false" aria-controls="sc-' + t[0] + '" hidden>' + t[2] + '<span>' + t[1] + '</span><i class="tab-dot" aria-hidden="true"></i><i class="tab-new"><span class="sr">nouveau</span></i></button>';
+      }).join('') + '</nav>' +
+      '<div class="top-r"><button class="ibtn" id="b-search" aria-label="Chercher un territoire" title="Chercher" hidden>' + A.ICO.search + '</button>' +
+      '<button class="ibtn" id="b-guide" aria-label="Guide du jeu" title="Guide du jeu">' + A.ICO.help + '</button></div></header>' +
       '<main id="main" tabindex="-1">' +
       '<section class="screen" id="sc-map" aria-label="Carte de l’univers"></section>' +
       '<section class="screen scroll" id="sc-reco" aria-label="Pour toi"></section>' +
       '<section class="screen scroll" id="sc-village" aria-label="Ton village"></section>' +
-      '<section class="screen scroll" id="sc-me" aria-label="Ton personnage et tes niveaux"></section>' +
+      '<section class="screen scroll" id="sc-me" aria-label="Ton personnage, tes niveaux et ton journal"></section>' +
       '<section class="screen scroll" id="sc-rooms" aria-label="Salles"></section>' +
       '<aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" tabindex="-1"></aside>' +
-      '</main>' +
-      '<nav class="tabs" role="tablist" aria-label="Écrans">' + tabs.map(function (t) {
-        return '<button class="tab" role="tab" id="tab-' + t[0] + '" data-screen="' + t[0] + '" aria-selected="false" aria-controls="sc-' + t[0] + '">' + t[2] + '<span>' + t[1] + '</span><i class="tab-dot"></i></button>';
-      }).join('') + '</nav>' +
-      '<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden></div>' +
+      '<div class="companion" id="companion" hidden></div>' +
       '<div class="toasts" id="toasts" role="status" aria-live="polite"></div>' +
+      '</main>' +
+      '<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" hidden></div>' +
       '<div class="sr" id="live" aria-live="polite"></div>';
     A.$$('.tab').forEach(function (t) { t.onclick = function () { A.Snd.tick(); A.show(t.getAttribute('data-screen')); }; });
-    A.$('#b-snd').onclick = function () {
-      var on = A.Snd.set(!A.Snd.on); this.setAttribute('aria-pressed', on); this.innerHTML = on ? A.ICO.soundOn : A.ICO.soundOff;
-      this.setAttribute('aria-label', on ? 'Couper le son' : 'Activer le son discret');
-      A.prefs.sound = on; A.savePrefs(); if (on) setTimeout(function () { A.Snd.chime(3); }, 300);
-    };
-    A.$('#b-set').onclick = function () { A.openSettings(); };
+    A.$('#b-me').onclick = function () { A.Snd.tick(); A.show(A.current === 'me' ? 'map' : 'me'); };
+    A.$('#b-guide').onclick = function () { if (A.guide && A.guide.open) A.guide.open(); };
     A.$('#b-search').onclick = function () { A.show('map'); A.map.openSearch(); };
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -153,27 +152,62 @@
       A.closeSheet();
     });
   };
+  // Son discret (coupé par défaut) : réglage dans Moi et dans les réglages
+  A.toggleSound = function (v) {
+    var on = A.Snd.set(v === undefined ? !A.Snd.on : !!v);
+    A.prefs.sound = on; A.savePrefs(); if (on) setTimeout(function () { A.Snd.chime(3); }, 300);
+    return on;
+  };
+  // Barre d'onglets : seulement les écrans ouverts, cachée tant qu'il n'y a que la carte ; pastille « nouveau » jusqu'à la première visite
+  A.updateNav = function () {
+    var pr = A.prog(), tabs = pr.tabs, bar = A.$('#tabs'); if (!bar) return;
+    A.TABS.forEach(function (t) {
+      var b = A.$('#tab-' + t[0]), on = tabs.indexOf(t[0]) >= 0;
+      if (!b) return;
+      if (on && b.hidden) { b.hidden = false; if (A.booted) { b.classList.add('appear'); setTimeout(function () { b.classList.remove('appear'); }, 1600); } }
+      else if (!on) b.hidden = true;
+      b.classList.toggle('is-new', on && t[0] !== 'map' && !A.seen('tab:' + t[0]) && !A.seen('all'));
+    });
+    var n = tabs.length;
+    document.body.classList.toggle('has-tabs', n > 1);
+    bar.style.setProperty('--n', n);
+    var sb = A.$('#b-search'); if (sb) sb.hidden = !pr.features.search;
+  };
+
   A.say = function (t) { var l = A.$('#live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); };
 
   /* ───── préférences locales (hors état de jeu) ───── */
   A.prefs = (function () { try { return JSON.parse(localStorage.getItem('monde.prefs') || '{}'); } catch (e) { return {}; } })();
   A.savePrefs = function () { try { localStorage.setItem('monde.prefs', JSON.stringify(A.prefs)); } catch (e) { /* stockage indisponible */ } };
 
-  /* ───── notifications ───── */
+  /* ───── notifications : un seul emplacement, une seule carte à la fois ─────
+   * La nouvelle remplace l'ancienne (fondu) ; jamais d'empilement sur le contenu. Le compagnon se retire pendant ce temps. */
+  var toastT = 0;
   A.toast = function (html, o) {
     o = o || {};
-    var box = A.$('#toasts'), t = document.createElement('div');
+    var box = A.$('#toasts'); if (!box) return null;
+    var old = box.firstChild;
+    if (old) { old.classList.remove('on'); old.classList.add('gone'); setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 260); }
+    var t = document.createElement('div');
     t.className = 'toast' + (o.cls ? ' ' + o.cls : '');
     t.innerHTML = html;
     box.appendChild(t);
+    document.body.classList.add('toast-on');
     requestAnimationFrame(function () { t.classList.add('on'); });
-    var kill = function () { t.classList.remove('on'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 400); };
-    var tm = setTimeout(kill, o.ms || 4200);
-    t.addEventListener('click', function (e) { if (e.target.closest('button')) return; clearTimeout(tm); kill(); });
-    A.$$('button[data-act]', t).forEach(function (b) { b.onclick = function () { clearTimeout(tm); kill(); if (o.actions && o.actions[b.getAttribute('data-act')]) o.actions[b.getAttribute('data-act')](); }; });
-    while (box.children.length > (window.innerWidth < 600 ? 2 : 3)) box.removeChild(box.firstChild);
+    var kill = function () {
+      clearTimeout(toastT); t.classList.remove('on');
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); if (!box.querySelector('.toast.on')) { document.body.classList.remove('toast-on'); if (A.companion) A.companion.update(); } }, 300);
+      if (o.onClose) o.onClose();
+      if (!/feat-t/.test(t.className)) setTimeout(function () { if (A.present) A.present(); }, 1500);
+    };
+    clearTimeout(toastT);
+    if (!o.sticky) toastT = setTimeout(kill, o.ms || 4200);
+    t.addEventListener('click', function (e) { if (e.target.closest('button,a')) return; kill(); });
+    A.$$('button[data-act]', t).forEach(function (b) { b.onclick = function () { kill(); if (o.actions && o.actions[b.getAttribute('data-act')]) o.actions[b.getAttribute('data-act')](); }; });
+    t.kill = kill;
     return t;
   };
+  A.toastOn = function () { return !!A.$('#toasts .toast.on'); };
 
   /* ───── feuille glissante (mobile) ou panneau latéral (ordinateur) ───── */
   var sheet = null, lastFocus = null;
@@ -254,7 +288,11 @@
       var t = A.$('#tab-' + s); if (t) { t.setAttribute('aria-selected', s === sc); t.tabIndex = s === sc ? 0 : -1; }
     });
     if (!o.keepSheet) A.closeSheet();
+    document.body.setAttribute('data-screen', sc);
+    var bm = A.$('#b-me'); if (bm) bm.setAttribute('aria-pressed', sc === 'me');
     if (A.screens[sc].render) A.screens[sc].render(o);
+    if (sc !== 'map' && sc !== 'me' && A.state && !A.seen('tab:' + sc)) A.markSeen('tab:' + sc).then(A.updateNav);
+    if (A.companion) A.companion.update();
     var el = A.$('#sc-' + sc); if (el && el.classList.contains('scroll') && !o.keepScroll) el.scrollTop = 0;
   };
 
@@ -300,11 +338,15 @@
     if (A.map && A.map.sync) A.map.sync();
     if (A.current !== 'map' && A.screens[A.current] && A.screens[A.current].render) A.screens[A.current].render({ keepScroll: true });
     A.updateBrand();
+    A.updateNav();
+    if (A.companion) A.companion.update();
   };
   A.updateBrand = function () {
-    var v = A.view(), n = A.state.profile.name, an = (K.ANIMALS[A.state.profile.animal] || {}).name || '';
-    var lv = Object.keys(v.levels).map(function (d) { return A.short(d) + ' ' + v.levels[d]; }).join(' · ');
-    var sub = A.$('#brand-sub'); if (sub) sub.textContent = (n ? n + ' · ' : an ? an + ' · ' : '') + lv;
+    var v = A.view(), pf = A.state.profile, n = pf.name, an = (K.ANIMALS[pf.animal] || {}).name || '', pr = A.prog();
+    var isl = pr.islands, lv = isl.filter(function (d) { return v.levels[d]; }).map(function (d) { return A.short(d) + ' ' + v.levels[d]; }).join(' · ');
+    var nm = A.$('#brand-name'); if (nm) nm.textContent = n || an || 'Monde des possibles';
+    var sub = A.$('#brand-sub'); if (sub) sub.textContent = lv ? 'niveaux · ' + lv : (pf.onboarded ? 'ton chemin · ' + A.lower(pr.chapter.title) : 'prototype de test');
+    var av = A.$('#brand-av'); if (av && av.getAttribute('data-a') !== pf.animal) { av.setAttribute('data-a', pf.animal); av.innerHTML = K.animalIcon(pf.animal); }
   };
   A.domains = function () { return M.core.domainIds(A.world); };
   // Accessoire des données → objet dessiné du kit (par mots-clés), sinon null

@@ -65,6 +65,19 @@
 
   /* ───────────────────────── rendu ───────────────────────── */
   function cellAttrs(id) { var z = A.view().zones[id]; return z; }
+  // v2 : îles abordées (Monde.progress) ; une île sans nom ne montre ni « ? » ni nom, seulement sa masse
+  function onIsl(d) { return A.prog().islands.indexOf(d) >= 0; }
+  MP.onIsland = onIsl;
+  // Un marqueur est-il montré ? (zone visible, île abordée, lueurs et ponts selon la progression)
+  function shown(id, v) {
+    v = v || A.view(); var z = v.zones[id], n = A.world.nodes[id];
+    if (z === 'unconscious' || !onIsl(n.domain)) return false;
+    if (z === 'conscious' && v.glimmers.indexOf(id) >= 0 && !A.has('glimmers')) return false;
+    return true;
+  }
+  MP.shown = shown;
+  var TEASE = { musique: 'On y entend des basses au loin, sous la brume.', trail: 'Des sentiers montent dans la brume, vers des crêtes.', plantes: 'Une odeur de terre humide et de feuilles mouillées.' };
+  MP.tease = function (d) { return TEASE[d] || 'Quelque chose attend sous le brouillard.'; };
   function markerSvg(id) {
     var v = A.view(), z = v.zones[id], n = A.world.nodes[id], p = L.np[id], kz = zoneKit(z), keys = null;
     if (z === 'known') { keys = {}; M.core.keysOf(A.state, { node: id }).filter(M.core.counts).forEach(function (k) { if (!keys[k.type] || M.util.trustRank(k.trust) > M.util.trustRank(keys[k.type])) keys[k.type] = k.trust; }); }
@@ -140,10 +153,11 @@
   }
   function bridgesSvg() {
     var v = A.view(), seen = {}, out = '';
+    if (!A.has('bridges')) return '';
     A.domains().forEach(function (d) {
       (v.map[d].bridges || []).forEach(function (b) {
         if (seen[b.id]) return; seen[b.id] = 1;
-        var a = L.np[b.a], c = L.np[b.b]; if (!a || !c) return;
+        var a = L.np[b.a], c = L.np[b.b]; if (!a || !c || !shown(b.a, v) || !shown(b.b, v)) return;
         var mx = (a.p[0] + c.p[0]) / 2, my = (a.p[1] + c.p[1]) / 2 - Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]) * 0.22, dd = 'M' + f(a.p[0]) + ' ' + f(a.p[1] - 22) + 'Q' + f(mx) + ' ' + f(my) + ' ' + f(c.p[0]) + ' ' + f(c.p[1] - 22);
         var midx = 0.25 * a.p[0] + 0.5 * mx + 0.25 * c.p[0], midy = 0.25 * (a.p[1] - 22) + 0.5 * my + 0.25 * (c.p[1] - 22);
         out += '<g class="bridge" data-bridge="' + esc(b.id) + '"><path d="' + dd + '" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>' +
@@ -155,7 +169,7 @@
   }
   function depthPaths() {
     var out = '';
-    A.domains().forEach(function (d) {
+    A.domains().filter(onIsl).forEach(function (d) {
       var pts = [], g = L.geo[d], s0 = g.band(1, 90, 0.02);
       pts.push(K.project(s0[0], s0[1], K.tierZ(1)));
       for (var t = 1; t <= 5; t++) {
@@ -172,7 +186,7 @@
     A.domains().forEach(function (d) {
       var w = v.gauges.domains[d].display.unconscious;
       var isl = L.byId[d], p = K.project(isl.cx, isl.cy - isl.ry * 0.55, K.tierZ(5) + 118);
-      if (w > 0) out += '<g class="fogl" data-d="' + d + '" data-u="' + w + '">' + K.fogLabel({ x: p[0], y: p[1], text: '≈ ' + A.num(w), sub: 'niches sous le brouillard', size: 30 }) + '</g>';
+      if (w > 0) out += '<g class="fogl" data-d="' + d + '" data-u="' + w + '">' + K.fogLabel({ x: p[0], y: p[1], text: '≈ ' + A.num(w), sub: onIsl(d) ? 'niches sous le brouillard' : 'niches sur une île sans nom', size: 30 }) + '</g>';
     });
     var top = Math.min.apply(null, A.domains().map(function (d) { return L.byId[d].cy - L.byId[d].ry; }));
     var gp = K.project(0, top - 330, 60);
@@ -183,8 +197,9 @@
     var v = A.view();
     return L.isl.map(function (i) {
       var p = K.project(i.cx + (i.cx < -100 ? -40 : i.cx > 100 ? 40 : 0), i.cy + i.ry + (i.id === 'home' ? 58 : 46), 0);
-      var name = i.id === 'home' ? 'Ton village' : A.island(i.id), lv = i.id === 'home' ? '' : 'niveau ' + (v.levels[i.id] || 0) + ' · ' + M.levels.LEVEL_NAMES[v.levels[i.id] || 0];
-      return '<g class="isl-lab" data-isl="' + i.id + '" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="isl-l">' + K.label(name, { x: 0, y: 0, size: i.id === 'home' ? 24 : 27, cls: 'mk-label-island' }) +
+      var anon = i.id !== 'home' && !onIsl(i.id);
+      var name = i.id === 'home' ? 'Ton village' : anon ? 'Une île sans nom' : A.island(i.id), lv = i.id === 'home' || anon ? (anon ? 'toucher pour l’aborder' : '') : 'niveau ' + (v.levels[i.id] || 0) + ' · ' + M.levels.LEVEL_NAMES[v.levels[i.id] || 0];
+      return '<g class="isl-lab' + (anon ? ' anon' : '') + '" data-isl="' + i.id + '" transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="isl-l">' + K.label(name, { x: 0, y: 0, size: i.id === 'home' ? 24 : 27, cls: 'mk-label-island' }) +
         (lv ? K.label(lv, { x: 0, y: 24, size: 15, cls: 'mk-label isl-lv' }) : '') + '</g></g>';
     }).join('');
   }
@@ -193,7 +208,7 @@
     var v = A.view(), out = [], b = worldBox();
     out.push(K.sea({ x: b.x0 - 400, y: b.y0 - 600, w: b.x1 - b.x0 + 800, h: b.y1 - b.y0 + 1200, seed: 3 }));
     L.far.forEach(function (g) { out.push(K.island(g, { domain: 'inconnu', far: true })); });
-    L.isl.forEach(function (i) { out.push('<g class="isl" data-isl="' + i.id + '">' + K.island(L.geo[i.id], { domain: i.domain }) + '</g>'); });
+    L.isl.forEach(function (i) { var anon = i.id !== 'home' && !onIsl(i.id); out.push('<g class="isl' + (anon ? ' anon' : '') + '" data-isl="' + i.id + '">' + K.island(L.geo[i.id], { domain: anon ? 'inconnu' : i.domain }) + '</g>'); });
     out.push('<g id="depth">' + depthPaths() + '</g>');
     out.push('<g id="roomsb">' + roomsSvg() + '</g>');
     out.push('<g id="village">' + villageSvg() + '</g>');
@@ -211,7 +226,7 @@
     out.push(K.fogBank(puffs, { layer: 'front' }));
     out.push('<g id="foglabels">' + fogLabels() + '</g>');
     out.push('<g id="bridges">' + bridgesSvg() + '</g>');
-    out.push('<g id="cells-mark">' + ids.filter(function (id) { return v.zones[id] !== 'unconscious'; }).map(markerSvg).join('') + '</g>');
+    out.push('<g id="cells-mark">' + ids.filter(function (id) { return shown(id, v); }).map(markerSvg).join('') + '</g>');
     out.push('<g id="labels">' + islandLabels() + '</g>');
     out.push('<g id="fx"></g>');
     cam.innerHTML = out.join('');
@@ -221,6 +236,8 @@
     world.setAttribute('viewBox', S.box.map(f).join(' ')); world.setAttribute('width', f(S.box[2])); world.setAttribute('height', f(S.box[3]));
     $$('.mk-cell-marker', cam).forEach(decorate);
     S.zones = Object.assign({}, v.zones);
+    S.isl = A.prog().islands.join(',');
+    S.feat = [A.has('glimmers'), A.has('bridges')].join(',');
     S.built = true;
     MP.scheduleDeclutter(80);
   };
@@ -234,7 +251,7 @@
   MP.setZone = function (id, z, o) {
     o = o || {};
     var kz = zoneKit(z), mk = $('.mk-cell-marker[data-id="' + id + '"]', cam), fg = $('.mk-cell-fog[data-id="' + id + '"]', cam);
-    if (z !== 'unconscious') {
+    if (z !== 'unconscious' && shown(id)) {
       // le marqueur est (re)créé dans son ancienne zone puis bascule : les transitions CSS font éclore le nouveau
       var html = markerSvg(id), old = S.zones[id] || 'unconscious';
       if (mk) mk.outerHTML = html.replace('data-zone="' + kz + '"', 'data-zone="' + zoneKit(old) + '"');
@@ -256,6 +273,7 @@
   MP.renderBridges = function () { var g = $('#bridges', cam); if (g) g.innerHTML = bridgesSvg(); };
   MP.sync = function () {
     if (!S.built) return;
+    if (S.isl !== A.prog().islands.join(',') || S.feat !== [A.has('glimmers'), A.has('bridges')].join(',')) { var cam0 = Object.assign({}, S.cam); MP.layout(); MP.build(); MP.gauge(); S.cam = cam0; applyCam(false); return; }
     var v = A.view();
     Object.keys(v.zones).forEach(function (id) { if (S.zones[id] !== v.zones[id]) MP.setZone(id, v.zones[id], { instant: true }); });
     $$('.mk-cell-marker', cam).forEach(function (el) { var id = el.getAttribute('data-id'); if (v.zones[id] === 'known') { el.outerHTML = markerSvg(id); } });
@@ -282,9 +300,10 @@
     if (Math.abs(ms - S.ms) > 0.015) { S.ms = ms; cam.style.setProperty('--ms', ms.toFixed(3)); cam.style.setProperty('--ms2', Math.max(0.55, Math.min(ms, 1.5)).toFixed(3)); cam.style.setProperty('--ms3', Math.max(1, Math.min(ms, 1.35)).toFixed(3)); }
     MP.scheduleDeclutter(fly ? 1050 : 160);
   }
-  function bounds() {
-    var xs = [], ys = [];
+  function bounds(all) {
+    var xs = [], ys = [], focus = A.prog().islands;
     L.isl.forEach(function (i) {
+      if (!all && focus.length && i.id !== 'home' && focus.indexOf(i.id) < 0) return;
       L.geo[i.id].rings[0].forEach(function (q) { var p = K.project(q[0], q[1], 0); xs.push(p[0]); ys.push(p[1]); });
       var pk = K.project(L.geo[i.id].peak[0], L.geo[i.id].peak[1], K.tierZ(i.tiers) + 50); ys.push(pk[1]);
     });
@@ -292,13 +311,13 @@
   }
   MP.fit = function (fly, o) {
     if (!svg) return;
-    var W = svg.clientWidth, H = svg.clientHeight, b = bounds(), g = $('#gauge'), top = (g ? g.offsetHeight + g.offsetTop : 100) + 10, bot = W < 700 ? 20 : 30;
+    var W = svg.clientWidth, H = svg.clientHeight, b = bounds(!!o || !A.prog().islands.length), g = $('#gauge'), top = (g ? g.offsetHeight + g.offsetTop : 60) + 10, bot = (W < 700 ? 20 : 30) + (document.body.classList.contains('cp-on') && W < 900 ? 90 : 0);
     var s = Math.min(W / (b[2] - b[0]), (H - top - bot) / (b[3] - b[1]));
     S.fit = s; S.cam.s = s;
     S.cam.tx = (W - (b[2] - b[0]) * s) / 2 - b[0] * s;
     S.cam.ty = top + ((H - top - bot) - (b[3] - b[1]) * s) / 2 - b[1] * s;
-    // téléphone en portrait : le monde est large, on part d'un cadrage plus serré sur l'île natale et l'île du milieu
-    if (W < 600 && H > W && !o) {
+    // téléphone en portrait, aucune île abordée : cadrage serré sur l'île natale et l'île du milieu
+    if (W < 600 && H > W && !o && !A.prog().islands.length) {
       var mid = K.project(0, L.byId.home.cy - 330, 30); S.cam.s = s * 1.75;
       S.cam.tx = W / 2 - mid[0] * S.cam.s; S.cam.ty = top + (H - top - bot) * 0.5 - mid[1] * S.cam.s;
     }
@@ -317,6 +336,7 @@
     applyCam(fly !== false);
   };
   MP.flyToNode = function (id, zoom) { var p = L.np[id]; if (p) MP.flyTo(p.p, (zoom || 2.6) * (svg && svg.clientWidth >= 900 ? 0.7 : 1)); };
+  MP.flyToIsland = function (d) { var i = L && L.byId[d]; if (!i) return; var p = K.project(i.cx, i.cy - i.ry * 0.1, K.tierZ(2)); MP.flyTo(p, 1.25); };
   MP.flyToVillage = function () { var p = vpos(0, 10); MP.flyTo([p[0], p[1] - 20], 3); };
   MP.toScreen = function (p) { return [p[0] * S.cam.s + S.cam.tx, p[1] * S.cam.s + S.cam.ty]; };
   MP.select = function (id) { MP.unselect(); var el = $('.mk-cell-marker[data-id="' + id + '"]', cam); if (el) el.classList.add('sel'); S.sel = id; };
@@ -326,6 +346,14 @@
     fx.insertAdjacentHTML('beforeend', '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="mk-ms"><circle class="mk-burst" r="22" fill="none" stroke="' + color + '" stroke-width="3"/><circle class="mk-burst" style="animation-delay:.25s" r="22" fill="none" stroke="' + color + '" stroke-width="1.6"/></g></g>');
     var g = fx.lastChild; setTimeout(function () { if (g && g.parentNode) g.parentNode.removeChild(g); }, 1800);
   };
+  MP.cue = function (id, o) {
+    o = o || {}; MP.clearCue();
+    var p = L && L.np[id], fx = $('#fx', cam); if (!p || !fx) return;
+    if (o.fly) MP.flyToNode(id, 2.1);
+    fx.insertAdjacentHTML('beforeend', '<g class="cue" data-cue="' + id + '" transform="translate(' + f(p.p[0]) + ' ' + f(p.p[1] - 20) + ')"><g class="mk-ms"><circle r="26" fill="none" stroke="#5b46c9" stroke-width="3.5"/><circle class="cue-p" r="26" fill="none" stroke="#5b46c9" stroke-width="2"/></g></g>');
+  };
+  MP.cueIslands = function () { MP.clearCue(); $$('.isl-lab.anon', cam).forEach(function (g) { g.classList.add('cued'); }); };
+  MP.clearCue = function () { $$('.cue', cam).forEach(function (g) { g.parentNode.removeChild(g); }); $$('.isl-lab.cued', cam).forEach(function (g) { g.classList.remove('cued'); }); };
   MP.villagePos = function (eid) { var q = MP.villagePlaced().filter(function (x) { return x.e.id === eid; })[0]; return q ? q.p : vpos(0, 10); };
 
   /* ───────────────────────── lisibilité des étiquettes ─────────────────────────
@@ -436,7 +464,7 @@
     if (A.anim && A.anim.busy) return;
     var best = null, bd = 30, v = A.view();
     Object.keys(L.np).forEach(function (id) {
-      if (v.zones[id] === 'unconscious') return;
+      if (!shown(id, v)) return;
       var n = L.np[id], q = MP.toScreen([n.p[0], n.p[1] - 22 * S.ms]), d = Math.hypot(q[0] - p.x, q[1] - p.y);
       if (d < bd) { bd = d; best = { t: 'node', id: id }; }
     });
@@ -450,9 +478,13 @@
     if (br) return A.sheets.bridge(br.getAttribute('data-bridge'));
     if (target && target.closest && (target.closest('#mapav') || target.closest('[data-v="home"]'))) return A.show('village');
     var isl = target && target.closest && target.closest('.isl-lab');
-    if (isl && isl.getAttribute('data-isl') !== 'home') return A.sheets.level(isl.getAttribute('data-isl'));
+    if (isl && isl.getAttribute('data-isl') !== 'home') { var di = isl.getAttribute('data-isl'); return onIsl(di) ? A.sheets.level(di) : A.sheets.island(di); }
+    var ig = target && target.closest && target.closest('.isl.anon');
+    if (ig) return A.sheets.island(ig.getAttribute('data-isl'));
     if (target && target.closest && (target.closest('.mk-bank') || target.closest('.mk-cell[data-zone=unknown]') || target.closest('.mk-foglabel') || target.closest('.mk-ghost'))) {
-      var fl = target.closest('.fogl'); return A.sheets.fog(fl && fl.getAttribute('data-d'));
+      var fl = target.closest('.fogl'), fd = fl && fl.getAttribute('data-d');
+      if (fd && !onIsl(fd)) return A.sheets.island(fd);
+      return A.sheets.fog(fd);
     }
     A.closeSheet();
   }
@@ -475,13 +507,11 @@
     var v = A.view(), g = v.gauges.global;
     var D = g.display;
     ['total', 'known', 'conscious', 'unconscious'].forEach(function (k) { el.setAttribute('data-' + k, D[k]); });
-    el.innerHTML = '<button class="gauge-in" id="gauge-btn" aria-label="Détail des jauges d’ignorance">' +
-      '<div class="gauge-l">Tu connais <b>' + A.num(g.known) + '</b> territoire' + (g.known > 1 ? 's' : '') + ', soit <b>' + A.num(D.known) + '</b> niches sur environ <b>' + A.num(D.total) + '</b></div>' +
-      MP.gaugeBar(g) + MP.gaugeKey(g) +
-      '<div class="gauge-def">En niches réelles : connu + brume + brouillard = ' + A.num(D.total) + '.</div>' +
-      '<div class="gauge-doms">' + A.domains().map(function (d) { var gd = v.gauges.domains[d]; return '<span class="gd" style="--c:' + A.ink(d) + '"><b>' + A.short(d) + '</b> niv. ' + (v.levels[d] || 0) + ' · ' + gd.known + ' connus</span>'; }).join('') + '</div>' +
-      '</button><div class="gauge-d' + (delta ? ' on' : '') + '" aria-live="polite">' + (delta || '') + '</div>';
+    el.innerHTML = '<button class="gauge-in" id="gauge-btn" aria-label="Mesure de ton ignorance : ' + A.num(g.known) + ' territoires connus, environ ' + A.num(D.unconscious) + ' niches sous le brouillard. Toucher pour le détail.">' +
+      '<span class="gauge-l"><b>' + A.num(g.known) + '</b> connu' + (g.known > 1 ? 's' : '') + ' <span class="gauge-sep" aria-hidden="true">·</span> <span class="gauge-u">≈ <b>' + A.num(D.unconscious) + '</b> niches sous le brouillard</span></span>' +
+      MP.gaugeBar(g) + '</button><div class="gauge-d' + (delta ? ' on' : '') + '" aria-live="polite">' + (delta || '') + '</div>';
     $('#gauge-btn').onclick = function () { A.sheets.gauges(); };
+    if (delta) { clearTimeout(MP._gd); MP._gd = setTimeout(function () { var d = $('.gauge-d', el); if (d) d.classList.remove('on'); }, 7000); }
   };
 
   /* ───────────────────────── recherche ───────────────────────── */
@@ -502,8 +532,9 @@
     out.sort(function (a, b) { return b.sc - a.sc; });
     var fogBy = {}, res = [];
     out.forEach(function (r) {
-      if (r.zone !== 'unconscious') { res.push(r); return; }
       var d = A.world.nodes[r.id].domain;
+      if (!onIsl(d) && r.zone !== 'known') r.zone = 'unconscious';
+      if (r.zone !== 'unconscious') { res.push(r); return; }
       if (fogBy[d]) { fogBy[d].count++; return; }
       fogBy[d] = r; r.count = 1; res.push(r);
     });
@@ -521,14 +552,15 @@
     if (!q || A.slug(q).length < 2) { ul.innerHTML = '<p class="search-hint">Un mot suffit : « alimentation », « synthé », « bouture ».</p>'; return; }
     if (!res.length) { ul.innerHTML = '<p class="search-hint">Rien ne répond à « ' + esc(q) + ' » pour l’instant. Le brouillard garde d’autres mots.</p>'; return; }
     ul.innerHTML = res.map(function (r) {
-      var n = A.world.nodes[r.id], label = r.zone === 'known' ? esc(n.name) : r.zone === 'conscious' ? '? · ' + esc(n.hint || 'un territoire dans la brume') : (r.count > 1 ? r.count + ' territoires répondent' : 'Quelque chose répond') + ' sous le brouillard';
-      return '<li><button class="sres" data-id="' + r.id + '">' + zsw(r.zone === 'known' ? 'known' : r.zone === 'conscious' ? 'brume' : 'fog') + '<span><b>' + label + '</b><small>' + esc(A.island(n.domain)) + ' · palier ' + n.tier + '</small></span></button></li>';
+      var n = A.world.nodes[r.id], anon = !onIsl(n.domain), label = r.zone === 'known' ? esc(n.name) : r.zone === 'conscious' ? '? · ' + esc(n.hint || 'un territoire dans la brume') : (r.count > 1 ? r.count + ' territoires répondent' : 'Quelque chose répond') + ' sous le brouillard';
+      return '<li><button class="sres" data-id="' + r.id + '">' + zsw(r.zone === 'known' ? 'known' : r.zone === 'conscious' ? 'brume' : 'fog') + '<span><b>' + label + '</b><small>' + (anon ? 'une île encore sans nom' : esc(A.island(n.domain)) + ' · palier ' + n.tier) + '</small></span></button></li>';
     }).join('');
     $$('.sres', ul).forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-id'); MP.closeSearch(); MP.goto(id); }; });
   }
   MP.goto = function (id) {
     var z = A.view().zones[id];
     if (A.current !== 'map') A.show('map');
+    if (!onIsl(A.world.nodes[id].domain) && z !== 'known') { A.sheets.island(A.world.nodes[id].domain); return; }
     if (z === 'unconscious') { A.sheets.fog(A.world.nodes[id].domain, id); MP.flyToNode(id, 2.2); return; }
     A.sheets.node(id);
   };
@@ -578,8 +610,7 @@
         sc.innerHTML = '<div class="map-wrap"><div id="map" role="application" aria-roledescription="carte" aria-label="Carte de ton monde. Glisser pour se déplacer, pincer ou molette pour zoomer, flèches et touches plus et moins au clavier, Tab pour parcourir les territoires visibles."><div id="camw"><svg id="world" xmlns="http://www.w3.org/2000/svg"><g id="cam"></g></svg></div></div></div>' +
           '<div class="map-over"><div class="gauge" id="gauge"></div>' +
           '<div class="search" id="search" hidden><div class="search-row">' + A.ICO.search + '<label class="sr" for="search-in">Chercher un territoire</label><input id="search-in" type="search" autocomplete="off" placeholder="Chercher : synthé, bouture, alimentation…"><button class="ibtn" id="search-x" aria-label="Fermer la recherche">' + A.ICO.close + '</button></div><ul class="search-res" id="search-res"></ul></div>' +
-          '<div class="zoom"><button class="ibtn" id="zin" aria-label="Zoomer">' + A.ICO.plus + '</button><button class="ibtn" id="zout" aria-label="Dézoomer">' + A.ICO.minus + '</button><button class="ibtn" id="zfit" aria-label="Voir tout le monde">' + A.ICO.fit + '</button></div>' +
-          '<div class="map-legend" aria-hidden="true"><span>' + zsw('known') + 'connu</span><span>' + zsw('brume') + '« ? » dans la brume</span><span>' + zsw('fog') + 'brouillard</span></div></div>';
+          '<div class="zoom"><button class="ibtn zbtn" id="zin" aria-label="Zoomer">' + A.ICO.plus + '</button><button class="ibtn zbtn" id="zout" aria-label="Dézoomer">' + A.ICO.minus + '</button><button class="ibtn" id="zfit" aria-label="Voir tout le monde">' + A.ICO.fit + '</button></div></div>';
         svg = $('#map'); cam = $('#cam'); camw = $('#camw'); world = $('#world'); svg.setAttribute('tabindex', '0');
         bindGestures();
         $('#zin').onclick = function () { zoomAt(1.35, svg.clientWidth / 2, svg.clientHeight / 2, true); };
