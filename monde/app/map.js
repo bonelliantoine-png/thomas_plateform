@@ -316,8 +316,8 @@
     S.fit = s; S.cam.s = s;
     S.cam.tx = (W - (b[2] - b[0]) * s) / 2 - b[0] * s;
     S.cam.ty = top + ((H - top - bot) - (b[3] - b[1]) * s) / 2 - b[1] * s;
-    // téléphone en portrait, aucune île abordée : cadrage serré sur l'île natale et l'île du milieu
-    if (W < 600 && H > W && !o && !A.prog().islands.length) {
+    // (v2) plus de cadrage serré imposé : on cadre l'île natale et les îles abordées, ou tout le monde au départ
+    if (false) {
       var mid = K.project(0, L.byId.home.cy - 330, 30); S.cam.s = s * 1.75;
       S.cam.tx = W / 2 - mid[0] * S.cam.s; S.cam.ty = top + (H - top - bot) * 0.5 - mid[1] * S.cam.s;
     }

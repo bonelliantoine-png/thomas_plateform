@@ -675,3 +675,8 @@ textarea.inp{min-height:80px;resize:vertical}
 #o-edit.on .o-card{max-width:560px;margin:0 auto;box-shadow:0 -10px 50px -10px rgba(47,37,64,.4)}
 #map:not([data-lod="0"]) .fogl-g{display:none}
 .next .prep{margin-top:12px}
+.isl.anon{opacity:.9;filter:saturate(.5)}
+.isl-lab.anon .mk-label-island{fill:#5f5679}
+#map[data-lod="0"] #bridges{display:none}
+#map[data-lod="1"] .bridge .mk-ms{display:none}
+#map[data-lod="1"] .bridge{opacity:.55}

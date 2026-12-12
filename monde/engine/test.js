@@ -961,6 +961,45 @@ if (RD) {
     R.residents.forEach(r => { const v = M.residents.visit(R, r.id); ok(v.readOnly && v.fictional && v.view); });
     for (let t = 1; t <= 5; t++) ok(M.residents.inRoom(R, 'trail', t).length + M.residents.inRoom(R, 'musique', t).length > 0, 'salle ' + t + ' peuplée');
   });
+  sec('Progression de l’interface (v2) : une fonction à la fois');
+  test('monde vierge : carte seule, aucune île abordée, conseil « aborder une île »', () => {
+    const s = M.start(R, { seed: 9 }), p = M.progress.compute(R, s);
+    eq(p.tabs.join(','), 'map'); eq(p.islands.length, 0); eq(p.next.id, 'island'); eq(p.fresh.length, 0);
+    ['search', 'village', 'rooms', 'reco', 'faire', 'proofs', 'transmit', 'bridges', 'glimmers'].forEach(f => ok(!p.features[f], f + ' fermé'));
+  });
+  test('ouverture pas à pas : île, défi, vécu, niveau 1, niveau 2', () => {
+    let s = M.start(R, { seed: 9 });
+    s = act(R, s, { type: 'profile', patch: { onboarded: true, islands: ['trail'] } }).state;
+    let p = M.progress.compute(R, s); eq(p.islands.join(), 'trail'); eq(p.next.id, 'first-sheet'); eq(p.tabs.join(','), 'map');
+    s = act(R, s, { type: 'profile', patch: M.progress.markPatch(s, 'act:sheet') }).state;
+    p = M.progress.compute(R, s); eq(p.next.id, 'first-savoir');
+    const id = p.next.act.node, ch = R.nodes[id].deepen.challenge;
+    s = act(R, s, ch.type === 'quiz' ? { type: 'quiz', node: id, answers: ch.questions.map(q => q.answer) } : { type: 'minigame', node: id, result: {} }).state;
+    p = M.progress.compute(R, s);
+    if (p.stats.keys.savoir) { ok(p.features.search && p.features.gauge, 'loupe et jauge après le premier défi'); ok(!p.features.village, 'pas de village sans vécu'); eq(p.next.id, 'first-vivre'); }
+    s = act(R, s, { type: 'live', node: 'trail-courir-30min', title: 'Courir', pleasure: 4, utility: 4 }).state;
+    p = M.progress.compute(R, s); ok(p.features.village); ok(p.tabs.indexOf('village') >= 0); ok(p.fresh.indexOf('village') >= 0, 'village à présenter');
+    s = act(R, s, { type: 'profile', patch: M.progress.markPatch(s, ['f:village', 'f:search']) }).state;
+    p = M.progress.compute(R, s); ok(p.fresh.indexOf('village') < 0 && p.fresh.indexOf('search') < 0, 'présenté une seule fois');
+    ok(!p.features.proofs && !p.features.transmit, 'preuves et transmettre attendent');
+  });
+  test('profil de démonstration : tout est ouvert, rien à présenter', () => {
+    let s = M.start(R, { seed: 9 }); s = act(R, s, { type: 'profile', patch: M.progress.markPatch(s, 'all') }).state;
+    const p = M.progress.compute(R, s); Object.keys(p.features).forEach(f => ok(p.features[f], f)); eq(p.fresh.length, 0);
+  });
+  test('chaque conseil du compagnon tient en une phrase et vise un geste possible', () => {
+    let s = M.start(R, { seed: 4 }); s = act(R, s, { type: 'onboard', profile: { onboarded: true, domains: ['musique'] }, experiences: [{ node: 'musique-ecouter', title: 'Écouter', pleasure: 4, utility: 3 }] }).state;
+    for (let i = 0; i < 12; i++) {
+      const p = M.progress.compute(R, s), nx = p.next; if (!nx) break;
+      ok(nx.text.length < 200 && !/[—–]/.test(nx.text), 'phrase courte sans tiret : ' + nx.text);
+      if (nx.act.kind === 'node') { ok(R.nodes[nx.act.node], 'nœud ' + nx.act.node); ok(M.knowledge.zones(R, s).zone[nx.act.node] !== 'unconscious', 'jamais sous le brouillard'); }
+      const id = nx.act.node, ch = id && R.nodes[id].deepen && R.nodes[id].deepen.challenge;
+      if (nx.act.open === 'challenge' && ch && ch.type === 'quiz') s = act(R, s, { type: 'quiz', node: id, answers: ch.questions.map(q => q.answer) }).state;
+      else if (nx.id === 'first-sheet') s = act(R, s, { type: 'profile', patch: M.progress.markPatch(s, 'act:sheet') }).state;
+      else if (nx.id === 'room') s = act(R, s, { type: 'profile', patch: M.progress.markPatch(s, 'act:room') }).state;
+      else break;
+    }
+  });
 }
 
 /* ───── fin ───── */

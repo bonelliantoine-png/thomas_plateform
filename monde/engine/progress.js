@@ -136,7 +136,8 @@
     Object.keys(e).forEach(function (id) { var x = Math.max(e[id].discover || 0, e[id].deepen || 0); if (x > t) { t = x; best = id; } });
     return best;
   }
-  function name(world, z, id) { var n = world.nodes[id]; return z.zone[id] === 'known' ? '« ' + n.name + ' »' : 'un « ? » de ' + (world.domains[n.domain].island || n.domain); }
+  function islOf(world, d) { var t = world.domains[d].island || d; return t.charAt(0).toLowerCase() + t.slice(1); }
+  function name(world, z, id) { var n = world.nodes[id]; return z.zone[id] === 'known' ? '« ' + n.name + ' »' : 'un « ? » de ' + islOf(world, n.domain); }
 
   // Le conseil du compagnon : une seule petite chose, la plus utile maintenant
   function next(world, state, st, f) {
@@ -145,14 +146,14 @@
     if (!st.islands.length || !d) return null;
     if (st.keys.savoir === 0 && st.known === 0) {
       var q = lastExplored(state) || firstConscious(world, state, d, z);
-      if (q && !seen(state, 'act:sheet')) return { id: 'first-sheet', text: 'Touche le « ? » qui t’attend sur le rivage de ' + world.domains[d].island + ' : tu verras ce qu’il cache.', act: { kind: 'node', node: q, pulse: true } };
+      if (q && !seen(state, 'act:sheet')) return { id: 'first-sheet', text: 'Touche le « ? » qui t’attend sur le rivage de ' + islOf(world, d) + ' : tu verras ce qu’il cache.', act: { kind: 'node', node: q, pulse: true } };
     }
     if (st.keys.savoir === 0) {
       var c = withChallenge(world, state, d, z, lastExplored(state));
       if (c) return { id: 'first-savoir', text: 'Relève ton premier défi sur ' + name(world, z, c) + ' : réussis-le et le territoire s’éclaire.', act: { kind: 'node', node: c, open: 'challenge' } };
     }
     if (st.keys.vivre === 0) return { id: 'first-vivre', text: 'As-tu déjà vécu quelque chose de réel en ' + world.domains[d].name.toLowerCase() + ' ? Déclare-le sur un territoire, ton village le montrera.', act: { kind: 'node', node: withChallenge(world, state, d, z) || firstConscious(world, state, d, z) || world.domains[d].nodes[0], open: 'vivre' } };
-    if (f.rooms && !seen(state, 'act:room')) return { id: 'room', text: 'Une salle vient de s’ouvrir sur ' + world.domains[d].island + '. Entre voir qui y passe.', act: { kind: 'screen', screen: 'rooms', domain: d } };
+    if (f.rooms && !seen(state, 'act:room')) return { id: 'room', text: 'Une salle vient de s’ouvrir sur ' + islOf(world, d) + '. Entre voir qui y passe.', act: { kind: 'screen', screen: 'rooms', domain: d } };
     if (f.faire && st.keys.faire === 0) {
       var mk = world.domains[d].nodes.filter(function (id) { return z.zone[id] === 'known' && world.nodes[id].make; })[0] || world.domains[d].nodes.filter(function (id) { return z.zone[id] !== 'unconscious' && world.nodes[id].make; })[0];
       if (mk) return { id: 'first-faire', text: 'Produis quelque chose sur ' + name(world, z, mk) + ' : ' + (world.nodes[mk].make.label || 'une production').toLowerCase() + '.', act: { kind: 'node', node: mk, open: 'faire' } };
