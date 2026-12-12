@@ -1,6 +1,6 @@
 # Proto v2 · compte rendu (12 déc. 2026)
 
-Branche `claude/monde-proto-v2` · page publiée : https://claude.ai/code/artifact/7e547a01-fe2e-43ce-8993-ded9a812aca4 (même adresse que la v1).
+Branche `claude/monde-proto-v2` · page publiée : https://claude.ai/code/artifact/7e547a01-fe2e-43ce-8993-ded9a812aca4 (même adresse que la v1) · compte rendu visuel : https://claude.ai/artifact/GozdMfyTBxhJNw4enBonbp · plan v0.3 : https://claude.ai/artifact/QrKHS1bZKFFYhQSH65WWJL.
 
 ## Ce qui a changé
 
