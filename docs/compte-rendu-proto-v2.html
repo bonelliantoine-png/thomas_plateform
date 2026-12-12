@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proto v2 · compte rendu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#07080b; --grid:#12151c;
+  --panel:#0e1015; --panel-2:#13161d; --hover:#161a23;
+  --line:#1d2029; --line-2:#2b2f3b;
+  --fg:#f2f4f8; --fg-2:#aeb4c2; --fg-3:#7c8394;
+  --accent:#5ee7ff; --accent-ink:#03141a;
+  --sent:#4f7dff; --int:#4dffb5; --no:#ff9ccb; --wait:#e6dcb4; --idle:#5d6477;
+  --f-display:"Marcellus","Cormorant Garamond",Georgia,serif;
+  --f-body:"Spectral",Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:8px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--fg);font-family:var(--f-mono);font-size:13px;line-height:1.5}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;gap:14px;padding-inline:clamp(16px,3vw,32px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:grid;grid-template-columns:8px 8px;gap:2px;flex:none}
+.logo i{width:8px;height:8px;border-radius:2px;border:1px solid var(--line-2)}
+.logo i:nth-child(1){background:var(--accent);border-color:var(--accent)}
+.logo i:nth-child(4){background:var(--int);border-color:var(--int)}
+.crumb{color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .crumb b{color:var(--fg);font-weight:500}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--fg-2);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--int);flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:36px clamp(16px,3vw,32px) 80px}
+.eyebrow{color:var(--fg-3);font-size:11px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,4vw,40px);line-height:1.15;margin:10px 0 12px}
+.lede{font-family:var(--f-body);font-style:italic;font-weight:300;color:var(--fg-2);font-size:17px;max-width:68ch;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border:1px solid var(--line-2);border-radius:6px;font-size:12.5px;color:var(--fg);background:var(--panel)}
+.btn:hover{text-decoration:none;background:var(--hover)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.pri:hover{background:var(--accent)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:48px}
+.meta div{background:var(--panel);padding:13px 15px;min-width:0}
+.meta span{display:flex;align-items:center;gap:6px;color:var(--fg-3);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.meta span i{width:6px;height:6px;border-radius:1px;background:var(--accent)}
+.meta b{display:block;font-weight:500;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.meta small{display:block;color:var(--fg-2);font-size:11px;margin-top:2px}
+section{margin:0 0 56px;scroll-margin-top:72px}
+.lab{color:var(--accent);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3vw,30px);margin:6px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+p{font-family:var(--f-body);font-size:16px;line-height:1.6;max-width:68ch;margin:0 0 14px;color:var(--fg-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;border:1px solid;color:var(--fg);vertical-align:middle;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%}
+.p-int{background:color-mix(in srgb,var(--int) 14%,transparent);border-color:color-mix(in srgb,var(--int) 34%,transparent)} .p-int i{background:var(--int)}
+.p-acc{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:color-mix(in srgb,var(--accent) 34%,transparent)} .p-acc i{background:var(--accent)}
+.p-wait{background:color-mix(in srgb,var(--wait) 14%,transparent);border-color:color-mix(in srgb,var(--wait) 34%,transparent)} .p-wait i{background:var(--wait)}
+.p-idle{background:color-mix(in srgb,var(--idle) 14%,transparent);border-color:color-mix(in srgb,var(--idle) 38%,transparent)} .p-idle i{background:var(--idle)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* tuiles de chiffres */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tile{background:var(--panel);padding:16px 18px 18px;min-width:0}
+.tile .tl{display:flex;align-items:center;gap:6px;color:var(--fg-3);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.tile .tl i{width:6px;height:6px;border-radius:1px}
+.tile .tv{font-weight:500;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:8px;line-height:1.1}
+.tile .tv small{font-size:13px;color:var(--fg-3);letter-spacing:0;font-weight:400;margin-left:4px}
+.tile .ts{color:var(--fg-2);font-size:11.5px;margin-top:6px}
+.tile .arrow{color:var(--fg-3);font-weight:400;margin:0 4px}
+.fps{margin-top:14px;display:grid;gap:7px}
+.fps div{display:grid;grid-template-columns:22px 1fr 26px;gap:8px;align-items:center;font-size:11px;color:var(--fg-3)}
+.fps .tr{position:relative;height:8px;background:var(--panel-2);border-radius:3px}
+.fps .tr b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--idle)}
+.fps .tr.v2 b{background:var(--accent)}
+.fps .tr s{position:absolute;top:-3px;bottom:-3px;left:50%;width:0;border-left:1px dashed var(--wait);text-decoration:none}
+.fps em{font-style:normal;color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.fps-note{font-size:10.5px;color:var(--wait);margin-top:6px}
+
+/* matrice v1 / v2 */
+.mx{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line);display:grid;gap:1px}
+.mx .row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.25fr);gap:1px}
+.mx .row>div{background:var(--panel);padding:13px 16px;min-width:0}
+.mx .hd>div{background:var(--panel-2);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);padding:10px 16px;display:flex;align-items:center;gap:6px}
+.mx .hd .v2h{color:var(--accent)}
+.mx .c0 b{display:block;font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.25}
+.mx .kpi{display:inline-flex;align-items:center;gap:6px;margin-top:8px;height:22px;padding:0 8px;border-radius:4px;border:1px solid color-mix(in srgb,var(--int) 34%,transparent);background:color-mix(in srgb,var(--int) 12%,transparent);font-size:11px;color:var(--fg);white-space:nowrap}
+.mx .c1,.mx .c2{font-family:var(--f-body);font-size:15px;line-height:1.5}
+.mx .c1{color:var(--fg-3)}
+.mx .c2{color:var(--fg)}
+.mx .tag{display:none;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.mx .c1 .tag{color:var(--fg-3)} .mx .c2 .tag{color:var(--accent)}
+
+/* frise */
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fig .fh{min-height:46px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.fig .fh span{color:var(--fg-3);font-weight:400;letter-spacing:0;text-transform:none}
+.fig .fb{padding:18px 16px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .vert{display:none;max-width:420px;margin:0 auto}
+svg text{font-family:var(--f-mono)}
+.s-line{stroke:var(--line-2);stroke-width:2}
+.s-node{fill:var(--panel-2);stroke:var(--accent);stroke-width:1.5}
+.s-node.s-last{stroke:var(--int)}
+.s-num{fill:var(--fg);font-size:12px;font-weight:500}
+.s-tr{fill:var(--fg-3);font-size:11px}
+.s-fn{fill:var(--fg);font-size:13px}
+.s-cap{fill:var(--fg-3);font-size:10px;letter-spacing:.1em}
+.s-bar{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:color-mix(in srgb,var(--accent) 55%,transparent)}
+.s-bar.s-last{fill:color-mix(in srgb,var(--int) 22%,transparent);stroke:color-mix(in srgb,var(--int) 55%,transparent)}
+.s-bn{fill:var(--fg);font-size:12px;font-weight:500}
+.fig-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);color:var(--fg-2);font-size:11.5px}
+
+/* parcours de test */
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:p;list-style:none;margin:0;padding:0;position:relative}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative;font-family:var(--f-mono);font-size:13px;line-height:1.5}
+.path .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);background:var(--panel-2);font-size:12.5px;font-weight:500;margin-bottom:12px}
+.path li:last-child .n{border-color:var(--int)}
+.path h4{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0 0 6px}
+.path .do{color:var(--fg-2);font-size:12.5px;margin:0 0 10px}
+.path .ob{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--fg)}
+.path .ob b{display:block;color:var(--fg-3);font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.path li:not(:last-child)::after{content:"";position:absolute;top:30px;right:-13px;width:14px;border-top:1px solid var(--line-2)}
+
+/* décisions */
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.card.wide{grid-column:span 2}
+.card .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);display:flex;align-items:center;gap:6px}
+.card .k i{width:6px;height:6px;border-radius:1px;background:var(--accent)}
+.card h4{font-family:var(--f-display);font-weight:400;font-size:20px;margin:6px 0 4px;line-height:1.25}
+.card .ctx{font-size:11.5px;color:var(--fg-3);margin:0 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line-2);border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--fg-2);margin-top:6px;line-height:1.45}
+.opt:hover{background:var(--hover)}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:1px 0 0;border:1px solid var(--fg-3);border-radius:4px;background:var(--bg);display:grid;place-content:center}
+.opt input[type=radio]{border-radius:50%}
+.opt input:checked{background:var(--accent);border-color:var(--accent)}
+.opt input[type=checkbox]:checked::after{content:"";width:8px;height:4px;border-left:2px solid var(--accent-ink);border-bottom:2px solid var(--accent-ink);transform:rotate(-45deg) translate(1px,-1px)}
+.opt input[type=radio]:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-ink)}
+.opt:has(input:checked){border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--fg)}
+.opt .pill{margin-left:auto;height:18px;font-size:10px;padding:0 7px}
+.opt span.t{min-width:0}
+.dec-note{color:var(--fg-3);font-size:11.5px;margin-top:12px}
+.foot{max-width:none;margin-top:40px;color:var(--fg-3);font-size:11.5px;border-top:1px solid var(--line);padding-top:16px}
+.foot a{overflow-wrap:anywhere}
+
+@media (max-width:1100px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path{grid-template-columns:1fr;gap:10px}
+  .path li{padding-left:56px}
+  .path .n{position:absolute;left:14px;top:14px;margin:0}
+  .path li:not(:last-child)::after{display:none}
+  .dec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.wide{grid-column:span 2}
+  .fig .hor{display:none}
+  .fig .vert{display:block}
+}
+@media (max-width:900px){
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .mx .hd{display:none}
+  .mx .row{grid-template-columns:1fr}
+  .mx .tag{display:block}
+  .mx .c0{border-bottom:0}
+}
+@media (max-width:640px){
+  .state span{display:none}
+  .tiles{grid-template-columns:1fr}
+  .dec{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .meta{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+
+@media print{
+  :root{--bg:#fff;--grid:#fff;--panel:#fff;--panel-2:#f1f3f6;--hover:#f1f3f6;--line:#d5d9e0;--line-2:#aab0bd;--fg:#10131a;--fg-2:#3a4150;--fg-3:#596070;--accent:#006f86;--accent-ink:#fff;--sent:#2b52c9;--int:#0a7a55;--no:#b3366e;--wait:#7a6a1f;--idle:#7d8494;color-scheme:light}
+  html,body{background:#fff;background-image:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar{position:static;backdrop-filter:none}
+  .cta{display:none}
+  .wrap{padding-top:16px;max-width:none}
+  section{break-inside:auto;margin-bottom:28px}
+  h2,.lab{break-after:avoid}
+  .card,.path li,.mx .row,.tile,.fig,.meta{break-inside:avoid}
+  .fig .hor{display:block}
+  .fig .vert{display:none}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .path{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .path li{padding:12px}
+  .path .n{position:static;margin-bottom:8px}
+  .path li:not(:last-child)::after{display:block}
+  .dec{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mx .hd{display:grid}
+  .mx .row{grid-template-columns:170px minmax(0,1fr) minmax(0,1.25fr)}
+  .mx .tag{display:none}
+  .opt input{border-color:#10131a}
+  a{color:var(--accent)}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="crumb">cordes / proto monde des possibles / <b>compte rendu v2</b></div>
+  <div class="state"><i class="dot"></i><span>v2 · prêt à tester · 12 déc. 2026</span></div>
+</div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">cordes · proto monde des possibles · branche claude/monde-proto-v2</div>
+  <h1>Proto v2 · compte rendu</h1>
+  <p class="lede">Ce qui a changé depuis la v1, ce qui est vérifié, comment tester en dix minutes et ce qu'il reste à trancher.</p>
+  <div class="cta">
+    <a class="btn pri" href="https://claude.ai/code/artifact/7e547a01-fe2e-43ce-8993-ded9a812aca4" rel="noopener">Ouvrir le proto publié</a>
+    <a class="btn" href="plan-proto-monde.html">Plan v0.3</a>
+    <a class="btn" href="test-utilisateurs-monde.html">Dossier de test</a>
+  </div>
+  <div class="meta">
+    <div><span><i></i>Date</span><b>12 déc. 2026</b><small>même adresse que la v1</small></div>
+    <div><span><i style="background:var(--int)"></i>Statut</span><b>Prêt à tester</b><small>35 étapes e2e vertes</small></div>
+    <div><span><i style="background:var(--sent)"></i>Durée du test</span><b>10 min</b><small>5 étapes</small></div>
+    <div><span><i style="background:var(--wait)"></i>À décider</span><b>5 points</b><small>cases ci-dessous</small></div>
+  </div>
+</header>
+
+<section id="chiffres">
+  <div class="lab">01 · chiffres</div>
+  <h2>Ce qui est vérifié</h2>
+  <div class="tiles">
+    <div class="tile"><div class="tl"><i style="background:var(--int)"></i>Tests moteur</div><div class="tv">89</div><div class="ts">dont 4 de progressivité</div></div>
+    <div class="tile"><div class="tl"><i style="background:var(--int)"></i>Étapes bout en bout</div><div class="tv">35<small>vertes</small></div><div class="ts">à 375 et 1440 px, page publiée simulée</div></div>
+    <div class="tile"><div class="tl"><i style="background:var(--accent)"></i>Images par seconde</div><div class="tv">31<span class="arrow">→</span>46</div><div class="ts">carte en déplacement, processeur mobile ralenti ×4</div>
+      <div class="fps" aria-hidden="true">
+        <div>v1<span class="tr"><b style="width:51.7%"></b><s></s></span><em>31</em></div>
+        <div>v2<span class="tr v2"><b style="width:76.7%"></b><s></s></span><em>46</em></div>
+      </div>
+      <div class="fps-note">tirets : objectif 30 i/s</div></div>
+    <div class="tile"><div class="tl"><i style="background:var(--wait)"></i>Salles vivantes</div><div class="tv">15</div><div class="ts">73 objets à toucher · 140 répliques</div></div>
+  </div>
+  <div class="pills">
+    <span class="pill p-int"><i></i>0 erreur de console</span>
+    <span class="pill p-int"><i></i>0 erreur de données</span>
+    <span class="pill p-int"><i></i>progressivité testée au premier écran</span>
+    <span class="pill p-acc"><i></i>≤ 12 « ? » au premier écran à 375 px</span>
+  </div>
+</section>
+
+<section id="matrice">
+  <div class="lab">02 · v1 et v2</div>
+  <h2>Ce qui a changé, consigne par consigne</h2>
+  <div class="mx" role="table" aria-label="Comparatif v1 et v2">
+    <div class="row hd" role="row"><div role="columnheader">Consigne</div><div role="columnheader">v1</div><div class="v2h" role="columnheader">v2</div></div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Ne pas noyer</b><span class="kpi">5 → 0 onglet au départ</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>5 onglets, 3 boutons, jauge de 6 lignes, légende, ~40 « ? », 5 chiffres de brouillard, notifications empilées.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Carte seule, onglets ouverts un à un, jauge en une phrase, « ? » regroupés au zoom large, une notification à la fois, îles non choisies « sans nom ».</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Fiche de territoire</b><span class="kpi">3 marches → 1 action</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>3 marches, 4 clés, déblocages et ponts dépliés.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Une prochaine marche, une action principale, le reste replié. Faire, preuves et Transmettre absents tant qu'ils ne sont pas ouverts.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Arrivée</b><span class="kpi">3 → 2 étapes</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>3 étapes, 3 à 6 expériences obligatoires, carte de révélation chargée de chiffres.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Animal, puis îles qui attirent. Expériences facultatives. Le compagnon prend la main.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Guides</b><span class="kpi">1 phrase → 6 aides</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>Une phrase à la révélation.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Compagnon, premiers pas jouables, micro-présentations, aides au premier usage, guide du jeu en 8 chapitres, visite guidée rejouable.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Salles</b><span class="kpi">0 → 73 objets</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>Image et liste d'habitants.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>15 salles vivantes : objets à toucher, habitants qui parlent, tableau des quêtes, aperçu depuis la brume, frise des 5 paliers.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Village</b><span class="kpi">liste → chronique</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>Image et liste.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Quartiers nommés avec jauge de stade, monuments, chronique de l'île.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Moi</b><span class="kpi">10 jalons</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>Avatar, niveaux, accessoires.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Ton chemin, niveaux des îles, journal de bord, ce que je pourrai transmettre, image de mon monde à partager, réglages et son.</div>
+    </div>
+    <div class="row" role="row">
+      <div class="c0" role="cell"><b>Test utilisateurs</b><span class="kpi">plan → 9 tâches</span></div>
+      <div class="c1" role="cell"><div class="tag">v1</div>Plan seulement.</div>
+      <div class="c2" role="cell"><div class="tag">v2</div>Dossier complet : guide d'entretien par hypothèse (dont « progressivité »), grille d'observation imprimable, mesures, synthèse.</div>
+    </div>
+  </div>
+</section>
+
+<section id="frise">
+  <div class="lab">03 · progressivité</div>
+  <h2>Dans quel ordre les fonctions s'ouvrent</h2>
+  <div class="fig">
+    <div class="fh">Ordre d'ouverture <span>déclencheur au-dessus, fonction ouverte en dessous, total cumulé en barres</span></div>
+    <div class="fb">
+      <div class="hor">
+<svg viewBox="0 0 1200 270" role="img" aria-labelledby="fh-t"><title id="fh-t">Frise de l'ordre d'ouverture des fonctions, de la carte aux preuves et à Transmettre, avec le nombre cumulé de fonctions ouvertes</title>
+<line class="s-line" x1="75" y1="62" x2="1125" y2="62"/>
+<text class="s-cap" x="4" y="150">FONCTIONS OUVERTES</text>
+<text class="s-tr" x="75" y="30" text-anchor="middle">Départ</text>
+<circle class="s-node" cx="75" cy="62" r="13"/><text class="s-num" x="75" y="66" text-anchor="middle">1</text>
+<text class="s-fn" x="75" y="96" text-anchor="middle">Carte</text>
+<text class="s-fn" x="75" y="114" text-anchor="middle">Jauge</text>
+<rect class="s-bar" x="47" y="242" width="56" height="16" rx="3"/>
+<text class="s-bn" x="75" y="236" text-anchor="middle">2</text>
+<text class="s-tr" x="225" y="30" text-anchor="middle">1er défi</text>
+<circle class="s-node" cx="225" cy="62" r="13"/><text class="s-num" x="225" y="66" text-anchor="middle">2</text>
+<text class="s-fn" x="225" y="96" text-anchor="middle">Loupe</text>
+<text class="s-fn" x="225" y="114" text-anchor="middle">Détail jauge</text>
+<rect class="s-bar" x="197" y="226" width="56" height="32" rx="3"/>
+<text class="s-bn" x="225" y="220" text-anchor="middle">4</text>
+<text class="s-tr" x="375" y="30" text-anchor="middle">1re expérience</text>
+<circle class="s-node" cx="375" cy="62" r="13"/><text class="s-num" x="375" y="66" text-anchor="middle">3</text>
+<text class="s-fn" x="375" y="96" text-anchor="middle">Village</text>
+<rect class="s-bar" x="347" y="218" width="56" height="40" rx="3"/>
+<text class="s-bn" x="375" y="212" text-anchor="middle">5</text>
+<text class="s-tr" x="525" y="30" text-anchor="middle">2 territoires connus</text>
+<circle class="s-node" cx="525" cy="62" r="13"/><text class="s-num" x="525" y="66" text-anchor="middle">4</text>
+<text class="s-fn" x="525" y="96" text-anchor="middle">Lueurs</text>
+<rect class="s-bar" x="497" y="210" width="56" height="48" rx="3"/>
+<text class="s-bn" x="525" y="204" text-anchor="middle">6</text>
+<text class="s-tr" x="675" y="30" text-anchor="middle">Niveau 1</text>
+<circle class="s-node" cx="675" cy="62" r="13"/><text class="s-num" x="675" y="66" text-anchor="middle">5</text>
+<text class="s-fn" x="675" y="96" text-anchor="middle">Salles</text>
+<text class="s-fn" x="675" y="114" text-anchor="middle">Clé Faire</text>
+<rect class="s-bar" x="647" y="194" width="56" height="64" rx="3"/>
+<text class="s-bn" x="675" y="188" text-anchor="middle">8</text>
+<text class="s-tr" x="825" y="30" text-anchor="middle">3 connus + 1 défi</text>
+<circle class="s-node" cx="825" cy="62" r="13"/><text class="s-num" x="825" y="66" text-anchor="middle">6</text>
+<text class="s-fn" x="825" y="96" text-anchor="middle">Pour toi</text>
+<rect class="s-bar" x="797" y="186" width="56" height="72" rx="3"/>
+<text class="s-bn" x="825" y="180" text-anchor="middle">9</text>
+<text class="s-tr" x="975" y="30" text-anchor="middle">4 territoires connus</text>
+<circle class="s-node" cx="975" cy="62" r="13"/><text class="s-num" x="975" y="66" text-anchor="middle">7</text>
+<text class="s-fn" x="975" y="96" text-anchor="middle">Ponts</text>
+<rect class="s-bar" x="947" y="178" width="56" height="80" rx="3"/>
+<text class="s-bn" x="975" y="172" text-anchor="middle">10</text>
+<text class="s-tr" x="1125" y="30" text-anchor="middle">Niveau 2</text>
+<circle class="s-node s-last" cx="1125" cy="62" r="13"/><text class="s-num" x="1125" y="66" text-anchor="middle">8</text>
+<text class="s-fn" x="1125" y="96" text-anchor="middle">Preuves</text>
+<text class="s-fn" x="1125" y="114" text-anchor="middle">Transmettre</text>
+<rect class="s-bar s-last" x="1097" y="162" width="56" height="96" rx="3"/>
+<text class="s-bn" x="1125" y="156" text-anchor="middle">12</text>
+</svg>
+      </div>
+      <div class="vert">
+<svg viewBox="0 0 340 744" role="img" aria-labelledby="fv-t"><title id="fv-t">Frise verticale de l'ordre d'ouverture des fonctions avec le nombre cumulé de fonctions ouvertes</title>
+<line class="s-line" x1="22" y1="26" x2="22" y2="710"/>
+<circle class="s-node" cx="22" cy="26" r="13"/><text class="s-num" x="22" y="30" text-anchor="middle">1</text>
+<text class="s-tr" x="50" y="20">Départ</text>
+<text class="s-fn" x="50" y="39">Carte · Jauge</text>
+<rect class="s-bar" x="50" y="52" width="36" height="8" rx="3"/>
+<text class="s-bn" x="94" y="60">2</text>
+<circle class="s-node" cx="22" cy="118" r="13"/><text class="s-num" x="22" y="122" text-anchor="middle">2</text>
+<text class="s-tr" x="50" y="112">1er défi</text>
+<text class="s-fn" x="50" y="131">Loupe · Détail jauge</text>
+<rect class="s-bar" x="50" y="144" width="72" height="8" rx="3"/>
+<text class="s-bn" x="130" y="152">4</text>
+<circle class="s-node" cx="22" cy="210" r="13"/><text class="s-num" x="22" y="214" text-anchor="middle">3</text>
+<text class="s-tr" x="50" y="204">1re expérience</text>
+<text class="s-fn" x="50" y="223">Village</text>
+<rect class="s-bar" x="50" y="236" width="90" height="8" rx="3"/>
+<text class="s-bn" x="148" y="244">5</text>
+<circle class="s-node" cx="22" cy="302" r="13"/><text class="s-num" x="22" y="306" text-anchor="middle">4</text>
+<text class="s-tr" x="50" y="296">2 territoires connus</text>
+<text class="s-fn" x="50" y="315">Lueurs</text>
+<rect class="s-bar" x="50" y="328" width="108" height="8" rx="3"/>
+<text class="s-bn" x="166" y="336">6</text>
+<circle class="s-node" cx="22" cy="394" r="13"/><text class="s-num" x="22" y="398" text-anchor="middle">5</text>
+<text class="s-tr" x="50" y="388">Niveau 1</text>
+<text class="s-fn" x="50" y="407">Salles · Clé Faire</text>
+<rect class="s-bar" x="50" y="420" width="144" height="8" rx="3"/>
+<text class="s-bn" x="202" y="428">8</text>
+<circle class="s-node" cx="22" cy="486" r="13"/><text class="s-num" x="22" y="490" text-anchor="middle">6</text>
+<text class="s-tr" x="50" y="480">3 connus + 1 défi</text>
+<text class="s-fn" x="50" y="499">Pour toi</text>
+<rect class="s-bar" x="50" y="512" width="162" height="8" rx="3"/>
+<text class="s-bn" x="220" y="520">9</text>
+<circle class="s-node" cx="22" cy="578" r="13"/><text class="s-num" x="22" y="582" text-anchor="middle">7</text>
+<text class="s-tr" x="50" y="572">4 territoires connus</text>
+<text class="s-fn" x="50" y="591">Ponts</text>
+<rect class="s-bar" x="50" y="604" width="180" height="8" rx="3"/>
+<text class="s-bn" x="238" y="612">10</text>
+<circle class="s-node s-last" cx="22" cy="670" r="13"/><text class="s-num" x="22" y="674" text-anchor="middle">8</text>
+<text class="s-tr" x="50" y="664">Niveau 2</text>
+<text class="s-fn" x="50" y="683">Preuves · Transmettre</text>
+<rect class="s-bar s-last" x="50" y="696" width="216" height="8" rx="3"/>
+<text class="s-bn" x="274" y="704">12</text>
+</svg>
+      </div>
+    </div>
+    <div class="fig-foot"><span class="pill p-wait"><i></i>profil de démonstration</span>ouvre tout d'emblée, sans présentation.</div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="lab">04 · parcours de test</div>
+  <h2>Dix minutes, cinq étapes</h2>
+  <ol class="path">
+    <li><div class="n">1</div><h4>Arriver</h4><p class="do">Commencer, un animal, une ou deux îles, une expérience.</p><div class="ob"><b>Observer</b>Carte et Village seulement, un seul conseil.</div></li>
+    <li><div class="n">2</div><h4>Premiers pas</h4><p class="do">Toucher le « ? » entouré, relever le défi.</p><div class="ob"><b>Observer</b>La loupe apparaît, une carte « Nouveau » la présente.</div></li>
+    <li><div class="n">3</div><h4>Île sans nom</h4><p class="do">Toucher une île sans nom et l'aborder.</p><div class="ob"><b>Observer</b>Le mystère donne-t-il envie ?</div></li>
+    <li><div class="n">4</div><h4>Guide</h4><p class="do">Bouton « ? », puis « Rejouer le tutoriel ».</p><div class="ob"><b>Observer</b>La visite guidée se lance et se quitte.</div></li>
+    <li><div class="n">5</div><h4>Tout ouvrir</h4><p class="do">Moi, Réglages, « Charger le profil de démonstration ». Visiter Salles, Village, Moi.</p><div class="ob"><b>Observer</b>Objets, habitants, chronique, image à partager.</div></li>
+  </ol>
+</section>
+
+<section id="decisions">
+  <div class="lab">05 · décisions</div>
+  <h2>Ce qu'il reste à décider</h2>
+  <div class="dec">
+    <div class="card">
+      <div class="k"><i></i>D1 · seuils d'ouverture</div>
+      <h4>Quand chaque fonction s'ouvre</h4>
+      <p class="ctx">Tableau de la frise, réglé dans engine/progress.js.</p>
+      <label class="opt"><input type="radio" name="d1"><span class="t">Confirmer les seuils actuels</span></label>
+      <label class="opt"><input type="radio" name="d1"><span class="t">Ajuster après le test</span></label>
+    </div>
+    <div class="card">
+      <div class="k"><i></i>D2 · îles sans nom</div>
+      <h4>Mystère ou noms d'emblée</h4>
+      <p class="ctx">Les îles non choisies restent grises et anonymes.</p>
+      <label class="opt"><input type="radio" name="d2"><span class="t">Garder le mystère</span><span class="pill p-acc"><i></i>actuel</span></label>
+      <label class="opt"><input type="radio" name="d2"><span class="t">Nommer toutes les îles</span></label>
+    </div>
+    <div class="card">
+      <div class="k"><i></i>D3 · compagnon</div>
+      <h4>Qui guide le joueur</h4>
+      <p class="ctx">Une phrase de conseil, une seule à la fois.</p>
+      <label class="opt"><input type="radio" name="d3"><span class="t">L'animal du joueur</span><span class="pill p-acc"><i></i>actuel</span></label>
+      <label class="opt"><input type="radio" name="d3"><span class="t">Un habitant guide</span></label>
+    </div>
+    <div class="card wide">
+      <div class="k"><i></i>D4 · hypothèse « progressivité » du test</div>
+      <h4>Seuil de réussite et enregistrements</h4>
+      <p class="ctx">À valider avant les sessions.</p>
+      <label class="opt"><input type="checkbox"><span class="t">Seuil : au plus 2 personnes noyées sur 8</span></label>
+      <label class="opt"><input type="checkbox"><span class="t">Conservation des enregistrements : 3 mois</span></label>
+    </div>
+    <div class="card">
+      <div class="k"><i style="background:var(--wait)"></i>D5 · ouverts depuis la v1</div>
+      <h4>Encore en suspens</h4>
+      <p class="ctx">À cocher une fois tranchés.</p>
+      <label class="opt"><input type="checkbox"><span class="t">Promesse</span></label>
+      <label class="opt"><input type="checkbox"><span class="t">Seuils de niveaux</span></label>
+      <label class="opt"><input type="checkbox"><span class="t">QR et attestations simulés</span></label>
+      <label class="opt"><input type="checkbox"><span class="t">Quêtes 2026 passées à rafraîchir</span></label>
+    </div>
+  </div>
+  <p class="dec-note">Les cases servent en réunion et ne sont pas enregistrées.</p>
+  <p class="foot">Compte rendu du 12 déc. 2026 · branche claude/monde-proto-v2 · proto publié : <a href="https://claude.ai/code/artifact/7e547a01-fe2e-43ce-8993-ded9a812aca4" rel="noopener">claude.ai/code/artifact/7e547a01-fe2e-43ce-8993-ded9a812aca4</a> · plan <a href="plan-proto-monde.html">v0.3</a> · source : monde/COMPTE-RENDU-V2.md.</p>
+</section>
+</div>
+</body>
+</html>
