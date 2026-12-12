@@ -122,7 +122,7 @@
     A.show('map');
     A.map.rebuild();
     var cam = $('#cam'), quick = A.RM.matches || A.fast;
-    cam.classList.add('revealing');
+    cam.classList.add('revealing'); var cw = $('#camw'); if (cw) cw.classList.add('revealing');
     var g = A.view().gauges.global;
     if (o) { o.classList.add('out'); setTimeout(function () { o.hidden = true; o.classList.remove('out'); o.innerHTML = ''; }, quick ? 10 : 600); }
     A.map.fit(false);
@@ -130,8 +130,9 @@
     seq = seq.then(function () { return A.sleep(500); }).then(function () { var h = $('.isl[data-isl=home]', cam); if (h) h.classList.add('show'); $('#village', cam).classList.add('show'); A.Snd.grow(); return A.sleep(1100); });
     A.domains().forEach(function (d) { seq = seq.then(function () { var e = $('.isl[data-isl="' + d + '"]', cam); if (e) e.classList.add('show'); A.Snd.chime(2); return A.sleep(700); }); });
     seq.then(function () { cam.classList.add('marks'); return A.sleep(1000); }).then(function () {
-      cam.classList.remove('revealing', 'marks'); $$('.isl.show', cam).forEach(function (e) { e.classList.remove('show'); }); var v = $('#village', cam); if (v) v.classList.remove('show');
+      cam.classList.remove('revealing', 'marks'); if (cw) cw.classList.remove('revealing'); $$('.isl.show', cam).forEach(function (e) { e.classList.remove('show'); }); var v = $('#village', cam); if (v) v.classList.remove('show');
       MP.gauge(blank ? 'Ton monde est vierge : tout reste à découvrir.' : 'Ton monde vient d’apparaître.');
+      setTimeout(function () { if (MP.overview) MP.overview(false); }, quick ? 0 : 900);   // la caméra rejoint ton personnage, au village
       A.booted = true;
       A.refresh();
       if (blank) A.map.cueIslands();

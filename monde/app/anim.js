@@ -72,7 +72,7 @@
       step(function () {
         var ids = vil.map(function (e) { return e.element.id; });
         MP.renderVillage(ids); A.Snd.grow();
-        vil.slice(0, 3).forEach(function (e) { MP.burst(MP.villagePos(e.element.id), A.ink(e.domain)); });
+        if (MP.level() === 'world') vil.slice(0, 3).forEach(function (e) { MP.burst(MP.villagePos(e.element.id), A.ink(e.domain)); });
         var g = by(evs, 'village-grow')[0], mo = by(evs, 'monument-raise')[0];
         if (mo) A.toast('<div class="toast-k">Monument · expérience longue</div><div class="toast-t">' + esc(mo.element.name) + ' s’élève dans ton village</div>');
         else if (g) A.toast('<div class="toast-k">Ton village grandit</div><div class="toast-t">' + esc(g.element.name) + '</div><div class="note">plaisir ' + Math.round(g.element.pleasure) + ' sur 5, utilité ' + Math.round(g.element.utility) + ' sur 5</div>');

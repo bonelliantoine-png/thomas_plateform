@@ -29,9 +29,10 @@
     var an = A.state.profile.animal, ms = A.prog().milestones, sheetSeen = A.seen('act:sheet');
     var dots = tuto ? '<span class="cp-dots" aria-hidden="true">' + [ms[1].done, sheetSeen || ms[2].done, ms[2].done, ms[3].done].map(function (d) { return '<i class="' + (d ? 'on' : '') + '"></i>'; }).join('') + '</span>' : '';
     var act = nx.act || {}, label = act.kind === 'node' && !act.open ? 'Me montrer' : act.kind === 'islands' ? 'Me montrer' : act.kind === 'screen' ? 'Y aller' : act.kind === 'upgrade' ? 'Ajouter une preuve' : act.kind === 'level' ? 'Voir ce qu’il manque' : 'Y aller';
+    var text = CP.walkText(nx);
     el.className = 'companion' + (ui.collapsed ? ' min' : '') + (tuto ? ' tuto' : '');
     el.innerHTML = '<button class="cp-face" id="cp-face" aria-expanded="' + !ui.collapsed + '" aria-controls="cp-b" aria-label="' + (ui.collapsed ? 'Afficher le conseil de ton compagnon' : 'Replier le conseil') + '">' + K.animalIcon(an) + '</button>' +
-      '<div class="cp-b" id="cp-b"' + (ui.collapsed ? ' hidden' : '') + '><div class="cp-k">' + (tuto ? 'Premiers pas' + dots : 'Ton compagnon') + '</div><p class="cp-t">' + esc(nx.text) + '</p>' +
+      '<div class="cp-b" id="cp-b"' + (ui.collapsed ? ' hidden' : '') + '><div class="cp-k">' + (tuto ? 'Premiers pas' + dots : 'Ton compagnon') + '</div><p class="cp-t">' + esc(text) + '</p>' +
       '<div class="cp-a"><button class="btn btn-s btn-p" id="cp-go">' + label + '</button>' +
       (tuto ? '<button class="link" id="cp-skip">Passer les premiers pas</button>' : '<button class="link" id="cp-later">Plus tard</button>') + '</div></div>';
     el.hidden = false; document.body.classList.add('cp-on');
@@ -41,6 +42,19 @@
     var lt = $('#cp-later', el); if (lt) lt.onclick = function () { ui.later[nx.id] = 1; ui.collapsed = true; ui.later = {}; CP.update(); };
   };
 
+  // Carte jouable : les repères guident la marche (« prends le ponton », « marche jusqu'au « ? » du quartier… »)
+  CP.walkText = function (nx) {
+    var act = nx.act || {}, MP = A.map;
+    if (act.kind === 'islands') return 'Le brouillard cache plusieurs îles. Touche-en une : ton personnage prend le ponton pour l’aborder.';
+    if (act.kind !== 'node' || !act.node || !A.world.nodes[act.node] || !MP.level) return nx.text;
+    var n = A.world.nodes[act.node], here = MP.island() === n.domain, sec = A.islandMap.sector(n.domain, n.branch), z = A.view().zones[act.node];
+    var what = z === 'known' ? '« ' + n.name + ' »' : 'au « ? »';
+    if (!act.open) {
+      if (!here) return 'Prends le ponton vers ' + A.lower(A.island(n.domain)) + ' : un « ? » t’attend dans le quartier ' + sec.short + '.';
+      return 'Marche jusqu’' + (z === 'known' ? 'à ' : '') + what + ' du quartier ' + sec.short + ' : touche-le, ton personnage s’y rend.';
+    }
+    return nx.text;
+  };
   // Repère visuel sur la carte pour le conseil (sans rien ouvrir) : c'est la personne qui touche
   CP.cue = function (nx) {
     var act = nx && nx.act; if (!act || A.current !== 'map') return;
@@ -52,7 +66,12 @@
     A.Snd.tick();
     if (act.kind === 'islands') { A.map.fit(true, true); A.map.cueIslands(); return; }
     if (act.kind === 'node') {
-      if (!act.open && tutoActive()) { A.map.cue(act.node, { fly: true }); A.say('Le territoire à toucher est entouré sur la carte.'); return; }
+      if (!act.open && tutoActive()) {
+        var nd = A.world.nodes[act.node];
+        if (A.map.island && A.map.island() !== nd.domain) { A.map.cue(act.node, { fly: true }); A.say('L’île à rejoindre est entourée. Touche-la : ton personnage prend le ponton.'); return; }
+        A.map.cue(act.node, { fly: true }); A.say('Le lieu à rejoindre est entouré sur la carte. Touche-le : ton personnage y marche.'); return;
+      }
+      if (A.map.travel) return A.map.travel(act.node, function () { A.sheets.node(act.node, { focus: act.open, noFly: true }); });
       return A.sheets.node(act.node, { focus: act.open });
     }
     if (act.kind === 'screen') { if (act.screen === 'rooms' && act.domain) return A.openRoom(act.domain, Math.max(1, A.levelOf(act.domain))); return A.show(act.screen); }
@@ -98,7 +117,7 @@
 
   /* ───── visite guidée (rejouer le tutoriel) : repères sur les vrais éléments ───── */
   var TOUR = [
-    { sel: '#map', text: 'Ta carte. Le clair, tu le connais. Les « ? » dans la brume, tu les devines. Le brouillard cache ce que tu ne sais pas encore ignorer.', screen: 'map' },
+    { sel: '#map', text: 'Ta carte. Touche un lieu ou un sentier, ton personnage y marche ; appuie et glisse pour le diriger. Le brouillard se lève là où tu passes. Le clair, tu le connais ; les « ? », tu les devines.', screen: 'map' },
     { sel: '#gauge', text: 'La mesure de ton ignorance. Touche-la pour voir ce que tu connais, ce que tu devines, et ce qui reste dans le brouillard.' },
     { sel: '#companion .cp-face, #companion', text: 'Ton compagnon. Il te souffle une seule petite chose à faire. Touche-le pour le replier.', optional: true },
     { sel: '#tabs:not([hidden]) .tab:not([hidden]):not(#tab-map)', text: 'Tes écrans s’ouvrent au fil du jeu : le village quand tu vis, les salles quand tu montes de niveau, Pour toi quand on te connaît mieux.', optional: true },

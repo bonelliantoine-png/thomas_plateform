@@ -181,7 +181,7 @@
     var v = A.view(), g = v.gauges.domains[d];
     var h = A.sheetHead('Sous le brouillard', 'Une île sans nom', '<span class="zpill">' + A.zsw('fog') + 'Pas encore abordée</span>') +
       '<p class="hint">' + esc(A.map.tease(d)) + '</p>' +
-      '<p class="note">Environ <b>' + A.num(g.display.total) + '</b> niches dorment ici. En l’abordant, tu verras ses premiers « ? » sur le rivage.</p>' +
+      '<p class="note">Environ <b>' + A.num(g.display.total) + '</b> niches dorment ici. En l’abordant, tu débarqueras sur son ponton : à toi d’en explorer les quartiers.</p>' +
       '<button class="btn btn-p btn-l" id="b-land">Aborder cette île</button>';
     var sh = A.openSheet(h);
     $('#b-land', sh).onclick = function () {
@@ -190,8 +190,7 @@
       A.closeSheet();
       A.commit({ type: 'profile', patch: { islands: isl, domains: doms } }, { silent: true }).then(function () {
         A.Snd.chime(4);
-        A.map.flyToIsland(d);
-        A.toast('<div class="toast-k">Île abordée</div><div class="toast-t">' + esc(A.island(d)) + '</div><p class="note">' + esc(A.domName(d)) + ' · ses premiers « ? » t’attendent sur le rivage.</p>', { ms: 5200 });
+        A.map.flyToIsland(d);   // l'avatar accoste (bandeau « Tu accostes »)
       });
     };
   };
