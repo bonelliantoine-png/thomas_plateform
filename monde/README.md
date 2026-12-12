@@ -9,6 +9,7 @@ Un jeu web où son monde grandit avec ce que l'on vit pour de vrai, et qui montr
 - **En local** : ouvrir `monde/index.html` dans un navigateur (double-clic, `file://` suffit). Aucune installation, aucune dépendance hors Google Fonts.
 - **Sur un serveur** : servir le dossier `monde/` tel quel (`python3 -m http.server` depuis `monde/`).
 - **Comme page claude.ai** : publier `monde/` depuis ses fichiers (le point d'entrée est `index.html`). Déclarer les capacités `db`, `user` et `downloads` : la sauvegarde passe alors sur le compte de la personne (repli local sinon) et l'export de la sauvegarde par la capacité de téléchargement.
+- **Mode admin** : `?admin=1` dans l'adresse (ou Moi → Réglages → « Tout dévoiler ») dévoile toute la carte : toutes les îles, tous les territoires, toutes les salles et toutes les fonctions. Affichage seulement, la sauvegarde ne change pas ; une pastille « Admin · tout voir » dans l'en-tête le coupe (`?admin=0` aussi).
 - `?fast=1` dans l'adresse accélère les animations (tests, démonstrations rapides) ; les réglages proposent aussi « Réduire les animations », et `prefers-reduced-motion` est respecté.
 
 Tests :

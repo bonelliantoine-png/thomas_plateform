@@ -14,6 +14,10 @@
   A.boot = function () {
     theme();
     A.fast = !!A.prefs.fast || /[?&]fast=1/.test(location.search);
+    if (/[?&]admin=1/.test(location.search)) A.prefs.admin = true;
+    if (/[?&]admin=0/.test(location.search)) A.prefs.admin = false;
+    A.admin = !!A.prefs.admin;
+    document.documentElement.classList.toggle('admin', A.admin);
     document.documentElement.classList.toggle('reduce', A.fast);
     A.mountShell();
     K.mount();

@@ -128,7 +128,7 @@
       '<nav class="tabs" id="tabs" role="tablist" aria-label="Écrans">' + A.TABS.map(function (t) {
         return '<button class="tab" role="tab" id="tab-' + t[0] + '" data-screen="' + t[0] + '" aria-selected="false" aria-controls="sc-' + t[0] + '" hidden>' + t[2] + '<span>' + t[1] + '</span><i class="tab-dot" aria-hidden="true"></i><i class="tab-new"><span class="sr">nouveau</span></i></button>';
       }).join('') + '</nav>' +
-      '<div class="top-r"><button class="ibtn" id="b-search" aria-label="Chercher un territoire" title="Chercher" hidden>' + A.ICO.search + '</button>' +
+      '<div class="top-r"><button class="admin-pill" id="b-admin" hidden title="Mode admin : toute la carte est dévoilée. Toucher pour le couper.">Admin · tout voir</button><button class="ibtn" id="b-search" aria-label="Chercher un territoire" title="Chercher" hidden>' + A.ICO.search + '</button>' +
       '<button class="ibtn" id="b-guide" aria-label="Guide du jeu" title="Guide du jeu">' + A.ICO.help + '</button></div></header>' +
       '<main id="main" tabindex="-1">' +
       '<section class="screen" id="sc-map" aria-label="Carte de l’univers"></section>' +
@@ -145,6 +145,7 @@
     A.$$('.tab').forEach(function (t) { t.onclick = function () { A.Snd.tick(); A.show(t.getAttribute('data-screen')); }; });
     A.$('#b-me').onclick = function () { A.Snd.tick(); A.show(A.current === 'me' ? 'map' : 'me'); };
     A.$('#b-guide').onclick = function () { if (A.guide && A.guide.open) A.guide.open(); };
+    A.$('#b-admin').onclick = function () { A.setAdmin(false); A.toast('Mode admin coupé : ton monde réel revient.'); };
     A.$('#b-search').onclick = function () { A.show('map'); A.map.openSearch(); };
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -172,6 +173,7 @@
     document.body.classList.toggle('has-tabs', n > 1);
     bar.style.setProperty('--n', n);
     var sb = A.$('#b-search'); if (sb) sb.hidden = !pr.features.search;
+    var ab = A.$('#b-admin'); if (ab) ab.hidden = !A.admin;
   };
 
   A.say = function (t) { var l = A.$('#live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); };
@@ -300,7 +302,13 @@
   };
 
   /* ───── progression v2 (engine/progress.js) : fonctions ouvertes, conseils, ce qui a été présenté ───── */
-  A.prog = function () { if (!A._prog) A._prog = M.progress.compute(A.world, A.state); return A._prog; };
+  A.prog = function () {
+    if (!A._prog) {
+      A._prog = M.progress.compute(A.world, A.state);
+      if (A.admin) { var p = A._prog; Object.keys(p.features).forEach(function (f) { p.features[f] = true; }); p.tabs = ['map', 'village', 'rooms', 'reco']; p.islands = A.domains(); p.fresh = []; p.next = null; }
+    }
+    return A._prog;
+  };
   A.has = function (id) { return !!A.prog().features[id]; };
   A.seen = function (id) { return M.progress.seen(A.state, id); };
   // Marque comme vu (présentation, aide, geste) sans animation ni événement
@@ -319,7 +327,27 @@
   };
 
   /* ───── état et actions ───── */
-  A.view = function () { if (!A._view) A._view = M.view(A.world, A.state); return A._view; };
+  A.view = function () { if (!A._view) A._view = A.admin ? adminView() : M.view(A.world, A.state); return A._view; };
+  /* ───── mode admin : toute la carte dévoilée (toutes les îles, tous les territoires, toutes les salles, toutes les fonctions).
+   * Affichage seulement : la sauvegarde, les clés et les niveaux réels ne changent pas. Activé par ?admin=1 ou dans les réglages. */
+  A.admin = false;
+  function adminView() {
+    var v = M.view(A.world, A.state), zone = {}, known = {};
+    A.world.order.forEach(function (id) { zone[id] = 'known'; known[id] = true; });
+    var z = { zone: zone, glimmer: {}, known: known };
+    v.zones = zone; v.glimmers = [];
+    v.gauges = M.knowledge.gauges(A.world, A.state, z);
+    v.map = M.world.map(A.world, A.state, z);
+    Object.keys(v.rooms).forEach(function (d) { v.rooms[d].forEach(function (r) { r.open = true; if (!r.residents.length && M.residents) r.residents = M.residents.inRoom(A.world, d, r.tier).map(function (x) { return x.id; }); }); });
+    return v;
+  }
+  A.setAdmin = function (on) {
+    A.admin = !!on; A.prefs.admin = A.admin; A.savePrefs();
+    document.documentElement.classList.toggle('admin', A.admin);
+    A.invalidate();
+    if (A.map && A.map.rebuild) A.map.rebuild();
+    A.refresh();
+  };
   A.levelOf = function (d) { return A.view().levels[d] || 0; };
   A.invalidate = function () { A._view = null; A._prog = null; };
   A.save = function () { if (A.store) return A.store.save(A.state); };

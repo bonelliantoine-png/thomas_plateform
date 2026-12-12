@@ -81,7 +81,7 @@
   function nav(d, t, lv) {
     var opts = A.domains().map(function (x) { return '<option value="' + esc(x) + '"' + (x === d ? ' selected' : '') + '>' + esc(A.short(x)) + '</option>'; }).join('');
     var steps = [1, 2, 3, 4, 5].map(function (k) {
-      var open = lv >= k, cur = k === t;
+      var open = A.admin || lv >= k, cur = k === t;
       return '<button class="rm-step' + (open ? ' open' : ' shut') + '" data-t="' + k + '" style="--k:' + k + '" aria-pressed="' + cur + '" aria-label="Palier ' + k + ', ' + esc(info(d, k).name) + (open ? ', ouverte' : ', dans la brume') + '">' +
         '<span class="rm-step-b"><b>' + k + '</b><small aria-hidden="true">' + esc(info(d, k).name) + '</small>' + (open ? '' : A.ICO.lock) + '</span></button>';
     }).join('');
@@ -96,7 +96,7 @@
       var el = $('#sc-rooms');
       if (o.domain && A.world.domains[o.domain]) { room.domain = o.domain; room.tier = o.tier || topOpen(o.domain); }
       if (!room.domain || !A.world.domains[room.domain]) { room.domain = mainDomain(); room.tier = topOpen(room.domain); }
-      var d = room.domain, t = room.tier, lv = A.levelOf(d), rm = info(d, t), open = lv >= t, ink = A.ink(d);
+      var d = room.domain, t = room.tier, lv = A.levelOf(d), rm = info(d, t), open = A.admin || lv >= t, ink = A.ink(d);
       var res = residentsIn(d, t);
       var scene = K.room({ domain: d, tier: t, name: rm.name, residents: res.map(function (r) { return { id: r.id, animal: r.animal, stages: r.levels, name: r.name }; }) });
       var objs = open ? (rm.objects || []) : [];

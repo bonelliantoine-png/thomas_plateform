@@ -683,3 +683,7 @@ textarea.inp{min-height:80px;resize:vertical}
 @media (min-width:900px){.brand{flex:0 1 auto;max-width:calc(50% - 260px)}}
 #map[data-lod="0"] .mk-cell-marker.far{display:none}
 @media (max-width:899px){.toasts{left:12px;right:68px;width:auto;transform:none}.sheet-on .toasts{right:12px}}
+.admin-pill{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px dashed #b07a00;background:#fff4d6;color:#6b4a00;font-weight:800;font-size:12.5px;white-space:nowrap}
+.admin-pill[hidden]{display:none}
+@media (max-width:420px){.admin-pill{font-size:0;padding:0;width:36px}.admin-pill::before{content:'A';font-size:13px}}
+.admin .tab-new,.admin #foglabels{display:none!important}
