@@ -535,11 +535,12 @@
       if (ctx.cleanup) ctx.cleanup();
       A.dlg.open({
         kicker: esc(known ? n.name : 'Un territoire dans la brume') + ' · défi Savoir', title: esc(title), cls: 'game-dlg',
-        body: (intro ? '<p class="lead">' + esc(intro) + '</p>' : '') + '<div class="game" id="game"></div><div class="verdict" id="verdict" hidden></div>',
+        body: A.tip('defi', 'Pas de piège : chaque réponse est expliquée et tu peux rejouer autant que tu veux. Il suffit de 3 bonnes réponses sur 4.') + (intro ? '<p class="lead">' + esc(intro) + '</p>' : '') + '<div class="game" id="game"></div><div class="verdict" id="verdict" hidden></div>',
         foot: '<button class="btn btn-p" id="g-ok" disabled>Valider</button>',
         onClose: function () { if (ctx.cleanup) ctx.cleanup(); },
         mount: function (b, foot) {
           var ok = $('#g-ok', foot);
+          A.bindTips(b);
           ctx.ready = function (v) { ok.disabled = !v; };
           ctx.submit = function () { ok.disabled = false; if (quiz || ch.game === 'waveform' || ch.game === 'genre-match' || ch.game === 'contour-read' || ch.game === 'plant-diagnose' || ch.game === 'filter-sweep') { ok.textContent = 'Voir le résultat'; ok.focus(); } };
           ok.onclick = submit;

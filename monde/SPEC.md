@@ -123,3 +123,33 @@ Dossier `monde/da/`. Archipel : île natale avec village, une île par domaine �
 - Nouvelle clé Faire `photo-series` : série de photos datées d'une même plante ou bouture sur une durée minimale (`criteria` : `{ minPhotos, minDays }`), vérifiée par les dates des fichiers (EXIF si présent, sinon date de modification), étayée.
 - Les ponts (`bridges.json`) relient deux nœuds de domaines différents quelconques (`a` et `b`), plus seulement musique et trail.
 - Le jeu doit gérer N domaines de façon générique (îles disposées autour de l'île natale).
+
+## 10. Proto v2 (12 déc. 2026) : progressivité et guides
+
+Consignes d'Antoine : ne jamais noyer l'utilisateur (fonctions qui arrivent une à une, interface rangée, mobile d'abord), étendre les mondes (salles, village, îles, habitants), guides intégrés du premier écran aux usages avancés. Plan : `monde/PLAN-V2.md`.
+
+**Progression dérivée de l'état** (`engine/progress.js`, `Monde.progress.compute(world, state)`), pure et testée :
+
+| Fonction | S'ouvre quand |
+|---|---|
+| carte, jauge en une phrase | toujours |
+| loupe, détail de la jauge | 1re clé Savoir |
+| onglet Village | 1re clé Vivre ou Faire (y compris à l'arrivée) |
+| clé Faire | niveau 1 dans un domaine (ou une clé Faire) |
+| onglet Salles | niveau 1 |
+| onglet Pour toi | 3 territoires connus et 1 Savoir |
+| lueurs | 2 territoires connus |
+| ponts | 4 territoires connus |
+| preuves (étayer, certifier) | niveau 2 (ou une Vivre déjà étayée) |
+| Transmettre | niveau 2 (ou une Transmettre) |
+| journal | 2 Vivre, ou 1 Vivre et 1 Savoir |
+
+- Seul ce qui a été présenté est stocké : `state.profile.guide = { seen: { 'f:village': ts, 'tip:brume': ts, 'act:sheet': ts, 'tab:rooms': ts, all: ts }, tutorial: 'done' | 'skipped' | null }`. `seen.all` (profil de démonstration) ouvre tout sans présentation.
+- **Îles abordées** : `profile.islands` ∪ `profile.domains` ∪ domaines avec une clé ou une marche. Les autres îles restent « sans nom » sur la carte (relief gris, aucune silhouette, seulement leur masse) ; les toucher propose de les aborder. Les jauges comptent toujours tout le monde.
+- **Jalons** (`milestones`) : arriver, aborder une île, premier défi, première expérience, niveau 1, produire, niveau 2, preuve, niveau 3, transmettre. Ils dessinent « Ton chemin » dans Moi.
+- **Compagnon** (`next`) : une seule suggestion à la fois, en une phrase, vers un geste possible (jamais un territoire sous le brouillard). Les quatre premières forment les « premiers pas » (tutoriel jouable, repère sur la carte, sautable). La visite guidée se rejoue depuis le guide.
+- **Micro-présentations** : une fonction fraîchement ouverte est présentée par une carte d'une phrase (Voir, Plus tard), au plus une toutes les 15 secondes, jamais pendant une animation, une fiche ou une autre notification.
+- **Notifications** : un seul emplacement, une seule carte ; la suivante remplace la précédente.
+- **Fiche** : une prochaine marche (Savoir, Vivre, preuve, Faire) avec une action principale ; le reste replié (trois marches, clés, déblocages, ponts). Les clés et actions non ouvertes n'apparaissent pas.
+- **Salles v2** (`data/rooms.json`, fusionné dans `domain.rooms` par `Monde.load`) : `ambiance`, `teaser` (aperçu depuis la brume), `unlocks`, `objects` (3 à 5 objets à toucher, `x`, `y` dans la toile 400 × 260, vers un nœud, une ressource ou une quête réelle).
+- **Habitants** : `lines`, 4 répliques (envie, transmission, humeur, conseil), affichées dans les salles.

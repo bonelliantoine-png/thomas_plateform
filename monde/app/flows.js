@@ -158,18 +158,19 @@
     var n = A.world.nodes[id], q = questId ? (M.core.findQuest(A.world, questId) || {}).quest : null, results = [];
     A.dlg.open({
       kicker: nodeKicker(n) + ' · clé Vivre', title: 'Déclarer une expérience', cls: 'vivre-dlg',
-      body: '<form id="vf" novalidate>' + (q ? '<div class="quest q-in"><b>' + esc(q.title) + '</b><small>' + esc([q.where, q.org, q.price].filter(Boolean).join(' · ')) + '</small></div>' : '') +
+      body: A.tip('vivre', 'Le jeu se termine toujours dans la vraie vie. Raconte ce que tu as vécu : <b>ton plaisir</b> fera pousser ton village, <b>l’utilité</b> le construira.') + '<form id="vf" novalidate>' + (q ? '<div class="quest q-in"><b>' + esc(q.title) + '</b><small>' + esc([q.where, q.org, q.price].filter(Boolean).join(' · ')) + '</small></div>' : '') +
         '<label class="lab" for="v-t">Ce que tu as vécu</label><input class="inp" id="v-t" value="' + esc(q ? q.title : '') + '" placeholder="Par exemple : un atelier, une sortie, une course" required>' +
         '<label class="lab" for="v-d">Quand</label><input class="inp" id="v-d" type="date" value="' + A.today() + '" max="' + A.today() + '">' +
         scale('v-p', 'Plaisir : il colore ton village', 4, F.PL) + scale('v-u', 'Utilité : elle y construit', 3, F.UT) +
         '<fieldset class="seg-f"><legend>Durée</legend><div class="seg" role="radiogroup"><label><input type="radio" name="v-l" value="0" checked><span>Ponctuelle</span></label><label><input type="radio" name="v-l" value="1"><span>Longue, un mois ou plus</span></label></div></fieldset>' +
         '<div id="v-long" hidden><label class="lab" for="v-m">Combien de mois</label><input class="inp" id="v-m" type="number" min="1" max="240" value="3" inputmode="numeric">' + F.restitution('v-r') + '</div>' +
-        '<fieldset class="seg-f"><legend>Une preuve (facultatif) : ton expérience passe de déclarée à étayée</legend><div class="seg seg-w" role="radiogroup">' +
+        (!A.has('proofs') ? '' : '<fieldset class="seg-f"><legend>Une preuve (facultatif) : ton expérience passe de déclarée à étayée</legend><div class="seg seg-w" role="radiogroup">' +
         [['', 'Aucune'], ['photo', 'Photo'], ['billet', 'Billet'], ['dossard', 'Dossard'], ['lien', 'Lien de résultats']].map(function (p, i) { return '<label><input type="radio" name="v-pr" value="' + p[0] + '"' + (!i ? ' checked' : '') + '><span>' + p[1] + '</span></label>'; }).join('') +
-        '</div><div id="v-prf"></div></fieldset></form><div class="verdict" id="vv" hidden></div><div id="v-next"></div>',
+        '</div><div id="v-prf"></div></fieldset>') + '</form><div class="verdict" id="vv" hidden></div><div id="v-next"></div>',
       foot: '<button class="btn btn-p" id="v-ok">Déclarer cette expérience</button>',
       mount: function (b, foot) {
         var proofVal = null;
+        A.bindTips(b);
         $$('input[name=v-l]', b).forEach(function (x) { x.onchange = function () { $('#v-long', b).hidden = x.value !== '1' || !x.checked; }; });
         $$('input[name=v-pr]', b).forEach(function (x) {
           x.onchange = function () {
@@ -181,7 +182,7 @@
         });
         $('#v-ok', foot).onclick = function () {
           var title = $('#v-t', b).value.trim(); if (!title) { $('#v-t', b).focus(); $('#v-t', b).setAttribute('aria-invalid', 'true'); return; }
-          var long = $('input[name=v-l]:checked', b).value === '1', prT = $('input[name=v-pr]:checked', b).value, pv = $('#v-pv', b);
+          var long = $('input[name=v-l]:checked', b).value === '1', prI = $('input[name=v-pr]:checked', b), prT = prI ? prI.value : '', pv = $('#v-pv', b);
           var proof = prT ? { type: prT, value: pv ? pv.value.trim() : proofVal } : null;
           var act = { type: 'live', node: id, title: title, date: $('#v-d', b).value || A.today(), pleasure: +$('input[name=v-p]:checked', b).value, utility: +$('input[name=v-u]:checked', b).value, long: long, months: long ? +$('#v-m', b).value || 1 : 0, proof: proof };
           if (q) act.quest = q.id;
@@ -192,8 +193,8 @@
             var key = r.result.key;
             $('#vf', b).hidden = true;
             var v = $('#vv', b); v.hidden = false; v.className = 'verdict ok';
-            v.innerHTML = '<h3>' + A.ICO.check + 'Expérience ' + (r.result.duplicate ? 'déjà déclarée' : 'déclarée') + '</h3><p>' + K.keyChip('vivre', { got: true, trust: key.trust }) + '</p><p class="note">' + (key.trust === 'declare' ? 'Sur l’honneur, elle compte jusqu’au niveau 2. Pour aller plus loin, étaye-la ou fais-la certifier.' : 'Étayée : elle lève le plafond du niveau 2.') + '</p>';
-            certify(key.id, $('#v-next', b), results, foot);
+            v.innerHTML = '<h3>' + A.ICO.check + 'Expérience ' + (r.result.duplicate ? 'déjà déclarée' : 'déclarée') + '</h3><p>' + K.keyChip('vivre', { got: true, trust: key.trust }) + '</p><p class="note">' + (key.trust === 'declare' ? (A.has('proofs') ? 'Sur l’honneur, elle compte jusqu’au niveau 2. Pour aller plus loin, étaye-la ou fais-la certifier.' : 'Sur l’honneur, elle compte. Regarde ton village.') : 'Étayée : elle lève le plafond du niveau 2.') + '</p>';
+            if (A.has('proofs')) certify(key.id, $('#v-next', b), results, foot);
             finish(results, foot);
           });
         };
