@@ -29,7 +29,8 @@
       keys: keys.filter(function (k) { return k && world.nodes[k.node] && M.KEY_TYPES.indexOf(k.type) >= 0; })
         .map(function (k) { return { node: k.node, type: k.type, trust: M.TRUST.indexOf(k.trust) >= 0 ? k.trust : 'declare' }; }),
       experiences: arr(r.experiences || r.exps).filter(function (e) { return e && (!e.node || world.nodes[e.node]); }),
-      wishes: arr(r.wishes || r.envies), canTeach: arr(r.canTeach).filter(function (id) { return world.nodes[id]; })
+      wishes: arr(r.wishes || r.envies), canTeach: arr(r.canTeach).filter(function (id) { return world.nodes[id]; }),
+      lines: arr(r.lines || r.repliques).filter(function (l) { return typeof l === 'string' && l; })
     };
     if (r.fictional === undefined) world.issues.push(out.id + ' : habitant sans drapeau fictional, signalé fictif par défaut');
     return out;

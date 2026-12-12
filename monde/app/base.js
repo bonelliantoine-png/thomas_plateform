@@ -258,10 +258,29 @@
     var el = A.$('#sc-' + sc); if (el && el.classList.contains('scroll') && !o.keepScroll) el.scrollTop = 0;
   };
 
+  /* ───── progression v2 (engine/progress.js) : fonctions ouvertes, conseils, ce qui a été présenté ───── */
+  A.prog = function () { if (!A._prog) A._prog = M.progress.compute(A.world, A.state); return A._prog; };
+  A.has = function (id) { return !!A.prog().features[id]; };
+  A.seen = function (id) { return M.progress.seen(A.state, id); };
+  // Marque comme vu (présentation, aide, geste) sans animation ni événement
+  A.markSeen = function (ids) {
+    ids = Array.isArray(ids) ? ids : [ids];
+    if (ids.every(function (id) { return A.seen(id); })) return Promise.resolve();
+    return A.commit({ type: 'profile', patch: M.progress.markPatch(A.state, ids) }, { silent: true, quiet: true });
+  };
+  // Aide contextuelle au premier usage : rend un encart d'une phrase tant qu'il n'a pas été lu (A.bindTips le rend fermable)
+  A.tip = function (id, html) {
+    if (A.seen('tip:' + id)) return '';
+    return '<div class="tip" data-tip="' + id + '" role="note"><span class="tip-i" aria-hidden="true">' + A.ICO.spark + '</span><p>' + html + '</p><button class="link tip-x" data-tipx="' + id + '">Compris</button></div>';
+  };
+  A.bindTips = function (root) {
+    A.$$('[data-tipx]', root || document).forEach(function (b) { b.onclick = function () { var t = b.closest('.tip'); if (t && t.parentNode) t.parentNode.removeChild(t); A.markSeen('tip:' + b.getAttribute('data-tipx')); }; });
+  };
+
   /* ───── état et actions ───── */
   A.view = function () { if (!A._view) A._view = M.view(A.world, A.state); return A._view; };
   A.levelOf = function (d) { return A.view().levels[d] || 0; };
-  A.invalidate = function () { A._view = null; };
+  A.invalidate = function () { A._view = null; A._prog = null; };
   A.save = function () { if (A.store) return A.store.save(A.state); };
   // Geste du joueur : renvoie le résultat de Monde.act ; en cas de succès, état, sauvegarde, animations et écrans.
   A.commit = function (action, o) {
@@ -270,6 +289,7 @@
     if (!r.ok) return Promise.resolve(r);
     var before = A.view();
     A.state = r.state; A.invalidate(); A.save();
+    if (o.quiet) return Promise.resolve(r);
     if (o.silent) { A.refresh(); return Promise.resolve(r); }
     if (o.defer) { r.play = function (more) { var ev = r.events.concat.apply(r.events, (more || []).map(function (x) { return x.events || []; })); return A.anim.play({ events: ev }, { before: before, action: action, node: o.node || action.node }); }; r.before = before; return Promise.resolve(r); }
     return A.anim.play(r, { before: before, action: action, node: o.node || action.node, back: o.back }).then(function () { return r; });

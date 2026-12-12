@@ -193,6 +193,15 @@
     var R = input.residents;
     if (R && !Array.isArray(R)) R = R.residents || R.habitants || [];
     world.residents = (R || []).map(function (r, i) { return M.residents && M.residents.normalize ? M.residents.normalize(world, r, i) : r; });
+    // salles v2 (data/rooms.json, facultatif) : ambiance, objets à toucher, aperçu depuis la brume, fusionnés dans domain.rooms
+    var RX = input.rooms; if (RX && !Array.isArray(RX)) RX = RX.rooms || [];
+    (RX || []).forEach(function (x) {
+      var dm = x && world.domains[x.domain]; if (!dm) { if (x) issue('salle ' + x.domain + '-' + x.tier + ' : domaine inconnu'); return; }
+      var rm = dm.rooms.filter(function (r) { return r.tier === x.tier; })[0];
+      if (!rm) { rm = { tier: x.tier, name: x.name || 'Salle', desc: '' }; dm.rooms.push(rm); dm.rooms.sort(function (a, b) { return a.tier - b.tier; }); }
+      Object.keys(x).forEach(function (k) { if (k !== 'domain' && k !== 'tier' && !(k === 'name' && rm.name)) rm[k] = x[k]; });
+      (rm.objects || []).forEach(function (o) { if (o.node && !world.nodes[o.node]) issue('salle ' + x.domain + '-' + x.tier + ' : objet ' + (o.id || o.name) + ' vers un nœud inconnu ' + o.node); });
+    });
     return world;
   }
 
@@ -227,10 +236,10 @@
     if (root.MondeData) return Promise.resolve(root.MondeData);
     var get = function (f) { return fetch(base + f + '.json').then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); };
     var opt = function (f) { return get(f).catch(function () { return null; }); };
-    return Promise.all([Promise.all(names.map(opt)), opt('bridges'), opt('residents')]).then(function (r) {
+    return Promise.all([Promise.all(names.map(opt)), opt('bridges'), opt('residents'), opt('rooms')]).then(function (r) {
       var doms = r[0].filter(function (d) { return d && d.domain; });
       if (!doms.length) throw new Error('Aucun domaine dans ' + base);
-      return { domains: doms, bridges: r[1], residents: r[2] };
+      return { domains: doms, bridges: r[1], residents: r[2], rooms: r[3] };
     });
   }
 
