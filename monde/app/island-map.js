@@ -95,6 +95,22 @@
     var geo = K.islandGeo({ id: d, cx: 0, cy: 0, rx: wl.rx * SC, ry: wl.ry * SC, tiers: 5, seed: wl.seed, n: 48 });
     var g = WK.graph(), secs = IM.sectors(d), L = { d: d, geo: geo, g: g, sectors: secs, places: {}, rooms: [], gates: {}, deco: [] };
     function at(t, deg, fr) { var q = geo.band(t, deg, fr); return { x: q[0], y: q[1], z: Z(t) }; }
+    function tierOf(x, y) { var k = 0; for (var r = 0; r < 5; r++) if (geo.inside(r, x, y)) k = r + 1; return k; }
+    // Un sentier suit le relief : à plat sur une terrasse, des marches là où il franchit un mur
+    var wn = 0;
+    function link(a, b, kind) {
+      var va = g.v[a], vb = g.v[b], N = Math.max(8, Math.ceil(Math.hypot(vb.x - va.x, vb.y - va.y) / 18)), prev = a, pt = tierOf(va.x, va.y) || 1;
+      for (var i = 1; i < N; i++) {
+        var t = i / N, x = va.x + (vb.x - va.x) * t, y = va.y + (vb.y - va.y) * t, tt = tierOf(x, y) || 1;
+        if (tt !== pt) {
+          var t0 = (i - 0.5) / N, x0 = va.x + (vb.x - va.x) * (t0 - 0.35 / N), y0 = va.y + (vb.y - va.y) * (t0 - 0.35 / N), x1 = va.x + (vb.x - va.x) * (t0 + 0.35 / N), y1 = va.y + (vb.y - va.y) * (t0 + 0.35 / N);
+          var w0 = 'w' + (wn++), w1 = 'w' + (wn++);
+          WK.addV(g, w0, x0, y0, Z(pt), 'way'); WK.addV(g, w1, x1, y1, Z(tt), 'way');
+          WK.addE(g, prev, w0, kind); WK.addE(g, w0, w1, kind + '-up'); prev = w1; pt = tt;
+        }
+      }
+      WK.addE(g, prev, b, kind);
+    }
     // chemin du rivage
     var degs = []; for (var a = 200; a >= -20; a -= 5) degs.push(a);
     secs.forEach(function (s) { degs.push(s.mid); }); degs.push(90);
@@ -120,7 +136,7 @@
       var side = t % 2 ? -1 : 1, off = (geo.rx * (0.16 - t * 0.018)) * side;
       L.rooms.push({ tier: t, vid: 'L' + t, x: lq.x + off, y: lq.y - 6, z: lq.z, side: side });
     }
-    WK.chain(g, stair, 'stair');
+    for (var si = 1; si < stair.length; si++) link(stair[si - 1], stair[si], 'stair');
     // sentier de crête (palier 5)
     var crest = [];
     for (var c = 200; c >= -20; c -= 8) {
@@ -148,14 +164,14 @@
           L.places[id] = { id: id, vid: vid, x: q.x, y: q.y, z: q.z, t: tt, b: s.b, s: s, ang: ang };
         });
       }
-      roots.forEach(function (r) { WK.addE(g, 'g:' + s.b, 'n:' + r, 'path'); });
-      ids.forEach(function (id) { var p = A.world.nodes[id].parent; if (p && inB[p]) WK.addE(g, 'n:' + p, 'n:' + id, 'path'); });
+      roots.forEach(function (r) { link('g:' + s.b, 'n:' + r, 'path'); });
+      ids.forEach(function (id) { var p = A.world.nodes[id].parent; if (p && inB[p]) link('n:' + p, 'n:' + id, 'path'); });
       // le plus haut lieu du quartier rejoint la crête
       var top = ids.slice().sort(function (a, b) { var na = A.world.nodes[a], nb = A.world.nodes[b]; return nb.tier - na.tier || nb.depth - na.depth; })[0];
       if (top && A.world.nodes[top].tier >= 4) {
         var tp = L.places[top], best = null, bd = 1e9;
         crest.forEach(function (cid) { var v = g.v[cid], dd = Math.hypot(v.x - tp.x, v.y - tp.y); if (dd < bd) { bd = dd; best = cid; } });
-        if (best) WK.addE(g, tp.vid, best, 'path');
+        if (best) link(tp.vid, best, 'path');
       }
     });
     // cadre projeté
@@ -366,9 +382,9 @@
     var g = L.g, by = { road: '', path: '', stair: '', crest: '', pier: '', rung: '', srung: '' };
     g.edges.forEach(function (e) {
       var a = g.v[e.a], b = g.v[e.b], p = P(a.x, a.y, a.z), q = P(b.x, b.y, b.z), seg = 'M' + pp(p) + 'L' + pp(q);
-      var k = e.kind === 'road' || e.kind === 'crest' ? 'road' : e.kind;
+      var k = e.kind === 'road' || e.kind === 'crest' ? 'road' : e.kind === 'path-up' ? 'path' : e.kind === 'stair-up' ? 'stair' : e.kind;
       by[k] = (by[k] || '') + seg;
-      if (Math.abs(a.z - b.z) > 4 && e.kind !== 'pier') by[e.kind === 'stair' ? 'srung' : 'rung'] += seg;
+      if (e.kind === 'path-up' || e.kind === 'stair-up') by[e.kind === 'stair-up' ? 'srung' : 'rung'] += seg;
     });
     var out = '';
     out += '<path d="' + by.pier + '" stroke="#b08a63" stroke-width="30" stroke-linecap="round" fill="none"/><path d="' + by.pier + '" stroke="#ecd2a8" stroke-width="24" fill="none"/><path d="' + by.pier + '" stroke="#d2b088" stroke-width="24" stroke-dasharray="2.4 7" fill="none"/>';
@@ -376,9 +392,9 @@
     out += '<path d="' + by.road + '" stroke="#b9996c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + by.path + '" stroke="#bf9f72" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
     out += '<path d="' + by.road + '" stroke="#fbf1dc" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
     out += '<path d="' + by.path + '" stroke="#fbf1dc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-    out += '<path d="' + by.rung + '" stroke="#e6d3ae" stroke-width="9" stroke-dasharray="2 9" fill="none"/>';
+    out += '<path d="' + by.rung + '" stroke="#cdb48a" stroke-width="12" stroke-dasharray="2.2 4.4" fill="none"/>';
     out += '<path d="' + by.stair + '" stroke="#b5aacd" stroke-width="28" stroke-linecap="round" fill="none"/><path d="' + by.stair + '" stroke="#f3effa" stroke-width="22" stroke-linecap="round" fill="none"/>';
-    out += '<path d="' + by.srung + '" stroke="#d3c9e8" stroke-width="22" stroke-dasharray="3 6" fill="none"/>';
+    out += '<path d="' + by.srung + '" stroke="#c9bde2" stroke-width="22" stroke-dasharray="3 5" fill="none"/>';
     return '<g class="paths">' + out + '</g>';
   }
 
