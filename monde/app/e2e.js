@@ -96,7 +96,10 @@ async function figures(page) {
   });
   ok(f.k + f.c + f.u === f.t, 'jauge : ' + JSON.stringify(f));
   ok(f.isl.reduce((a, x) => a + x, 0) === f.glob && f.glob === f.u, 'îles ' + f.isl.join('+') + ' = titre ' + f.glob + ' = jauge ' + f.u);
-  ok(f.txt.includes(String(f.t)) && f.txt.includes(String(f.u)), 'chiffres affichés : ' + f.txt);
+  ok(f.txt.includes(String(f.u)), 'chiffres affichés : ' + f.txt);
+  const sh = await page.evaluate(() => { window.MondeApp.sheets.gauges(); return document.getElementById('sheet').textContent.replace(/\u202f/g, '').replace(/ /g, ''); });
+  ok(sh.includes(String(f.t)), 'total dans le détail de la jauge');
+  await page.evaluate(() => window.MondeApp.closeSheet());
 }
 async function labels(page, tag) {
   await page.click('#tab-map'); await page.evaluate(() => window.MondeApp.closeSheet());
@@ -283,9 +286,9 @@ async function labels(page, tag) {
       const id = Object.keys(v.zones).find(k => k.startsWith('trail') && k !== 'trail-terrain-foret' && v.zones[k] !== 'unconscious' && A.world.nodes[k].tier >= 2 && Q(k).length);
       return { id, q: Q(id)[0].id };
     });
-    await page.evaluate(id => window.MondeApp.sheets.node(id), id);
-    if (!(await page.isVisible(`#sheet [data-live="${q}"]`))) await page.click('#b-allq');
-    await page.click(`#sheet [data-live="${q}"]`);
+    await page.evaluate(id => window.MondeApp.sheets.node(id, { allQuests: true }), id);
+    await page.evaluate(() => document.querySelectorAll('#sheet details.fold').forEach(d => { d.open = true; }));
+    await page.click(`#sheet [data-live="${q}"] >> nth=0`);
     await page.click('label:has(input[name="v-p"][value="5"])'); await page.click('label:has(input[name="v-u"][value="4"])');
     await page.click('label:has(input[name="v-pr"][value="dossard"])'); await page.fill('#v-pv', '1287'); await shot(page, 'vivre-form');
     await page.click('#v-ok'); await page.waitForSelector('#vv.ok');
@@ -318,9 +321,10 @@ async function labels(page, tag) {
   });
   await step('salle du palier 3, profil d’un habitant fictif, visite de son monde', async () => {
     await page.evaluate(() => window.MondeApp.openRoom('trail', 3));
-    await page.waitForSelector('.scene .mk-room'); await shot(page, 'salle');
+    await page.waitForSelector('.rm-stage .mk-room, .rooms2 .mk-room'); await page.click('[data-tipx]').catch(() => {}); await shot(page, 'salle');
+    await page.click('[data-o] >> nth=0'); await page.waitForSelector('#rm-bub:not([hidden])'); ok(/Voir le territoire/.test(await page.textContent('#rm-bub')), 'objet de salle vers un territoire'); await shot(page, 'salle-objet');
     ok(/fictifs/.test(await page.textContent('#sc-rooms')), 'habitants signalés fictifs');
-    await page.click('.resident >> nth=0'); await page.waitForSelector('#rs-visit'); ok(/habitant fictif/.test(await page.textContent('#sheet')), 'pastille fictif');
+    await page.click('.rm-res >> nth=0'); await page.waitForSelector('#rm-bub [data-prof]'); ok(/«/.test(await page.textContent('#rm-bub')), 'réplique d’habitant'); await page.click('#rm-bub [data-prof]'); await page.waitForSelector('#rs-visit'); ok(/habitant fictif/.test(await page.textContent('#sheet')), 'pastille fictif');
     await page.click('#rs-visit'); await page.waitForSelector('.mini-world'); await shot(page, 'visite');
     ok(/lecture seule/.test(await page.textContent('#dlg')), 'visite en lecture seule');
     await page.click('#v-close');
@@ -340,10 +344,10 @@ async function labels(page, tag) {
     await shot(page, 'pour-toi');
   });
   await step('village : éléments racontés, avatar : objet signature au stade du niveau', async () => {
-    await page.click('#tab-village'); await page.waitForSelector('.el'); await shot(page, 'village');
-    await page.click('.el >> nth=0'); await page.waitForSelector('#sheet.on .story'); ok(/Plaisir/.test(await page.textContent('#sheet')), 'plaisir et utilité'); await page.click('#sheet .close');
-    await page.click('#b-me'); ok(await page.locator('.domc .stages li.cur').count() >= 2, 'stades courants');
-    await page.click('.slot[data-s="tete"]');
+    await page.click('#tab-village'); await page.waitForSelector('.vg-el'); await shot(page, 'village');
+    ok(await page.locator('.vg-tl li').count() >= 3, 'chronique de l’île');
+    await page.click('.vg-el >> nth=0'); await page.waitForSelector('#sheet.on .story'); ok(/Plaisir/.test(await page.textContent('#sheet')), 'plaisir et utilité'); await page.click('#sheet .close');
+    await page.click('#b-me'); ok(await page.locator('.me-stages li.cur').count() >= 2, 'stades courants'); ok(await page.locator('.me-path .done, .me-path [class*=done]').count() >= 3, 'chemin des jalons');
   });
   await step('persistance après rechargement', async () => {
     const before = await page.evaluate(() => ({ k: window.MondeApp.state.keys.length, l: window.MondeApp.view().levels, n: window.MondeApp.state.profile.name }));
@@ -376,7 +380,7 @@ async function labels(page, tag) {
     await page.evaluate(() => window.MondeApp.store.flush()); await page.waitForTimeout(300);
     const st = await page.evaluate(() => ({ mode: window.MondeApp.store.mode, writes: window.__claudeLog.writes }));
     ok(st.mode === 'db' && st.writes >= 1, JSON.stringify(st));
-    await page.click('#b-set'); await page.click('#s-exp'); await page.waitForTimeout(200);
+    await page.evaluate(() => window.MondeApp.openSettings()); await page.click('#s-exp'); await page.waitForTimeout(200);
     ok(await page.evaluate(() => window.__claudeLog.downloads.length === 1), 'downloads.save appelé');
     await page.click('.dlg-x');
     await page.reload(); await page.waitForFunction(() => document.documentElement.classList.contains('ready'));
@@ -408,8 +412,8 @@ async function labels(page, tag) {
     await page.click('.dlg-x');
   });
   await step('salles, visite, village, pour toi, moi à 1440 px', async () => {
-    await page.click('#tab-rooms'); await page.waitForSelector('.scene'); await shot(page, 'd-salles');
-    await page.click('.resident >> nth=1'); await page.click('#rs-visit'); await page.waitForSelector('.mini-world'); await shot(page, 'd-visite'); await page.click('#v-close');
+    await page.click('#tab-rooms'); await page.waitForSelector('.rooms2 .mk-room'); await shot(page, 'd-salles');
+    await page.click('.rm-res >> nth=1'); await page.click('#rm-bub [data-prof]'); await page.click('#rs-visit'); await page.waitForSelector('.mini-world'); await shot(page, 'd-visite'); await page.click('#v-close');
     await page.click('#tab-village'); await shot(page, 'd-village');
     await page.click('#tab-reco'); await shot(page, 'd-pour-toi');
     await page.click('#b-me'); await shot(page, 'd-moi');

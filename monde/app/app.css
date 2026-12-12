@@ -680,3 +680,4 @@ textarea.inp{min-height:80px;resize:vertical}
 #map[data-lod="0"] #bridges{display:none}
 #map[data-lod="1"] .bridge .mk-ms{display:none}
 #map[data-lod="1"] .bridge{opacity:.55}
+@media (min-width:900px){.brand{flex:0 1 auto;max-width:calc(50% - 260px)}}
