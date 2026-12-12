@@ -173,7 +173,7 @@
     $$('[data-live]', sh).forEach(function (x) { x.onclick = function () { A.flows.vivre(id, x.getAttribute('data-live')); }; });
     $$('[data-up]', sh).forEach(function (x) { x.onclick = function () { A.flows.upgrade(x.getAttribute('data-up')); }; });
     $$('[data-go]', sh).forEach(function (x) { x.onclick = function () { var g = x.getAttribute('data-go'); if (g === 'chal') A.games.open(id); else if (g === 'faire') A.flows.faire(id); else A.flows.transmettre(id); }; });
-    $$('[data-goto]', sh).forEach(function (x) { x.onclick = function () { SH.node(x.getAttribute('data-goto')); }; });
+    $$('[data-goto]', sh).forEach(function (x) { x.onclick = function () { A.map.goto(x.getAttribute('data-goto')); }; });   // l'avatar s'y rend
   };
 
   /* ───── une île sans nom : on l'aborde ───── */
@@ -225,7 +225,7 @@
           (k.restitution && k.restitution.appris ? '<small>« ' + esc(k.restitution.appris) + ' »</small>' : '') + '</span>' + K.trustChip(k.trust) + '</li>';
       }).join('') + '</ul><button class="btn btn-s" id="b-el-node">Voir le territoire</button>';
     var sh = A.openSheet(h);
-    $('#b-el-node', sh).onclick = function () { A.show('map'); SH.node(e.node); };
+    $('#b-el-node', sh).onclick = function () { A.map.goto(e.node); };
   };
 
   /* ───── pont ───── */

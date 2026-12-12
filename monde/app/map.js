@@ -206,7 +206,7 @@
     } else if (S.lv === 'world' && S.cueIsl) {
       var ip = WM.islandAt(S.cueIsl); if (ip) out += '<g class="beacon b-cue" transform="translate(' + f(ip[0]) + ' ' + f(ip[1] - 150) + ')"><g class="ls"><circle r="22" fill="none" stroke="#5b46c9" stroke-width="3.5"/><circle class="cue-p" r="22" fill="none" stroke="#5b46c9" stroke-width="2"/><circle r="8" fill="#5b46c9"/></g></g>';
     }
-    if (S.lv === 'isl' && L && FOG) out = ghostSvg() + out;
+    if (S.lv === 'isl' && L) out = (FOG ? ghostSvg() : '') + (S.qn && S.qn.d === S.d ? S.qn.s : (S.qn = { d: S.d, s: IM.qnamesSvg(L) }).s) + out;
     E.ovg.innerHTML = out;
   }
   // Relief deviné au-dessus du brouillard de marche : on sent la taille de l'île sans la voir
@@ -374,7 +374,8 @@
     var b;
     if (S.lv === 'isl') b = L.bounds;
     else { var pr = A.prog(), ids = all || !pr.islands.length || W() >= 900 ? null : ['home'].concat(pr.islands); b = WM.islandBounds(ids); }
-    var w = W(), h = H(), top = topInset(), bot = (w < 700 ? 20 : 30) + (document.body.classList.contains('cp-on') && w < 900 ? 96 : 0);
+    var w = W(), h = H(), cpe = $('#companion'), cph = cpe && !cpe.hidden && w < 900 ? cpe.offsetHeight + 16 : 0;
+    var top = topInset(), bot = (w < 700 ? 20 : 30) + cph;
     var s = Math.min(w / (b[2] - b[0]), (h - top - bot) / (b[3] - b[1]));
     return { s: s, tx: (w - (b[2] - b[0]) * s) / 2 - b[0] * s, ty: top + ((h - top - bot) - (b[3] - b[1]) * s) / 2 - b[1] * s };
   }
@@ -424,7 +425,7 @@
   };
   // Nouveau monde (arrivée, réinitialisation, mode admin) : on repart de la sauvegarde de la marche
   MP.rebuild = function () {
-    WM.reset(); IM.reset(); S.seen = {}; S.cue = null; S.cueIsl = null; S.sel = null;
+    WM.reset(); IM.reset(); S.seen = {}; S.qn = null; S.ghost = null; S.cue = null; S.cueIsl = null; S.sel = null;
     var w = (A.state && A.state.profile.walk) || {}, at = w.at || {};
     S.lv = at.lv === 'isl' && at.d && A.world.domains[at.d] ? 'isl' : 'world'; S.d = at.d || null; S.zoom = 1;
     if (E.map) { build(at.v || null); MP.gauge(); snapCam(); }
@@ -491,6 +492,7 @@
       $$('.fogl', E.cam).forEach(function (g) { c.push({ el: g, pr: g.classList.contains('fogl-g') ? 90 : 85 }); });
     } else {
       $$('.sign', E.cam).forEach(function (g) { c.push({ el: g, pr: 95, fixed: true }); });
+      $$('#qnames .qname', E.ovg).forEach(function (t) { c.push({ el: t, pr: 96 }); });
       $$('.pll:not(.unseen) text', E.cam).forEach(function (t) { var z = t.closest('.pll').getAttribute('data-zone'); c.push({ el: t, pr: z === 'known' ? 60 : 30 }); });
     }
     var placed = [], box = E.map.getBoundingClientRect();
@@ -504,9 +506,9 @@
   };
   MP.labelReport = function () {
     var box = E.map.getBoundingClientRect(), vis = [];
-    $$('#cam .mk-label, #cam .mk-label-island, #cam .mk-label-fog, #cam .sign-t', document).forEach(function (t) {
+    $$('#cam .mk-label, #cam .mk-label-island, #cam .mk-label-fog, #cam .sign-t, #ovg .qname', document).forEach(function (t) {
       if (t.closest('.lbl-off') || t.classList.contains('lbl-off') || t.closest('.unseen')) return;
-      for (var e = t; e && e !== E.cam; e = e.parentNode) { var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) < 0.05) return; }
+      for (var e = t; e && e !== E.cam && e !== E.ovg; e = e.parentNode) { var cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) < 0.05) return; }
       var host = t.closest('.fogl') || t.closest('.sign') || t, r = rectOf(host);
       if (r.r - r.l < 1 || r.r < box.left || r.l > box.right || r.b < box.top || r.t > box.bottom) return;
       if (vis.some(function (v) { return v.el === host; })) return;

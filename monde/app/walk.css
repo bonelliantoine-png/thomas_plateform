@@ -90,8 +90,10 @@
 .pl-sw{display:inline-block;width:14px;height:14px;flex:none;border-radius:4px;background:var(--c);transform:rotate(45deg)}
 #camw.revealing .walker{opacity:0}
 .walker{transition:opacity .6s}
-#world #qnames{display:none}
-#map[data-zoom=far] #qnames{display:inline}
+#over #qnames{display:none}
+#map[data-zoom=far] #over #qnames{display:inline}
 #map[data-zoom=far] #plabels,#map[data-zoom=far] .sign{display:none}
-#world .qname{font-family:var(--font-display);font-weight:600;paint-order:stroke;stroke:#ffffff;stroke-width:9px;stroke-linejoin:round}
+#over .qname{font-family:var(--font-display);font-weight:600;paint-order:stroke;stroke:#ffffff;stroke-width:9px;stroke-linejoin:round}
 @media (max-width:899px){.sheet-on .near{display:none}}
+#over .qn{transform:scale(calc(var(--is,1) * .38))}
+#map[data-zoom=far] .ghost path{stroke-opacity:.55;stroke-width:6}

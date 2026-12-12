@@ -66,20 +66,18 @@
 
   /* ───── quartiers (secteurs de l'arc avant de l'île) ───── */
   var secCache = {};
+  // Les premiers genres (les plus abordables) sont au port, de part et d'autre du grand escalier ; les suivants vers les côtés.
   IM.sectors = function (d) {
     if (secCache[d]) return secCache[d];
     var dom = A.world.domains[d], bs = Object.keys(dom.branches), cnt = bs.map(function (b) { return dom.branches[b].length; });
-    var tot = cnt.reduce(function (a, x) { return a + x; }, 0), acc = 0, split = bs.length;
-    for (var i = 0; i < bs.length; i++) { acc += cnt[i]; if (acc >= tot / 2) { split = Math.min(bs.length - 1, Math.max(1, i + (acc - tot / 2 > cnt[i] / 2 ? 0 : 1))); break; } }
-    if (bs.length < 2) split = bs.length;
-    var out = [];
-    function side(list, a0, a1) {
-      var sum = list.reduce(function (s, x) { return s + cnt[x]; }, 0), at = a0;
-      list.forEach(function (x) { var w = (a0 - a1) * cnt[x] / sum; out.push({ b: bs[x], i: x, a0: at, a1: at - w, mid: at - w / 2 }); at -= w; });
+    var left = [], right = [], out = [];
+    bs.forEach(function (_, k) { (k % 2 ? right : left).push(k); });
+    function side(list, a0, a1, rev) {
+      var sum = list.reduce(function (s, x) { return s + cnt[x]; }, 0), at = a0, seq = rev ? list.slice().reverse() : list;
+      seq.forEach(function (x) { var w = (a0 - a1) * cnt[x] / sum; out.push({ b: bs[x], i: x, a0: at, a1: at - w, mid: at - w / 2 }); at -= w; });
     }
-    var idx = bs.map(function (_, k) { return k; });
-    if (split >= bs.length) side(idx, 200, -20);
-    else { side(idx.slice(0, split), 200, 99); side(idx.slice(split), 81, -20); }
+    if (!right.length) side(left, 200, -20, false);
+    else { side(left, 200, 99, true); side(right, 81, -20, false); }
     out.forEach(function (s) {
       s.color = PAL[s.i % PAL.length]; s.ink = mix(s.color, '#2f2540', 0.42); s.style = STY[s.i % STY.length];
       s.short = IM.branchShort(d, s.b); s.name = M.reco.branchName(A.world, d, s.b);
@@ -399,15 +397,18 @@
     }
     L.deco.forEach(function (o) { objs.push({ y: P(o.x, o.y, o.z)[1], s: decoSvg(L, o) }); });
     out.push('<g id="objs">' + objs.sort(function (p, q) { return p.y - q.y; }).map(function (o) { return o.s; }).join('') + '</g>');
-    // noms des quartiers peints sur le relief (vue d'ensemble)
-    out.push('<g id="qnames" aria-hidden="true">' + L.sectors.map(function (s) {
-      var q = L.geo.band(2, s.mid, 0.6), p = P(q[0], q[1], Z(2));
-      return '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><circle cy="-58" r="26" fill="' + s.color + '" stroke="#ffffff" stroke-width="4"/><g transform="translate(-17 -75)">' + IM.pictSvg(s.b, 34, '#ffffff').replace('<svg ', '<svg x="0" y="0" ') + '</g>' +
-        '<text class="qname" y="12" text-anchor="middle" font-size="40" fill="' + s.ink + '">' + esc(s.short) + '</text></g>';
-    }).join('') + '</g>');
     out.push('<g id="plabels">' + Object.keys(L.places).map(function (id) { return IM.labelSvg(L, id); }).join('') + '</g>');
     out.push('<g id="fx"></g>');
     return out.join('');
+  };
+
+  // Noms des quartiers peints sur le relief, au-dessus du brouillard (vue d'ensemble : on se repère d'un coup d'œil)
+  IM.qnamesSvg = function (L) {
+    return '<g id="qnames" aria-hidden="true">' + L.sectors.map(function (s) {
+      var q = L.geo.band(2, s.mid, 0.6), p = P(q[0], q[1], Z(2));
+      return '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><g class="qn"><circle cy="-58" r="26" fill="' + s.color + '" stroke="#ffffff" stroke-width="4"/><g transform="translate(-17 -75)">' + IM.pictSvg(s.b, 34, '#ffffff').replace('<svg ', '<svg x="0" y="0" ') + '</g>' +
+        '<text class="qname" y="12" text-anchor="middle" font-size="40" fill="' + s.ink + '">' + esc(s.short) + '</text></g></g>';
+    }).join('') + '</g>';
   };
 
   /* ───── balises au-dessus du brouillard, halo du lieu proche ───── */
