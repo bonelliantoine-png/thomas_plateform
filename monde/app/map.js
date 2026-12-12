@@ -87,8 +87,28 @@
     var z = A.view().zones[id], p = L.np[id];
     return K.cell({ id: id, x: p.p[0], y: p.p[1], zone: zoneKit(z), domain: p.d, fogR: 40 + p.tier * 6, seed: p.seed, part: 'fog' });
   }
+  // Au zoom large, seuls les « ? » de la lisière restent (voisins d'un connu, lueurs, deux par île encore vierge) ; les autres reviennent en s'approchant
+  var nearC = null;
+  function nearSet() {
+    if (nearC) return nearC;
+    var v = A.view(), out = {}, per = {};
+    Object.keys(v.zones).forEach(function (id) {
+      if (v.zones[id] !== 'conscious') return;
+      var n = A.world.nodes[id];
+      if ((n.parent && v.zones[n.parent] === 'known') || n.children.some(function (c) { return v.zones[c] === 'known'; }) || v.glimmers.indexOf(id) >= 0 ||
+        (A.world.bridgesByNode[id] || []).some(function (b) { return v.zones[b.a === id ? b.b : b.a] === 'known'; })) out[id] = 1;
+      (per[n.domain] = per[n.domain] || []).push(id);
+    });
+    Object.keys(per).forEach(function (d) {
+      if (per[d].some(function (id) { return out[id]; })) return;
+      per[d].sort(function (a, b) { return A.world.nodes[a].tier - A.world.nodes[b].tier || A.world.nodes[a].depth - A.world.nodes[b].depth; }).slice(0, 3).forEach(function (id) { out[id] = 1; });
+    });
+    nearC = out; return out;
+  }
+  MP.isFar = function (id) { return A.view().zones[id] === 'conscious' && !nearSet()[id]; };
   function decorate(el) {
     var id = el.getAttribute('data-id'), z = A.view().zones[id], n = A.world.nodes[id];
+    el.classList.toggle('far', MP.isFar(id));
     if (z === 'unconscious') { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); return; }
     el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
     var gl = A.view().glimmers.indexOf(id) >= 0;
@@ -204,6 +224,7 @@
     }).join('');
   }
   MP.build = function () {
+    nearC = null;
     if (!L) MP.layout();
     var v = A.view(), out = [], b = worldBox();
     out.push(K.sea({ x: b.x0 - 400, y: b.y0 - 600, w: b.x1 - b.x0 + 800, h: b.y1 - b.y0 + 1200, seed: 3 }));
@@ -249,7 +270,7 @@
 
   /* Synchronisation incrémentale avec l'état (sans animation : la chorégraphie est dans anim.js) */
   MP.setZone = function (id, z, o) {
-    o = o || {};
+    o = o || {}; nearC = null;
     var kz = zoneKit(z), mk = $('.mk-cell-marker[data-id="' + id + '"]', cam), fg = $('.mk-cell-fog[data-id="' + id + '"]', cam);
     if (z !== 'unconscious' && shown(id)) {
       // le marqueur est (re)créé dans son ancienne zone puis bascule : les transitions CSS font éclore le nouveau
@@ -274,7 +295,7 @@
   MP.sync = function () {
     if (!S.built) return;
     if (S.isl !== A.prog().islands.join(',') || S.feat !== [A.has('glimmers'), A.has('bridges')].join(',')) { var cam0 = Object.assign({}, S.cam); MP.layout(); MP.build(); MP.gauge(); S.cam = cam0; applyCam(false); return; }
-    var v = A.view();
+    var v = A.view(); nearC = null;
     Object.keys(v.zones).forEach(function (id) { if (S.zones[id] !== v.zones[id]) MP.setZone(id, v.zones[id], { instant: true }); });
     $$('.mk-cell-marker', cam).forEach(function (el) { var id = el.getAttribute('data-id'); if (v.zones[id] === 'known') { el.outerHTML = markerSvg(id); } });
     $$('.mk-cell-marker', cam).forEach(decorate);
@@ -301,7 +322,9 @@
     MP.scheduleDeclutter(fly ? 1050 : 160);
   }
   function bounds(all) {
-    var xs = [], ys = [], focus = A.prog().islands;
+    var xs = [], ys = [], pr = A.prog(), focus = pr.islands;
+    // téléphone en portrait : l'île natale et l'île principale seulement (les autres se rejoignent en glissant)
+    if (svg && svg.clientWidth < 600 && svg.clientHeight > svg.clientWidth && focus.length > 1 && pr.stats.main) focus = [pr.stats.main];
     L.isl.forEach(function (i) {
       if (!all && focus.length && i.id !== 'home' && focus.indexOf(i.id) < 0) return;
       L.geo[i.id].rings[0].forEach(function (q) { var p = K.project(q[0], q[1], 0); xs.push(p[0]); ys.push(p[1]); });
@@ -464,7 +487,7 @@
     if (A.anim && A.anim.busy) return;
     var best = null, bd = 30, v = A.view();
     Object.keys(L.np).forEach(function (id) {
-      if (!shown(id, v)) return;
+      if (!shown(id, v) || (MP.lod() === 0 && MP.isFar(id))) return;
       var n = L.np[id], q = MP.toScreen([n.p[0], n.p[1] - 22 * S.ms]), d = Math.hypot(q[0] - p.x, q[1] - p.y);
       if (d < bd) { bd = d; best = { t: 'node', id: id }; }
     });

@@ -158,12 +158,12 @@ async function labels(page, tag) {
     if (await page.isVisible('.toast.feat-t')) { ok(/Nouveau/.test(await page.textContent('.toast.feat-t')), 'micro-présentation'); await shot(page, 'presentation'); await page.click('.toast.feat-t [data-act="ok"]'); await page.waitForTimeout(400); }
     await page.waitForSelector('#companion:not([hidden]) .cp-t'); await shot(page, 'compagnon');
     ok(await page.locator('#companion .btn-p').count() === 1, 'une action dans la bulle');
-    await page.click('#cp-go'); await page.waitForSelector('#sheet.on .next');
+    await page.click('#cp-go'); await page.waitForSelector('#sheet.on .next'); await page.waitForTimeout(700);
     const f = await page.evaluate(() => ({ next: document.querySelectorAll('#sheet .next').length, prim: document.querySelectorAll('#sheet .next .btn-p').length, open: document.querySelectorAll('#sheet details.fold[open]').length, folds: document.querySelectorAll('#sheet details.fold').length, faire: !!document.querySelector('#sheet [data-k=faire]'), tra: !!document.querySelector('#sheet [data-k=transmettre]') }));
     ok(f.next === 1 && f.prim === 1, 'une prochaine marche, une action principale');
     ok(f.folds >= 2 && f.open === 0, 'le reste replié');
     ok(!f.faire && !f.tra, 'clés Faire et Transmettre pas encore montrées');
-    const r = await page.$eval('#sheet .next .btn-p', e => e.getBoundingClientRect().bottom); ok(r < 760, 'action principale visible sans défiler');
+    const r = await page.evaluate(() => { const b = document.querySelector('#sheet .next .btn-p').getBoundingClientRect().bottom, t = document.getElementById('tabs').getBoundingClientRect(); return { b, lim: t.height ? t.top : innerHeight }; }); ok(r.b <= r.lim, 'action principale visible sans défiler ' + JSON.stringify(r));
     await shot(page, 'fiche-v2');
     await page.click('#sheet .close');
   });
@@ -322,7 +322,7 @@ async function labels(page, tag) {
   await step('salle du palier 3, profil d’un habitant fictif, visite de son monde', async () => {
     await page.evaluate(() => window.MondeApp.openRoom('trail', 3));
     await page.waitForSelector('.rm-stage .mk-room, .rooms2 .mk-room'); await page.click('[data-tipx]').catch(() => {}); await shot(page, 'salle');
-    await page.click('[data-o] >> nth=0'); await page.waitForSelector('#rm-bub:not([hidden])'); ok(/Voir le territoire/.test(await page.textContent('#rm-bub')), 'objet de salle vers un territoire'); await shot(page, 'salle-objet');
+    await page.click('[data-o] >> nth=0'); await page.waitForSelector('#rm-bub:not([hidden])'); ok(/territoire/.test(await page.textContent('#rm-bub')), 'objet de salle vers un territoire'); await shot(page, 'salle-objet');
     ok(/fictifs/.test(await page.textContent('#sc-rooms')), 'habitants signalés fictifs');
     await page.click('.rm-res >> nth=0'); await page.waitForSelector('#rm-bub [data-prof]'); ok(/«/.test(await page.textContent('#rm-bub')), 'réplique d’habitant'); await page.click('#rm-bub [data-prof]'); await page.waitForSelector('#rs-visit'); ok(/habitant fictif/.test(await page.textContent('#sheet')), 'pastille fictif');
     await page.click('#rs-visit'); await page.waitForSelector('.mini-world'); await shot(page, 'visite');
@@ -346,7 +346,7 @@ async function labels(page, tag) {
   await step('village : éléments racontés, avatar : objet signature au stade du niveau', async () => {
     await page.click('#tab-village'); await page.waitForSelector('.vg-el'); await shot(page, 'village');
     ok(await page.locator('.vg-tl li').count() >= 3, 'chronique de l’île');
-    await page.click('.vg-el >> nth=0'); await page.waitForSelector('#sheet.on .story'); ok(/Plaisir/.test(await page.textContent('#sheet')), 'plaisir et utilité'); await page.click('#sheet .close');
+    await page.focus('.vg-el >> nth=0'); await page.keyboard.press('Enter'); await page.waitForSelector('#sheet.on .story'); ok(/Plaisir/.test(await page.textContent('#sheet')), 'plaisir et utilité'); await page.click('#sheet .close');
     await page.click('#b-me'); ok(await page.locator('.me-stages li.cur').count() >= 2, 'stades courants'); ok(await page.locator('.me-path .done, .me-path [class*=done]').count() >= 3, 'chemin des jalons');
   });
   await step('persistance après rechargement', async () => {

@@ -205,6 +205,8 @@
     t.addEventListener('click', function (e) { if (e.target.closest('button,a')) return; kill(); });
     A.$$('button[data-act]', t).forEach(function (b) { b.onclick = function () { kill(); if (o.actions && o.actions[b.getAttribute('data-act')]) o.actions[b.getAttribute('data-act')](); }; });
     t.kill = kill;
+    // retirée sans être marquée vue (elle reviendra) : quand une fiche s'ouvre par-dessus
+    t.drop = function () { clearTimeout(toastT); if (t.parentNode) t.parentNode.removeChild(t); if (!box.querySelector('.toast.on')) document.body.classList.remove('toast-on'); };
     return t;
   };
   A.toastOn = function () { return !!A.$('#toasts .toast.on'); };
@@ -215,6 +217,7 @@
     o = o || {};
     sheet = sheet || A.$('#sheet');
     if (!sheet.classList.contains('on')) lastFocus = document.activeElement;
+    A.$$('#toasts .toast.feat-t').forEach(function (t) { if (t.drop) t.drop(); });
     sheet.innerHTML = '<div class="grip" aria-hidden="true"></div><div class="sheet-in">' + html + '</div>';
     sheet.className = 'sheet on' + (o.cls ? ' ' + o.cls : ''); document.body.classList.add('sheet-on');
     sheet.scrollTop = 0; A.$('.sheet-in', sheet).scrollTop = 0;

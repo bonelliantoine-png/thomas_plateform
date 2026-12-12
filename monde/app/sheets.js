@@ -74,7 +74,6 @@
     var title = known ? esc(n.name) : '? <span class="blur" aria-hidden="true">' + esc(M.knowledge.fuzzy(n.name)) + '</span><span class="sr">nom encore flou</span>';
     var wished = A.wish && A.wish.has ? A.wish.has(id) : false;
     var h = A.sheetHead(kicker, title, '<span class="zpill">' + A.zsw(known ? 'known' : 'brume') + (known ? 'Connu' : 'Dans la brume') + '</span>');
-    h += known ? A.tip('connu', 'Territoire <b>connu</b> : tu y as au moins une clé. Ses voisins sortent de la brume.') : A.tip('brume', 'Un « ? » est un territoire que tu devines sans le connaître. <b>Une seule clé</b> suffit pour l’éclairer.');
     h += known ? '<p class="lead">' + esc(n.desc) + '</p>' : '<p class="hint">' + esc(n.hint) + '</p><p class="note">≈ ' + n.size + ' sous-territoires derrière ce nom.</p>';
 
     var ex = A.state.explored[id] || {}, ch = n.deepen && n.deepen.challenge, sav = best(keys, 'savoir'), fai = best(keys, 'faire');
@@ -110,6 +109,7 @@
     }
     nx += '</section>';
     h += nx;
+    h += known ? A.tip('connu', 'Territoire <b>connu</b> : tu y as au moins une clé. Ses voisins sortent de la brume.') : A.tip('brume', 'Un « ? » est un territoire que tu devines sans le connaître. <b>Une seule clé</b> suffit pour l’éclairer.');
     if (A.wish) h += '<button class="link wish" id="b-wish" aria-pressed="' + wished + '">' + A.ICO.heart + (wished ? 'Dans tes envies' : 'Garder dans mes envies') + '</button>';
 
     // les trois marches (repliées)

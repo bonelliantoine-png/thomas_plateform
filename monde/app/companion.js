@@ -83,7 +83,7 @@
   var lastPresent = 0;
   A.present = function (o) {
     o = o || {};
-    if (!A.state || !A.state.profile.onboarded || (A.anim && A.anim.busy) || (A.dlg && A.dlg.isOpen) || $('#onb:not([hidden])') || $('.stagecard') || A.toastOn() || $('.tour')) return false;
+    if (!A.state || !A.state.profile.onboarded || A.sheetOpen() || (A.anim && A.anim.busy) || (A.dlg && A.dlg.isOpen) || $('#onb:not([hidden])') || $('.stagecard') || A.toastOn() || $('.tour')) return false;
     if (!o.force && Date.now() - lastPresent < 15000) return false;
     var fr = A.prog().fresh; if (!fr.length) return false;
     var id = fr[0], F = M.progress.feature(id); if (!F) return false;

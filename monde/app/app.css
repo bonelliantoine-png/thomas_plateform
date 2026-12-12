@@ -681,3 +681,5 @@ textarea.inp{min-height:80px;resize:vertical}
 #map[data-lod="1"] .bridge .mk-ms{display:none}
 #map[data-lod="1"] .bridge{opacity:.55}
 @media (min-width:900px){.brand{flex:0 1 auto;max-width:calc(50% - 260px)}}
+#map[data-lod="0"] .mk-cell-marker.far{display:none}
+@media (max-width:899px){.toasts{left:12px;right:68px;width:auto;transform:none}.sheet-on .toasts{right:12px}}
