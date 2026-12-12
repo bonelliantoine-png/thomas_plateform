@@ -165,7 +165,8 @@
         '<span class="gu-fz">' + A.zsw('fog') + 'Brouillard</span><span class="gu-ft">' + ARROW + '<small>un voisin s’éclaire</small></span>' +
         '<span class="gu-fz">' + A.zsw('brume') + 'Brume</span><span class="gu-ft">' + ARROW + '<small>une clé gagnée</small></span>' +
         '<span class="gu-fz">' + A.zsw('known') + 'Connu</span></div>' +
-        (A.has('glimmers') ? '<p class="gu-note">Parfois une lueur perce le brouillard toute seule : un territoire lointain qui mérite ta curiosité.</p>' : ''), 'gu-zflow') + '</div>' +
+        (A.has('glimmers') ? '<p class="gu-note">Parfois une lueur perce le brouillard toute seule : un territoire lointain qui mérite ta curiosité.</p>' : '') +
+        '<p class="gu-note">Sur une île, une autre brume se lève quand ton personnage marche : elle cache le terrain, pas le savoir. Un lieu vu en marchant s’affiche selon sa zone : nommé s’il est connu, « ? » dans la brume, silhouette fermée sous le brouillard.</p>', 'gu-zflow') + '</div>' +
       '<div class="gu-2">' +
       sec('La jauge d’ignorance', '<p>' + esc(gg.text) + '</p>' + A.map.gaugeBar(gg) + A.map.gaugeKey(gg) +
         '<p class="gu-note">Connu + brume + brouillard = environ ' + A.num(gg.display.total) + ' niches réelles dans ton monde.</p>') +

@@ -49,9 +49,10 @@ Un seul format de graphe pour les deux niveaux (`app/walk.js`) : des sommets `{ 
                                         D ponton (dock)
 ```
 
-- Secteurs : les quartiers se partagent l'arc avant de l'île (de 200° à −20°, en laissant 16° au grand escalier), au prorata de leur nombre de lieux. L'arrière de l'île est la face cachée de la montagne.
+- Secteurs : les quartiers se partagent l'arc avant de l'île (de 200° à −20°, en laissant 18° au grand escalier), au prorata de leur nombre de lieux. Les premiers genres des données (les plus abordables : Écouter, Courir, Soigner) sont **au port**, de part et d'autre de l'escalier ; les suivants s'éloignent vers les côtés, en alternant à gauche et à droite. L'arrière de l'île est la face cachée de la montagne.
 - Rayon d'un lieu : bande de son palier (palier 1 au bord, palier 5 près du sommet). Angle : rang du lieu dans son palier, dans l'ordre d'un parcours en profondeur de l'arbre du quartier (les sous-arbres restent groupés, les sentiers ne se croisent pas).
-- Arêtes : porte du quartier → racine(s) ; parent → enfant ; chemin du rivage entre portes voisines et le pied du grand escalier ; grand escalier (ponton → P1 → … → P5 → sommet) ; sentier de crête au palier 5 relié au plus haut lieu de chaque quartier (boucles : on monte par un quartier, on redescend par l'escalier).
+- Arêtes : porte du quartier → racine(s) ; parent → enfant ; chemin du rivage entre portes voisines et le pied du grand escalier ; grand escalier (ponton → P1 → … → P5) ; sentier de crête au palier 5 relié au plus haut lieu des quartiers qui montent jusqu'au palier 4 (boucles : on monte par un quartier, on redescend par l'escalier).
+- Les sentiers suivent le relief : à plat sur une terrasse, puis des **marches** là où ils franchissent un mur (deux sommets intermédiaires par mur, l'avatar monte les marches).
 
 ## 3. Placement visuel et lecture d'un coup d'œil
 
@@ -132,7 +133,15 @@ Un seul format de graphe pour les deux niveaux (`app/walk.js`) : des sommets `{ 
 
 API `A.map` gardée pour les appelants (`anim.js`, `companion.js`, `sheets.js`, `onboard.js`, `village.js`, `rooms.js`, `me.js`, `guide.js`, `screens.js`, `base.js`) : `goto`, `cue`, `cueIslands`, `clearCue`, `select`, `unselect`, `flyToNode`, `flyToIsland`, `flyToVillage`, `fit`, `setZone`, `sync`, `rebuild`, `gauge`, `gaugeBar`, `gaugeKey`, `openSearch`, `onIsland`, `tease`, `pos`, `burst`, `renderVillage`, `renderRooms`, `renderLabels`, `renderBridges`, `refreshKnownMarker`, `villagePos`, `villagePlaced`, `villageSlots`, `vpos`, `homeGeo`, `homeBox`, `elementSvg`, `miniWorld`. Nouveau : `level()`, `enterIsland(d)`, `leaveIsland()`, `walkTo(id)`, `places()`.
 
-## 9. Ce qui reste à décider
+## 9. Ce qui a été construit (12 déc. 2026)
+
+- Archipel : pontons de bois sur pilotis (les nuages s'écartent le long des pontons), îles teintées par quartier, salles ouvertes, arches des ponts, village. Toucher une île : l'avatar prend le ponton ; au bout, il accoste (ou propose d'aborder une île sans nom).
+- Île : 7 ou 8 quartiers par île, 8 couleurs et 8 types de bâtiments, panneaux de bois avec pictogramme, noms des quartiers peints au-dessus du brouillard en vue d'ensemble, grand escalier et salles P1 à P5 (fermées : silhouette grise et cadenas, « Regarder » ouvre l'aperçu depuis la brume), sommet enneigé et son fanion, arbres et rochers à l'écart des sentiers.
+- Vie : pas et demi-tour de l'avatar, halo et carte « Entrer » au lieu proche (annoncée au lecteur d'écran), un habitant fictif qui passe entre des lieux déjà vus puis s'en va (le toucher ouvre son profil), un petit son discret quand la marche révèle un lieu (son coupé par défaut).
+- En-tête de l'île : « Archipel », quartier courant et son pictogramme, altimètre à cinq paliers.
+- Test de bout en bout : 41 étapes, dont marche au toucher, au clavier et au joystick, liste des lieux, vue d'ensemble, montée au palier 5, monde vierge (premier écran, aborder, débarquer), mode admin, position et brouillard de marche retrouvés après rechargement. Mesure : environ 57 images par seconde en marche, processeur ralenti quatre fois (375 px, environ 1 640 éléments SVG sur l'île).
+
+## 10. Ce qui reste à décider
 
 - Le nom des quartiers sur les panneaux est montré même quand la racine du quartier est encore dans la brume (le genre est un repère d'orientation, pas un secret).
 - La vitesse de marche (260 unités par seconde) et le rayon de vision (240) sont à régler au test.

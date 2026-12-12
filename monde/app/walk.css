@@ -97,3 +97,6 @@
 @media (max-width:899px){.sheet-on .near{display:none}}
 #over .qn{transform:scale(calc(var(--is,1) * .38))}
 #map[data-zoom=far] .ghost path{stroke-opacity:.55;stroke-width:6}
+.walker.npc{z-index:0;transition:opacity .6s}
+.walker.npc .wk-body{left:-22px;top:-52px;width:44px;height:53px}
+.walker.npc.gone{opacity:0}

@@ -2,6 +2,8 @@
 
 Un jeu web où son monde grandit avec ce que l'on vit pour de vrai, et qui montre l'étendue de ce que l'on ne connaît pas encore. Trois domaines : musique électronique, trail, plantes d'intérieur. Direction artistique A · Diorama.
 
+**Carte jouable (12 déc. 2026)** : ton personnage se balade sur des sentiers. L'archipel relie le village aux îles par des pontons ; chaque île est une petite montagne rangée en quartiers (un par genre : couleur, pictogramme, type de bâtiment, panneau), ses lieux montent palier par palier jusqu'au sommet, et le brouillard se lève là où tu marches. Conception : `CARTE-JOUABLE.md`.
+
 **v2 (12 déc. 2026)** : les fonctions s'ouvrent une à une (`engine/progress.js`), un compagnon donne une seule petite chose à faire, guide du jeu consultable, salles vivantes, village raconté, Moi rangé. Plan : `PLAN-V2.md` · compte rendu : `COMPTE-RENDU-V2.md` · règles : `SPEC.md` § 10.
 
 ## Lancer
@@ -17,7 +19,7 @@ Tests :
 ```
 node monde/engine/test.js          # moteur : 89 tests (fixtures, données réelles, progressivité)
 node monde/data/check.js           # validateur : 3 domaines, 15 salles (73 objets), 35 habitants (140 répliques)
-node monde/app/e2e.js              # bout en bout Playwright : 35 étapes (dont progressivité au premier écran, chiffres cohérents, étiquettes sans recouvrement), 375 et 1440 px, page publiée simulée, mesure de fluidité
+node monde/app/e2e.js              # bout en bout Playwright : 41 étapes (marche au toucher, au clavier, au joystick, aborder une île, monde vierge, mode admin, brouillard de marche mémorisé, progressivité au premier écran, chiffres cohérents, étiquettes sans recouvrement), 375 et 1440 px, page publiée simulée, mesure de fluidité en marche
 node monde/app/e2e.js --shots /chemin/captures [--hd]
 node monde/engine/bundle.js        # régénère engine/data.bundle.js quand monde/data change
 node monde/da/src/build.js         # régénère les maquettes de la DA après une retouche du kit ou du peintre A
@@ -25,9 +27,9 @@ node monde/da/src/build.js         # régénère les maquettes de la DA après u
 
 ## Parcours de démonstration conseillé (10 minutes)
 
-1. **Arrivée (1 min)**. « Commencer », un animal, une ou deux îles qui attirent, une expérience déjà vécue (facultatif, une longue se raconte en trois réponses). Le monde apparaît : l'île natale, les îles choisies ; les autres restent « sans nom » sous le brouillard. Une seule carte « Nouveau » présente le village.
-2. **Premiers pas (3 min)**. Le compagnon (ton animal) souffle une seule chose : toucher le « ? » entouré, relever le défi, voir le territoire s'éclairer. La loupe et le détail de la jauge s'ouvrent, présentés l'un après l'autre. « Passer les premiers pas » est toujours possible.
-3. **La brume (2 min)**. Toucher la phrase de la jauge (connu, brume, brouillard). Toucher une île sans nom et l'aborder. Chercher « bouture » ou « synthé » avec la loupe.
+1. **Arrivée (1 min)**. « Commencer », un animal, une ou deux îles qui attirent, une expérience déjà vécue (facultatif, une longue se raconte en trois réponses). Le monde apparaît : l'île natale, les îles choisies ; les autres restent « sans nom » sous le brouillard. La caméra rejoint ton personnage, au village.
+2. **La balade (3 min)**. Toucher une île : le personnage prend le ponton et accoste. Sur l'île, toucher un lieu ou un sentier (il y marche seul), ou appuyer et glisser (joystick), ou les flèches et ZQSD. Le brouillard se lève autour de lui ; les panneaux disent le quartier, l'altimètre le palier. Près d'un lieu : son nom et « Entrer ». Le compagnon guide la marche (« marche jusqu'au « ? » du quartier Courir »), puis le défi éclaire le lieu. « Passer les premiers pas » est toujours possible.
+3. **La brume (2 min)**. « Vue d'ensemble » (bouton cible) : les quartiers peints au-dessus du brouillard. « Lieux » : la liste de ce que tu as vu. Monter le grand escalier jusqu'au palier 5. Toucher la phrase de la jauge (connu, brume, brouillard). Revenir à l'archipel et aborder une île sans nom. Chercher « bouture » ou « synthé » avec la loupe : le personnage s'y rend.
 4. **Le guide (1 min)**. Bouton « ? » : huit chapitres visuels (zones, clés, niveaux, confiance, village, salles, règles, comment ça marche). « Rejouer le tutoriel » lance la visite guidée sur les vrais éléments.
 5. **Un monde habité (3 min)**. Moi → Réglages → « Charger le profil de démonstration » (tout est ouvert). Salles : toucher les objets et les habitants, ouvrir le tableau des quêtes, regarder une salle fermée « depuis la brume ». Village : la chronique. Moi : ton chemin, le journal, l'image de ton monde à partager.
 
@@ -40,7 +42,7 @@ Pour recommencer : Moi → Réglages, « Réinitialiser mon monde » ou « Rejou
 | Coquille v2 | avatar en haut à gauche vers Moi ; onglets Village, Salles, Pour toi qui apparaissent un à un (pastille « nouveau ») ; loupe après le premier défi ; bouton « ? » du guide ; une seule notification à la fois |
 | Guides v2 | compagnon (une suggestion d'une phrase, repliable), premiers pas jouables avec repère sur la carte, micro-présentations des fonctions qui s'ouvrent, aides au premier usage (fiche, défi, vécu, village, salle), guide du jeu en 8 chapitres interactifs, visite guidée rejouable |
 | Arrivée | promesse, animal, îles qui attirent, 0 à 6 expériences passées (plaisir, utilité, longue avec restitution), révélation animée ; modes vierge et démonstration |
-| Carte | jauge en une phrase (détail à la demande) ; îles non abordées « sans nom » ; au zoom large seuls les « ? » de la lisière ; île natale au centre, une île par domaine disposée autour (N domaines), îles sans nom sous la mer de nuages ; zones connu, brume (« ? », taille, indice), brouillard (masse et compteur) ; lueurs ; ponts entre îles ; salles ouvertes ; village et avatar ; zoom et déplacement au doigt, à la molette, au clavier (flèches, + et -, 0, Tab, Entrée) ; recherche ; jauges globales et par domaine, phrase et évolution |
+| Carte jouable | deux niveaux : l'archipel (village au centre, pontons vers chaque île, îles sans nom sous la mer de nuages, salles ouvertes, arches des ponts) et la vue d'île (quartiers par genre : couleur, pictogramme, type de bâtiment, panneau ; lieux par palier, du rivage au sommet ; grand escalier et salles P1 à P5 ; sentier de crête) ; l'avatar marche au toucher (plus court chemin), au joystick, au clavier (flèches, ZQSD, Entrée, Tab, + et -, 0) ; lieu proche signalé (halo, nom, « Entrer ») ; brouillard levé en marchant et mémorisé ; lieux affichés selon leur zone (connu, brume « ? », brouillard : silhouette fermée) ; balises de lisière, lueurs, repère du compagnon ; liste des lieux, vue d'ensemble, altimètre ; un habitant fictif qui passe ; recherche (l'avatar s'y rend) ; jauges globales et par domaine |
 | Fiche de territoire | une prochaine marche et une action principale, le reste replié ; description, trois marches (Découvrir, Approfondir avec ressources et défi, Vivre avec les quêtes réelles filtrées par niveau, budget, lieu, seul ou à plusieurs), quatre clés et leur confiance, ce que la clé débloquera, ponts |
 | Défis Savoir | quiz et 12 mini-jeux : tap-tempo, waveform, filter-sweep, genre-match, step-sequencer, pace-estimate, pack-bag, fuel-plan, contour-read, plan-builder, light-match, plant-diagnose ; retour immédiat, explications, nouvel essai |
 | Clé Faire | GPX (distance, dénivelé, durée, date), audio et mix (durée, tempo estimé), séquenceur, plan rempli, photo, série de photos datées (EXIF ou date du fichier) ; trace d'exemple marquée démonstration |
@@ -60,7 +62,11 @@ monde/
   index.html          page unique, scripts classiques, ouvrable en file://
   app/                rendu jouable
     base.js           espace App, utilitaires, icônes, son, feuille, dialogue, écrans, A.commit (tout geste passe par Monde.act)
-    map.js            disposition N îles, rendu SVG, caméra sur calque composité, gestes, recherche, jauges, village rapproché, monde d'un voisin
+    walk.js           graphe des sentiers, plus court chemin, marcheur (chemin ou direction), cases du brouillard de marche
+    world-map.js      l'archipel : disposition N îles, pontons, village, salles, arches, monde d'un voisin
+    island-map.js     une île : quartiers, lieux par palier, grand escalier, crête, bâtiments, panneaux, brouillard de marche
+    map.js            façade A.map : écran, caméra qui suit l'avatar, gestes et joystick, transitions, lieu proche, liste, recherche, jauges
+    walk.css          styles de la carte jouable
     sheets.js         fiches : territoire, brouillard, élément de village, pont, jauges, niveau
     games.js          quiz et 12 mini-jeux (le verdict vient toujours du moteur)
     flows.js          clés Faire, Vivre, Transmettre
@@ -82,7 +88,7 @@ monde/
 
 Le rendu ne calcule aucune règle : il lit `Monde.view(world, state)`, envoie chaque geste à `Monde.act` et joue `result.events`. Les scènes de carte, de village et de salles sont des chaînes SVG du kit, peintes par le peintre A.
 
-Performance : la carte compte environ 3 900 éléments SVG ; elle est dessinée une fois dans un calque composité que la caméra déplace (le déplacement ne redessine rien), redessiné net à la fin d'un zoom. La mer de nuages respire par paliers au lieu de dériver. Mesure du test : environ 46 images par seconde pendant un déplacement, processeur mobile ralenti quatre fois (60 sans ralentissement).
+Performance : chaque niveau est dessiné une fois dans un calque composité ; la caméra et l'avatar sont deux transformations CSS (marcher ne repeint rien), le brouillard de marche est une toile où l'on efface les cases vues. Mesure du test : environ 57 images par seconde en marche sur l'île (environ 1 640 éléments SVG), processeur mobile ralenti quatre fois.
 
 ## Limites et points à valider
 

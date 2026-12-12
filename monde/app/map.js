@@ -77,11 +77,12 @@
       if (!WKR.moving) onStop();
     }
     if (S.peek && S.peek.until && t > S.peek.until) S.peek = null;
+    var npcMoving = tickNpc(dt);
     var camMoving = stepCam(dt);
     if (S.camWas && !camMoving) MP.scheduleDeclutter(40);
     S.camWas = camMoving;
     E.walker.classList.toggle('walking', !!(WKR && WKR.moving && moved));
-    if ((WKR && WKR.moving) || camMoving || joy.on) requestAnimationFrame(frame); else S.running = false;
+    if ((WKR && WKR.moving) || camMoving || joy.on || npcMoving) requestAnimationFrame(frame); else S.running = false;
   }
   function setFacing(left) { if (S.left !== left) { S.left = left; E.walker.classList.toggle('left', left); } }
   function placeWalker() {
@@ -154,12 +155,48 @@
   }
   MP.saveWalk = saveWalk;
 
+  /* ───── un habitant qui passe (fictif) : quelques allées et venues entre des lieux déjà vus, puis il s'en va ───── */
+  var NPC = null;
+  function dropNpc() { clearTimeout(S.npcT); if (NPC) { if (NPC.el.parentNode) NPC.el.parentNode.removeChild(NPC.el); NPC = null; } }
+  function npcSpots() {
+    var w = WKR.pos();
+    return Object.keys(L.places).filter(function (id) { var pl = L.places[id]; return revealed(id) && Math.hypot(pl.x - w.x, pl.y - w.y) < 900; }).map(function (id) { return L.places[id].vid; });
+  }
+  function spawnNpc() {
+    if (S.lv !== 'isl' || quick() || NPC || A.current !== 'map' || !WKR) return;
+    var spots = npcSpots(); if (spots.length < 3) { S.npcT = setTimeout(spawnNpc, 8000); return; }
+    var d = S.d, pool = A.world.residents.filter(function (r) { return r.fictional && (r.levels || {})[d] >= 1 && K.ANIMALS[r.animal]; });
+    if (!pool.length) return;
+    var r = pool[Math.floor(Math.random() * pool.length)], start = spots[Math.floor(Math.random() * spots.length)];
+    var el = document.createElement('div'); el.className = 'walker npc'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="wk-sc"><div class="wk-body" title="' + esc(r.name) + ', habitant fictif"><div class="wk-flip">' + K.avatar({ animal: r.animal, stages: r.levels, title: r.name + ', habitant fictif' }) + '</div></div></div>';
+    E.camw.insertBefore(el, E.walker);
+    NPC = { r: r, d: d, el: el, wk: WK.walker(G, { at: start, speed: 120, scr: proj }), trips: 0 };
+    placeNpc(); npcNext();
+  }
+  function placeNpc() { var q = NPC.wk.pos(), p = K.project(q.x, q.y, q.z); NPC.el.style.transform = 'translate(' + f(p[0] - S.box[0]) + 'px,' + f(p[1] - S.box[1]) + 'px)'; }
+  function npcNext() {
+    if (!NPC) return;
+    if (NPC.trips >= 3) { NPC.el.classList.add('gone'); var n = NPC; setTimeout(function () { if (NPC === n) dropNpc(); }, 700); S.npcT = setTimeout(spawnNpc, 45000); return; }
+    var spots = npcSpots().filter(function (v) { return v !== NPC.wk.at(); });
+    if (!spots.length) { dropNpc(); return; }
+    NPC.wk.goTo(spots[Math.floor(Math.random() * spots.length)], function () { if (!NPC) return; NPC.trips++; NPC.el.classList.remove('walking'); S.npcT = setTimeout(npcNext, 2500 + Math.random() * 3500); });
+    NPC.el.classList.add('walking'); kick();
+  }
+  function tickNpc(dt) {
+    if (!NPC || !NPC.wk.moving) return false;
+    var b = NPC.wk.pos(); NPC.wk.tick(dt); var a = NPC.wk.pos();
+    var dx = K.project(a.x, a.y, a.z)[0] - K.project(b.x, b.y, b.z)[0]; if (Math.abs(dx) > 0.2) NPC.el.classList.toggle('left', dx < 0);
+    placeNpc(); return NPC.wk.moving;
+  }
+
   /* ───── construction d'un niveau ───── */
   function avatarHtml() { var v = A.view(); return K.avatar({ animal: A.state.profile.animal, stages: v.levels, slots: A.avatarSlots ? A.avatarSlots() : {}, title: 'Toi' }); }
   function sig() { return [S.lv, S.d, A.prog().islands.join(','), A.has('glimmers'), A.has('bridges'), A.has('rooms'), A.admin, roomSig()].join('|'); }
   function roomSig() { var v = A.view(); return S.lv === 'isl' && S.d ? (v.rooms[S.d] || []).map(function (r) { return r.open ? 1 : 0; }).join('') : A.domains().map(function (d) { return (v.rooms[d] || []).filter(function (r) { return r.open; }).length; }).join(''); }
   function build(at) {
     var keepV = at || (WKR ? WKR.nearestV() : null);
+    dropNpc();
     if (S.lv === 'isl' && (!S.d || !onIsl(S.d))) { S.lv = 'world'; keepV = S.d ? 'dock:' + S.d : 'home'; }
     var v = A.view();
     if (S.lv === 'world') {
@@ -178,7 +215,7 @@
     WKR = WK.walker(G, { at: keepV, speed: S.lv === 'isl' ? 290 : 330, scr: proj });
     E.wkav.innerHTML = avatarHtml(); S.avSig = JSON.stringify(v.levels) + A.state.profile.animal;
     S.zones = Object.assign({}, v.zones); S.sig = sig(); S.lastCell = null; S.built = true;
-    if (S.lv === 'isl') { clearKnown(); revealAround(true); markPlaces(); }
+    if (S.lv === 'isl') { clearKnown(); revealAround(true); markPlaces(); S.npcT = setTimeout(spawnNpc, 7000); }
     placeWalker(); renderBeacons(); updateWhere(); hideNear();
     E.map.setAttribute('data-level', S.lv);
     MP.scheduleDeclutter(60);
@@ -249,8 +286,9 @@
       var dd = Math.hypot(v.x - q.x, v.y - q.y, (v.z - q.z) * 0.5);
       if (dd < bd) { var inf = nearInfo(v); if (inf) { bd = dd; best = inf; } }
     });
-    S.near = best;
+    var was = S.near && S.near.vid; S.near = best;
     renderBeacons();
+    if (best && best.vid !== was) A.say('Près de toi : ' + best.t + '. ' + best.go + ' avec Entrée.');
     if (!best) { hideNear(); return; }
     var v = G.v[best.vid], p = K.project(v.x, v.y, v.z), lift = best.kind === 'place' ? 96 : best.kind === 'room' ? 120 : 70;
     E.near.innerHTML = '<div class="near-in" style="--c:' + (best.color || '#5b46c9') + '">' + (best.pict ? '<span class="near-p" aria-hidden="true">' + IM.pictSvg(best.pict, 18, '#fff') + '</span>' : '') +
@@ -604,6 +642,7 @@
     var cl = function (s) { return target && target.closest && target.closest(s); };
     E.map.focus({ preventScroll: true });
     if (cl('#walker')) { if (S.near) MP.openNear(); return; }
+    if (cl('.npc') && NPC) { A.Snd.tick(); A.openResident(NPC.r.id, NPC.d); return; }
     A.Snd.tick();
     if (S.lv === 'isl') {
       var best = null, bd = 34;
@@ -744,7 +783,11 @@
         $('#zout').onclick = function () { zoomBy(1 / 1.3); };
         $('#zfit').onclick = function () { MP.overview(); };
         $('#b-places').onclick = function () { MP.openPlaces(); };
-        $('#w-back').onclick = function () { if (WKR && WKR.at() === 'dock') MP.leaveIsland(); else MP.walkTo('dock', { then: function () { MP.leaveIsland(); } }); };
+        $('#w-back').onclick = function () {
+          var dk = G && G.v.dock, w = WKR && WKR.pos();
+          if (!dk || !w || WKR.at() === 'dock' || Math.hypot(w.x - dk.x, w.y - dk.y) > 700) MP.leaveIsland();
+          else MP.walkTo('dock', { then: function () { MP.leaveIsland(); } });
+        };
         var inp = $('#search-in');
         inp.addEventListener('input', function () { renderResults(MP.search(inp.value), inp.value); });
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var r = MP.search(inp.value); if (r.length) { MP.closeSearch(); MP.goto(r[0].id); } } if (e.key === 'Escape') { e.stopPropagation(); MP.closeSearch(); } });

@@ -153,3 +153,13 @@ Consignes d'Antoine : ne jamais noyer l'utilisateur (fonctions qui arrivent une 
 - **Fiche** : une prochaine marche (Savoir, Vivre, preuve, Faire) avec une action principale ; le reste replié (trois marches, clés, déblocages, ponts). Les clés et actions non ouvertes n'apparaissent pas.
 - **Salles v2** (`data/rooms.json`, fusionné dans `domain.rooms` par `Monde.load`) : `ambiance`, `teaser` (aperçu depuis la brume), `unlocks`, `objects` (3 à 5 objets à toucher, `x`, `y` dans la toile 400 × 260, vers un nœud, une ressource ou une quête réelle).
 - **Habitants** : `lines`, 4 répliques (envie, transmission, humeur, conseil), affichées dans les salles.
+
+## 11. Carte jouable (12 déc. 2026)
+
+Consignes d'Antoine : plus d'île où tout s'affiche d'un coup ; un personnage qui se balade sur des sentiers, s'arrête dans des lieux rangés par genre, sous-genre et niveau, reconnaissables d'un coup d'œil. Conception et résultats : `monde/CARTE-JOUABLE.md`.
+
+- **Deux niveaux** : l'archipel (village de départ, pontons vers les îles) et la vue d'île, où l'on entre en accostant.
+- **Île** : un quartier par branche (couleur, pictogramme, type de bâtiment, panneau à l'entrée), un lieu par nœud, palier = altitude (rivage au palier 1, sommet au palier 5) ; le grand escalier porte les salles P1 à P5.
+- **Déplacement** : toucher un lieu ou un sentier (plus court chemin), joystick au doigt, flèches ou ZQSD ; aux carrefours, la branche la plus proche de la direction.
+- **Brume levée en marchant** : mémorisée dans `state.profile.walk = { at: { lv, d, v }, seen: { domaine: 'i.j,…' } }` (cases de 90 unités), écrite par `A.commit({ type: 'profile', patch: { walk } }, { silent: true, quiet: true })`. Elle cache le terrain, jamais le savoir : un lieu révélé s'affiche selon sa zone du moteur (§ 2) ; un lieu connu s'éclaircit de lui-même ; la jauge d'ignorance ne change pas. Mode admin : pas de brume de marche.
+- Aucune règle du moteur ne change ; `engine/*` n'est pas modifié.
