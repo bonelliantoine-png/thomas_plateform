@@ -45,3 +45,21 @@ Signalés par les rédacteurs du contenu (`content/musique.js`, `content/trail.j
 | Hausse de cadence de 5 à 10 % et charge sur genou et hanche (« plusieurs études ») ; règle 80/20 | Courir · cadence, 80/20 |
 | Hypothèses du point de côté (péritoine, ligaments, diaphragme) et conseil de se pencher en avant | Courir · point de côté |
 | Courbes « curve » des articles : tendances illustratives, pas des mesures | divers |
+
+## Vallée des Échos · 16 sous-genres (v3)
+
+Toutes les ressources et quêtes ajoutées sont en `verified: false` (pas d'accès réseau pour les contrôler).
+
+| Fait | Où |
+|---|---|
+| Tempos : deep house ≈ 120, afro house 120-125, amapiano 110-115, footwork ≈ 160, hardcore 160-200 | Sous-genres |
+| « Another Side » (Fingers Inc., 1988) ; « Boulevard » (St Germain, 1995, F Communications) | Deep house |
+| TB-303 en 1981 ; Ron Hardy au Music Box ; Charanjit Singh (1982) | Acid house |
+| Kwaito à Johannesburg début 1990 ; Grammy 2022 de Black Coffee ; « Water » de Tyla et Grammy 2024 | Afro house, amapiano |
+| « Bangs & Works » (Planet Mu, 2010) ; « Double Cup » (DJ Rashad, 2013, Hyperdub) | Footwork |
+| Plus 8 (1990), Minus et Kompakt (1998) ; Hard Wax (1989), Basic Channel (1993), Chain Reaction (1995) | Minimale, dub techno |
+| Thunderdome (1992) ; son hoover de l'Alpha Juno ; « Mentasm » (1991, R&S) | Hardcore |
+| Rinse FM pirate en 1994 ; DMZ à Brixton en 2005 ; FWD>> au Plastic People | UK garage, dubstep |
+| Paradise Garage (1977) ; Tom Moulton et le maxi 45 tours ; « The Age of Love » (1990) ; JP-8000 et supersaw | Disco, trance |
+| Arrêt de la TR-808 en 1983 ; visage dans le spectrogramme de « Windowlicker » | Electro, IDM |
+| Lieux à confirmer : Djoon, Yoyaku, Techno Import (URL de la boutique), Superfly Records, Betino's, Glazart, Juste Debout | Quêtes réelles |

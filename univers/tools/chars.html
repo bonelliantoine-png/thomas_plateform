@@ -1,8 +1,96 @@
-<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#a2a955}canvas{image-rendering:pixelated;display:block}</style></head><body><canvas id="c"></canvas>
+<!doctype html><html><head><meta charset="utf-8"><title>Planche des personnages</title>
+<style>body{margin:0;background:#6f7a52}canvas{image-rendering:pixelated;display:block}</style></head><body><canvas id="c"></canvas>
 <script src="../js/px.js"></script><script src="../js/art/chars.js"></script>
 <script>
-const S=4,W=360,H=60;const cv=document.getElementById('c');cv.width=W*S;cv.height=H*S*2;const g=document.createElement('canvas');g.width=W;g.height=H*2;const c=g.getContext('2d');c.fillStyle='#a2a955';c.fillRect(0,0,W,H*2);
-const hs=['short','bob','long','bun','afro','buzz','ponytail','curly','mohawk'];
-hs.forEach((h,i)=>{const L=Object.assign(ART.randomLook(i*3+2),{hair:h,hat:'none',glasses:false});const s=ART.character(L);c.drawImage(s.down.idle[0],6+i*38,6);c.drawImage(s.right.walk[1],6+i*38,H+4);});
-const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(g,0,0,W*S,H*2*S);
+/* Planche : 8 looks × 4 directions (repos, marche ×4, course ×4 en bas, droite, haut), poses, objets signature.
+   Paramètres : ?s=2 (échelle entière), ?sec=looks|poses|gear (une section), ?look=n (un seul look, gros plan) */
+const Q = new URLSearchParams(location.search);
+const S = +(Q.get('s') || 1), SEC = Q.get('sec') || 'all', ONE = Q.get('look');
+const CW = ART.CHAR.w, CH = ART.CHAR.h, GX = CW + 2, GY = CH + 4;
+const BG = '#7a8358', BG2 = '#6c7550';
+const LOOKS = [
+  { skin: '#e6b48f', hair: 'short', hairC: '#2a1d1f', top: '#ff9a4a', topStyle: 'hoodie', bot: '#2c2c3a', bottom: 'pants', shoe: '#f3ead6', hat: 'none', mouth: 'smile' },
+  { skin: '#a8693f', hair: 'afro', hairC: '#2a1d1f', top: '#3fa7a0', topStyle: 'tee', bot: '#c9b08a', bottom: 'shorts', shoe: '#e25a5a', hat: 'none', mouth: 'smile', glasses: true },
+  { skin: '#f3d2b6', hair: 'long', hairC: '#c48a3a', top: '#7a5ad8', topStyle: 'jacket', inner: '#f3ead6', bot: '#2f4f6f', bottom: 'skirt', shoe: '#2c2c3a', hat: 'none', mouth: 'smile', necklace: true },
+  { skin: '#7a4a2b', hair: 'bun', hairC: '#1a1418', top: '#e25a5a', topStyle: 'tank', bot: '#5a6a7a', bottom: 'cargo', shoe: '#f3ead6', hat: 'none', mouth: 'flat' },
+  { skin: '#c98c62', hair: 'mohawk', hairC: '#e0507a', top: '#2c2c3a', topStyle: 'stripe', bot: '#2c2c3a', bottom: 'pants', shoe: '#3a3040', hat: 'none', mouth: 'smile', backpack: '#ffd84f' },
+  { skin: '#5a3421', hair: 'curly', hairC: '#4a2e22', top: '#ffd84f', topStyle: 'tee', bot: '#8a5a3a', bottom: 'pants', shoe: '#2c2c3a', hat: 'cap', hatC: '#4f7fe0', mouth: 'smile', beard: true },
+  { skin: '#e6b48f', hair: 'ponytail', hairC: '#d9572e', top: '#7cc46a', topStyle: 'jacket', inner: '#2c2c3a', bot: '#2c2c3a', bottom: 'shorts', shoe: '#f3ead6', hat: 'beanie', hatC: '#e25a5a', mouth: 'smile', scarf: '#f3ead6' },
+  { skin: '#f3d2b6', hair: 'bob', hairC: '#efe6d6', top: '#d65aa8', topStyle: 'tee', bot: '#4a3a5a', bottom: 'pants', shoe: '#8a5a3a', hat: 'headphones', hatC: '#2c2c3a', acc: '#52f2ff', mouth: 'smile' }
+];
+const cv = document.getElementById('c'), g = document.createElement('canvas'), c = g.getContext('2d');
+const items = []; let maxX = 0, maxY = 0;
+const put = (img, x, y) => { items.push([img, x, y]); maxX = Math.max(maxX, x + img.width); maxY = Math.max(maxY, y + img.height); };
+const labels = [];
+const label = (s, x, y) => { labels.push([s, x, y]); maxX = Math.max(maxX, x + PX.textWidth(s)); maxY = Math.max(maxY, y + 8); };
+let y = 4;
+const DIRS = ['down', 'right', 'up', 'left'];
+if (ONE != null) {
+  const L = LOOKS[+ONE] || ART.randomLook(+ONE);
+  const s = ART.character(L); let x = 4;
+  for (const d of DIRS) { put(s[d].idle[0], x, y); x += GX; for (const f of s[d].walk) { put(f, x, y); x += GX; } x += 4; }
+  y += GY; x = 4;
+  for (const d of DIRS) { for (const f of s[d].run) { put(f, x, y); x += GX; } x += 4; }
+  y += GY; x = 4;
+  for (const k of ['dance', 'dj', 'sit', 'wave']) for (const f of s.down[k]) { put(f, x, y); x += GX; }
+  for (const f of s.up.dj) { put(f, x, y); x += GX; }
+  for (const f of s.right.dj) { put(f, x, y); x += GX; }
+} else {
+  if (SEC === 'all' || SEC === 'looks') {
+    label('8 LOOKS : BAS, DROITE, HAUT, GAUCHE (REPOS + MARCHE x4) PUIS COURSE x4 (BAS, DROITE, HAUT)', 4, y); y += 12;
+    LOOKS.forEach((L, i) => {
+      const s = ART.character(L); let x = 4;
+      for (const d of DIRS) { put(s[d].idle[0], x, y); x += GX; for (const f of s[d].walk) { put(f, x, y); x += GX; } x += 6; }
+      x += 6;
+      for (const d of ['down', 'right', 'up']) { for (const f of s[d].run) { put(f, x, y); x += GX; } x += 4; }
+      y += GY;
+    });
+  }
+  if (SEC === 'all' || SEC === 'poses') {
+    label('POSES : DANSE x4, MIX (FACE, DOS, PROFIL), ASSIS, SALUT', 4, y); y += 12;
+    let x = 4;
+    for (const L of [LOOKS[2], LOOKS[1]]) {
+      const s = ART.character(L);
+      for (const f of s.down.dance) { put(f, x, y); x += GX; }
+      for (const f of s.down.dj) { put(f, x, y); x += GX; }
+      for (const f of s.up.dj) { put(f, x, y); x += GX; }
+      for (const f of s.right.dj) { put(f, x, y); x += GX; }
+      put(s.down.sit[0], x, y); x += GX;
+      for (const f of s.down.wave) { put(f, x, y); x += GX; }
+      x += 10;
+    }
+    y += GY;
+  }
+  if (SEC === 'all' || SEC === 'gear') {
+    for (const planet of ['musique', 'trail']) {
+      label(planet === 'musique' ? 'MUSIQUE : STADES 1 A 5 (BAS, DROITE, HAUT, GAUCHE)' : 'TRAIL : STADES 1 A 5 (BAS, DROITE, HAUT, GAUCHE)', 4, y); y += 12;
+      let x = 4;
+      for (let st = 1; st <= 5; st++) {
+        const L = Object.assign({}, LOOKS[planet === 'musique' ? 0 : 6], { gear: { musique: planet === 'musique' ? st : 0, trail: planet === 'trail' ? st : 0 }, wear: planet });
+        if (planet === 'trail') Object.assign(L, { hat: 'none', scarf: null, bottom: 'shorts', topStyle: 'tee' });
+        const s = ART.character(L);
+        for (const d of DIRS) { put(s[d].idle[0], x, y); x += GX; }
+        x += 8;
+      }
+      y += GY;
+      // marche du stade 5
+      x = 4;
+      const L5 = Object.assign({}, LOOKS[planet === 'musique' ? 0 : 6], { gear: { musique: 5, trail: 5 }, wear: planet });
+      if (planet === 'trail') Object.assign(L5, { hat: 'none', scarf: null, bottom: 'shorts', topStyle: 'tee' });
+      const s5 = ART.character(L5);
+      for (const d of DIRS) { for (const f of s5[d].walk) { put(f, x, y); x += GX; } x += 6; }
+      y += GY;
+    }
+  }
+}
+g.width = maxX + 4; g.height = maxY + 4;
+c.fillStyle = BG; c.fillRect(0, 0, g.width, g.height);
+// bandes de sol pour lire les pieds
+c.fillStyle = BG2; for (const [img, x, yy] of items) c.fillRect(x - 1, yy + CH - 3, img.width + 2, 3);
+for (const [img, x, yy] of items) c.drawImage(img, x, yy);
+const tb = PX.buf(g.width, g.height); for (const [s, x, yy] of labels) PX.text(tb, s, x, yy, PX.hex('#1a1426'));
+c.drawImage(tb.canvas(true), 0, 0);
+cv.width = g.width * S; cv.height = g.height * S;
+const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.drawImage(g, 0, 0, cv.width, cv.height);
+window.__ready = true;
 </script></body></html>

@@ -1206,6 +1206,2509 @@
    }
   },
   {
+   "id": "musique-deep-house",
+   "name": "Deep house",
+   "parent": "musique-house",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Branche douce du house, née à Chicago au milieu des années 1980 : accords venus du jazz, voix soul et tempo posé autour de 120 BPM.",
+   "hint": "Un salon tamisé, un piano électrique et une voix qui chuchote. Ici, le house baisse la lumière.",
+   "size": 25,
+   "skills": [
+    "Reconnaître des accords enrichis",
+    "Citer Larry Heard et deux héritiers",
+    "Distinguer deep house et house de club"
+   ],
+   "tags": [
+    "house",
+    "deep"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Deep house",
+    "url": "https://fr.wikipedia.org/wiki/Deep_house",
+    "source": "Wikipédia",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Deep house",
+      "url": "https://en.wikipedia.org/wiki/Deep_house",
+      "source": "Wikipedia",
+      "minutes": 12,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Larry Heard",
+      "url": "https://en.wikipedia.org/wiki/Larry_Heard",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel producteur de Chicago, alias Mr. Fingers, est le pionnier de la deep house ?",
+       "choices": [
+        "Larry Heard",
+        "Jeff Mills",
+        "Kevin Saunderson",
+        "Richie Hawtin"
+       ],
+       "answer": 0,
+       "explain": "Avec « Can You Feel It » (1986), Larry Heard pose les bases du genre."
+      },
+      {
+       "q": "D'où viennent surtout les accords riches de la deep house ?",
+       "choices": [
+        "Du jazz et de la soul",
+        "Du heavy metal",
+        "De la musique baroque",
+        "Du punk"
+       ],
+       "answer": 0,
+       "explain": "Septièmes et neuvièmes, héritées du jazz et de la soul, donnent la couleur « deep »."
+      },
+      {
+       "q": "Quel tempo est typique de la deep house ?",
+       "choices": [
+        "Autour de 120 BPM",
+        "Autour de 175 BPM",
+        "Autour de 70 BPM",
+        "Plus de 200 BPM"
+       ],
+       "answer": 0,
+       "explain": "La deep house reste posée, souvent autour de 120 BPM, parfois moins."
+      },
+      {
+       "q": "Quel album de St Germain, sorti en 1995, mêle house et jazz ?",
+       "choices": [
+        "Boulevard",
+        "Homework",
+        "Moon Safari",
+        "Discovery"
+       ],
+       "answer": 0,
+       "explain": "Paru sur F Communications, le label de Laurent Garnier et Éric Morand."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle de 30 secondes : un accord de septième au piano électrique sur un kick feutré",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-deephouse-djoon",
+      "title": "Une soirée house au Djoon",
+      "kind": "club",
+      "where": "Paris 13e",
+      "org": "Djoon",
+      "url": "https://www.djoon.com/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : club parisien connu pour sa programmation house et deep house ; adresse, URL, âge minimum et programmation à confirmer."
+     },
+     {
+      "id": "q-deephouse-ecoute",
+      "title": "Écoute guidée : trois morceaux de Larry Heard, carnet en main",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (discographie de Larry Heard)",
+      "url": "https://en.wikipedia.org/wiki/Larry_Heard",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : choisir les morceaux dans la discographie de la page, puis les écouter sur une plateforme légale en notant les accords qui changent."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Bonnet de velours",
+    "desc": "Un bonnet doux qui étouffe les bruits et garde les accords."
+   },
+   "building": {
+    "name": "Salon d'écoute deep",
+    "desc": "Un salon aux lumières basses, avec un piano électrique."
+   }
+  },
+  {
+   "id": "musique-acid-house",
+   "name": "Acid house",
+   "parent": "musique-house",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Né à Chicago au milieu des années 1980, l'acid house détourne la basse Roland TB-303 : filtre qui s'ouvre, résonance qui couine, notes qui glissent.",
+   "hint": "Une petite boîte argentée qui s'était mal vendue, un bouton qu'on tourne, et un cri qui traverse l'Atlantique.",
+   "size": 25,
+   "skills": [
+    "Reconnaître le son d'une TB-303",
+    "Expliquer coupure, résonance et accent",
+    "Raconter le Second Summer of Love"
+   ],
+   "tags": [
+    "acid",
+    "tb-303"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Acid house",
+    "url": "https://fr.wikipedia.org/wiki/Acid_house",
+    "source": "Wikipédia",
+    "minutes": 8,
+    "lang": "fr",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Roland TB-303",
+      "url": "https://en.wikipedia.org/wiki/Roland_TB-303",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Second Summer of Love",
+      "url": "https://en.wikipedia.org/wiki/Second_Summer_of_Love",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Pour qui Roland avait-il conçu la TB-303 ?",
+       "choices": [
+        "Des guitaristes qui voulaient une basse d'accompagnement",
+        "Des DJ de club",
+        "Des orchestres symphoniques",
+        "Des batteurs de jazz"
+       ],
+       "answer": 0,
+       "explain": "Elle devait imiter une basse ; détournée à Chicago, elle a donné le son acid."
+      },
+      {
+       "q": "Quel groupe de Chicago signe « Acid Tracks » en 1987 ?",
+       "choices": [
+        "Phuture",
+        "Kraftwerk",
+        "Basic Channel",
+        "Orbital"
+       ],
+       "answer": 0,
+       "explain": "Phuture réunit DJ Pierre, Spanky et Herb J ; le disque sort sur Trax Records."
+      },
+      {
+       "q": "Quel réglage fait « siffler » le filtre de la 303 ?",
+       "choices": [
+        "La résonance",
+        "Le volume",
+        "Le tempo",
+        "La balance"
+       ],
+       "answer": 0,
+       "explain": "La résonance renforce les fréquences autour de la coupure jusqu'au sifflement."
+      },
+      {
+       "q": "Quel symbole accompagne l'acid house au Royaume-Uni en 1988 ?",
+       "choices": [
+        "Le smiley jaune",
+        "Une étoile rouge",
+        "Un trèfle",
+        "Une tête de mort"
+       ],
+       "answer": 0,
+       "explain": "Le smiley s'affiche sur les flyers et les t-shirts du Second Summer of Love."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Enregistrer 30 secondes d'une ligne de basse en dent de scie en tournant la coupure et la résonance",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-acidh-ecoute",
+      "title": "Écoute guidée : suivre le filtre dans « Acid Tracks »",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page de Phuture)",
+      "url": "https://en.wikipedia.org/wiki/Phuture",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : lire la page, puis écouter le morceau sur une plateforme légale en notant chaque ouverture du filtre."
+     },
+     {
+      "id": "q-acidh-technoimport",
+      "title": "Chercher un disque acid chez un disquaire",
+      "kind": "sortie",
+      "where": "Paris 11e",
+      "org": "Techno Import",
+      "url": "https://shotgun.live/fr/events/techno-import-vinyl-only",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : disquaire parisien (rue des Taillandiers). L'URL mène à une page de soirée de la boutique ; chercher sa page officielle et ses horaires."
+     },
+     {
+      "id": "q-acidh-rex",
+      "title": "Guetter une soirée acid au Rex Club",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : club historique sous le Grand Rex ; repérer dans la programmation les soirées où l'acid est annoncé."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Halo acide",
+    "desc": "Un halo jaune qui couine quand tu tournes la tête."
+   },
+   "building": {
+    "name": "Atelier 303",
+    "desc": "Un atelier où des boîtiers argentés couinent en boucle."
+   }
+  },
+  {
+   "id": "musique-afro-house",
+   "name": "Afro house",
+   "parent": "musique-house",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Le house rencontre les percussions, les chants et les polyrythmies d'Afrique. L'Afrique du Sud en est l'un des grands foyers.",
+   "hint": "Un kick régulier, et tout autour, des tambours qui se répondent. Suis les mains, pas seulement les pieds.",
+   "size": 20,
+   "skills": [
+    "Repérer les percussions autour du kick",
+    "Expliquer la polyrythmie",
+    "Citer Black Coffee et le kwaito"
+   ],
+   "tags": [
+    "house",
+    "afrique"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Afro house",
+    "url": "https://en.wikipedia.org/wiki/Afro_house",
+    "source": "Wikipedia",
+    "minutes": 6,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Kwaito",
+      "url": "https://en.wikipedia.org/wiki/Kwaito",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Black Coffee (DJ)",
+      "url": "https://en.wikipedia.org/wiki/Black_Coffee_(DJ)",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel pays est l'un des grands foyers de l'afro house ?",
+       "choices": [
+        "L'Afrique du Sud",
+        "L'Islande",
+        "Le Canada",
+        "Le Japon"
+       ],
+       "answer": 0,
+       "explain": "Nourrie par le kwaito et la deep house, l'afro house y est très populaire."
+      },
+      {
+       "q": "Que signifie « polyrythmie » ?",
+       "choices": [
+        "Plusieurs rythmes joués en même temps",
+        "Un rythme très lent",
+        "Un seul instrument",
+        "Un morceau sans rythme"
+       ],
+       "answer": 0,
+       "explain": "Par exemple trois coups d'un côté pendant deux de l'autre."
+      },
+      {
+       "q": "Quel DJ sud-africain a remporté un Grammy en 2022 ?",
+       "choices": [
+        "Black Coffee",
+        "Frankie Knuckles",
+        "Jeff Mills",
+        "Larry Heard"
+       ],
+       "answer": 0,
+       "explain": "Pour l'album « Subconsciously », dans la catégorie musique électronique."
+      },
+      {
+       "q": "Quel genre sud-africain des années 1990 a préparé le terrain ?",
+       "choices": [
+        "Le kwaito",
+        "Le gabber",
+        "La dub techno",
+        "Le footwork"
+       ],
+       "answer": 0,
+       "explain": "Le kwaito ralentit le house et y pose des voix, dans les townships."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif afro house : kick sur chaque temps, percussion en 3-3-2 (pas 1, 4, 7, 9, 12 et 15)",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "clap",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "hatHits": [
+      0,
+      3,
+      6,
+      8,
+      11,
+      14
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-afrohouse-nova",
+      "title": "Écouter Radio Nova et repérer un morceau aux percussions africaines",
+      "kind": "enligne",
+      "where": "En ligne (radio parisienne)",
+      "org": "Radio Nova",
+      "url": "https://www.nova.fr/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : radio parisienne ouverte aux musiques africaines ; l'afro house n'y est pas garantie à toute heure."
+     },
+     {
+      "id": "q-afrohouse-blackcoffee",
+      "title": "Écoute guidée : un set de Black Coffee, en suivant une seule percussion",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page de Black Coffee)",
+      "url": "https://en.wikipedia.org/wiki/Black_Coffee_(DJ)",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : partir de la page pour trouver un set officiel sur une plateforme légale."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Bracelets à grelots",
+    "desc": "Des bracelets qui tintent en polyrythmie."
+   },
+   "building": {
+    "name": "Cour des tambours",
+    "desc": "Une cour où les percussions du village se répondent."
+   }
+  },
+  {
+   "id": "musique-amapiano",
+   "name": "Amapiano",
+   "parent": "musique-house",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Né en Afrique du Sud au milieu des années 2010, l'amapiano mêle pianos jazzy, nappes de deep house et basse percussive « log drum » sur un tempo posé.",
+   "hint": "Un nom qui veut dire « les pianos ». Pourtant, ce qui fait onduler la foule, c'est une basse qui frappe comme un tambour de bois.",
+   "size": 20,
+   "skills": [
+    "Reconnaître une log drum",
+    "Situer l'amapiano dans l'histoire sud-africaine",
+    "Comparer le tempo de l'amapiano et du house"
+   ],
+   "tags": [
+    "amapiano",
+    "afrique"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Amapiano",
+    "url": "https://en.wikipedia.org/wiki/Amapiano",
+    "source": "Wikipedia",
+    "minutes": 8,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Kabza De Small",
+      "url": "https://en.wikipedia.org/wiki/Kabza_De_Small",
+      "source": "Wikipedia",
+      "minutes": 5,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Kwaito",
+      "url": "https://en.wikipedia.org/wiki/Kwaito",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Que veut dire « amapiano » ?",
+       "choices": [
+        "Les pianos",
+        "La danse",
+        "Le tambour",
+        "La nuit"
+       ],
+       "answer": 0,
+       "explain": "En zoulou, le préfixe « ama- » marque le pluriel."
+      },
+      {
+       "q": "Quel son grave et percussif est la signature de l'amapiano ?",
+       "choices": [
+        "La log drum",
+        "La TB-303",
+        "Le hoover",
+        "L'Amen break"
+       ],
+       "answer": 0,
+       "explain": "Une basse courte et boisée, aux rythmes syncopés."
+      },
+      {
+       "q": "Le tempo de l'amapiano est plutôt…",
+       "choices": [
+        "Plus lent que le house, vers 110 à 115 BPM",
+        "Très rapide, vers 175 BPM",
+        "Supérieur à 200 BPM",
+        "Sans aucune pulsation"
+       ],
+       "answer": 0,
+       "explain": "Un tempo posé, qui fait danser avec les épaules."
+      },
+      {
+       "q": "Quelle chanson de Tyla, teintée d'amapiano, a reçu un Grammy en 2024 ?",
+       "choices": [
+        "Water",
+        "Move Your Body",
+        "Strings of Life",
+        "Can You Feel It"
+       ],
+       "answer": 0,
+       "explain": "Premier Grammy de la meilleure performance de musique africaine."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire 30 secondes de boucle amapiano : shakers, accords de piano et une basse percussive syncopée",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-amapiano-boiler",
+      "title": "Regarder un set amapiano filmé et observer les danseurs",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Boiler Room",
+      "url": "https://boilerroom.tv/",
+      "price": "Voir le site",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : plateforme de sets filmés ; chercher un set amapiano enregistré en Afrique du Sud."
+     },
+     {
+      "id": "q-amapiano-water",
+      "title": "Écoute guidée : repérer la log drum dans « Water » de Tyla",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page du morceau)",
+      "url": "https://en.wikipedia.org/wiki/Water_(Tyla_song)",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : URL de la page ; écouter ensuite le morceau sur une plateforme légale."
+     }
+    ]
+   },
+   "item": {
+    "slot": "pieds",
+    "name": "Sandales d'ondulation",
+    "desc": "Des sandales qui ralentissent tes pas au bon tempo."
+   },
+   "building": {
+    "name": "Terrasse aux pianos",
+    "desc": "Une terrasse où un piano joue au coucher du soleil."
+   }
+  },
+  {
+   "id": "musique-footwork",
+   "name": "Footwork",
+   "parent": "musique-house",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Né à Chicago dans le sillage de la ghetto house et du juke, le footwork file autour de 160 BPM : kicks décalés, voix en boucle et danse de pieds en duel.",
+   "hint": "Un cercle de craie sur un parking. Ceux qui entrent dedans dansent plus vite que leur ombre.",
+   "size": 20,
+   "skills": [
+    "Ressentir 160 et 80 BPM",
+    "Reconnaître des kicks décalés",
+    "Citer DJ Rashad et RP Boo"
+   ],
+   "tags": [
+    "footwork",
+    "chicago"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Footwork (genre)",
+    "url": "https://en.wikipedia.org/wiki/Footwork_(genre)",
+    "source": "Wikipedia",
+    "minutes": 6,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Ghetto house",
+      "url": "https://en.wikipedia.org/wiki/Ghetto_house",
+      "source": "Wikipedia",
+      "minutes": 5,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "DJ Rashad",
+      "url": "https://en.wikipedia.org/wiki/DJ_Rashad",
+      "source": "Wikipedia",
+      "minutes": 5,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Dans quelle ville le footwork est-il né ?",
+       "choices": [
+        "Chicago",
+        "Rotterdam",
+        "Berlin",
+        "Johannesburg"
+       ],
+       "answer": 0,
+       "explain": "Il descend de la ghetto house et du juke, deux styles de Chicago."
+      },
+      {
+       "q": "Quel est le tempo typique du footwork ?",
+       "choices": [
+        "Autour de 160 BPM",
+        "Autour de 90 BPM",
+        "Autour de 120 BPM",
+        "Plus de 250 BPM"
+       ],
+       "answer": 0,
+       "explain": "Très rapide pour les pieds, souvent ressenti à moitié (80) par le haut du corps."
+      },
+      {
+       "q": "Quel label anglais publie la compilation « Bangs & Works » en 2010 ?",
+       "choices": [
+        "Planet Mu",
+        "Trax Records",
+        "Kompakt",
+        "Rotterdam Records"
+       ],
+       "answer": 0,
+       "explain": "Cette compilation fait découvrir la scène de Chicago au reste du monde."
+      },
+      {
+       "q": "Le footwork est d'abord…",
+       "choices": [
+        "Une musique et une danse de pieds en duel",
+        "Une musique de film",
+        "Un style de chorale",
+        "Une musique pour s'endormir"
+       ],
+       "answer": 0,
+       "explain": "Les danseurs s'affrontent en cercle ; la musique est pensée pour eux."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif footwork à 16 pas : kicks en groupes de trois (pas 1, 4, 7, 11 et 14), clap sur les temps 2 et 4",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "clap",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      3,
+      6,
+      10,
+      13
+     ],
+     "clapHits": [
+      4,
+      12
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-footwork-planetmu",
+      "title": "Écouter la compilation « Bangs & Works » et compter les kicks",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Planet Mu",
+      "url": "https://planet.mu/",
+      "price": "Voir le site",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : site du label anglais ; chercher la compilation dans le catalogue et écouter les extraits."
+     },
+     {
+      "id": "q-footwork-rashad",
+      "title": "Écoute guidée : « Double Cup » de DJ Rashad, à 160 puis à 80",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page de DJ Rashad)",
+      "url": "https://en.wikipedia.org/wiki/DJ_Rashad",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : lire la page, puis écouter l'album sur une plateforme légale en tapant du pied à 160, puis à 80."
+     }
+    ]
+   },
+   "item": {
+    "slot": "pieds",
+    "name": "Baskets à ressort",
+    "desc": "Des baskets qui doublent la vitesse de tes pas."
+   },
+   "building": {
+    "name": "Cercle de battle",
+    "desc": "Un cercle tracé à la craie pour les duels de danse."
+   }
+  },
+  {
+   "id": "musique-minimal",
+   "name": "Techno minimale",
+   "parent": "musique-techno",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Une techno réduite à l'essentiel : peu de sons, de longues boucles et des micro-variations. Robert Hood la baptise à Detroit en 1994 ; Cologne et Berlin la font briller dans les années 2000.",
+   "hint": "Une salle presque vide. Plus tu écoutes, plus tu entends ce qui manque.",
+   "size": 25,
+   "skills": [
+    "Repérer une micro-variation",
+    "Citer Robert Hood et Richie Hawtin",
+    "Expliquer l'art d'enlever"
+   ],
+   "tags": [
+    "techno",
+    "minimale"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Techno minimale",
+    "url": "https://fr.wikipedia.org/wiki/Techno_minimale",
+    "source": "Wikipédia",
+    "minutes": 6,
+    "lang": "fr",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Minimal techno",
+      "url": "https://en.wikipedia.org/wiki/Minimal_techno",
+      "source": "Wikipedia",
+      "minutes": 10,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Robert Hood",
+      "url": "https://en.wikipedia.org/wiki/Robert_Hood",
+      "source": "Wikipedia",
+      "minutes": 5,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel disque de Robert Hood (1994) est souvent cité comme acte fondateur de la minimale ?",
+       "choices": [
+        "Minimal Nation",
+        "Strings of Life",
+        "Acid Tracks",
+        "Music for Airports"
+       ],
+       "answer": 0,
+       "explain": "Hood y garde le groove et retire tout le superflu."
+      },
+      {
+       "q": "Quel est le principe de la techno minimale ?",
+       "choices": [
+        "Retirer le superflu pour garder le groove",
+        "Empiler un maximum de sons",
+        "Jouer sans kick",
+        "Accélérer sans cesse"
+       ],
+       "answer": 0,
+       "explain": "Peu d'éléments, mais chacun compte, et les petits changements deviennent des événements."
+      },
+      {
+       "q": "Sous quel nom Richie Hawtin sort-il des disques dès 1993 ?",
+       "choices": [
+        "Plastikman",
+        "Mr. Fingers",
+        "Second Phase",
+        "Phuture"
+       ],
+       "answer": 0,
+       "explain": "Il fonde ensuite le label Minus en 1998."
+      },
+      {
+       "q": "Quel label de Cologne cultive une minimale plus mélodique ?",
+       "choices": [
+        "Kompakt",
+        "Trax Records",
+        "Planet Mu",
+        "Hyperdub"
+       ],
+       "answer": 0,
+       "explain": "Kompakt est fondé à Cologne à la fin des années 1990."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif minimal : kick sur chaque temps, charley sur les contretemps, et un seul petit clic",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "clap",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "hatHits": [
+      2,
+      6,
+      10,
+      14
+     ],
+     "clapHits": [
+      14
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-minimal-ecoute",
+      "title": "Écoute guidée : « Minimal Nation » de Robert Hood, en comptant les mesures",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page de Robert Hood)",
+      "url": "https://en.wikipedia.org/wiki/Robert_Hood",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : lire la page, puis écouter le disque sur une plateforme légale en notant chaque changement."
+     },
+     {
+      "id": "q-minimal-yoyaku",
+      "title": "Fouiller les bacs minimal d'un disquaire parisien",
+      "kind": "sortie",
+      "where": "Paris",
+      "org": "Yoyaku",
+      "url": "https://yoyaku.io/",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : disquaire et distributeur parisien réputé pour la minimale ; adresse, horaires et URL à confirmer."
+     },
+     {
+      "id": "q-minimal-rex",
+      "title": "Écouter un set long au Rex Club et noter les changements",
+      "kind": "club",
+      "where": "Paris 2e",
+      "org": "Rex Club",
+      "url": "https://rexclub.com/billetterie/",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : club historique sous le Grand Rex ; choisir une soirée annoncée minimale ou techno."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque blanc épuré",
+    "desc": "Un casque sans logo ni bouton superflu."
+   },
+   "building": {
+    "name": "Galerie blanche",
+    "desc": "Une salle vide où un seul son est exposé."
+   }
+  },
+  {
+   "id": "musique-dub-techno",
+   "name": "Dub techno",
+   "parent": "musique-techno",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Née à Berlin au début des années 1990 avec Basic Channel, la dub techno noie des accords brefs dans le delay et la réverbération, sur un kick feutré.",
+   "hint": "Un accord tombe dans l'eau. Les ronds s'élargissent, s'élargissent, et ne s'arrêtent jamais vraiment.",
+   "size": 20,
+   "skills": [
+    "Repérer un accord et ses échos",
+    "Relier dub jamaïcain et techno",
+    "Citer Basic Channel et Hard Wax"
+   ],
+   "tags": [
+    "techno",
+    "dub"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Dub techno",
+    "url": "https://en.wikipedia.org/wiki/Dub_techno",
+    "source": "Wikipedia",
+    "minutes": 6,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Basic Channel",
+      "url": "https://en.wikipedia.org/wiki/Basic_Channel",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "King Tubby",
+      "url": "https://en.wikipedia.org/wiki/King_Tubby",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel duo berlinois a lancé la dub techno ?",
+       "choices": [
+        "Basic Channel",
+        "Daft Punk",
+        "Phuture",
+        "Scorpion Kings"
+       ],
+       "answer": 0,
+       "explain": "Moritz von Oswald et Mark Ernestus, à partir de 1993."
+      },
+      {
+       "q": "Quels effets dominent la dub techno ?",
+       "choices": [
+        "Le delay et la réverbération",
+        "La distorsion extrême",
+        "L'auto-tune",
+        "Aucun effet"
+       ],
+       "answer": 0,
+       "explain": "Les échos répètent l'accord, la réverbération l'enveloppe de brume."
+      },
+      {
+       "q": "De quel pays vient le dub ?",
+       "choices": [
+        "La Jamaïque",
+        "L'Allemagne",
+        "Le Japon",
+        "L'Afrique du Sud"
+       ],
+       "answer": 0,
+       "explain": "King Tubby et Lee « Scratch » Perry remixent le reggae dans les années 1970."
+      },
+      {
+       "q": "Comment fonctionne un écho à bande comme le Space Echo ?",
+       "choices": [
+        "Une boucle de bande enregistre le son puis le relit un peu plus tard",
+        "Un micro capte l'écho d'une montagne",
+        "Un second musicien rejoue la note",
+        "Le DJ crie dans un tuyau"
+       ],
+       "answer": 0,
+       "explain": "Une tête enregistre, d'autres têtes relisent : le son revient en écho."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Enregistrer 30 secondes d'un accord bref noyé dans un delay, sur un kick feutré",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-dubtechno-hardwax",
+      "title": "Parcourir le catalogue d'un disquaire berlinois historique",
+      "kind": "enligne",
+      "where": "En ligne (boutique à Berlin)",
+      "org": "Hard Wax",
+      "url": "https://hardwax.com/",
+      "price": "Voir le site",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : écouter les extraits proposés pour les disques de Basic Channel et de ses labels."
+     },
+     {
+      "id": "q-dubtechno-ecoute",
+      "title": "Écoute guidée : un dub de King Tubby, puis un disque de Basic Channel",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page de Basic Channel)",
+      "url": "https://en.wikipedia.org/wiki/Basic_Channel",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : écouter les deux sur une plateforme légale et noter ce que l'écho fait dans chacun."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Brume d'échos",
+    "desc": "Une brume légère où chacun de tes pas résonne."
+   },
+   "building": {
+    "name": "Bassin des échos",
+    "desc": "Un bassin brumeux où les sons ricochent longtemps."
+   }
+  },
+  {
+   "id": "musique-hardcore",
+   "name": "Hardcore",
+   "parent": "musique-techno",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Né au début des années 1990, notamment aux Pays-Bas avec le gabber de Rotterdam : kicks saturés, tempos de 160 BPM et plus, énergie sans frein.",
+   "hint": "Une forge où le marteau frappe plus vite que ton cœur. Prends des bouchons avant d'entrer.",
+   "size": 20,
+   "skills": [
+    "Reconnaître un kick saturé",
+    "Situer Rotterdam et le gabber",
+    "Distinguer happy hardcore, frenchcore et speedcore"
+   ],
+   "tags": [
+    "hardcore",
+    "gabber"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Gabber",
+    "url": "https://fr.wikipedia.org/wiki/Gabber",
+    "source": "Wikipédia",
+    "minutes": 6,
+    "lang": "fr",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Hardcore (electronic dance music genre)",
+      "url": "https://en.wikipedia.org/wiki/Hardcore_(electronic_dance_music_genre)",
+      "source": "Wikipedia",
+      "minutes": 10,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Happy hardcore",
+      "url": "https://en.wikipedia.org/wiki/Happy_hardcore",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Dans quelle ville néerlandaise naît le gabber ?",
+       "choices": [
+        "Rotterdam",
+        "Bruxelles",
+        "Chicago",
+        "Berlin"
+       ],
+       "answer": 0,
+       "explain": "Le label Rotterdam Records en devient un pilier au début des années 1990."
+      },
+      {
+       "q": "Quel est le tempo courant du hardcore ?",
+       "choices": [
+        "Entre 160 et 200 BPM",
+        "Entre 60 et 80 BPM",
+        "Autour de 120 BPM",
+        "Sans pulsation"
+       ],
+       "answer": 0,
+       "explain": "Et le speedcore va encore plus vite, au-delà de 200 BPM."
+      },
+      {
+       "q": "Comment obtient-on le kick du hardcore ?",
+       "choices": [
+        "En saturant un kick de boîte à rythmes",
+        "Avec une contrebasse",
+        "En frappant un tambour en bois",
+        "Avec une voix"
+       ],
+       "answer": 0,
+       "explain": "La distorsion transforme le kick en un son long, presque une note."
+      },
+      {
+       "q": "Pourquoi porter des bouchons d'oreilles en soirée hardcore ?",
+       "choices": [
+        "Un volume élevé peut abîmer l'audition pour toujours",
+        "Pour danser plus vite",
+        "Pour ne plus entendre le kick",
+        "C'est une mode sans raison"
+       ],
+       "answer": 0,
+       "explain": "Des bouchons adaptés baissent le volume sans couper la musique."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire 30 secondes de kick saturé à 170 BPM au moins, avec un clap sur les temps 2 et 4",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-hardcore-oreilles",
+      "title": "Préparer ses oreilles avant une soirée rapide et forte",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Ear We Are",
+      "url": "https://earweare.org/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : association de prévention des risques auditifs ; lire ses conseils avant toute soirée."
+     },
+     {
+      "id": "q-hardcore-ecoute",
+      "title": "Écoute guidée : du gabber au frenchcore, en comptant les BPM",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia (page Gabber)",
+      "url": "https://en.wikipedia.org/wiki/Gabber",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : choisir des morceaux cités sur la page et les écouter à volume modéré sur une plateforme légale."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Bouchons d'oreilles d'or",
+    "desc": "Des bouchons précieux qui protègent tes oreilles pour toujours."
+   },
+   "building": {
+    "name": "Forge à kicks",
+    "desc": "Une forge où chaque coup de marteau sonne comme un kick saturé."
+   }
+  },
+  {
+   "id": "musique-idm",
+   "name": "IDM et électronique d'écoute",
+   "parent": "musique-ambient",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Au début des années 1990, des producteurs britanniques inventent une électronique faite pour l'écoute, aux rythmes complexes, autour du label Warp.",
+   "hint": "Une musique née des raves qu'on écoute assis, casque sur les oreilles. Ses propres artistes détestent son nom.",
+   "size": 20,
+   "skills": [
+    "Reconnaître un rythme déconstruit",
+    "Citer trois artistes du label Warp",
+    "Expliquer pourquoi le mot IDM fait débat"
+   ],
+   "tags": [
+    "idm",
+    "ecoute",
+    "warp"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Intelligent dance music",
+    "url": "https://en.wikipedia.org/wiki/Intelligent_dance_music",
+    "source": "Wikipedia",
+    "minutes": 10,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Warp (label)",
+      "url": "https://en.wikipedia.org/wiki/Warp_(record_label)",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Aphex Twin",
+      "url": "https://fr.wikipedia.org/wiki/Aphex_Twin",
+      "source": "Wikipédia",
+      "minutes": 10,
+      "lang": "fr",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel label de Sheffield est associé à l'IDM ?",
+       "choices": [
+        "Warp",
+        "Tommy Boy",
+        "Hyperdub",
+        "Def Jam"
+       ],
+       "answer": 0,
+       "explain": "Fondé à Sheffield en 1989, Warp publie Aphex Twin, Autechre et Boards of Canada."
+      },
+      {
+       "q": "Quelle compilation de Warp, sortie en 1992, lance l'idée d'une électronique « d'écoute » ?",
+       "choices": [
+        "Artificial Intelligence",
+        "Music for Airports",
+        "Timeless",
+        "Computer World"
+       ],
+       "answer": 0,
+       "explain": "Elle réunit notamment Aphex Twin et Autechre, avec l'idée d'une musique électronique à écouter chez soi."
+      },
+      {
+       "q": "Que signifie le sigle IDM ?",
+       "choices": [
+        "Intelligent Dance Music",
+        "International DJ Meeting",
+        "Instrumental Digital Music",
+        "Independent Dub Movement"
+       ],
+       "answer": 0,
+       "explain": "Le terme se répand sur une liste de discussion en ligne. Beaucoup d'artistes le trouvent prétentieux."
+      },
+      {
+       "q": "Quel trait rythmique est typique de l'IDM ?",
+       "choices": [
+        "Des rythmes découpés et irréguliers",
+        "Un kick sur chaque temps sans aucune variation",
+        "L'absence totale de sons électroniques",
+        "Un tempo fixe de 170 BPM"
+       ],
+       "answer": 0,
+       "explain": "Les coups tombent à côté des temps attendus et le rythme change souvent en cours de morceau."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle de 30 secondes au rythme irrégulier, sans kick sur chaque temps",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-idm-warp",
+      "title": "Explorer le catalogue de Warp et écouter trois artistes différents",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Warp Records",
+      "url": "https://warp.net/",
+      "price": "Gratuit (extraits)",
+      "mode": "seul",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : adresse du site du label et extraits disponibles."
+     },
+     {
+      "id": "q-idm-gaite",
+      "title": "Assister à un concert de musique électronique expérimentale à la Gaîté Lyrique",
+      "kind": "evenement",
+      "where": "Paris 3e",
+      "org": "La Gaîté Lyrique",
+      "url": "https://gaite-lyrique.net/",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : lieu des cultures numériques, programmation variable ; choisir une date électronique."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque aux fils emmêlés",
+    "desc": "Un casque d'écoute dont les fils dessinent des motifs imprévisibles."
+   },
+   "building": {
+    "name": "Atelier des rythmes cassés",
+    "desc": "Une cabane pleine d'horloges qui ne battent jamais pareil."
+   }
+  },
+  {
+   "id": "musique-breakbeat",
+   "name": "Breakbeat et big beat",
+   "parent": "musique-dnb-jungle",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Des rythmes bâtis sur des breaks de batterie funk, des fêtes du Bronx des années 1970 au big beat britannique de la fin des années 1990.",
+   "hint": "Quand tous les musiciens se taisent sauf le batteur, la foule s'enflamme. Un DJ a eu l'idée de faire durer ce moment.",
+   "size": 20,
+   "skills": [
+    "Repérer un break dans un morceau funk",
+    "Distinguer un breakbeat d'un 4/4",
+    "Citer deux artistes big beat"
+   ],
+   "tags": [
+    "breakbeat",
+    "big-beat",
+    "funk"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Breakbeat",
+    "url": "https://en.wikipedia.org/wiki/Breakbeat",
+    "source": "Wikipedia",
+    "minutes": 8,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Funky Drummer",
+      "url": "https://en.wikipedia.org/wiki/Funky_Drummer",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Big beat",
+      "url": "https://en.wikipedia.org/wiki/Big_beat",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Qu'est-ce qu'un break dans un morceau funk ?",
+       "choices": [
+        "Un passage où la batterie joue presque seule",
+        "La fin du morceau",
+        "Un solo de guitare",
+        "Une coupure de courant"
+       ],
+       "answer": 0,
+       "explain": "Les autres instruments se taisent quelques mesures : il ne reste que le rythme."
+      },
+      {
+       "q": "Quel DJ du Bronx enchaînait deux copies d'un même disque pour prolonger le break ?",
+       "choices": [
+        "DJ Kool Herc",
+        "Frankie Knuckles",
+        "Derrick May",
+        "Giorgio Moroder"
+       ],
+       "answer": 0,
+       "explain": "Au début des années 1970, il passe d'une platine à l'autre pour faire durer le passage de batterie."
+      },
+      {
+       "q": "Quel morceau de James Brown contient un break de Clyde Stubblefield très samplé ?",
+       "choices": [
+        "« Funky Drummer »",
+        "« Le Freak »",
+        "« Planet Rock »",
+        "« Billie Jean »"
+       ],
+       "answer": 0,
+       "explain": "Sorti en 1970, son break de batterie a été repris par d'innombrables morceaux de hip-hop."
+      },
+      {
+       "q": "Quel artiste britannique est associé au big beat ?",
+       "choices": [
+        "Fatboy Slim",
+        "Frankie Knuckles",
+        "Tiësto",
+        "Brian Eno"
+       ],
+       "answer": 0,
+       "explain": "Avec The Chemical Brothers et The Prodigy, il porte ce son à la fin des années 1990."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un breakbeat entre 120 et 140 BPM : kick sur 0, 6 et 10, snare sur 4 et 12",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "snare",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      6,
+      10
+     ],
+     "snareHits": [
+      4,
+      12
+     ],
+     "bpmMin": 120,
+     "bpmMax": 140
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-breakbeat-whosampled",
+      "title": "Chercher sur WhoSampled combien de morceaux reprennent « Funky Drummer »",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "WhoSampled",
+      "url": "https://www.whosampled.com/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : base de données des samples, en anglais."
+     },
+     {
+      "id": "q-breakbeat-disquaire",
+      "title": "Fouiller les bacs funk et soul d'un disquaire à la recherche d'un break",
+      "kind": "sortie",
+      "where": "Paris 3e",
+      "org": "Superfly Records",
+      "price": "Entrée libre",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : disquaire funk, soul et jazz ; adresse et horaires à confirmer."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Baguettes de batteur",
+    "desc": "Deux baguettes usées qui tapent des rythmes cassés."
+   },
+   "building": {
+    "name": "Platines du Bronx",
+    "desc": "Deux platines côte à côte pour faire durer le break à l'infini."
+   }
+  },
+  {
+   "id": "musique-uk-garage",
+   "name": "UK garage et 2-step",
+   "parent": "musique-dnb-jungle",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "À Londres, au milieu des années 1990, le garage américain accélère, se décale et devient le 2-step, porté par les radios pirates.",
+   "hint": "Un kick qui saute des temps, des voix découpées en morceaux : le groove londonien d'avant le grime et le dubstep.",
+   "size": 20,
+   "skills": [
+    "Reconnaître un rythme 2-step",
+    "Repérer une voix découpée",
+    "Situer le garage entre house et dubstep"
+   ],
+   "tags": [
+    "uk-garage",
+    "2-step",
+    "londres"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "UK garage",
+    "url": "https://en.wikipedia.org/wiki/UK_garage",
+    "source": "Wikipedia",
+    "minutes": 10,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "2-step garage",
+      "url": "https://en.wikipedia.org/wiki/2-step_garage",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "UK garage",
+      "url": "https://fr.wikipedia.org/wiki/UK_garage",
+      "source": "Wikipédia",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Dans quelle ville le UK garage s'est-il développé ?",
+       "choices": [
+        "Londres",
+        "Chicago",
+        "Berlin",
+        "Detroit"
+       ],
+       "answer": 0,
+       "explain": "Il naît dans les clubs et sur les radios pirates londoniennes au milieu des années 1990."
+      },
+      {
+       "q": "Que fait le kick dans un rythme 2-step ?",
+       "choices": [
+        "Il saute certains temps au lieu de frapper les quatre",
+        "Il frappe seize fois par mesure",
+        "Il disparaît totalement",
+        "Il double à chaque mesure"
+       ],
+       "answer": 0,
+       "explain": "Le kick quitte le « four on the floor » : le rythme se met à rebondir."
+      },
+      {
+       "q": "Quel chanteur a connu le succès avec Artful Dodger sur « Re-Rewind » ?",
+       "choices": [
+        "Craig David",
+        "Goldie",
+        "Burial",
+        "Kavinsky"
+       ],
+       "answer": 0,
+       "explain": "Sorti en 1999, le morceau fait connaître le 2-step bien au-delà des clubs."
+      },
+      {
+       "q": "Quels genres sont nés en partie du UK garage ?",
+       "choices": [
+        "Le grime et le dubstep",
+        "Le disco et la soul",
+        "Le rock et le punk",
+        "La bossa nova et la samba"
+       ],
+       "answer": 0,
+       "explain": "Le grime met les MC au premier plan, le dubstep part des versions les plus sombres du garage."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle 2-step de 30 secondes avec une voix découpée en petits morceaux",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-garage-rinse",
+      "title": "Écouter une émission de Rinse FM, radio née pirate à Londres",
+      "kind": "enligne",
+      "where": "En ligne (studio à Londres)",
+      "org": "Rinse FM",
+      "url": "https://www.rinse.fm/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : radio née pirate à Londres en 1994, passée par le garage, le grime et le dubstep."
+     },
+     {
+      "id": "q-garage-rinse-france",
+      "title": "Écouter Rinse France et repérer un morceau au rythme 2-step",
+      "kind": "enligne",
+      "where": "En ligne (studio à Paris)",
+      "org": "Rinse France",
+      "url": "https://www.scenesradio.com/rinse-france",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier. Page déjà utilisée pour le nœud Jungle et drum and bass."
+     }
+    ]
+   },
+   "item": {
+    "slot": "dos",
+    "name": "Blouson satiné",
+    "desc": "Un blouson brillant, tenue de soirée garage."
+   },
+   "building": {
+    "name": "Studio pirate",
+    "desc": "Une petite pièce sous les toits avec deux platines, un micro et une antenne."
+   }
+  },
+  {
+   "id": "musique-dubstep",
+   "name": "Dubstep",
+   "parent": "musique-dnb-jungle",
+   "depth": 4,
+   "tier": 3,
+   "branch": "ecouter",
+   "desc": "Né au sud de Londres au début des années 2000 : un tempo de 140 BPM ressenti à moitié, des basses sub et beaucoup d'espace.",
+   "hint": "Un disquaire de Croydon, une cave londonienne, et des basses si graves qu'on les sent plus qu'on ne les entend.",
+   "size": 25,
+   "skills": [
+    "Ressentir un rythme en demi-tempo",
+    "Distinguer sub et wobble",
+    "Situer le dubstep des origines et le brostep"
+   ],
+   "tags": [
+    "dubstep",
+    "basses",
+    "londres"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Dubstep",
+    "url": "https://en.wikipedia.org/wiki/Dubstep",
+    "source": "Wikipedia",
+    "minutes": 12,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Dubstep",
+      "url": "https://fr.wikipedia.org/wiki/Dubstep",
+      "source": "Wikipédia",
+      "minutes": 8,
+      "lang": "fr",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Hyperdub",
+      "url": "https://en.wikipedia.org/wiki/Hyperdub",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel est le tempo typique du dubstep ?",
+       "choices": [
+        "Environ 140 BPM",
+        "Environ 90 BPM",
+        "Environ 175 BPM",
+        "Environ 60 BPM"
+       ],
+       "answer": 0,
+       "explain": "La caisse claire sur le troisième temps donne l'impression d'un rythme deux fois plus lent."
+      },
+      {
+       "q": "Dans quel quartier du sud de Londres le dubstep a-t-il pris racine ?",
+       "choices": [
+        "Croydon",
+        "Brooklyn",
+        "Kreuzberg",
+        "Belleville"
+       ],
+       "answer": 0,
+       "explain": "Le disquaire Big Apple Records, à Croydon, réunit les premiers producteurs du genre."
+      },
+      {
+       "q": "Qu'est-ce qu'une basse « wobble » ?",
+       "choices": [
+        "Une basse dont le filtre s'ouvre et se ferme en rythme",
+        "Une basse jouée à la contrebasse",
+        "Une basse sans aucun effet",
+        "Une basse jouée à l'envers"
+       ],
+       "answer": 0,
+       "explain": "Un LFO fait bouger le filtre : la basse semble « parler » ou « grogner »."
+      },
+      {
+       "q": "Quel artiste a sorti l'album « Untrue » en 2007 ?",
+       "choices": [
+        "Burial",
+        "Skrillex",
+        "Fatboy Slim",
+        "Kavinsky"
+       ],
+       "answer": 0,
+       "explain": "Publié par Hyperdub, le label de Kode9, il reste un classique du genre."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif dubstep à 140 BPM : kick sur 0, snare sur 8 (demi-tempo)",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "snare",
+      "hat"
+     ],
+     "kickHits": [
+      0
+     ],
+     "snareHits": [
+      8
+     ],
+     "bpmMin": 138,
+     "bpmMax": 142
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-dubstep-hyperdub",
+      "title": "Écouter le catalogue d'Hyperdub et comparer Burial et Kode9",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Hyperdub",
+      "url": "https://hyperdub.net/",
+      "price": "Gratuit (extraits)",
+      "mode": "seul",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : site du label fondé par Kode9."
+     },
+     {
+      "id": "q-dubstep-glazart",
+      "title": "Une soirée bass music au Glazart",
+      "kind": "club",
+      "where": "Paris 19e (porte de la Villette)",
+      "org": "Glazart",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 3,
+      "verified": false,
+      "note": "À vérifier : salle connue pour ses soirées dub, drum and bass et bass music ; programmation à confirmer. Bouchons d'oreilles conseillés."
+     }
+    ]
+   },
+   "item": {
+    "slot": "aura",
+    "name": "Onde de sub",
+    "desc": "Une vibration grave qui fait trembler le sol à chaque pas."
+   },
+   "building": {
+    "name": "Caisson de Croydon",
+    "desc": "Un énorme caisson de basses dans l'arrière-boutique d'un disquaire."
+   }
+  },
+  {
+   "id": "musique-disco",
+   "name": "Disco et nu-disco",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Né dans les clubs new-yorkais des années 1970, le disco popularise le kick sur chaque temps et fait naître le maxi 45 tours, avant de renaître en nu-disco.",
+   "hint": "Avant le house, il y avait une boule à facettes, une basse qui saute d'une octave et des cordes qui s'envolent.",
+   "size": 30,
+   "skills": [
+    "Reconnaître une basse en octaves",
+    "Citer trois figures du disco",
+    "Distinguer disco et nu-disco"
+   ],
+   "tags": [
+    "disco",
+    "nu-disco",
+    "danse"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Disco",
+    "url": "https://fr.wikipedia.org/wiki/Disco",
+    "source": "Wikipédia",
+    "minutes": 12,
+    "lang": "fr",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "I Feel Love",
+      "url": "https://en.wikipedia.org/wiki/I_Feel_Love",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Nu-disco",
+      "url": "https://en.wikipedia.org/wiki/Nu-disco",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Dans quelle ville les clubs ont-ils fait grandir le disco ?",
+       "choices": [
+        "New York",
+        "Londres",
+        "Berlin",
+        "Kingston"
+       ],
+       "answer": 0,
+       "explain": "The Loft, le Paradise Garage et Studio 54 en sont les lieux mythiques."
+      },
+      {
+       "q": "Quel morceau de Donna Summer, produit avec Giorgio Moroder, est en grande partie électronique ?",
+       "choices": [
+        "« I Feel Love »",
+        "« Le Freak »",
+        "« Get Lucky »",
+        "« Re-Rewind »"
+       ],
+       "answer": 0,
+       "explain": "Sorti en 1977, il repose sur un synthétiseur Moog et annonce la house et la techno."
+      },
+      {
+       "q": "Que s'est-il passé lors de la Disco Demolition Night de 1979 ?",
+       "choices": [
+        "Des disques disco ont été détruits dans un stade de Chicago",
+        "Le premier club disco a ouvert",
+        "Un concert de Chic a été diffusé en direct",
+        "Le maxi 45 tours a été inventé"
+       ],
+       "answer": 0,
+       "explain": "Ce rejet marque le recul commercial du disco aux États-Unis. Le son survit dans les clubs et nourrit la house."
+      },
+      {
+       "q": "Quel album de Daft Punk (2013) invite Nile Rodgers et Giorgio Moroder ?",
+       "choices": [
+        "« Random Access Memories »",
+        "« Homework »",
+        "« Discovery »",
+        "« Human After All »"
+       ],
+       "answer": 0,
+       "explain": "L'album rend hommage au disco et à ses musiciens de studio."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif disco : kick sur chaque temps, charley ouvert sur chaque contretemps",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "openhat",
+      "clap"
+     ],
+     "fourOnFloor": true,
+     "offbeatHat": true,
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "openhatHits": [
+      2,
+      6,
+      10,
+      14
+     ]
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-disco-ifeel",
+      "title": "Écoute guidée : « I Feel Love », puis noter ce qui annonce la house",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia",
+      "url": "https://en.wikipedia.org/wiki/I_Feel_Love",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier. Lire la page, puis écouter le morceau sur la plateforme de ton choix."
+     },
+     {
+      "id": "q-disco-disquaire",
+      "title": "Chercher un maxi 45 tours disco chez un disquaire",
+      "kind": "sortie",
+      "where": "Paris 11e",
+      "org": "Betino's Record Shop",
+      "price": "Entrée libre",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : disquaire funk, soul, disco et house ; adresse et horaires à confirmer."
+     }
+    ]
+   },
+   "item": {
+    "slot": "pieds",
+    "name": "Semelles compensées",
+    "desc": "Des chaussures à plateforme, parfaites pour la piste de danse."
+   },
+   "building": {
+    "name": "Cabine du remixeur",
+    "desc": "Une cabine où l'on allonge les morceaux pour les danseurs."
+   }
+  },
+  {
+   "id": "musique-synthwave",
+   "name": "Synthwave",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Une musique née dans les années 2000 qui rêve des années 1980 : synthés, films, jeux d'arcade et néons. Les artistes français y tiennent une place à part.",
+   "hint": "Une voiture de sport, un coucher de soleil violet, une grille au sol : la bande-son d'un film des années 1980 qui n'a jamais existé.",
+   "size": 25,
+   "skills": [
+    "Reconnaître une basse arpégée",
+    "Citer deux artistes français de synthwave",
+    "Relier un son à ses sources des années 1980"
+   ],
+   "tags": [
+    "synthwave",
+    "retro",
+    "france"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Synthwave",
+    "url": "https://en.wikipedia.org/wiki/Synthwave",
+    "source": "Wikipedia",
+    "minutes": 8,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Kavinsky",
+      "url": "https://fr.wikipedia.org/wiki/Kavinsky",
+      "source": "Wikipédia",
+      "minutes": 6,
+      "lang": "fr",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Gated reverb",
+      "url": "https://en.wikipedia.org/wiki/Gated_reverb",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "De quelle décennie la synthwave s'inspire-t-elle ?",
+       "choices": [
+        "Les années 1980",
+        "Les années 1950",
+        "Les années 1920",
+        "Les années 2020"
+       ],
+       "answer": 0,
+       "explain": "Films, séries et jeux vidéo des années 1980 lui fournissent sons et images."
+      },
+      {
+       "q": "Quel film de 2011 a fait connaître « Nightcall » de Kavinsky au grand public ?",
+       "choices": [
+        "Drive",
+        "Blade Runner",
+        "Tron",
+        "Matrix"
+       ],
+       "answer": 0,
+       "explain": "Le film de Nicolas Winding Refn a une bande originale très synthwave."
+      },
+      {
+       "q": "D'où vient le mot « outrun », autre nom du genre ?",
+       "choices": [
+        "D'un jeu de course d'arcade de Sega sorti en 1986",
+        "D'une marque de baskets",
+        "D'un club de Detroit",
+        "D'une radio pirate"
+       ],
+       "answer": 0,
+       "explain": "Dans « Out Run », on roule en décapotable rouge le long de la côte."
+      },
+      {
+       "q": "Quel cinéaste américain compose lui-même au synthé la musique de ses films ?",
+       "choices": [
+        "John Carpenter",
+        "Frankie Knuckles",
+        "Larry Levan",
+        "James Brown"
+       ],
+       "answer": 0,
+       "explain": "Ses musiques, comme celle d'« Halloween » (1978), sont une référence du genre."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "audio",
+    "label": "Produire une boucle de 30 secondes avec une basse arpégée et une caisse claire très réverbérée",
+    "criteria": {
+     "minSeconds": 30
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-synthwave-drive",
+      "title": "Écoute guidée : la bande originale de « Drive » et ses morceaux synthwave",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia",
+      "url": "https://en.wikipedia.org/wiki/Drive_(2011_film)",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier. Lire la section sur la musique, puis écouter « Nightcall » et « A Real Hero »."
+     },
+     {
+      "id": "q-synthwave-cinematheque",
+      "title": "Voir un film des années 1980 à la musique au synthé",
+      "kind": "sortie",
+      "where": "Paris 12e",
+      "org": "La Cinémathèque française",
+      "url": "https://www.cinematheque.fr/",
+      "price": "Voir le site",
+      "mode": "seul ou groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : chercher dans la programmation un film de John Carpenter ou un film à bande originale synthétique."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Lunettes néon",
+    "desc": "Des lunettes aux verres violets qui transforment tout en coucher de soleil."
+   },
+   "building": {
+    "name": "Borne d'arcade au néon",
+    "desc": "Une borne de jeu qui joue des arpèges dans la nuit."
+   }
+  },
+  {
+   "id": "musique-trance",
+   "name": "Trance",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Longues montées, mélodies euphoriques et arpèges planants : la trance naît au début des années 1990, entre l'Allemagne et Goa.",
+   "hint": "Toute la piste lève les bras au même instant. Cet instant se prépare pendant de longues minutes.",
+   "size": 25,
+   "skills": [
+    "Reconnaître une montée et un breakdown",
+    "Distinguer trance et psytrance",
+    "Repérer un arpège"
+   ],
+   "tags": [
+    "trance",
+    "melodie"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Trance music",
+    "url": "https://en.wikipedia.org/wiki/Trance_music",
+    "source": "Wikipedia",
+    "minutes": 12,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Goa trance",
+      "url": "https://en.wikipedia.org/wiki/Goa_trance",
+      "source": "Wikipedia",
+      "minutes": 8,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "A State of Trance",
+      "url": "https://en.wikipedia.org/wiki/A_State_of_Trance",
+      "source": "Wikipedia",
+      "minutes": 5,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quel tempo est typique de la trance ?",
+       "choices": [
+        "130 à 145 BPM",
+        "60 à 80 BPM",
+        "160 à 180 BPM",
+        "90 à 100 BPM"
+       ],
+       "answer": 0,
+       "explain": "Plus rapide que la house, plus lente que la drum and bass."
+      },
+      {
+       "q": "Qu'est-ce qu'un breakdown en trance ?",
+       "choices": [
+        "Un passage sans kick où la mélodie fait monter la tension",
+        "Une panne de son",
+        "Le premier kick du morceau",
+        "Un solo de batterie"
+       ],
+       "answer": 0,
+       "explain": "Le kick disparaît, la mélodie s'installe, puis tout revient d'un coup."
+      },
+      {
+       "q": "Quelle région de l'Inde a donné son nom à une branche de la trance ?",
+       "choices": [
+        "Goa",
+        "Kerala",
+        "Pendjab",
+        "Bengale"
+       ],
+       "answer": 0,
+       "explain": "Des fêtes sur les plages de Goa donnent naissance à la goa trance, ancêtre de la psytrance."
+      },
+      {
+       "q": "Quel DJ néerlandais a joué à la cérémonie d'ouverture des Jeux olympiques d'Athènes en 2004 ?",
+       "choices": [
+        "Tiësto",
+        "Fatboy Slim",
+        "Burial",
+        "Giorgio Moroder"
+       ],
+       "answer": 0,
+       "explain": "Il accompagne le défilé des athlètes devant des millions de téléspectateurs."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif trance entre 130 et 145 BPM : kick sur chaque temps, basse sur chaque contretemps",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "bass",
+      "hat"
+     ],
+     "fourOnFloor": true,
+     "kickHits": [
+      0,
+      4,
+      8,
+      12
+     ],
+     "bassHits": [
+      2,
+      6,
+      10,
+      14
+     ],
+     "bpmMin": 130,
+     "bpmMax": 145
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-trance-asot",
+      "title": "Écouter un épisode d'« A State of Trance » et noter le moment de chaque montée",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "A State of Trance (Armin van Buuren)",
+      "url": "https://www.astateoftrance.com/",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : émission hebdomadaire lancée en 2001 ; adresse du site à confirmer."
+     },
+     {
+      "id": "q-trance-fete-musique",
+      "title": "Chercher une scène trance ou psytrance à la Fête de la musique",
+      "kind": "evenement",
+      "where": "Partout en France, le 21 juin",
+      "org": "Ministère de la Culture",
+      "url": "https://fetedelamusique.culture.gouv.fr/",
+      "price": "Gratuit",
+      "mode": "groupe",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier : programme publié chaque année au printemps."
+     }
+    ]
+   },
+   "item": {
+    "slot": "mains",
+    "name": "Bâtons lumineux",
+    "desc": "Deux bâtons fluorescents à lever au sommet de la montée."
+   },
+   "building": {
+    "name": "Rampe de lancement",
+    "desc": "Une estrade qui monte doucement vers le ciel."
+   }
+  },
+  {
+   "id": "musique-electro",
+   "name": "Electro, l'original",
+   "parent": "musique-genres",
+   "depth": 3,
+   "tier": 2,
+   "branch": "ecouter",
+   "desc": "Au début des années 1980, aux États-Unis, l'electro mêle funk, boîte à rythmes TR-808 et voix robotiques. À ne pas confondre avec « l'électro » au sens large.",
+   "hint": "Un vocodeur, une 808 et un disque de Kraftwerk : le hip-hop et la techno ont un ancêtre commun.",
+   "size": 25,
+   "skills": [
+    "Reconnaître le son de la TR-808",
+    "Distinguer electro et « électro »",
+    "Relier electro, hip-hop et techno"
+   ],
+   "tags": [
+    "electro",
+    "808",
+    "hip-hop"
+   ],
+   "discover": {
+    "type": "article",
+    "title": "Electro (music)",
+    "url": "https://en.wikipedia.org/wiki/Electro_(music)",
+    "source": "Wikipedia",
+    "minutes": 10,
+    "lang": "en",
+    "verified": false
+   },
+   "deepen": {
+    "resources": [
+     {
+      "type": "article",
+      "title": "Planet Rock",
+      "url": "https://en.wikipedia.org/wiki/Planet_Rock_(song)",
+      "source": "Wikipedia",
+      "minutes": 6,
+      "lang": "en",
+      "verified": false
+     },
+     {
+      "type": "article",
+      "title": "Roland TR-808",
+      "url": "https://en.wikipedia.org/wiki/Roland_TR-808",
+      "source": "Wikipedia",
+      "minutes": 10,
+      "lang": "en",
+      "verified": false
+     }
+    ],
+    "challenge": {
+     "type": "quiz",
+     "questions": [
+      {
+       "q": "Quelle boîte à rythmes Roland est au cœur de l'electro ?",
+       "choices": [
+        "La TR-808",
+        "La TB-303",
+        "Le Juno-60",
+        "Le JP-8000"
+       ],
+       "answer": 0,
+       "explain": "Commercialisée en 1980, elle donne ses kicks ronds, ses claps secs et sa cloche."
+      },
+      {
+       "q": "Quel groupe allemand est repris dans « Planet Rock » (1982) ?",
+       "choices": [
+        "Kraftwerk",
+        "Can",
+        "Tangerine Dream",
+        "Scorpions"
+       ],
+       "answer": 0,
+       "explain": "La mélodie vient de « Trans-Europe Express »."
+      },
+      {
+       "q": "Quel duo de Detroit, avec Juan Atkins, fait le pont entre electro et techno ?",
+       "choices": [
+        "Cybotron",
+        "Basic Channel",
+        "Chic",
+        "Daft Punk"
+       ],
+       "answer": 0,
+       "explain": "Juan Atkins et Richard Davis sortent « Clear » en 1983."
+      },
+      {
+       "q": "En France, le mot « électro » désigne souvent…",
+       "choices": [
+        "Toute la musique électronique",
+        "Uniquement l'electro des années 1980",
+        "La musique classique",
+        "Le rock"
+       ],
+       "answer": 0,
+       "explain": "D'où la confusion : l'electro au sens strict est un genre précis."
+      }
+     ]
+    }
+   },
+   "make": {
+    "type": "sequencer",
+    "label": "Programmer un motif electro : kick sur 0, 7 et 10, clap sur 4 et 12, charley sur les seize pas",
+    "criteria": {
+     "steps": 16,
+     "tracks": [
+      "kick",
+      "clap",
+      "hat"
+     ],
+     "kickHits": [
+      0,
+      7,
+      10
+     ],
+     "clapHits": [
+      4,
+      12
+     ],
+     "minHits": 20
+    }
+   },
+   "live": {
+    "quests": [
+     {
+      "id": "q-electro-planet-rock",
+      "title": "Écoute guidée : « Planet Rock », repérer la 808 et la mélodie de Kraftwerk",
+      "kind": "enligne",
+      "where": "En ligne",
+      "org": "Wikipédia",
+      "url": "https://en.wikipedia.org/wiki/Planet_Rock_(song)",
+      "price": "Gratuit",
+      "mode": "seul",
+      "minLevel": 1,
+      "verified": false,
+      "note": "À vérifier. Lire la page, puis écouter le morceau et « Trans-Europe Express » à la suite."
+     },
+     {
+      "id": "q-electro-juste-debout",
+      "title": "Assister au battle Juste Debout et observer les danseurs de popping",
+      "kind": "evenement",
+      "where": "Paris",
+      "org": "Juste Debout",
+      "price": "Voir le site",
+      "mode": "groupe",
+      "minLevel": 2,
+      "verified": false,
+      "note": "À vérifier : compétition internationale de danses debout (popping, locking, hip-hop, house) ; dates et lieu à confirmer chaque année."
+     }
+    ]
+   },
+   "item": {
+    "slot": "tete",
+    "name": "Casque de robot",
+    "desc": "Un casque argenté qui donne une voix de vocodeur."
+   },
+   "building": {
+    "name": "Carton de breakdance",
+    "desc": "Un grand carton déplié au sol, sous une enceinte qui crache des rythmes 808."
+   }
+  },
+  {
    "id": "musique-sortir",
    "name": "Sortir et danser",
    "parent": null,
