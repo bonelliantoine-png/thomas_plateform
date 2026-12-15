@@ -157,7 +157,7 @@
     } else if (hs === 'buzz') {
       b.ellipse(hcx, hy - 4, side ? 7.4 : 8.2, 4.4, (x, y, dx, dy) => (PX.hash2(x, y, 2) < 0.3 ? HR[1] : HR[2]));
     } else {
-      b.ellipse(hcx, hy - 3.6, side ? 8 : 8.8, 5.4, hf);
+      if (side) b.ellipse(hcx - (R ? 1 : -1), hy - 4.3, 7.8, 4.6, hf); else b.ellipse(hcx, hy - 3.6, 8.8, 5.4, hf);
       if (back) {
         const len = hs === 'long' ? 16 : hs === 'bob' ? 9 : hs === 'ponytail' ? 6 : 5;
         for (let y = hy - 3; y < hy - 3 + len; y++) for (let x = 6; x <= 21; x++) { const edge = y > hy + 3 ? (x < 7 || x > 20 ? 0 : 1) : 1; if (edge) set(x, y, HR[(x < 9 ? 3 : x > 18 ? 1 : 2) - ((y - hy) > 8 ? 1 : 0)]); }
@@ -172,7 +172,7 @@
       } else {
         const bx = R ? 7 : 21, s = R ? 1 : -1;
         const len = hs === 'long' ? 17 : hs === 'bob' ? 9 : 5;
-        for (let y = hy - 4; y < hy - 4 + len; y++) for (let k = 0; k < 5; k++) set(bx + k * s, y, HR[k === 0 ? 1 : k === 4 ? 3 : 2]);
+        for (let y = hy - 4; y < hy - 4 + len; y++) for (let k = 0; k < 4; k++) set(bx + k * s, y, HR[k === 0 ? 1 : k === 3 ? 3 : 2]);
         for (let k = 0; k < 4; k++) set(hcx + s * (5 + k) - s * 2, hy - 3 + (k > 1 ? 1 : 0), HR[2]);
         if (hs === 'ponytail') for (let y = hy - 2; y < hy + 9; y++) { set(bx - s, y, HR[2]); set(bx - s * 2, y + 1, HR[1]); }
       }

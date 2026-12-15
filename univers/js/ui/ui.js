@@ -87,6 +87,15 @@
     b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2600);
     if (z.node) SAVE.setNode(z.node, 'vu') && UI.refresh();
   };
+  /* carton d'arrivée dans une région */
+  UI.title = function (R) {
+    const pl = window.PLANETS && PLANETS[R.planet];
+    const t = h('div', { class: 'frame', style: 'position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:12;padding:14px 22px;text-align:center;pointer-events:none;transition:opacity .8s;max-width:calc(100vw - 30px)' },
+      h('div', { style: 'font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)' }, pl ? pl.name : ''),
+      h('div', { class: 'px', style: 'font-size:28px;line-height:1.05;margin-top:4px' }, R.name),
+      R.def && CONTENT.region(R.planet, R.branch) ? h('div', { style: 'font-size:13px;margin-top:4px' }, CONTENT.region(R.planet, R.branch).tagline || '') : null);
+    document.body.append(t); setTimeout(() => t.style.opacity = 0, 2400); setTimeout(() => t.remove(), 3300);
+  };
   UI.toast = function (html, kind) {
     const t = h('div', { class: 'toast frame', html });
     if (kind) { const ic = ART.icon(kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); t.prepend(c); }

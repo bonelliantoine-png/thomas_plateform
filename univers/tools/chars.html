@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#a2a955}canvas{image-rendering:pixelated;display:block}</style></head><body><canvas id="c"></canvas>
+<script src="../js/px.js"></script><script src="../js/art/chars.js"></script>
+<script>
+const S=4,W=360,H=60;const cv=document.getElementById('c');cv.width=W*S;cv.height=H*S*2;const g=document.createElement('canvas');g.width=W;g.height=H*2;const c=g.getContext('2d');c.fillStyle='#a2a955';c.fillRect(0,0,W,H*2);
+const hs=['short','bob','long','bun','afro','buzz','ponytail','curly','mohawk'];
+hs.forEach((h,i)=>{const L=Object.assign(ART.randomLook(i*3+2),{hair:h,hat:'none',glasses:false});const s=ART.character(L);c.drawImage(s.down.idle[0],6+i*38,6);c.drawImage(s.right.walk[1],6+i*38,H+4);});
+const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(g,0,0,W*S,H*2*S);
+</script></body></html>

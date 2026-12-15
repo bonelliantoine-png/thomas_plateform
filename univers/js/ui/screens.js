@@ -193,7 +193,7 @@
       if (nodeId) { const z = R.zones.find(z => z.node === nodeId); if (z) { const spot = WORLD.findFree(R, z); if (spot) at = spot; } }
       GAME.load(R, at); CONTENT.refreshGates(R);
       SAVE.data.region = id; SAVE.save();
-      UI.refresh();
+      UI.refresh(); UI.title(R);
       veil.classList.add('off'); setTimeout(() => veil.remove(), 600);
     }, 60);
   };

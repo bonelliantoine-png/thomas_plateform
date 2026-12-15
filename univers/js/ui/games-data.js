@@ -164,8 +164,7 @@
       panel.append(qx((good ? '✓ ' : '✗ ') + esc(info || r.description)), row(K.btn(playing ? '■ Stop' : '▶ Écouter', function () { if (playing) { playing = false; this.textContent = '▶ Écouter'; } else { start(); this.textContent = '■ Stop'; } }, 'ghost'), K.btn(i < n - 1 ? 'Suivant ▶' : 'Résultat', next)));
     }
     function next() {
-      i++;
-      if (i < n) return show();
+      if (i < n - 1) { i++; return show(); }
       playing = false;
       const ok = res.filter(Boolean).length;
       if (ok >= need) winX(it, `${ok} / ${n} genres reconnus : ton oreille sait classer.`);
@@ -271,8 +270,8 @@
       panel.append(qx((good ? '✓ ' : '✗ ') + esc(WAVE_X[r.wave])), row(K.btn('▶ Réécouter', listen, 'ghost'), K.btn(i < n - 1 ? 'Suivante ▶' : 'Résultat', next)));
     }
     function next() {
-      hush(); i++;
-      if (i < n) return show();
+      hush();
+      if (i < n - 1) { i++; return show(); }
       const ok = res.filter(Boolean).length;
       if (ok >= need) winX(it, `${ok} / ${n} formes reconnues : tu entends les harmoniques.`);
       else loseX(it, `${ok} / ${n}. Il en faut ${need}. Douce = sinus ou triangle, creuse = carrée, brillante = dent de scie.`, replay(it));
@@ -366,8 +365,8 @@
       }
     }
     function next() {
-      hush(); i++; ghost = !audioOk();
-      if (i < n) return show();
+      hush();
+      if (i < n - 1) { i++; ghost = !audioOk(); return show(); }
       const ok = results.filter(Boolean).length;
       if (ok >= need) winX(it, n > 1 ? `${ok} / ${n} filtres réglés à l'oreille.` : 'Fréquence trouvée : tu entends où le filtre coupe.');
       else loseX(it, n > 1 ? `${ok} / ${n}. Il en faut ${need}.` : 'Pas cette fois. Compare la brillance : plus le son est sourd, plus la coupure est basse.', replay(it));
@@ -491,7 +490,7 @@
     function hit() {
       if (done) return;
       const r = rounds[i], t = performance.now() / 1000;
-      taps.push(t); pose ^= 1; flash = 1; prints.push({ x: 74, side: pose });
+      taps.push(t); pose ^= 1; flash = 1; prints.push({ x: 52 + pose * 8, side: pose });
       if (AUDIO.ctx) AUDIO.tick(AUDIO.ctx.currentTime, false);
       est = tapBpm(taps, 4);
       if (taps.length >= r.taps) finish();
@@ -506,8 +505,7 @@
         row(K.btn(i < n - 1 ? 'Manche suivante ▶' : 'Résultat', next)));
     }
     function next() {
-      i++;
-      if (i < n) return show();
+      if (i < n - 1) { i++; return show(); }
       const ok = res.filter(Boolean).length;
       if (ok >= need) winX(it, `${ok} / ${n} cadences tenues : tu sens ta foulée.`, P.note ? esc(P.note) : '');
       else loseX(it, `${ok} / ${n}. Il en faut ${need}. Écoute les repères, puis garde le même rythme sans accélérer.`, replay(it), P.note ? esc(P.note) : '');
@@ -521,39 +519,42 @@
       scroll += dt * speed;
       for (const p of prints) p.x -= dt * speed;
       prints = prints.filter(p => p.x > -4);
-      // décor : ciel, montagnes, sentier
+      // décor : ciel, montagnes, sentier sur toute la largeur
       K.bg('#1a1030', '#3a2240');
-      cx.fillStyle = '#2a1d44'; for (let x = 0; x < 140; x++) { const y = 70 - Math.abs(((x + scroll * 0.1) % 60) - 30) * 0.9; cx.fillRect(x, y, 1, 40); }
-      cx.fillStyle = '#ffd84f22'; cx.beginPath(); cx.arc(30, 32, 10, 0, 7); cx.fill();
-      cx.fillStyle = '#3c2a4a'; cx.fillRect(0, 100, 140, 44);
-      cx.fillStyle = '#5a3f4a'; cx.fillRect(0, 100, 140, 2);
-      for (let k = 0; k < 10; k++) { const x = ((k * 23 - scroll) % 150 + 150) % 150 - 6; cx.fillStyle = '#6a5060'; cx.fillRect(Math.round(x), 108 + (k * 7) % 22, 3, 2); }
-      for (const p of prints) { cx.fillStyle = '#9a7a8a'; cx.fillRect(Math.round(p.x), p.side ? 103 : 106, 4, 2); }
-      // repères de démo
+      cx.fillStyle = '#ffd84f33'; cx.beginPath(); cx.arc(112, 30, 9, 0, 7); cx.fill();
+      cx.fillStyle = '#2a1d44'; for (let x = 0; x < W; x++) { const y = 66 - Math.abs(((x + scroll * 0.1) % 70) - 35) * 0.8; cx.fillRect(x, Math.round(y), 1, 120 - y); }
+      cx.fillStyle = '#33244c'; for (let x = 0; x < W; x++) { const y = 88 - Math.abs(((x * 1.3 + scroll * 0.3) % 50) - 25) * 0.5; cx.fillRect(x, Math.round(y), 1, 120 - y); }
+      cx.fillStyle = '#3c2a4a'; cx.fillRect(0, 112, W, 32);
+      cx.fillStyle = '#5a3f4a'; cx.fillRect(0, 112, W, 2);
+      for (let k = 0; k < 16; k++) { const x = ((k * 23 - scroll) % 270 + 270) % 270 - 8; cx.fillStyle = '#6a5060'; cx.fillRect(Math.round(x), 118 + (k * 7) % 22, 3, 2); }
+      for (const p of prints) { cx.fillStyle = '#9a7a8a'; cx.fillRect(Math.round(p.x), p.side ? 115 : 118, 5, 2); }
+      // titre, manches, repères de démo
+      K.txt(r.label.toUpperCase(), 8, 4, C.cream, true);
+      if (n > 1) pips(cx, 12 + txtW(r.label.toUpperCase(), true), 4, res, n, i);
       const db = demo.findIndex(t => tn < t + 0.12);
-      demo.forEach((t, k) => { const on = tn >= t && tn < t + 0.15; cx.fillStyle = on ? C.yellow : tn > t ? '#6a5a3a' : '#3a3050'; cx.fillRect(8 + k * 8, 18, 5, 5); });
+      K.txt('REPERES', 8, 14, C.mute, true);
+      demo.forEach((t, k) => { const on = tn >= t && tn < t + 0.15; cx.fillStyle = on ? C.yellow : tn > t ? '#6a5a3a' : '#3a3050'; cx.fillRect(38 + k * 7, 14, 5, 5); });
       const demoPose = db >= 0 && tn >= demo[0] ? db % 2 : pose;
-      drawRunner(cx, 74, 101, demo.length && tn < demo[demo.length - 1] + 0.3 && tn >= demo[0] ? demoPose : pose, C.orange);
-      if (flash > 0) { cx.fillStyle = `rgba(255,216,79,${flash * 0.6})`; cx.fillRect(70, 101, 10, 2); }
-      K.txt(r.label.toUpperCase(), 8, 6, C.cream, true);
+      const inDemo = demo.length && tn < demo[demo.length - 1] + 0.3 && tn >= demo[0];
+      cx.save(); cx.translate(54, 113); cx.scale(2, 2); drawRunner(cx, 0, 0, inDemo ? demoPose : pose, C.orange); cx.restore();
+      if (flash > 0) { cx.fillStyle = `rgba(255,216,79,${flash * 0.7})`; cx.fillRect(42, 112, 26, 2); }
       // cadran de cadence
-      const dx = 196, dy = 72, R = 40, lo = Math.min(140, r.bpm - 30), hi = Math.max(200, r.bpm + 30);
-      cx.fillStyle = C.dark; cx.beginPath(); cx.arc(dx, dy, R + 6, Math.PI, 0); cx.fill(); cx.fillRect(dx - R - 6, dy, 2 * R + 12, 8);
+      const dx = 190, dy = 66, R = 40, lo = Math.min(140, r.bpm - 30), hi = Math.max(200, r.bpm + 30);
+      K.box(dx - R - 10, 6, 2 * R + 20, 104, '#0b0912');
       for (let v = lo; v <= hi; v += 1) {
         const a = Math.PI + (v - lo) / (hi - lo) * Math.PI, good = Math.abs(v - r.bpm) <= r.tol;
         cx.fillStyle = good ? C.green : v % 10 === 0 ? '#6a5a7a' : '#3a3050';
         cx.fillRect(Math.round(dx + Math.cos(a) * R) - 1, Math.round(dy + Math.sin(a) * R) - 1, good ? 3 : 2, good ? 3 : 2);
       }
-      for (const v of [lo, Math.round((lo + hi) / 2), hi]) { const a = Math.PI + (v - lo) / (hi - lo) * Math.PI; K.txt(String(v), Math.round(dx + Math.cos(a) * (R + 10)) - 5, Math.round(dy + Math.sin(a) * (R + 10)) - 2, C.mute, true); }
+      K.txt(String(lo), dx - R - 4, dy + 4, C.mute, true); K.txt(String(hi), dx + R - 8, dy + 4, C.mute, true);
       if (est) { const a = Math.PI + clamp((est - lo) / (hi - lo), 0, 1) * Math.PI; pline(cx, dx, dy, dx + Math.cos(a) * (R - 6), dy + Math.sin(a) * (R - 6), Math.abs(est - r.bpm) <= r.tol ? C.green : C.pink, 2); }
       cx.fillStyle = C.cream; cx.fillRect(dx - 2, dy - 2, 4, 4);
-      txtC(est ? String(Math.round(est)) : '---', dx, dy + 12, C.cream);
+      txtC(`CIBLE ${r.bpm}`, dx, 10, C.yellow, true);
+      txtC(est ? String(Math.round(est)) : '---', dx, dy + 12, est ? (Math.abs(est - r.bpm) <= r.tol ? C.green : C.cream) : C.mute);
       txtC('PAS/MIN', dx, dy + 23, C.mute, true);
-      txtC(`CIBLE ${r.bpm}`, dx, 12, C.yellow, true);
       // compteur
-      K.box(150, 118, 92, 8, '#2a2238'); cx.fillStyle = C.orange; cx.fillRect(150, 118, Math.round(92 * Math.min(1, taps.length / r.taps)), 8);
-      txtC(`${taps.length} / ${r.taps} PAS`, 196, 130, C.cream, true);
-      if (n > 1) pips(cx, 8, 30, res, n, i);
+      K.box(dx - R, 96, 2 * R, 6, '#2a2238'); cx.fillStyle = C.orange; cx.fillRect(dx - R, 96, Math.round(2 * R * Math.min(1, taps.length / r.taps)), 6);
+      txtC(`${taps.length} / ${r.taps} PAS`, dx, 104, C.cream, true);
     });
   }
   GAMES.def('tap-tempo', function (it) {
@@ -580,7 +581,7 @@
     const band = alt.map(a => Math.floor(a / eq));
     const c = document.createElement('canvas'); c.width = size; c.height = size;
     const g = c.getContext('2d'), img = g.createImageData(size, size), maxB = Math.floor(peak / eq);
-    const lo = [18, 44, 36], hi = [70, 92, 60];
+    const lo = [14, 34, 30], hi = [110, 140, 74];
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const k = y * size + x, b = band[k], t = b / Math.max(1, maxB);
       let col = lo.map((v, j) => Math.round(v + (hi[j] - v) * t));
@@ -627,8 +628,7 @@
       panel.append(qx((good ? '✓ ' : '✗ ') + esc(ex)), row(K.btn(i < n - 1 ? 'Carte suivante ▶' : 'Résultat', next)));
     }
     function next() {
-      i++;
-      if (i < n) return show();
+      if (i < n - 1) { i++; return show(); }
       const ok = res.filter(Boolean).length;
       if (ok >= need) winX(it, `${ok} / ${n} cartes bien lues : le relief n'a plus de secret.`);
       else loseX(it, `${ok} / ${n}. Il en faut ${need}. Courbes serrées = pente raide ; fermées = sommet ; en V vers l'amont = vallon.`, replay(it));
@@ -664,7 +664,7 @@
             K.txt(`+${dp} M`, 252 - txtW(`+${dp} M`, true), y + 14, C.cream, true);
             // rampe à l'échelle
             const rx = 216, ry = y + 31, rl = 34, rh = Math.min(16, rl * pct / 100);
-            pline(cx, rx - 18, ry, rx - 18 + rl, ry - rh, steep ? C.red : C.green, 1);
+            for (let x = 0; x <= rl; x++) { const yy = Math.round(ry - rh * x / rl); cx.fillStyle = steep ? '#e25a5a55' : '#7cc46a44'; cx.fillRect(rx - 18 + x, yy, 1, ry - yy + 1); cx.fillStyle = steep ? C.red : C.green; cx.fillRect(rx - 18 + x, yy, 1, 1); }
           }
         });
       } else if (img) {
@@ -676,7 +676,7 @@
         // légende
         const lx = 132;
         K.txt('ALTITUDE', lx, 18, C.mute, true);
-        for (let k = 0; k < 8; k++) { const t = k / 7; cx.fillStyle = `rgb(${Math.round(18 + 52 * t)},${Math.round(44 + 48 * t)},${Math.round(36 + 24 * t)})`; cx.fillRect(lx + k * 12, 26, 12, 6); }
+        for (let k = 0; k < 8; k++) { const t = k / 7; cx.fillStyle = `rgb(${Math.round(14 + 96 * t)},${Math.round(34 + 106 * t)},${Math.round(30 + 44 * t)})`; cx.fillRect(lx + k * 12, 26, 12, 6); }
         K.txt('BAS', lx, 35, C.mute, true); K.txt('HAUT', lx + 80, 35, C.mute, true);
         cx.fillStyle = C.orange; cx.fillRect(lx, 46, 10, 2); K.txt(`COURBE TOUS LES ${eq} M`, lx + 14, 44, '#9a8aaa', true);
         cx.fillStyle = C.yellow; cx.fillRect(lx, 56, 10, 2); K.txt(`MAITRESSE ${eq * 5} M`, lx + 14, 54, '#9a8aaa', true);
@@ -762,6 +762,7 @@
     const pct = new Array(nW).fill(100);
     const deloadC = (P.constraints || []).map(c => c.check || c).find(k => k.type === 'deloadEvery');
     const taperC = (P.constraints || []).map(c => c.check || c).find(k => k.type === 'taper');
+    const lastC = (P.constraints || []).map(c => c.check || c).find(k => k.type === 'lastLongRunWeeksBefore');
     const panel = setup('Plan d\'entraînement', C.green);
     const cx = K.cx;
     let sel = 0, ev = evalPlan(tpl, pct, P), list;
@@ -815,7 +816,7 @@
       K.txt(`S${sel + 1} · ${pct[sel]}% · ${Math.round(v)} KM`, 8, 36, C.cream);
       // histogramme
       cx.fillStyle = '#ffffff18'; cx.fillRect(bx0, base - 50, 236, 1);
-      K.txt('100', 236, base - 57, '#5a4a6a', true);
+      K.txt('100', 0, base - 52, '#5a4a6a', true);
       let ref = ev.vol[0];
       let peak = -1, pv = -1; ev.vol.forEach((x, w) => { if (x >= pv) { pv = x; peak = w; } });
       for (let w = 0; w < nW; w++) {
@@ -827,7 +828,7 @@
         K.box(x, base - hh, bw, hh, col);
         if (w === sel) { cx.fillStyle = C.cream; cx.fillRect(x - 1, base + 1, bw + 2, 2); cx.fillRect(x - 1, base - hh - 3, bw + 2, 1); }
         K.txt(String(w + 1), x + bw / 2 - txtW(String(w + 1), true) / 2, base + 5, w === sel ? C.cream : C.mute, true);
-        if (w === peak) { cx.fillStyle = C.yellow; cx.fillRect(x + bw / 2, base - hh - 9, 1, 6); cx.fillRect(x + bw / 2 + 1, base - hh - 9, 3, 2); }
+        if (w === peak && lastC) { cx.fillStyle = C.yellow; cx.fillRect(x + bw / 2, base - hh - 9, 1, 6); cx.fillRect(x + bw / 2 + 1, base - hh - 9, 3, 2); }
       }
       // légende
       K.txt('CHARGE', 150, 1, C.green, true); K.txt('ALLEGEE', 180, 1, C.cyan, true); if (taperC) K.txt('AFFUT', 214, 1, C.violet, true);

@@ -63,7 +63,15 @@
     seq.forEach((f, i) => { const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.07); g.gain.linearRampToValueAtTime(0.05, t + i * 0.07 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.09); o.connect(g); g.connect(master); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.1); });
   };
   A.flap = () => { if (!A.ctx || !A.on) return; const t = A.ctx.currentTime; const s = A.ctx.createBufferSource(); s.buffer = noiseBuf(); const f = A.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; const g = A.ctx.createGain(); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.3); };
-  A.step = () => { };
+  let lastStep = 0;
+  A.step = (m) => {
+    if (!A.ctx || !A.on) return; const t = A.ctx.currentTime; if (t - lastStep < 0.12) return; lastStep = t;
+    const M = TER.M; const soft = m === M.GRASS || m === M.MEADOW || m === M.FOREST || m === M.SNOW || m === M.MUD;
+    const s = A.ctx.createBufferSource(); s.buffer = noiseBuf(); const f = A.ctx.createBiquadFilter(); f.type = 'bandpass';
+    f.frequency.value = m === M.WOOD ? 500 : m === M.SNOW ? 2400 : soft ? 1200 : 3000; f.Q.value = 1.2;
+    const g = A.ctx.createGain(); g.gain.setValueAtTime(soft ? 0.035 : 0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.3); s.stop(t + 0.08);
+  };
   /* sons de mini-jeux : métronome et deux platines */
   A.tick = (t, hi, out) => { if (!A.ctx) return; const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = hi ? 1760 : 1320; g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); o.connect(g); g.connect(out || master); o.start(t); o.stop(t + 0.05); };
   A.kickAt = (t, gain = 0.8, pan = 0) => { if (!A.ctx) return; const p = A.ctx.createStereoPanner ? A.ctx.createStereoPanner() : null; const g = A.ctx.createGain(); g.gain.value = gain; if (p) { p.pan.value = pan; g.connect(p); p.connect(master); } else g.connect(master); kick(t, g); };
