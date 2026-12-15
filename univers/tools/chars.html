@@ -82,6 +82,7 @@ if (Q.get('idle')) {
         const L = Object.assign({}, LOOKS[planet === 'musique' ? 0 : 6], { gear: { musique: planet === 'musique' ? st : 0, trail: planet === 'trail' ? st : 0 }, wear: planet });
         if (planet === 'trail') Object.assign(L, { hat: 'none', scarf: null, bottom: 'shorts', topStyle: 'tee' });
         const s = ART.character(L);
+        label(String(st), x, y);
         for (const d of DIRS) { put(s[d].idle[0], x, y); x += GX; }
         x += 8;
       }
@@ -91,6 +92,7 @@ if (Q.get('idle')) {
       const L5 = Object.assign({}, LOOKS[planet === 'musique' ? 0 : 6], { gear: { musique: 5, trail: 5 }, wear: planet });
       if (planet === 'trail') Object.assign(L5, { hat: 'none', scarf: null, bottom: 'shorts', topStyle: 'tee' });
       const s5 = ART.character(L5);
+      label('5 EN MARCHE', x, y);
       for (const d of DIRS) { for (const f of s5[d].walk) { put(f, x, y); x += GX; } x += 6; }
       y += GY;
     }
