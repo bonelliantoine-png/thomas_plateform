@@ -608,7 +608,7 @@
       if (S.fl > 0) { cx.globalAlpha = Math.min(1, S.fl); cx.fillStyle = S.flc; cx.fillRect(0, 0, W, cv.height); cx.globalAlpha = 1; S.fl = Math.max(0, S.fl - dt * 2.5); }
       // surcouches
       if (S.phase === 'title') {
-        cx.fillStyle = 'rgba(14,11,22,.62)'; cx.fillRect(0, 0, W, cv.height);
+        cx.fillStyle = 'rgba(14,11,22,.74)'; cx.fillRect(0, 0, W, cv.height);
         txtBig(o.title.toUpperCase(), W / 2, 34, o.col, 2, true);
         if (o.tag) { const c = txtImg(o.tag.toUpperCase(), '#fff6e8', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 58); }
         if (rec.best) { const s = `RECORD ${fmtN(rec.best)}`; const c = txtImg(s, '#ffd84f', false); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 74); }
@@ -620,7 +620,7 @@
         if (o.readyTip) { const c = txtImg(o.readyTip.toUpperCase(), '#fff6e8', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 100); }
       } else if (S.phase === 'end' && S.result) {
         const r = S.result, a = Math.min(1, S.endT * 3);
-        cx.fillStyle = `rgba(14,11,22,${0.7 * a})`; cx.fillRect(0, 0, W, cv.height);
+        cx.fillStyle = `rgba(14,11,22,${0.86 * a})`; cx.fillRect(0, 0, W, cv.height);
         const y = 14 + (1 - a) * 20;
         txtBig(r.head || (r.pass ? 'REUSSI !' : 'PERDU'), W / 2, y, r.pass ? '#7cc46a' : '#ff8f3a', 2, true);
         const sc = txtImg('SCORE', '#a66bff', true); cx.drawImage(sc, Math.round(W / 2 - sc.width / 2), y + 28);

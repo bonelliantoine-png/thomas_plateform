@@ -1252,7 +1252,7 @@
           for (const l of sec.lanes) for (const st of RY_LANE[l].steps) S.notes.push({ lane: l, b: RY.countIn + bar * 4 + st / 4, j: null });
         }
         S.notes.sort((a, b) => a.b - b.b);
-        S.P = 0; S.B = 0; S.M = 0; S.press = [0, 0, 0]; S.sched = 0; S.sect = -1; S.demo = demo;
+        S.P = 0; S.B = 0; S.M = 0; S.jd = null; S.press = [0, 0, 0]; S.sched = 0; S.sect = -1; S.demo = demo;
         S.t0 = demo ? S.clock.now() - 2 : null;
       },
       begin(S) { S.t0 = S.clock.now() + 0.35; S.sched = 0; },
@@ -1264,12 +1264,12 @@
         const g = S.clock.now();
         let best = null, bd = 1;
         for (const n of S.notes) { if (n.lane !== lane || n.j) continue; const d = g - (S.t0 + n.b * S.spb); if (Math.abs(d) < Math.abs(bd) && Math.abs(d) <= 0.16) { best = n; bd = d; } if (d < -0.2) break; }
-        const x = ryLX(lane) + 14;
-        if (!best) { if (S.combo > 0) { S.miss(); S.pop('HORS TEMPS', x, RY_HIT - 16, C.red); } return; }
-        const ad = Math.abs(bd);
-        if (ad <= 0.05) { best.j = 'P'; S.P++; const g2 = S.hit(300); S.pop('PARFAIT', x, RY_HIT - 16, C.green); S.burst(x, RY_HIT, [RY_LANE[lane].c, C.cream], 12, 60); S.lastPts = g2; }
-        else if (ad <= 0.1) { best.j = 'B'; S.B++; S.hit(120); S.pop(bd < 0 ? 'BIEN · TOT' : 'BIEN · TARD', x, RY_HIT - 16, C.cyan); S.burst(x, RY_HIT, RY_LANE[lane].c, 6, 40); }
-        else { best.j = 'M'; S.M++; S.miss(); S.pop(bd < 0 ? 'TROP TOT' : 'TROP TARD', x, RY_HIT - 16, C.red); S.shake(2); }
+        const x = ryLX(lane) + 14, J = (w, c, sub) => { S.jd = { w, c, sub, t: 0 }; };
+        if (!best) { if (S.combo > 0) { S.miss(); J('HORS TEMPS', C.red); } return; }
+        const ad = Math.abs(bd), ms = Math.round(bd * 1000);
+        if (ad <= 0.05) { best.j = 'P'; S.P++; const g2 = S.hit(300); J('PARFAIT', C.green, '+' + g2); S.burst(x, RY_HIT, [RY_LANE[lane].c, C.cream], 12, 60); }
+        else if (ad <= 0.1) { best.j = 'B'; S.B++; const g2 = S.hit(120); J('BIEN', C.cyan, (bd < 0 ? 'TOT ' : 'TARD ') + Math.abs(ms) + ' MS'); S.burst(x, RY_HIT, RY_LANE[lane].c, 6, 40); }
+        else { best.j = 'M'; S.M++; S.miss(); J(bd < 0 ? 'TROP TOT' : 'TROP TARD', C.red); S.shake(2); }
       },
       step(S) {
         const g = S.clock.now(), spb = S.spb, s16 = spb / 4, endStep = (RY.countIn + RY.bars * 4 + 1) * 4;
@@ -1286,7 +1286,7 @@
           if (st === 0 && bar % 2 === 0) for (const n of [0, 3, 7, 10]) AUDIO.noteAt(a, 220 * Math.pow(2, (root + n) / 12), 0.5, 'triangle', 0.025);
         }
         // notes passées sans être touchées
-        for (const n of S.notes) { if (n.j) continue; const d = g - (S.t0 + n.b * spb); if (d > 0.16) { n.j = 'M'; S.M++; S.miss(); S.pop('RATE', ryLX(n.lane) + 14, RY_HIT - 16, C.red); } else if (d < 0) break; }
+        for (const n of S.notes) { if (n.j) continue; const d = g - (S.t0 + n.b * spb); if (d > 0.16) { n.j = 'M'; S.M++; S.miss(); S.jd = { w: 'RATE', c: C.red, t: 0 }; } else if (d < 0) break; }
         // changement de section
         const beatF = (g - S.t0) / spb - RY.countIn, bar = Math.floor(beatF / 4);
         const si = beatF < -3 ? -1 : RY_SECT.reduce((a, s, i) => (bar >= s.from ? i : a), 0);
@@ -1356,6 +1356,8 @@
           if (p > 0) { cx.globalAlpha = p * 0.35; cx.fillStyle = c; cx.fillRect(x, top, 28, RY_HIT - top); cx.globalAlpha = 1; }
           sT(RY_LANE[l].n, x + 14, RY_HIT + 10, p > 0 ? C.cream : c);
         }
+        // verdict
+        if (S.jd) { S.jd.t += 1 / 60; const j = S.jd; if (j.t < 0.55) { cx.globalAlpha = Math.min(1, (0.55 - j.t) * 5); K.txtBig(j.w, 127, 60 - Math.max(0, 0.08 - j.t) * 60, j.c, 2, true); if (j.sub) { const c = K.txtImg(j.sub, C.cream, true); cx.drawImage(c, Math.round(127 - c.width / 2), 78); } cx.globalAlpha = 1; } }
         // décompte
         if (S.t0 != null && !S.demo && beatF < RY.countIn && beatF > -1) {
           const n = RY.countIn - Math.floor(beatF);
@@ -1477,16 +1479,16 @@
         }
       },
       over(S) {
-        const pass = S.lives > 0 && S.good >= 12;
+        const pass = S.lives > 0 && S.good >= 10;
         S.end({
           pass, score: S.score + Math.max(0, S.lives) * 200, head: S.lives <= 0 ? 'PLUS DE VIES' : pass ? 'BAC REMPLI !' : 'PAS ASSEZ',
           sub: `${S.good} bons disques · ${S.bad} erreurs · ${S.missed} rates`,
-          msg: pass ? 'Tu lis une pochette en un clin d\'œil : genre, tempo, tonalité.' : S.lives <= 0 ? 'Trois erreurs : prends le temps de lire avant de toucher.' : `${S.good} bons disques : il en faut 12. Lis la demande, puis vise.`,
+          msg: pass ? 'Tu lis une pochette en un clin d\'œil : genre, tempo, tonalité.' : S.lives <= 0 ? 'Trois erreurs : prends le temps de lire avant de toucher.' : `${S.good} bons disques : il en faut 10. Lis la demande, puis vise.`,
           lines: ['Repères courants (pas des règles) : hip-hop 85-100 BPM, house 118-128, techno 125-140, drum and bass vers 170.', 'Roue de Camelot : même nombre (A ↔ B) ou nombre voisin avec la même lettre, ça sonne juste ensemble.']
         });
       },
       step(S, dt) {
-        S.rowY = 66;
+        S.rowY = 72;
         S.rt -= dt; S.ban = Math.max(0, S.ban - dt);
         if (S.rt <= 0) {
           S.round++;
@@ -1498,20 +1500,20 @@
           s.x -= S.speed * dt;
           if (s.fly != null) s.fly += dt * 2.6;
           if (s.bad) s.bad = Math.max(0, s.bad - dt);
-          if (!s.done && s.x < -46) { s.done = true; if (S.crit.ok(s) && S.ban <= 0) { S.missed++; S.miss(); S.pop('RATE', 22, S.rowY + 10, C.red); } else if (!S.crit.ok(s)) { S.score += 10; } }
+          if (!s.done && s.x < -46) { s.done = true; if (S.crit.ok(s) && S.ban <= 0) { S.missed++; S.miss(); S.pop('RATE', 24, S.rowY - 12, C.red); } else if (!S.crit.ok(s)) { S.score += 10; } }
         }
         S.sl = S.sl.filter(s => s.x > -60 && !(s.fly != null && s.fly >= 1));
         const lastX = S.sl.length ? Math.max(...S.sl.map(s => s.x)) : 0;
-        if (lastX < 256 - K.rnd(52, 66)) { const s = dgSleeve(S.crit, Math.random() < 0.46); s.x = 262; S.sl.push(s); }
+        if (lastX < 256 - K.rnd(52, 66)) { const s = dgSleeve(S.crit, Math.random() < 0.52); s.x = 262; S.sl.push(s); }
       },
       draw(S, T) {
-        const cx = K.cx; S.rowY = 66;
+        const cx = K.cx; S.rowY = 72;
         // stand de la bourse : mur, affiches, guirlande
         K.bg('#2a1826', '#160e1c');
         const post = [C.pink, C.cyan, C.yellow, C.violet, C.green];
-        for (let k = 0; k < 7; k++) { const x = 6 + k * 37, y = 34 + (k % 2) * 4; cx.fillStyle = '#00000055'; cx.fillRect(x + 2, y + 2, 22, 28); cx.fillStyle = post[k % 5] + '55'; cx.fillRect(x, y, 22, 28); cx.fillStyle = '#ffffff22'; cx.fillRect(x + 3, y + 4, 16, 3); cx.fillRect(x + 3, y + 10, 10, 2); }
-        for (let x = 0; x < 256; x += 2) { const y = 30 + Math.round(Math.sin(x / 40 * Math.PI) * 3); cx.fillStyle = '#3a2a3a'; cx.fillRect(x, y, 2, 1); }
-        for (let k = 0; k < 13; k++) { const x = 8 + k * 20, y = 32 + Math.round(Math.sin((x) / 40 * Math.PI) * 3), on = (Math.floor(T * 4) + k) % 3 !== 0; cx.fillStyle = on ? post[k % 5] : '#3a2a3a'; cx.fillRect(x, y, 3, 3); }
+        for (let k = 0; k < 7; k++) { const x = 6 + k * 37, y = 52 + (k % 2) * 3; cx.fillStyle = '#00000055'; cx.fillRect(x + 2, y + 2, 22, 26); cx.fillStyle = post[k % 5] + '40'; cx.fillRect(x, y, 22, 26); cx.fillStyle = '#ffffff1c'; cx.fillRect(x + 3, y + 4, 16, 3); cx.fillRect(x + 3, y + 10, 10, 2); }
+        for (let x = 0; x < 256; x += 2) { const y = 46 + Math.round(Math.sin(x / 40 * Math.PI) * 2); cx.fillStyle = '#3a2a3a'; cx.fillRect(x, y, 2, 1); }
+        for (let k = 0; k < 13; k++) { const x = 8 + k * 20, y = 47 + Math.round(Math.sin((x) / 40 * Math.PI) * 2), on = (Math.floor(T * 4) + k) % 3 !== 0; cx.fillStyle = on ? post[k % 5] : '#3a2a3a'; cx.fillRect(x, y, 3, 3); }
         // table et bac
         cx.fillStyle = '#4a2c24'; cx.fillRect(0, S.rowY + 40, 256, 40); cx.fillStyle = '#6b3f32'; cx.fillRect(0, S.rowY + 40, 256, 3); cx.fillStyle = '#87553d'; cx.fillRect(0, S.rowY + 43, 256, 1);
         for (let x = ((-S.t * S.speed) % 32 + 32) % 32 - 32; x < 256; x += 32) { cx.fillStyle = '#3a2219'; cx.fillRect(Math.round(x), S.rowY + 48, 1, 30); }
@@ -1520,30 +1522,30 @@
         cx.fillStyle = '#ffd84f66'; for (let y = S.rowY - 22; y < S.rowY + 44; y += 4) { cx.fillRect(102, y, 1, 2); cx.fillRect(153, y, 1, 2); }
         // pochettes
         for (const s of S.sl) {
-          if (s.fly != null) { const f = clamp(s.fly, 0, 1), x = lerp(s.fx0, 18, f), y = lerp(S.rowY, 112, f) - Math.sin(f * Math.PI) * 30; cx.save(); cx.globalAlpha = 1 - f * 0.6; drawSleeve(cx, s, x, y); cx.restore(); continue; }
+          if (s.fly != null) { const f = clamp(s.fly, 0, 1), x = lerp(s.fx0, 4, f), y = lerp(S.rowY, 118, f) - Math.sin(f * Math.PI) * 30; cx.save(); cx.globalAlpha = 1 - f * 0.6; drawSleeve(cx, s, x, y); cx.restore(); continue; }
           const hl = s.bad ? (Math.sin(T * 40) > 0 ? C.red : INK) : null;
           drawSleeve(cx, s, s.x, S.rowY + (s.done && !s.fly ? 6 : 0), hl);
           if (s.done && s.bad != null) { cx.fillStyle = '#e25a5a99'; cx.fillRect(Math.round(s.x), S.rowY + 6, 44, 44); }
         }
         // ton bac
-        K.box(6, 116, 40, 22, '#6b3f32'); cx.fillStyle = '#87553d'; cx.fillRect(6, 116, 40, 3);
-        K.txt('TON BAC', 10, 124, C.cream, true); K.txt(String(S.good), 10, 130, C.yellow, true);
+        K.box(4, 122, 48, 19, '#6b3f32'); cx.fillStyle = '#87553d'; cx.fillRect(4, 122, 48, 3);
+        K.txt('TON BAC', 8, 127, C.cream, true); K.txt(String(S.good), 38, 129, C.yellow);
         // bannière de la demande
         const bw = clamp(txtW(S.crit.head) * 2 + 16, 120, 164) | 0, bx = 128 - bw / 2 | 0, pulse = S.ban > 0 ? Math.abs(Math.sin(S.ban * 9)) : 0;
         cx.fillStyle = INK; cx.fillRect(bx - 2, 2, bw + 4, 26);
         cx.fillStyle = pulse > 0.5 ? C.yellow : C.cream; cx.fillRect(bx, 4, bw, 22);
-        if (txtW(S.crit.head) * 2 + 8 <= bw) K.txtBig(S.crit.head, 128, 6, INK, 2, true, null); else bT(S.crit.head, 128, 8, INK);
+        if (txtW(S.crit.head) * 2 + 8 <= bw) K.txtBig(S.crit.head, 128, 6, INK, 2, true, null); else K.txt(S.crit.head, Math.round(128 - txtW(S.crit.head) / 2), 10, INK);
         // score, vies, temps
         panel(cx, 2, 2, 40, 22); K.txt('SCORE', 5, 5, C.mute, true); K.txt(S.fmt(S.score), 5, 12, C.cream);
         panel(cx, 214, 2, 40, 22);
         for (let k = 0; k < 3; k++) { const x = 220 + k * 12, on = k < S.lives; cx.fillStyle = on ? '#0b0912' : '#3a3050'; cx.beginPath(); cx.arc(x + 4, 13, 5, 0, 7); cx.fill(); cx.fillStyle = on ? C.pink : '#2a2238'; cx.fillRect(x + 3, 12, 3, 3); }
         cx.fillStyle = '#2a2238'; cx.fillRect(bx, 29, bw, 3); cx.fillStyle = S.rt < 3 ? C.red : C.orange; cx.fillRect(bx, 29, Math.round(bw * S.rt / DG_LEN), 3);
-        sT(S.crit.sub, 128, 34, '#c9b9d9');
-        sT(`DEMANDE ${S.round + 1}/${DG_ROUNDS}`, 128, 136, C.mute);
-        if (S.combo >= 2) { K.txt(`COMBO ${S.combo}`, 180, 128, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 236, 128, C.pink); }
+        cx.fillStyle = '#0b0912d8'; cx.fillRect(0, 34, 256, 9); sT(S.crit.sub, 128, 36, '#e0d0f0');
+        sT(`DEMANDE ${S.round + 1}/${DG_ROUNDS}`, 128, 134, C.mute);
+        if (S.combo >= 2) { K.txt(`COMBO ${S.combo}`, 178, 128, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 236, 128, C.pink); }
       }
     });
-  }, { pitch: 'La bourse aux disques ouvre : les pochettes défilent, touche celles qui collent à la demande (genre, tempo, tonalité).', how: ['Lis la demande en haut : un genre, une plage de BPM ou une tonalité compatible.', 'Touche les bonnes pochettes (ou Espace pour celle du centre) ; une erreur coûte une vie.', '12 bons disques, sans perdre tes 3 vies, pour réussir.'] });
+  }, { pitch: 'La bourse aux disques ouvre : les pochettes défilent, touche celles qui collent à la demande (genre, tempo, tonalité).', how: ['Lis la demande en haut : un genre, une plage de BPM ou une tonalité compatible.', 'Touche les bonnes pochettes (ou Espace pour celle du centre) ; une erreur coûte une vie.', '10 bons disques, sans perdre tes 3 vies, pour réussir.'] });
 
   /* =====================================================================
      3. SAC A PREPARER : attraper l'obligatoire, laisser tomber l'inutile
@@ -1636,7 +1638,7 @@
         const pass = ok && S.w <= SAC_MAX;
         S.end({
           pass, score: S.score + (pass ? Math.round(S.left * 20) + S.hearts * 150 : 0), head: pass ? 'SAC BOUCLE !' : 'SAC INCOMPLET',
-          sub: `obligatoire ${S.got.size}/${SAC_REQ.length} · poids ${kg(S.w)}`,
+          sub: `obligatoire ${S.got.size}/${SAC_REQ.length} · poids ${S.w} g`,
           msg: pass ? `Tout l'obligatoire est dans le sac, ${kg(S.w).toLowerCase()} sur le dos.` : (why || 'Temps écoulé.') + (missing.length ? ` Il manque : ${missing.join(', ')}.` : ''),
           lines: ['Liste inspirée d\'un règlement de type UTMB : chaque course publie la sienne, à relire avant le départ (météo, distance, nuit).', 'Sécurité d\'abord (chaleur, lumière, alerte, eau), puis le moins de poids possible.']
         });
@@ -1703,13 +1705,14 @@
         for (let k = 0; k < 3; k++) { const x = 215 + k * 12, on = k < S.hearts; cx.fillStyle = on ? C.red : '#3a3050'; cx.fillRect(x, 8, 3, 3); cx.fillRect(x + 4, 8, 3, 3); cx.fillRect(x, 10, 7, 3); cx.fillRect(x + 1, 13, 5, 1); cx.fillRect(x + 2, 14, 3, 1); cx.fillRect(x + 3, 15, 1, 1); }
         cx.fillStyle = '#2a2238'; cx.fillRect(2, 23, 252, 3); cx.fillStyle = S.left < 10 ? C.red : C.cyan; cx.fillRect(2, 23, Math.round(252 * clamp(S.left / SAC_TIME, 0, 1)), 3);
         // jauge de poids
-        const gx = 246, gy = 32, gh = 80, f = clamp(S.w / (SAC_MAX * 1.15), 0, 1);
+        const gx = 244, gy = 36, gh = 74, f = clamp(S.w / (SAC_MAX * 1.15), 0, 1);
+        panel(cx, 238, 29, 17, 88); sT('KG', 246, 30, C.mute);
         K.box(gx, gy, 7, gh, '#1a1426');
         cx.fillStyle = S.w > SAC_MAX ? C.red : S.w > SAC_MAX * 0.85 ? C.orange : C.green; cx.fillRect(gx, gy + gh - Math.round(gh * f), 7, Math.round(gh * f));
         const my = gy + gh - Math.round(gh / 1.15); cx.fillStyle = C.yellow; cx.fillRect(gx - 3, my, 11, 1);
-        K.txt('MAX', 233, my - 3, C.yellow, true);
-        const ws = kg(S.w); K.txt(ws, 252 - txtW(ws), 114, S.w > SAC_MAX * 0.85 ? C.orange : C.cream);
-        if (S.combo >= 3) { K.txt(`COMBO ${S.combo}`, 6, 30, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 70, 30, C.pink); }
+        cx.fillStyle = '#0b0912'; cx.fillRect(221, my - 3, 15, 7); K.txt('MAX', 222, my - 2, C.yellow, true);
+        const ws = kg(S.w); panel(cx, 252 - txtW(ws) - 6, 126, txtW(ws) + 8, 13); K.txt(ws, 252 - txtW(ws) - 2, 128, S.w > SAC_MAX * 0.85 ? C.orange : C.cream);
+        if (S.combo >= 3) { panel(cx, 2, 126, 70, 13); K.txt(`COMBO ${S.combo}`, 5, 128, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 56, 128, C.pink); }
       }
     });
   }, { pitch: 'Trail de 50 km, départ à l\'aube, météo changeante : attrape le matériel obligatoire, laisse tomber l\'inutile, surveille le poids.', how: ['Glisse le doigt sur la toile (ou ← →, ◀ ▶) pour placer le sac sous les objets.', 'Les 9 objets obligatoires sont en haut ; un objet inutile coûte une vie et du poids.', 'Tout l\'obligatoire, moins de 3,5 kg, en 50 secondes. La liste exacte dépend de chaque course.'] });
@@ -2029,9 +2032,10 @@
         cx.fillStyle = '#0b0912'; cx.fillRect(96, 104, 64, 4);
         const hx = Math.round(96 + S.xf * 56); cx.fillStyle = INK; cx.fillRect(hx - 1, 99, 10, 14); cx.fillStyle = C.cream; cx.fillRect(hx, 100, 8, 12); cx.fillStyle = C.pink; cx.fillRect(hx + 3, 100, 2, 12);
         // manches, score, verdict
-        for (let k = 0; k < 3; k++) { const r = S.res[k]; cx.fillStyle = INK; cx.fillRect(5 + k * 9, 120, 7, 7); cx.fillStyle = r ? (r.ms != null && Math.abs(r.ms) <= 80 ? C.green : C.red) : k === S.r ? C.cream : '#3a3050'; cx.fillRect(6 + k * 9, 121, 5, 5); }
-        K.txt(S.fmt(S.score), 36, 119, C.cream);
-        if (S.streak > 1) K.txt('SERIE X' + (1 + 0.5 * (S.streak - 1)).toFixed(1).replace('.0', ''), 190, 119, C.yellow, true);
+        panel(cx, 4, 118, 60, 22); K.txt('MANCHE', 8, 121, C.mute, true);
+        for (let k = 0; k < 3; k++) { const r = S.res[k]; cx.fillStyle = INK; cx.fillRect(8 + k * 10, 129, 8, 8); cx.fillStyle = r ? (r.ms != null && Math.abs(r.ms) <= 80 ? C.green : C.red) : k === S.r ? C.cream : '#3a3050'; cx.fillRect(9 + k * 10, 130, 6, 6); }
+        panel(cx, 192, 118, 60, 22); K.txt('SCORE', 196, 121, C.mute, true); K.txt(S.fmt(S.score), 196, 128, C.cream);
+        if (S.streak > 1) K.txt('SERIE X' + String(1 + 0.5 * (S.streak - 1)), 224, 121, C.yellow, true);
         if (S.judge && S.judge.t < 2.4) {
           const j = S.judge, a = Math.min(1, j.t * 6);
           cx.globalAlpha = a; panel(cx, 70, 116, 116, 26, 'rgba(11,9,18,.94)', j.col);
