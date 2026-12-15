@@ -405,10 +405,10 @@
   /* ======================= SÉQUENCEUR ======================= */
   GAMEDEF['step-sequencer'] = function (it) {
     open('Boîte à rythmes', '#a66bff');
-    const p = it.data.params || { steps: 16, bpm: 124, tracks: ['kick', 'clap', 'hat'], target: { kick: [0, 4, 8, 12], clap: [4, 12], hat: [2, 6, 10, 14] } };
+    const p = (it.data && it.data.params) || { steps: 16, bpm: 124, tracks: ['kick', 'clap', 'hat'], target: { kick: [0, 4, 8, 12], clap: [4, 12], hat: [2, 6, 10, 14] } };
     const tracks = p.tracks, steps = p.steps || 16;
     const grid = Object.fromEntries(tracks.map(t => [t, new Array(steps).fill(false)]));
-    msg(it.data.intro || 'Reproduis le motif demandé.');
+    msg((it.data && it.data.intro) || 'Reproduis le motif house : kick sur chaque temps, clap sur 2 et 4, charleston entre les temps.');
     let playing = false, t0 = 0, sch = 0;
     const play = btn('▶ Écouter', () => { playing = !playing; play.textContent = playing ? '■ Stop' : '▶ Écouter'; if (AUDIO.ctx) { t0 = AUDIO.ctx.currentTime + 0.1; sch = 0; } });
     const check = btn('Valider', () => {
