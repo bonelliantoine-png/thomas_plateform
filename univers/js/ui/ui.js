@@ -146,7 +146,7 @@
     top.append(ill, hd, h('button', { class: 'x', 'aria-label': 'Fermer', onclick: () => UI.closeSheet() }, '✕'));
     return top;
   }
-  function planetName() { return GAME.R.planet === 'musique' ? 'Musique' : 'Trail'; }
+  function planetName() { return GAME.R.planet === 'musique' ? 'Musique' : GAME.R.planet === 'trail' ? 'Trail' : 'Village'; }
 
   /* ---------- schémas ---------- */
   UI.visual = function (v) {
@@ -376,9 +376,9 @@
   UI.village = function () { if (GAME.R.village) VILLAGE.inventory(); else VILLAGE.open(); };
   UI.exit = function (ex) {
     GAME.keys.clear(); GAME.path = null;
-    if (ex.to === 'planete') { MAP.open(GAME.R.planet); return; }
+    if (ex.to === 'planete') { MAP.open(); return; }
     if (window.REGIONS && REGIONS[ex.to]) { UI.toast(`Direction : <b>${esc(ex.label)}</b>`); MAP.travel(ex.to); }
-    else { UI.toast(`${esc(ex.label)} : bientôt accessible`); MAP.open(GAME.R.planet); }
+    else { UI.toast(`${esc(ex.label)} : bientôt accessible`); MAP.open(); }
     // recule d'un pas pour ne pas rester sur la sortie
     const P = GAME.player; const cx = (ex.x + ex.w / 2) * TER.T, cy = (ex.y + ex.h / 2) * TER.T; const dx = P.x - cx, dy = P.y - cy;
     if (Math.abs(dx) > Math.abs(dy)) P.x += Math.sign(cx < GAME.R.W * 16 ? 1 : -1) * 48; else P.y += (cy < GAME.R.H * 16 ? 48 : -48);

@@ -5,7 +5,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:var(--f-body);background:#0e0b16;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-canvas#game{position:fixed;inset:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+canvas#game{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+#crt{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to bottom,transparent 0 66%,rgba(10,6,24,.10) 66% 100%);background-size:100% 3px}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .px{font-family:var(--f-px)}
 /* cadre pixel : bord encré + ombre décalée */

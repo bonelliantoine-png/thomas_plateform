@@ -13,8 +13,8 @@
   /* ---------- toiles ---------- */
   let cv, ctx, scene, sctx, lightCv, lctx, glowCv, gctx, vign;
   G.init = function (canvas) {
-    cv = canvas; ctx = cv.getContext('2d');
-    scene = document.createElement('canvas'); sctx = scene.getContext('2d');
+    cv = canvas; ctx = cv.getContext('2d', { alpha: false });
+    scene = cv; sctx = ctx;
     lightCv = document.createElement('canvas'); lctx = lightCv.getContext('2d');
     glowCv = document.createElement('canvas'); gctx = glowCv.getContext('2d');
     G.resize();
@@ -24,15 +24,18 @@
   G.resize = function () {
     const dpr = Math.min(3, window.devicePixelRatio || 1);
     const cw = window.innerWidth, chh = window.innerHeight;
-    cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr);
-    cv.style.width = cw + 'px'; cv.style.height = chh + 'px';
-    // échelle entière : ~ 11 à 13 tuiles sur la petite largeur en portrait, ~ 18 à 22 en paysage
+    const devW = Math.round(cw * dpr), devH = Math.round(chh * dpr);
+    // échelle entière en pixels de l'appareil : ~ 11 à 13 tuiles sur la petite largeur en portrait, ~ 18 à 22 en paysage
     const target = cw < chh ? 380 : 600;
-    const base = Math.max(1, Math.round(cv.width / target));
+    const base = Math.max(1, Math.round(devW / target));
     G.baseScale = base;
     G.scale = Math.max(1, base + G.zoom);
-    G.vw = Math.ceil(cv.width / G.scale); G.vh = Math.ceil(cv.height / G.scale);
-    scene.width = G.vw; scene.height = G.vh;
+    G.vw = Math.ceil(devW / G.scale); G.vh = Math.ceil(devH / G.scale);
+    // la toile est à la résolution du jeu ; le navigateur l'agrandit sans lissage (bien moins coûteux)
+    cv.width = G.vw; cv.height = G.vh;
+    cv.style.width = (G.vw * G.scale / dpr) + 'px'; cv.style.height = (G.vh * G.scale / dpr) + 'px';
+    G.dpr = dpr;
+    const crt = document.getElementById('crt'); if (crt) crt.style.backgroundSize = `100% ${G.scale / dpr}px`;
     lightCv.width = Math.ceil(G.vw / 2); lightCv.height = Math.ceil(G.vh / 2);
     glowCv.width = lightCv.width; glowCv.height = lightCv.height;
     vign = null;
@@ -46,7 +49,7 @@
 
   /* ---------- région ---------- */
   G.load = function (R, at) {
-    G.R = R; G.chunks.clear(); G.parts = [];
+    G.R = R; G.chunks.clear(); jobs.clear(); G.parts = [];
     const sp = at || R.spawn;
     const look = SAVE.data.look;
     G.player = { x: sp.x, y: sp.y, dir: 'down', moving: false, f: 0, ft: 0, look, spr: ART.character(look), h: WORLD.heightAt(R, sp.x, sp.y) };
@@ -63,26 +66,30 @@
     G.cam.x = mw < G.vw ? (mw - G.vw) / 2 : Math.max(0, Math.min(mw - G.vw, G.cam.x));
     G.cam.y = mh < G.vh ? (mh - G.vh) / 2 : Math.max(0, Math.min(mh - G.vh, G.cam.y));
   }
-  function chunk(cx, cy) {
-    const k = cx + ',' + cy; let c = G.chunks.get(k);
-    if (!c) { c = TER.renderChunk(G.R, cx, cy); G.chunks.set(k, c); }
-    return c;
+  /* morceaux de sol : rendus par petites étapes, les visibles d'abord ; au chargement, l'écran est prêt d'emblée */
+  const jobs = new Map();
+  function chunk(cx, cy) { return G.chunks.get(cx + ',' + cy) || null; }
+  function want(cx, cy) {
+    const k = cx + ',' + cy; if (G.chunks.has(k) || jobs.has(k)) return;
+    const R = G.R; if (cx < 0 || cy < 0 || cx * CH >= R.W * T || cy * CH >= R.H * T) return;
+    jobs.set(k, { cx, cy, job: TER.chunkJob(R, cx, cy) });
   }
-  let prefetchQ = [];
-  function ensureChunks(all) {
-    const x0 = Math.floor(G.cam.x / CH), y0 = Math.floor(G.cam.y / CH), x1 = Math.floor((G.cam.x + G.vw) / CH), y1 = Math.floor((G.cam.y + G.vh) / CH);
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) chunk(x, y);
-    if (all) {
-      prefetchQ = [];
-      const R = G.R; const nx = Math.ceil(R.W * T / CH), ny = Math.ceil(R.H * T / CH);
-      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) prefetchQ.push([x, y, Math.hypot(x - cx, y - cy)]);
-      prefetchQ.sort((a, b) => a[2] - b[2]);
-    }
+  function visibleRange(m) { return [Math.floor((G.cam.x - m) / CH), Math.floor((G.cam.y - m) / CH), Math.floor((G.cam.x + G.vw + m) / CH), Math.floor((G.cam.y + G.vh + m) / CH)]; }
+  function ensureChunks(sync) {
+    const [x0, y0, x1, y1] = visibleRange(0);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) want(x, y);
+    if (sync) { for (const [k, j] of jobs) { j.job.step(1e9); G.chunks.set(k, j.job.canvas); } jobs.clear(); }
   }
-  function prefetch() {
-    const t0 = performance.now();
-    while (prefetchQ.length && performance.now() - t0 < 6) { const [x, y] = prefetchQ.shift(); chunk(x, y); }
+  function prefetch(budget) {
+    // anneau autour de l'écran, puis le reste de la carte quand on a le temps
+    const [x0, y0, x1, y1] = visibleRange(CH);
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) want(x, y);
+    if (!jobs.size) return;
+    const cx = G.cam.x + G.vw / 2, cy = G.cam.y + G.vh / 2;
+    let best = null, bd = 1e18;
+    for (const [k, j] of jobs) { const d = Math.hypot((j.cx + 0.5) * CH - cx, (j.cy + 0.5) * CH - cy); if (d < bd) { bd = d; best = k; } }
+    const j = jobs.get(best);
+    if (j.job.step(budget)) { G.chunks.set(best, j.job.canvas); jobs.delete(best); }
   }
 
   /* ---------- heure et lumière ---------- */
@@ -263,7 +270,7 @@
         const h = PX.hash2(tx * 3 + k, ty, 77), ph = (t * 0.7 + h * 10) % 3;
         if (ph > 1) continue;
         const x = X + Math.floor(PX.hash2(tx, ty * 3 + k, 78) * 26) + 2, y = Y + Math.floor(PX.hash2(tx + k, ty, 79) * 26) + 2;
-        if (TER.visMat(R, x + G.cam.x, y + G.cam.y, R.seed) !== TER.M.WATER) continue;
+        if ((R.wdepth[ty * R.W + tx] || 0) < 2) continue;
         const w = ph < 0.5 ? 3 : 2;
         sctx.globalAlpha = 0.75; sctx.fillRect(Math.round(x), Math.round(y), w, 1); sctx.globalAlpha = 1;
       }
@@ -333,7 +340,7 @@
     sctx.fillStyle = '#17293a'; sctx.fillRect(0, 0, G.vw, G.vh);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       if (x < 0 || y < 0 || x * CH >= R.W * T || y * CH >= R.H * T) continue;
-      sctx.drawImage(chunk(x, y), x * CH - G.cam.x, y * CH - G.cam.y);
+      const c = chunk(x, y); if (c) sctx.drawImage(c, x * CH - G.cam.x, y * CH - G.cam.y); else { sctx.fillStyle = '#566c47'; sctx.fillRect(x * CH - G.cam.x, y * CH - G.cam.y, CH, CH); }
     }
     drawWater(t);
     // entités triées par profondeur
@@ -390,12 +397,7 @@
       gr.addColorStop(0, 'rgba(20,14,40,0)'); gr.addColorStop(1, 'rgba(20,14,40,0.38)'); v.fillStyle = gr; v.fillRect(0, 0, G.vw, G.vh);
     }
     sctx.drawImage(vign, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(scene, 0, 0, G.vw * G.scale, G.vh * G.scale);
-    if (SAVE.data.settings.crt !== false && G.scale >= 2) {
-      if (!G.crt || G.crt.s !== G.scale) { const c = document.createElement('canvas'); c.width = 1; c.height = G.scale; const x = c.getContext('2d'); x.fillStyle = 'rgba(10,6,24,0.10)'; x.fillRect(0, G.scale - 1, 1, 1); G.crt = { s: G.scale, p: ctx.createPattern(c, 'repeat') }; }
-      ctx.fillStyle = G.crt.p; ctx.fillRect(0, 0, cv.width, cv.height);
-    }
+    const crt = document.getElementById('crt'); if (crt) crt.style.display = SAVE.data.settings.crt !== false && G.scale >= 2 ? 'block' : 'none';
   }
 
   /* ---------- boucle ---------- */
@@ -416,7 +418,7 @@
     const tx = P.x - G.vw / 2, ty = P.y - 20 - G.vh / 2;
     G.cam.x += (tx - G.cam.x) * Math.min(1, dt * 6); G.cam.y += (ty - G.cam.y) * Math.min(1, dt * 6);
     clampCam();
-    ensureChunks(false); prefetch();
+    ensureChunks(false); prefetch(G.fps < 40 ? 3 : 5);
     // élément le plus proche
     let best = null, bd = 46;
     for (const it of G.R.items) { if (it.hidden) continue; const d = dist(it); if (d < bd) { bd = d; best = it; } }
@@ -434,8 +436,8 @@
     G.playerEnt = { type: 'actor', get x() { return G.player.x; }, get y() { return G.player.y; }, player: true };
     requestAnimationFrame(frame);
   };
-  G.screenToWorld = (sx, sy) => ({ x: sx * (cv.width / cv.clientWidth) / G.scale + G.cam.x, y: sy * (cv.height / cv.clientHeight) / G.scale + G.cam.y });
-  G.worldToScreen = (x, y) => ({ x: (x - G.cam.x) * G.scale / (cv.width / cv.clientWidth), y: (y - G.cam.y) * G.scale / (cv.height / cv.clientHeight) });
+  G.screenToWorld = (sx, sy) => ({ x: sx * (cv.width / cv.clientWidth) + G.cam.x, y: sy * (cv.height / cv.clientHeight) + G.cam.y });
+  G.worldToScreen = (x, y) => ({ x: (x - G.cam.x) * (cv.clientWidth / cv.width), y: (y - G.cam.y) * (cv.clientHeight / cv.height) });
   G.itemAt = function (wx, wy) {
     let best = null, bd = 1e9;
     for (const it of G.R.items) {

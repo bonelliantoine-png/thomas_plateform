@@ -13,13 +13,15 @@
   const regionId = (planet, branch) => `${planet}-${branch}`;
   const regionName = (planet, branch) => { const C = CONTENT.region(planet, branch); return C ? C.name : branch; };
   const built = id => !!(window.REGIONS && REGIONS[id]);
+  /* planète de référence : celle de la région courante, sinon la dernière visitée (le village n'en a pas) */
+  const curPlanet = () => (GAME.R && PLANETS[GAME.R.planet]) ? GAME.R.planet : (PLANETS[SAVE.data.lastPlanet] ? SAVE.data.lastPlanet : 'musique');
 
   /* ======================= CARNET ======================= */
   const CARNET = window.CARNET = {};
   let carnetPlanet = null, carnetBranch = null;
   CARNET.open = function (focus) {
-    carnetPlanet = carnetPlanet || GAME.R.planet;
-    carnetBranch = carnetBranch || GAME.R.branch;
+    carnetPlanet = carnetPlanet || curPlanet();
+    carnetBranch = carnetBranch || (PLANETS[GAME.R.planet] ? GAME.R.branch : BRANCH_ORDER[carnetPlanet][0]);
     if (focus) { const nd = findNode(focus); if (nd) { carnetPlanet = nd.planet; carnetBranch = nd.node.branch; } }
     render(focus);
   };
@@ -96,7 +98,7 @@
   const MAP = window.MAP = {};
   let mapPlanet = null, raf = 0;
   MAP.open = function (planet) {
-    mapPlanet = planet || (GAME.R && GAME.R.planet) || 'musique';
+    mapPlanet = PLANETS[planet] ? planet : curPlanet();
     const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240; cv.className = 'gcv'; cv.style.maxWidth = '520px'; cv.style.margin = '0 auto'; cv.style.background = '#0b0912';
     const list = h('div', { class: 'choices' });
     const tools = h('div', { class: 'tabs' }, h('button', { class: 'tab', onclick: () => MAP.universe() }, 'Univers'));
@@ -192,7 +194,7 @@
       let at = SAVE.data.pos[id] || null;
       if (nodeId) { const z = R.zones.find(z => z.node === nodeId); if (z) { const spot = WORLD.findFree(R, z); if (spot) at = spot; } }
       GAME.load(R, at); CONTENT.refreshGates(R);
-      SAVE.data.region = id; SAVE.save();
+      SAVE.data.region = id; if (PLANETS[R.planet]) SAVE.data.lastPlanet = R.planet; SAVE.save();
       UI.refresh(); UI.title(R);
       veil.classList.add('off'); setTimeout(() => veil.remove(), 600);
     }, 60);

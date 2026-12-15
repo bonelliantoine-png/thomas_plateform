@@ -29,7 +29,9 @@
     return R.height[ty * R.W + tx];
   }
   /* matériau visible en un pixel, avec bords tordus par le bruit pour les sols souples */
+  let VC = null; // cache du matériau visible, rempli par morceau
   function visMat(R, x, y, s) {
+    if (VC) { const i = (x | 0) - VC.x0, j = (y | 0) - VC.y0; if (i >= 0 && j >= 0 && i < VC.w && j < VC.h) return VC.d[j * VC.w + i]; }
     const m0 = matAt(R, x, y);
     if (!SOFT.has(m0) && m0 !== M.WATER) return m0;
     const amp = 7;
@@ -310,33 +312,55 @@
     return c;
   }
 
-  TER.renderChunk = function (R, cx, cy) {
-    const s = R.seed;
+  /* rendu d'un morceau en petites étapes (pour ne jamais bloquer une image) */
+  const MG = 12;
+  TER.chunkJob = function (R, cx, cy) {
+    const s = R.seed, x0 = cx * CH, y0 = cy * CH;
+    const vc = { x0: x0 - MG, y0: y0 - MG, w: CH + 2 * MG, h: CH + 2 * MG, d: new Uint8Array((CH + 2 * MG) * (CH + 2 * MG)) };
     const b = PX.buf(CH, CH);
-    const x0 = cx * CH, y0 = cy * CH;
-    for (let j = 0; j < CH; j++) {
-      const y = y0 + j;
-      for (let i = 0; i < CH; i++) {
-        const x = x0 + i;
-        const m = matAt(R, x, y);
-        let c = shadePixel(R, x, y, s);
-        c = hardEdge(R, x, y, m, c);
-        c = heightShade(R, x, y, c);
-        b.d[j * CH + i] = c;
+    let phase = 0, row = 0, canvas = null;
+    return {
+      get canvas() { return canvas; },
+      step(budget) {
+        const t0 = performance.now();
+        while (performance.now() - t0 < budget) {
+          if (phase === 0) {
+            const y = vc.y0 + row;
+            for (let i = 0; i < vc.w; i++) vc.d[row * vc.w + i] = visMat(R, vc.x0 + i, y, s);
+            if (++row >= vc.h) { phase = 1; row = 0; }
+          } else if (phase === 1) {
+            VC = vc;
+            for (let r = 0; r < 4 && row < CH; r++, row++) {
+              const y = y0 + row;
+              for (let i = 0; i < CH; i++) {
+                const x = x0 + i;
+                const m = matAt(R, x, y);
+                let c = shadePixel(R, x, y, s);
+                c = hardEdge(R, x, y, m, c);
+                c = heightShade(R, x, y, c);
+                b.d[row * CH + i] = c;
+              }
+            }
+            VC = null;
+            if (row >= CH) phase = 2;
+          } else {
+            const cv = b.canvas();
+            const ctx = cv.getContext('2d');
+            for (const dc of R.decals) {
+              const w = dc.cv.width, h = dc.cv.height;
+              if (dc.x + w < x0 || dc.y + h < y0 || dc.x > x0 + CH || dc.y > y0 + CH) continue;
+              ctx.globalAlpha = dc.alpha == null ? 1 : dc.alpha;
+              ctx.drawImage(dc.cv, Math.round(dc.x - x0), Math.round(dc.y - y0));
+            }
+            ctx.globalAlpha = 1;
+            canvas = cv; return true;
+          }
+        }
+        return false;
       }
-    }
-    const cv = b.canvas();
-    const ctx = cv.getContext('2d');
-    // décalcomanies : ombres, tapis, marquages, flaques de lumière
-    for (const dc of R.decals) {
-      const w = dc.cv.width, h = dc.cv.height;
-      if (dc.x + w < x0 || dc.y + h < y0 || dc.x > x0 + CH || dc.y > y0 + CH) continue;
-      ctx.globalAlpha = dc.alpha == null ? 1 : dc.alpha;
-      ctx.drawImage(dc.cv, Math.round(dc.x - x0), Math.round(dc.y - y0));
-    }
-    ctx.globalAlpha = 1;
-    return cv;
+    };
   };
+  TER.renderChunk = function (R, cx, cy) { const j = TER.chunkJob(R, cx, cy); while (!j.step(1000)); return j.canvas; };
 
   /* profondeur d'eau (distance en tuiles à la rive) */
   TER.computeWater = function (R) {
