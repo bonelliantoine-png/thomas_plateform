@@ -909,7 +909,8 @@
       K.msg(`${Hh} h d'effort${P.distanceKm ? ` sur ${P.distanceKm} km` : ''} : touche un aliment, il va dans le créneau choisi.`);
       panel.innerHTML = '';
       const pal = h('div', { class: 'choices', style: 'grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;gap:6px' });
-      foods.forEach((f, k) => pal.append(h('button', { class: 'choice', style: 'padding:7px 8px;font-size:13px;line-height:1.2', onclick: () => addFood(f.id) }, h('b', {}, `${k + 1}. ${f.name}`), h('br'), h('small', { style: 'color:#7a6a7a' }, `${f.carbs} g glucides${f.sodium ? ` · ${f.sodium} mg sel` : ''}${f.solid ? ' · solide' : ''}`))));
+      const varier = rules.some(r => /varier/.test(slug(r)));
+      foods.forEach((f, k) => pal.append(h('button', { class: 'choice', style: 'padding:5px 7px;font-size:12.5px;line-height:1.2', onclick: () => addFood(f.id) }, h('b', {}, f.name), h('br'), h('small', { style: 'color:#7a6a7a' }, `${f.carbs} g${f.sodium ? ` · ${f.sodium} mg sel` : ''}${varier ? (f.solid ? ' · solide' : ' · liquide') : ''}`))));
       panel.append(row(K.btn('◀', () => { cursor = Math.max(0, cursor - 1); }, 'ghost'), K.btn('Retirer', removeLast, 'ghost'), K.btn('▶', () => { cursor = Math.min(nS - 1, cursor + 1); }, 'ghost')), pal);
       if (!anyWater) {
         wOut = h('span', { class: 'px', style: 'min-width:92px' }, `${water} mL/h`);
@@ -920,7 +921,7 @@
         if (planB) pb.textContent = 'Plan B : ' + byId[planB].name;
         panel.append(row(pb));
       }
-      list = h('div', { style: 'font-size:13px;line-height:1.5;background:#fff;border:3px solid #1a1426;padding:6px 9px;margin-top:8px' });
+      list = h('div', { style: 'font-size:12.5px;line-height:1.4;background:#fff;border:3px solid #1a1426;padding:5px 8px;margin-top:8px' });
       panel.append(list, row(K.btn('Valider le plan', validate)));
       upd();
     }
@@ -931,7 +932,7 @@
       loseX(it, `${e.out.length - bad.length} / ${e.out.length} règles respectées.`, ui, bad.map(x => '✗ ' + esc(x.rule) + '<br><small>' + esc(x.tip) + '</small>').join('<br>') + decoy);
     }
     const tx0 = 12, tw = 236, base = 114;
-    const sx = k => tx0 + (k + 0.5) * tw / nS;
+    const sx = k => tx0 + (k + 0.5) * tw / nS, big = tw / nS >= 13;
     K.cv.onpointerdown = e => { const p = canvasPos(e); if (p.y > 40) { cursor = clamp(Math.round((p.x - tx0) / (tw / nS) - 0.5), 0, nS - 1); AUDIO.blip('open'); } };
     K.cur.key = e => { if (e.key === 'ArrowLeft') cursor = Math.max(0, cursor - 1); if (e.key === 'ArrowRight') cursor = Math.min(nS - 1, cursor + 1); if (e.key === 'Backspace') { e.preventDefault(); removeLast(); } const k = +e.key - 1; if (k >= 0 && k < foods.length) addFood(foods[k].id); if (e.key === 'Enter') validate(); };
     ui();
@@ -961,7 +962,8 @@
       slots.forEach((s, k) => {
         const x = Math.round(sx(k));
         cx.fillStyle = k === cursor ? '#ffffff22' : '#ffffff0a'; cx.fillRect(Math.round(tx0 + k * tw / nS) + 1, 44, Math.max(2, Math.round(tw / nS) - 1), base - 44);
-        s.items.forEach((id, j) => drawFood(cx, byId[id], x - 3, base - 8 - j * 8));
+        if (big) { cx.save(); s.items.forEach((id, j) => { cx.setTransform(1, 0, 0, 1, 0, 0); cx.translate(x - 6, base - 14 - j * 14); cx.scale(2, 2); drawFood(cx, byId[id], 0, 0); }); cx.restore(); }
+        else s.items.forEach((id, j) => drawFood(cx, byId[id], x - 3, base - 8 - j * 8));
       });
       // curseur et coureur
       const cxk = Math.round(sx(cursor));
