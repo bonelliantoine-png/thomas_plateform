@@ -146,7 +146,7 @@
       b.rect(15, 26, 4, 15, MT[3]); b.rect(9, 40, 16, 2, MT[2]);
       box(b, 3, 6, 28, 18, 4, R5('#f3ead6'));
       for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) { const x = 6 + c * 5, y = 12 + r * 5; b.rect(x, y, 4, 3, hex(['#ffd84f', '#ff8f3a', '#52f2ff', '#7cc46a'][(r + c) % 4])); b.set(x, y, hex('#ffffff')); }
-      b.rect(5, 2, 24, 5, hex('#3f7a55')); PX.text3(b, 'BOUCHONS', 5, 2, hex('#f3ead6'));
+      b.rect(1, 1, 32, 6, hex('#3f7a55')); PX.text3(b, 'BOUCHONS', 2, 2, hex('#f3ead6'));
       return fin(b, g, 17, 41);
     });
   };
@@ -176,7 +176,7 @@
       for (const x of [10, 89]) { b.rect(x, 30, 3, 46, MT[4]); }
       // comptoir
       box(b, 14, 52, 72, 18, 6, R5('#e8e0d0'));
-      b.rect(30, 60, 40, 8, C[3]); PX.text(b, 'PRÉVENTION', 31, 60, hex('#f3ead6'));
+      b.rect(19, 59, 62, 9, C[3]); PX.text(b, 'PRÉVENTION', 21, 60, hex('#f3ead6'));
       for (let k = 0; k < 5; k++) { const x = 20 + k * 14; b.rect(x, 48, 6, 4, hex(['#ffd84f', '#52f2ff', '#ff8f3a', '#7cc46a', '#ff8fb0'][k])); }
       // lanternes en papier
       for (let k = 0; k < 6; k++) {
@@ -391,5 +391,45 @@
       ctx.drawImage(b.canvas(), 0, 0);
       return { cv, glow: g.canvas(), w: c.w, h: c.h, ax: c.ax, ay: c.ay };
     });
+  };
+
+  ART.soFerris = function () {
+    return PX.cached('soFerris', () => {
+      const W = 132, H = 150;
+      const fr = [0, 1, 2, 3].map(f => {
+        const b = PX.buf(W, H), g = PX.buf(W, H); const cx = 66, cy = 62, Rr = 56;
+        for (const [x0, x1] of [[cx, 30], [cx, 102]]) { b.line(x0, cy, x1, 144, MT[3]); b.line(x0 + 1, cy, x1 + 1, 144, MT[5]); }
+        b.ellipse(cx, cy, Rr, Rr, (x, y, dx, dy) => { const d = Math.hypot(dx, dy); return d > 0.96 ? MT[5] : d > 0.93 ? MT[3] : 0; });
+        for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + f * Math.PI / 24; b.line(cx, cy, cx + Math.cos(a) * Rr, cy + Math.sin(a) * Rr, MT[4]); const c = [N.pink, N.yellow, N.cyan][k % 3]; const lx = cx + Math.cos(a + 0.13) * (Rr - 2), ly = cy + Math.sin(a + 0.13) * (Rr - 2); b.set(lx, ly, c); g.ellipse(lx, ly, 2, 2, c); }
+        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + f * Math.PI / 24; const x = cx + Math.cos(a) * Rr, y = cy + Math.sin(a) * Rr; const C = R5(['#e25a5a', '#3fa7a0', '#ffd84f', '#a66bff'][k % 4]); b.vline(x, y, y + 3, MT[2]); box(b, Math.round(x - 6), Math.round(y + 3), 12, 7, 3, C); }
+        b.ellipse(cx, cy, 6, 6, MT[6]);
+        box(b, cx - 24, 138, 48, 6, 4, R5('#3a3448'));
+        return fin(b, g, cx, 146);
+      });
+      return { frames: fr.map(x => x.cv), glows: fr.map(x => x.glow), w: W, h: H, ax: 66, ay: 146 };
+    });
+  };
+  ART.soToilets = function (n = 3) {
+    return PX.cached('soWC:' + n, () => {
+      const W = n * 20 + 4, H = 50; const b = PX.buf(W, H);
+      for (let k = 0; k < n; k++) { const x = 2 + k * 20; const C = R5(['#3f7a8a', '#4f8a5a', '#3f6a9a'][k % 3]); box(b, x, 4, 18, 38, 4, C); b.ellipse(x + 9, 5, 9, 3, C[4]); b.rect(x + 3, 14, 12, 26, C[2]); b.rect(x + 12, 26, 2, 3, MT[6]); b.ellipse(x + 9, 18, 2, 2, hex(k % 2 ? '#e25a5a' : '#7cc46a')); }
+      return fin(b, null, Math.round(W / 2), 47);
+    });
+  };
+  ART.soHayBale = function () {
+    return PX.cached('soHay', () => {
+      const b = PX.buf(30, 24); const Hc = R5('#d8b060');
+      box(b, 1, 3, 28, 12, 6, Hc, { tex: (i, j) => (hash2(i, j, 5) - 0.5) * 0.25 });
+      for (const x of [9, 20]) b.vline(x, 3, 20, hex('#8a5a32'));
+      return fin(b, null, 15, 21);
+    });
+  };
+
+  /* marquage au sol (décalque) */
+  ART.soDash = function (w = 20, h = 3, col = '#e8e2d0') { return PX.cached('soDash:' + w + h + col, () => { const b = PX.buf(w, h); b.rect(0, 0, w, h, hex(col)); for (let i = 0; i < w; i += 3) b.set(i + (i % 2), (i % h), hex('#b8b0a0')); return b.canvas(); }); };
+  ART.soTire = function () { return PX.cached('soTire', () => { const b = PX.buf(22, 14); for (let k = 0; k < 2; k++) b.ellipse(11, 9 - k * 4, 9, 3.5, (x, y, dx, dy) => Math.hypot(dx, dy) < 0.45 ? 0 : hex(k ? '#2a2830' : '#22202a')); return fin(b, null, 11, 12); }); };
+  ART.soWreck = function () {
+    return PX.cached('soWreck', () => { const c = ART.car('#8a5a3a', 9); const b = PX.buf(c.w, c.h); const cv = document.createElement('canvas'); cv.width = c.w; cv.height = c.h; const ctx = cv.getContext('2d'); ctx.drawImage(c.cv, 0, 0);
+      for (let k = 0; k < 60; k++) b.set(hash2(k, 1, 3) * c.w, c.h * 0.3 + hash2(k, 2, 3) * c.h * 0.6, RU[1 + (k % 4)]); ctx.drawImage(b.canvas(), 0, 0); return { cv, w: c.w, h: c.h, ax: c.ax, ay: c.ay }; });
   };
 })();

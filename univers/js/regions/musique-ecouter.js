@@ -88,7 +88,7 @@
       B.rect(66, 34, 4, 3, M.BRICKP);   // pont de briques
       B.rect(66, 51, 6, 3, M.COBBLE);   // route du plateau, au-dessus de la mare
       /* village et halte */
-      B.rect(0, 62, W, 2, M.GRAVEL);
+      B.rect(0, 62, W, 2, M.GRAVEL); B.rect(0, 64, W, 4, M.GRASS);
       B.rect(40, 60, 28, 2, M.PLAZA);
       B.rect(42, 48, 21, 8, M.PLAZA);
       B.path([[52.5, 55], [52.5, 60]], 3, M.PLAZA);
@@ -132,7 +132,9 @@
       /* ================= DÉCOR ================= */
       // rails, train, halte
       B.decal(ART.rails(W * T), 0, 63 * T - 6, 1);
-      B.sprite(14, 65.2, ART.train('#3f6a8a'), { sw: 200, sh: 30, shadow: false });
+      B.sprite(24, 64.9, ART.train('#3f6a8a'), { sw: 200, sh: 30, shadow: false });
+      B.sprite(0, 66.9, ART.fence(W, 'wood'), { sw: W * 32, sh: 6, sx: W * 16, shadow: false });
+      for (let x = 2; x < W - 2; x += 3.4) if (x < 16 || x > 33) B.bush(x, 67.6, { r: rng.int(9, 12), wide: 1.4 });
       const halte = B.building(57, 60.2, { w: 192, wallH: 70, roof: 'tile', roofRamp: 'roofB', wall: 'plaster', wallColor: '#c9b8a0', sign: 'HALTE DES ÉCHOS', signStyle: 'board', signColor: '#2f4f6f', door: 'double', doorW: 26, windows: 3, extras: ['plants', 'lights'], seed: 501, chimney: 1 });
       slot(N.root, ['experience', 'ressource'], halte, ['gare', 'station', 'mines', 'trajet']);
       for (const x of [41, 47, 63, 67]) B.lampAt(x, 61.6);
@@ -515,6 +517,13 @@
         const r = rng();
         if (r < 0.6) B.tree(x, y, { kind: rng() < 0.5 ? 'leaf' : 'leafB', r: rng.int(30, 48) });
         else B.bush(x, y, { r: rng.int(10, 14), kind: rng() < 0.5 ? 'leaf' : 'leafB' });
+      }, [M.FOREST, M.MOSS]);
+      // sous-bois : buissons et fougères, seulement là où ils ne cachent rien
+      const near = (x, y) => pts.some(([px, py, w]) => Math.abs(x - px) < w / 2 + 0.6 && y - py > -0.6 && y - py < 1.4);
+      B.scatter(1, 1, 46, 16, 140, 1.3, (x, y) => {
+        if (near(x, y) || nearWater(x, y)) return;
+        if (rng() < 0.7) B.bush(x, y, { r: rng.int(9, 14), kind: rng() < 0.6 ? 'leafB' : 'leaf', wide: 1.2 + rng() * 0.4, flowers: rng() < 0.15 ? { p: 0.2, cols: [PX.hex('#ff8fb0')] } : null });
+        else B.sprite(x, y, ART.stump(rng.int(1, 20)), { sw: 14, sh: 6, shadow: false });
       }, [M.FOREST, M.MOSS]);
       B.forestFill(0.6, ['leaf', 'leafB', 'leaf'], 0.25);
       const keep = [[40, 46, 26, 16], [28, 30, 34, 14], [60, 23, 34, 23], [0, 20, 36, 26], [0, 46, 28, 12], [50, 0, 44, 23]];

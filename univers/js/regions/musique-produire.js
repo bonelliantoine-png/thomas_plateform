@@ -85,6 +85,7 @@
       B.rect(30, 46, 3, 3, M.PLAZA);
       B.rect(24, 58, 39, 4, M.PLAZA);
       B.rect(0, 62, W, 2, M.GRAVEL);
+      B.rect(63, 62, 3, 2, M.WATER); // le canal passe sous le pont du tram
       B.rect(0, 58, 24, 3, M.COBBLE); // rue vers le Plateau des Platines
       B.path([[48.5, 58], [48.5, 68]], 3, M.COBBLE); // route du Rivage
       // cour des Grooves

@@ -223,6 +223,7 @@
       // haie et barrière entre la place et le Tempo, passage gardé
       for (let y = 24.5; y < 37; y += 1.3) B.bush(27.3, y, { r: 11, wide: 1.1 });
       for (let y = 42.5; y < 54; y += 1.3) B.bush(27.3, y, { r: 11, wide: 1.1 });
+      B.solid(27.3 * T - 8, 24 * T, 16, 13.4 * T); B.solid(27.3 * T - 8, 40.6 * T, 16, 14 * T);
       B.gates.push({ req: N.root, opens: N.bases, x: 27.3, y: 37.6, kind: 'v', len: 96, label: 'Quartier du Tempo' });
 
       // ----- PLATEAU : BELVÉDÈRE -----

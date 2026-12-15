@@ -144,7 +144,7 @@
     logH(b, 4, W - 4, 10, 4);
     b.line(28, 14, 28, 66, hex('#c9b08a')); b.line(29, 14, 29, 66, hex('#9a8050'));
     for (let y = 22; y < 66; y += 6) b.set(28, y, hex('#e8d8a8'));
-    for (const x of [48, 64]) { b.vline(x, 14, 44, M[4]); b.ellipse(x, 50, 5, 6, (xx, yy, dx, dy) => Math.hypot(dx, dy) > 0.6 ? hex('#d8b050') : 0); }
+    for (const x of [48, 64]) { b.vline(x, 14, 44, M[4]); b.ellipse(x, 50, 5, 6, (xx, yy, dx, dy) => Math.hypot(dx, dy) > 0.6 ? hex('#d8b050') : undefined); }
     b.hline(88, 152, 44, M[6]); b.hline(88, 152, 45, M[3]);
     for (let x = 92; x < 156; x += 8) b.line(x, 50, x + 4, 100, hex('#c9b08a'));
     for (let y = 54; y < 100; y += 8) b.line(90, y, 156, y + 2, hex('#c9b08a'));
@@ -161,7 +161,7 @@
   /* kettlebells en fonte */
   ART.kettlebells = (n = 3) => PX.cached('kb:' + n, () => {
     const b = PX.buf(14 + n * 14, 26);
-    for (let k = 0; k < n; k++) { const x = 9 + k * 14, s = 1 - k * 0.12; PX.shadeBlob(b, x, 18, 7 * s, 6 * s, RAMPS.metal, { amb: 0.12 }); b.ellipse(x, 10 - k, 5 * s, 4 * s, (xx, y, dx, dy) => Math.hypot(dx, dy) > 0.55 ? M[3] : 0); PX.text3(b, String(16 - k * 4), x - 3, 16, hex('#d8d8d8')); }
+    for (let k = 0; k < n; k++) { const x = 9 + k * 14, s = 1 - k * 0.12; PX.shadeBlob(b, x, 18, 7 * s, 6 * s, RAMPS.metal, { amb: 0.12 }); b.ellipse(x, 10 - k, 5 * s, 4 * s, (xx, y, dx, dy) => Math.hypot(dx, dy) > 0.55 ? M[3] : undefined); PX.text3(b, String(16 - k * 4), x - 3, 16, hex('#d8d8d8')); }
     return fin(b, null, 7 + n * 7, 24);
   });
   /* escabeau */
@@ -185,7 +185,7 @@
   /* roue cassée (rayons brisés) */
   ART.brokenWheel = () => PX.cached('bwheel', () => {
     const b = PX.buf(62, 50);
-    b.ellipse(30, 26, 24, 20, (x, y, dx, dy) => { const d = Math.hypot(dx, dy); const a = Math.atan2(dy, dx); if (a > 0.3 && a < 1.3) return 0; if (d > 0.84) return WD[d > 0.95 ? 2 : 4]; if (d < 0.18) return M[4]; return (Math.abs(((a / (Math.PI / 4)) % 1 + 1) % 1 - 0.5) < 0.1 && !(a > -0.2 && a < 1.6)) ? WD[5] : 0; });
+    b.ellipse(30, 26, 24, 20, (x, y, dx, dy) => { const d = Math.hypot(dx, dy); const a = Math.atan2(dy, dx); if (a > 0.3 && a < 1.3) return undefined; if (d > 0.84) return WD[d > 0.95 ? 2 : 4]; if (d < 0.18) return M[4]; return (Math.abs(((a / (Math.PI / 4)) % 1 + 1) % 1 - 0.5) < 0.1 && !(a > -0.2 && a < 1.6)) ? WD[5] : 0; });
     for (const [x, y] of [[44, 44], [50, 40], [38, 46]]) b.rect(x, y, 6, 3, WD[3]);
     b.line(30, 26, 46, 38, WD[3]);
     for (let x = 4; x < 60; x += 3) b.set(x, 47 - (x & 1), G[4]);
@@ -227,9 +227,9 @@
     const b = PX.buf(40, 60);
     post(b, 18, 34, 57, M, 4); b.rect(10, 55, 20, 3, M[3]);
     b.ellipse(20, 20, 15, 15, (x, y, dx, dy) => { const d = Math.hypot(dx, dy); return d > 0.84 ? hex(d > 0.95 ? '#8a6a20' : '#e0b850') : hex(dy < -0.2 && dx < 0 ? '#fffaf0' : '#f1e9d8'); });
-    b.rect(18, 2, 5, 4, hex('#e0b850')); b.ellipse(20.5, 2, 3, 2, (x, y, dx, dy) => Math.hypot(dx, dy) > 0.5 ? hex('#e0b850') : 0);
+    b.rect(18, 2, 5, 4, hex('#e0b850')); b.ellipse(20.5, 2, 3, 2, (x, y, dx, dy) => Math.hypot(dx, dy) > 0.5 ? hex('#e0b850') : undefined);
     for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; b.set(Math.round(20 + Math.cos(a) * 10), Math.round(20 + Math.sin(a) * 10), INK); }
-    b.line(20, 20, 20, 12, INK); b.line(20, 20, 26, 22, INK); b.ellipse(20, 26, 3, 3, (x, y, dx, dy) => Math.hypot(dx, dy) > 0.6 ? hex('#a89070') : 0);
+    b.line(20, 20, 20, 12, INK); b.line(20, 20, 26, 22, INK); b.ellipse(20, 26, 3, 3, (x, y, dx, dy) => Math.hypot(dx, dy) > 0.6 ? hex('#a89070') : undefined);
     return fin(b, null, 20, 57);
   });
 

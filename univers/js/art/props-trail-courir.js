@@ -291,9 +291,9 @@
       for (const x of [14, 22, 30]) { b.ellipse(x, 22, 2, 2, hex('#3a2a20')); b.rect(x - 2, 24, 4, 6, hex('#3a2a20')); b.line(x - 1, 30, x - 3, 33, hex('#3a2a20')); b.line(x + 1, 30, x + 3, 33, hex('#3a2a20')); }
     } else {
       b.rect(7, 11, 30, 30, hex('#e8d49a'));
-      b.ellipse(22, 20, 7, 7, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.2 ? hex('#3a6ab0') : 0);
-      b.ellipse(16, 22, 5, 5, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.25 ? hex('#e8402e') : 0);
-      b.ellipse(28, 22, 5, 5, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.25 ? hex('#3f9a55') : 0);
+      b.ellipse(22, 20, 7, 7, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.2 ? hex('#3a6ab0') : undefined);
+      b.ellipse(16, 22, 5, 5, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.25 ? hex('#e8402e') : undefined);
+      b.ellipse(28, 22, 5, 5, (x, y, dx, dy) => Math.abs(Math.hypot(dx, dy) - 0.75) < 0.25 ? hex('#3f9a55') : undefined);
       PX.text3(b, '1984', 14, 31, hex('#6a4a2a'));
       for (let k = 0; k < 20; k++) b.set(7 + hash2(k, 1, 4) * 30, 11 + hash2(k, 2, 4) * 30, hex('#c8a860'));
     }
