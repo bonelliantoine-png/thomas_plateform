@@ -172,7 +172,7 @@
 
   /* ======================= CALER LES BEATS ======================= */
   GAMEDEF.beatmatch = function (it) {
-    open('Caler les beats', '#52f2ff');
+    open('Caler au pitch', '#52f2ff');
     const bpmA = 124; let bpmB = pick([117, 119, 121, 127, 129, 131]) + rnd(-0.5, 0.5);
     let phaseB = rnd(0.2, 0.8); // en temps
     let pitch = 0; // en %
@@ -435,11 +435,211 @@
     });
   };
 
+  /* ======================= CADRE ARCADE (jeux d'action) =======================
+     Écran titre (règles, record), partie en temps réel (pavés tactiles, clavier, toile),
+     effets (textes flottants, éclats, secousse, éclair), écran de fin (score, record
+     mémorisé dans SAVE.data.arcade, Rejouer). Réussir passe le sujet « Compris ».
+     o : { id, title, col, pads:[{id,label,sub,keys,col}], countdown, init(S), step(S,dt), draw(S,T,dt),
+           input(S,id,on), pointer(S,type,x,y), stop(S) } ; la partie finit par S.end({score,pass,msg,lines}) */
+  function txtImg(s, col, small) {
+    const key = s + col + small;
+    let c = txtCache.get(key);
+    if (!c) { const b = PX.buf(Math.max(1, small ? s.length * 4 : PX.textWidth(s) + 2), small ? 6 : 9); if (small) PX.text3(b, s, 0, 0, PX.hex(col)); else PX.text(b, s, 0, 1, PX.hex(col)); c = b.canvas(); txtCache.set(key, c); }
+    return c;
+  }
+  /* texte agrandi d'un facteur entier, centré si demandé, avec ombre */
+  function txtBig(s, x, y, col, k = 2, center = false, shadow = INK) {
+    const c = txtImg(s, col, false), w = c.width * k;
+    const x0 = Math.round(center ? x - w / 2 : x);
+    if (shadow) { const sc = txtImg(s, shadow, false); cx.drawImage(sc, x0 + k, Math.round(y) + k, w, c.height * k); }
+    cx.drawImage(c, x0, Math.round(y), w, c.height * k); return w;
+  }
+  const fmtN = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function arcRec(id) { const A = SAVE.data.arcade || (SAVE.data.arcade = {}); return A[id] || (A[id] = { best: 0, plays: 0, wins: 0 }); }
+  /* horloge de jeu (performance.now) recalée sur l'horloge audio pour programmer les sons pile au bon moment */
+  function gameClock() {
+    let off = null;
+    const now = () => performance.now() / 1000;
+    return {
+      now,
+      audioAt(t) {
+        const ac = AUDIO.ctx; if (!ac || ac.state !== 'running' || !AUDIO.on) return null;
+        const cur = ac.currentTime - now(); if (off === null || Math.abs(cur - off) > 0.03) off = cur;
+        return t + off - (ac.outputLatency || ac.baseLatency || 0);
+      },
+      audioNow() { const ac = AUDIO.ctx; return ac && ac.state === 'running' && AUDIO.on ? ac.currentTime : null; }
+    };
+  }
+
+  function arcade(it, o) {
+    open(o.title, o.col);
+    cv.classList.add('arc');
+    const rec = arcRec(o.id);
+    const S = { it, o, phase: 'title', T: 0, t: 0, fx: [], shk: 0, fl: 0, flc: '#fff6e8', down: {}, score: 0, combo: 0, maxCombo: 0, clock: gameClock() };
+    S.mult = () => S.combo >= 40 ? 4 : S.combo >= 20 ? 3 : S.combo >= 8 ? 2 : 1;
+    S.pop = (s, x, y, col = '#fff6e8', k = 1) => S.fx.push({ kind: 't', s, x, y, col, k, t: 0, life: 0.75 });
+    S.burst = (x, y, col, n = 12, sp = 70) => { for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), v = rnd(sp * 0.3, sp); S.fx.push({ kind: 'p', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, col: Array.isArray(col) ? pick(col) : col, t: 0, life: rnd(0.3, 0.7) }); } };
+    S.shake = a => { S.shk = Math.max(S.shk, a); };
+    S.flash = (c, a = 0.45) => { S.flc = c; S.fl = a; };
+    S.hit = (pts) => { S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); const g = Math.round(pts * S.mult()); S.score += g; return g; };
+    S.miss = () => { if (S.combo >= 8) S.pop('COMBO PERDU', W / 2, 60, '#e25a5a'); S.combo = 0; };
+    S.end = r => finish(r);
+    S.snd = () => !!(AUDIO.ctx && AUDIO.on && AUDIO.ctx.state === 'running');
+    S.fmt = fmtN;
+    S.rec = rec;
+
+    /* pavés tactiles sous la toile */
+    let padEls = [];
+    function pads() {
+      ctrl.innerHTML = ''; padEls = [];
+      const wrap = h('div', { class: 'apads' + ((o.pads || []).length > 2 ? ' n3' : '') });
+      for (const p of o.pads || []) {
+        const b = h('button', { class: 'apad', style: `--pc:${p.col || o.col}`, 'data-pad': p.id }, h('b', {}, p.label), p.sub ? h('small', {}, p.sub) : '');
+        const up = () => { if (!b.classList.contains('on')) return; b.classList.remove('on'); press(p.id, false); };
+        b.addEventListener('pointerdown', e => { e.preventDefault(); AUDIO.unlock(); try { b.setPointerCapture(e.pointerId); } catch (er) { } b.classList.add('on'); press(p.id, true); });
+        b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+        b.addEventListener('contextmenu', e => e.preventDefault());
+        b.addEventListener('click', e => e.preventDefault());
+        b.pad = p; padEls.push(b); wrap.append(b);
+      }
+      ctrl.append(wrap);
+    }
+    function press(id, on) {
+      if (!!S.down[id] === on) return;
+      S.down[id] = on;
+      if (S.phase === 'play' && o.input) o.input(S, id, on);
+    }
+    function releaseAll() { for (const k in S.down) if (S.down[k]) press(k, false); padEls.forEach(b => b.classList.remove('on')); }
+
+    /* écran titre */
+    function title() {
+      S.phase = 'title';
+      if (o.init) o.init(S, true);
+      ctrl.innerHTML = '';
+      const inf = INFO[o.id] || {};
+      msg(inf.pitch || '');
+      if (inf.how) ctrl.append(h('ul', { class: 'arules' }, inf.how.map(x => h('li', {}, x))));
+      const go = btn('▶ Jouer', start); go.classList.add('ago');
+      ctrl.append(h('div', { class: 'gbar' }, go, rec.best ? h('span', { class: 'arec' }, `Record : ${fmtN(rec.best)}`) : ''));
+    }
+    function start() {
+      AUDIO.unlock();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      S.fx = []; S.score = 0; S.combo = 0; S.maxCombo = 0; S.t = 0; S.shk = 0; S.fl = 0; S.down = {}; S.result = null; S.newBest = false;
+      if (o.init) o.init(S, false);
+      pads();
+      msg(o.playMsg || '');
+      if (o.countdown === false) { S.phase = 'play'; if (o.begin) o.begin(S); }
+      else { S.phase = 'ready'; S.rt = 2.2; S.lastCd = 4; }
+    }
+    function finish(r) {
+      if (S.phase === 'end') return;
+      releaseAll();
+      S.phase = 'end'; S.result = r; S.endT = 0;
+      if (o.stop) o.stop(S);
+      const score = Math.max(0, Math.round(r.score != null ? r.score : S.score));
+      r.score = score;
+      rec.plays++; if (r.pass) rec.wins = (rec.wins || 0) + 1;
+      S.newBest = score > rec.best; if (S.newBest) rec.best = score;
+      rec.last = score; SAVE.save();
+      if (r.pass) { AUDIO.blip('discover'); S.burst(W / 2, 40, NEON, 40, 110); if (it.node && window.UI && UI.compris && window.GAME && GAME.R) { try { UI.compris(it.node); } catch (e) { } } }
+      else AUDIO.blip('bad');
+      msg(r.msg || '');
+      ctrl.innerHTML = '';
+      const lines = (r.lines || []).filter(Boolean);
+      if (lines.length) ctrl.append(h('div', { class: 'qx aend' }, ...lines.map(l => h('div', {}, l))));
+      const again = btn('↻ Rejouer', start); again.classList.add('ago');
+      ctrl.append(h('div', { class: 'gbar' }, again, btn('Retour au monde', () => close(r.pass), 'ghost')));
+    }
+
+    /* clavier : pavés par touches, Espace ou Entrée pour lancer */
+    const padFor = k => (o.pads || []).find(p => (p.keys || []).some(x => x === k || x.toLowerCase() === String(k).toLowerCase()));
+    cur.key = e => {
+      if (S.phase === 'title' || S.phase === 'end') { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat && (S.phase === 'title' || S.endT > 0.6)) { e.preventDefault(); start(); } return; }
+      const p = padFor(e.key);
+      if (p) { e.preventDefault(); if (!e.repeat) press(p.id, true); }
+      else if (o.key) o.key(S, e, true);
+    };
+    const ku = e => { if (!GAMES.active) return; const p = padFor(e.key); if (p) { e.preventDefault(); press(p.id, false); } else if (o.key && S.phase === 'play') o.key(S, e, false); };
+    window.addEventListener('keyup', ku);
+    const blurAll = () => releaseAll();
+    window.addEventListener('blur', blurAll);
+
+    /* toile : toucher, glisser */
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * cv.height }; };
+    cv.onpointerdown = e => {
+      e.preventDefault(); AUDIO.unlock();
+      if (S.phase === 'title') { start(); return; }
+      if (S.phase !== 'play') return;
+      try { cv.setPointerCapture(e.pointerId); } catch (er) { }
+      const p = pos(e); if (o.pointer) o.pointer(S, 'down', p.x, p.y, e);
+    };
+    cv.onpointermove = e => { if (S.phase !== 'play' || !o.pointer) return; const p = pos(e); o.pointer(S, 'move', p.x, p.y, e); };
+    cv.onpointerup = cv.onpointercancel = e => { if (S.phase !== 'play' || !o.pointer) return; const p = pos(e); o.pointer(S, 'up', p.x, p.y, e); };
+    cv.oncontextmenu = e => e.preventDefault();
+
+    cur.stop = () => { window.removeEventListener('keyup', ku); window.removeEventListener('blur', blurAll); if (S.phase === 'play' && o.stop) o.stop(S); };
+    S.api = { start, finish };
+    GAMES.arcadeState = S;
+
+    title();
+    loop((dt, T) => {
+      S.T = T;
+      if (S.phase === 'ready') {
+        S.rt -= dt; const n = Math.ceil(S.rt / 0.7);
+        if (n !== S.lastCd && n > 0 && n <= 3) { S.lastCd = n; if (S.snd()) AUDIO.tick(AUDIO.ctx.currentTime, false); }
+        if (S.rt <= 0) { S.phase = 'play'; if (S.snd()) AUDIO.tick(AUDIO.ctx.currentTime, true); if (o.begin) o.begin(S); }
+      }
+      if (S.phase === 'play') { S.t += dt; if (o.step) o.step(S, dt); }
+      if (S.phase === 'end') S.endT += dt;
+      // dessin
+      cx.save();
+      if (S.shk > 0) { S.shk = Math.max(0, S.shk - dt * 18); cx.translate(Math.round(rnd(-S.shk, S.shk)), Math.round(rnd(-S.shk, S.shk))); }
+      if (o.draw) o.draw(S, T, dt);
+      cx.restore();
+      // effets
+      for (const f of S.fx) {
+        f.t += dt;
+        if (f.kind === 'p') { f.vy += 150 * dt; f.x += f.vx * dt; f.y += f.vy * dt; cx.globalAlpha = Math.max(0, 1 - f.t / f.life); cx.fillStyle = f.col; cx.fillRect(f.x | 0, f.y | 0, 2, 2); }
+        else { const a = Math.max(0, 1 - Math.max(0, f.t - f.life * 0.5) / (f.life * 0.5)); cx.globalAlpha = a; const k = f.k || 1; if (k > 1) txtBig(f.s, f.x, f.y - f.t * 14, f.col, k, true); else { const c = txtImg(f.s, f.col, false); cx.drawImage(txtImg(f.s, INK, false), Math.round(f.x - c.width / 2) + 1, Math.round(f.y - f.t * 18) + 1); cx.drawImage(c, Math.round(f.x - c.width / 2), Math.round(f.y - f.t * 18)); } }
+      }
+      cx.globalAlpha = 1;
+      S.fx = S.fx.filter(f => f.t < f.life);
+      if (S.fl > 0) { cx.globalAlpha = Math.min(1, S.fl); cx.fillStyle = S.flc; cx.fillRect(0, 0, W, cv.height); cx.globalAlpha = 1; S.fl = Math.max(0, S.fl - dt * 2.5); }
+      // surcouches
+      if (S.phase === 'title') {
+        cx.fillStyle = 'rgba(14,11,22,.62)'; cx.fillRect(0, 0, W, cv.height);
+        txtBig(o.title.toUpperCase(), W / 2, 34, o.col, 2, true);
+        if (o.tag) { const c = txtImg(o.tag.toUpperCase(), '#fff6e8', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 58); }
+        if (rec.best) { const s = `RECORD ${fmtN(rec.best)}`; const c = txtImg(s, '#ffd84f', false); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 74); }
+        if (Math.sin(T * 5) > -0.2) { const s = 'TOUCHE POUR JOUER'; const c = txtImg(s, '#fff6e8', false); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 100); }
+      } else if (S.phase === 'ready') {
+        const n = Math.ceil(S.rt / 0.7), f = (S.rt / 0.7) % 1;
+        cx.fillStyle = 'rgba(14,11,22,.35)'; cx.fillRect(0, 0, W, cv.height);
+        txtBig(n > 3 ? 'PRET ?' : String(Math.max(1, n)), W / 2, 52 - (1 - f) * 4, n > 3 ? '#fff6e8' : '#ffd84f', n > 3 ? 2 : 4, true);
+        if (o.readyTip) { const c = txtImg(o.readyTip.toUpperCase(), '#fff6e8', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), 100); }
+      } else if (S.phase === 'end' && S.result) {
+        const r = S.result, a = Math.min(1, S.endT * 3);
+        cx.fillStyle = `rgba(14,11,22,${0.7 * a})`; cx.fillRect(0, 0, W, cv.height);
+        const y = 14 + (1 - a) * 20;
+        txtBig(r.head || (r.pass ? 'REUSSI !' : 'PERDU'), W / 2, y, r.pass ? '#7cc46a' : '#ff8f3a', 2, true);
+        const sc = txtImg('SCORE', '#a66bff', true); cx.drawImage(sc, Math.round(W / 2 - sc.width / 2), y + 28);
+        const shown = Math.round(r.score * Math.min(1, S.endT * 1.6));
+        txtBig(fmtN(shown), W / 2, y + 37, '#fff6e8', 3, true);
+        const bs = S.newBest ? 'NOUVEAU RECORD !' : `RECORD ${fmtN(rec.best)}`;
+        if (!S.newBest || Math.sin(T * 8) > -0.3) { const c = txtImg(bs, '#ffd84f', false); cx.drawImage(c, Math.round(W / 2 - c.width / 2), y + 70); }
+        if (r.sub) { const c = txtImg(r.sub.toUpperCase(), '#fff6e8', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), y + 84); }
+        if (r.pass && it.node) { const c = txtImg('SUJET COMPRIS', '#7cc46a', true); cx.drawImage(c, Math.round(W / 2 - c.width / 2), y + 96); }
+      }
+    });
+    return S;
+  }
+
   /* kit pour les jeux écrits ailleurs (js/ui/games-*.js) */
   GAMES.has = id => !!GAMEDEF[id];
   GAMES.def = (id, fn, info) => { GAMEDEF[id] = fn; if (info) INFO[id] = info; };
   GAMES.kit = {
-    W, H, INK, NEON, rnd, pick, shuffle, open, close, loop, msg, btn, win, lose, txt, bg, box, h,
+    W, H, INK, NEON, rnd, pick, shuffle, open, close, loop, msg, btn, win, lose, txt, bg, box, h, arcade, txtBig, txtImg, fmtN, gameClock,
     get cx() { return cx; }, get cv() { return cv; }, get ctrl() { return ctrl; }, set ctrl(v) { ctrl = v; }, get cur() { return cur; }
   };
 })();

@@ -1195,4 +1195,880 @@
     }
     K.loop(draw);
   }, { pitch: 'Distance, dénivelé, allure : estime ton temps de course avant de partir.', how: ['Lis le profil et la fiche.', '100 m de montée valent environ 1 km à plat.', 'Règle ton estimation et valide.'] });
+  /* #####################################################################
+     JEUX D'ACTION (cadre K.arcade de games.js) : temps réel, score, combo,
+     jouables au doigt (pavés sous la toile, toucher la toile) comme au clavier.
+     ##################################################################### */
+  const snd = () => !!(AUDIO.ctx && AUDIO.on && AUDIO.ctx.state === 'running');
+  const aNow = () => AUDIO.ctx.currentTime;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  /* texte petit centré, texte grand centré avec ombre */
+  const sT = (s, x, y, col) => K.txt(s, Math.round(x - txtW(s, true) / 2), y, col, true);
+  const bT = (s, x, y, col) => { K.txt(s, Math.round(x - txtW(s) / 2) + 1, y + 1, INK); K.txt(s, Math.round(x - txtW(s) / 2), y, col); };
+  /* petit panneau sombre arrondi au pixel */
+  function panel(cx, x, y, w, hh, fill = 'rgba(11,9,18,.82)', line = '#3a3050') { cx.fillStyle = line; cx.fillRect(x + 1, y, w - 2, hh); cx.fillRect(x, y + 1, w, hh - 2); cx.fillStyle = fill; cx.fillRect(x + 1, y + 1, w - 2, hh - 2); }
+  /* haut-parleur qui pulse */
+  function speaker(cx, x, y, w, hh, pulse) {
+    K.box(x, y, w, hh, '#1d1729');
+    for (const [cy0, r] of [[y + hh * 0.3, w * 0.26], [y + hh * 0.72, w * 0.36]]) {
+      const rr = r * (1 + pulse * 0.12);
+      cx.fillStyle = '#0b0912'; cx.beginPath(); cx.arc(x + w / 2, cy0, rr, 0, 7); cx.fill();
+      cx.fillStyle = '#3a3050'; cx.beginPath(); cx.arc(x + w / 2, cy0, rr * 0.55, 0, 7); cx.fill();
+      cx.fillStyle = '#5a4a70'; cx.fillRect(Math.round(x + w / 2 - 1), Math.round(cy0 - 1), 2, 2);
+    }
+  }
+
+  /* =====================================================================
+     1. CALER LES BEATS : jeu de rythme (kick, clap, charley qui descendent)
+     ===================================================================== */
+  const RY = { bpm: 124, bars: 16, countIn: 8, lead: 1.3 };
+  const RY_LANE = [
+    { n: 'KICK', c: C.pink, steps: [0, 4, 8, 12] },
+    { n: 'CLAP', c: C.yellow, steps: [4, 12] },
+    { n: 'CHARLEY', c: C.cyan, steps: [2, 6, 10, 14] }
+  ];
+  const RY_SECT = [
+    { from: 0, lanes: [0], name: 'KICK SUR CHAQUE TEMPS', tip: 'Le kick tombe sur les 4 temps de chaque mesure : c\'est le « four on the floor » de la house.' },
+    { from: 4, lanes: [0, 1], name: 'CLAP SUR 2 ET 4', tip: 'Le clap double le kick sur les temps 2 et 4 : touche les deux pavés ensemble.' },
+    { from: 8, lanes: [0, 2], name: 'CHARLEY A CONTRETEMPS', tip: 'Le charley ouvert tombe pile entre deux kicks : le contretemps, qui fait sautiller.' },
+    { from: 12, lanes: [0, 1, 2], name: 'TOUT ENSEMBLE', tip: 'Kick, clap et charley : le squelette d\'un groove house.' }
+  ];
+  const ryLX = l => 82 + l * 31;
+  const RY_HIT = 112;
+
+  GAMES.def('rythme', function (it) {
+    K.arcade(it, {
+      id: 'rythme', title: 'Caler les beats', col: C.pink, tag: 'jeu de rythme · house a 124 bpm', countdown: false,
+      playMsg: 'Écoute le décompte, puis touche chaque note quand elle arrive sur la ligne.',
+      pads: [
+        { id: 0, label: 'KICK', sub: 'F · ←', keys: ['f', 'ArrowLeft', ' '], col: C.pink },
+        { id: 1, label: 'CLAP', sub: 'J · ↓', keys: ['j', 'ArrowDown'], col: C.yellow },
+        { id: 2, label: 'CHARLEY', sub: 'K · →', keys: ['k', 'ArrowRight'], col: C.cyan }
+      ],
+      init(S, demo) {
+        S.spb = 60 / RY.bpm; S.notes = [];
+        for (let bar = 0; bar < RY.bars; bar++) {
+          const sec = RY_SECT.filter(x => x.from <= bar).pop();
+          for (const l of sec.lanes) for (const st of RY_LANE[l].steps) S.notes.push({ lane: l, b: RY.countIn + bar * 4 + st / 4, j: null });
+        }
+        S.notes.sort((a, b) => a.b - b.b);
+        S.P = 0; S.B = 0; S.M = 0; S.press = [0, 0, 0]; S.sched = 0; S.sect = -1; S.demo = demo;
+        S.t0 = demo ? S.clock.now() - 2 : null;
+      },
+      begin(S) { S.t0 = S.clock.now() + 0.35; S.sched = 0; },
+      pointer(S, type, x) { if (type === 'down') this.input(S, x < 113 ? 0 : x < 144 ? 1 : 2, true); },
+      input(S, lane, on) {
+        if (!on || S.t0 == null) return;
+        S.press[lane] = 1;
+        if (snd()) { const t = aNow(); if (lane === 0) AUDIO.kickAt(t, 0.95); else if (lane === 1) AUDIO.clapAt(t); else AUDIO.hatAt(t); }
+        const g = S.clock.now();
+        let best = null, bd = 1;
+        for (const n of S.notes) { if (n.lane !== lane || n.j) continue; const d = g - (S.t0 + n.b * S.spb); if (Math.abs(d) < Math.abs(bd) && Math.abs(d) <= 0.16) { best = n; bd = d; } if (d < -0.2) break; }
+        const x = ryLX(lane) + 14;
+        if (!best) { if (S.combo > 0) { S.miss(); S.pop('HORS TEMPS', x, RY_HIT - 16, C.red); } return; }
+        const ad = Math.abs(bd);
+        if (ad <= 0.05) { best.j = 'P'; S.P++; const g2 = S.hit(300); S.pop('PARFAIT', x, RY_HIT - 16, C.green); S.burst(x, RY_HIT, [RY_LANE[lane].c, C.cream], 12, 60); S.lastPts = g2; }
+        else if (ad <= 0.1) { best.j = 'B'; S.B++; S.hit(120); S.pop(bd < 0 ? 'BIEN · TOT' : 'BIEN · TARD', x, RY_HIT - 16, C.cyan); S.burst(x, RY_HIT, RY_LANE[lane].c, 6, 40); }
+        else { best.j = 'M'; S.M++; S.miss(); S.pop(bd < 0 ? 'TROP TOT' : 'TROP TARD', x, RY_HIT - 16, C.red); S.shake(2); }
+      },
+      step(S) {
+        const g = S.clock.now(), spb = S.spb, s16 = spb / 4, endStep = (RY.countIn + RY.bars * 4 + 1) * 4;
+        // sons programmés : décompte, kick guide discret, basse, accords
+        while (S.sched <= endStep && S.t0 + S.sched * s16 < g + 0.3) {
+          const k = S.sched++, a = S.clock.audioAt(S.t0 + k * s16);
+          if (a == null || a < aNow() - 0.02) continue;
+          if (k < RY.countIn * 4) { if (k % 4 === 0) AUDIO.tick(a, k % 16 === 0); continue; }
+          const m = k - RY.countIn * 4, bar = Math.floor(m / 16), st = m % 16;
+          if (bar >= RY.bars) { if (st === 0) { AUDIO.kickAt(a, 0.8); for (const n of [0, 3, 7, 10]) AUDIO.noteAt(a, 220 * Math.pow(2, n / 12), 1.2, 'triangle', 0.04); } continue; }
+          const root = [0, 0, 5, 3][Math.floor(bar / 2) % 4];
+          if (st % 4 === 0) AUDIO.kickAt(a, 0.22);
+          if (st % 4 === 2) AUDIO.noteAt(a, 55 * Math.pow(2, (root + (st === 14 ? 12 : 0)) / 12), 0.17, 'sawtooth', 0.05);
+          if (st === 0 && bar % 2 === 0) for (const n of [0, 3, 7, 10]) AUDIO.noteAt(a, 220 * Math.pow(2, (root + n) / 12), 0.5, 'triangle', 0.025);
+        }
+        // notes passées sans être touchées
+        for (const n of S.notes) { if (n.j) continue; const d = g - (S.t0 + n.b * spb); if (d > 0.16) { n.j = 'M'; S.M++; S.miss(); S.pop('RATE', ryLX(n.lane) + 14, RY_HIT - 16, C.red); } else if (d < 0) break; }
+        // changement de section
+        const beatF = (g - S.t0) / spb - RY.countIn, bar = Math.floor(beatF / 4);
+        const si = beatF < -3 ? -1 : RY_SECT.reduce((a, s, i) => (bar >= s.from ? i : a), 0);
+        if (si !== S.sect && si >= 0) { S.sect = si; K.msg(RY_SECT[si].tip); if (si > 0) S.pop(RY_SECT[si].name, 128, 56, C.yellow); }
+        for (let l = 0; l < 3; l++) S.press[l] = Math.max(0, S.press[l] - 0.12);
+        const last = S.notes[S.notes.length - 1];
+        if (g > S.t0 + last.b * spb + 1.4) {
+          const tot = S.notes.length, acc = (S.P + 0.6 * S.B) / tot, pass = acc >= 0.7;
+          S.end({
+            pass, head: pass ? 'GROOVE CALE !' : 'ENCORE UN TOUR',
+            sub: `precision ${Math.round(acc * 100)} pour cent · combo max ${S.maxCombo}`,
+            msg: pass ? 'Tu tiens le tempo : kick sur chaque temps, clap sur 2 et 4, charley à contretemps.' : `Précision ${Math.round(acc * 100)} % : il en faut 70 %. Écoute le kick guide et anticipe la ligne.`,
+            lines: [`Parfait ${S.P} · Bien ${S.B} · Raté ${S.M} · combo max ${S.maxCombo}`, 'House : souvent entre 118 et 128 BPM, kick sur chaque temps (« four on the floor »), clap sur 2 et 4, charley ouvert entre les kicks.']
+          });
+        }
+      },
+      draw(S, T) {
+        const cx = K.cx, spb = S.spb;
+        if (S.demo && S.t0 != null && S.clock.now() - S.t0 > 26) S.t0 = S.clock.now() - 2;
+        const g = S.t0 != null ? S.clock.now() : 0;
+        const beatF = S.t0 != null ? (g - S.t0) / spb : 0, ph = ((beatF % 1) + 1) % 1, pulse = beatF > 0 ? Math.max(0, 1 - ph * 3.5) : 0;
+        // club : fond, faisceaux, foule
+        K.bg('#100a1c', '#26173a');
+        const beamC = [C.pink, C.cyan, C.violet, C.yellow];
+        for (let k = 0; k < 4; k++) {
+          const sw = Math.sin(T * 0.7 + k * 1.7) * 60, x0 = 30 + k * 64;
+          cx.globalAlpha = 0.05 + 0.09 * pulse; cx.fillStyle = beamC[(k + Math.floor(Math.max(0, beatF) / 4)) % 4];
+          cx.beginPath(); cx.moveTo(x0 - 3, 0); cx.lineTo(x0 + 3, 0); cx.lineTo(x0 + sw + 22, 144); cx.lineTo(x0 + sw - 22, 144); cx.fill();
+        }
+        cx.globalAlpha = 1;
+        for (let k = 0; k < 26; k++) {
+          const x = (k * 37) % 256, row = k % 3, bob = (pulse > 0.5 && (k + row) % 2 === 0) ? 2 : 0, y = 128 + row * 6 - bob;
+          cx.fillStyle = ['#1c1230', '#22163a', '#2a1c44'][row]; cx.fillRect(x - 5, y, 11, 20); cx.fillRect(x - 3, y - 6, 7, 6);
+          if ((k * 7) % 5 === 0 && pulse > 0.3) { cx.fillRect(x + 4, y - 11, 2, 7); }
+        }
+        // enceintes
+        speaker(cx, 6, 74, 26, 46, pulse); speaker(cx, 224, 74, 26, 46, pulse);
+        // couloirs
+        const top = 6;
+        panel(cx, 78, 2, 98, 132, 'rgba(10,8,18,.88)');
+        for (let l = 0; l < 3; l++) { const x = ryLX(l); cx.fillStyle = l % 2 ? '#150f22' : '#1a1329'; cx.fillRect(x, top, 28, RY_HIT + 12 - top); cx.fillStyle = RY_LANE[l].c + '18'; cx.fillRect(x, top, 28, RY_HIT + 12 - top); }
+        const yOf = b => RY_HIT - ((S.t0 + b * spb) - g) / RY.lead * (RY_HIT - top);
+        // lignes de temps
+        if (S.t0 != null) for (let b = Math.floor(beatF) - 1; b < beatF + RY.lead / spb + 1; b++) {
+          const y = Math.round(yOf(b)); if (y < top || y > RY_HIT + 10) continue;
+          const isBar = b >= RY.countIn && (b - RY.countIn) % 4 === 0;
+          cx.fillStyle = isBar ? '#5a4a78' : '#2e2444'; cx.fillRect(82, y, 90, 1);
+        }
+        // notes
+        for (const n of S.notes) {
+          const y = yOf(n.b); if (y < top - 8 || y > RY_HIT + 20) continue;
+          if (n.j === 'P' || n.j === 'B') continue;
+          const x = ryLX(n.lane) + 2, col = n.j === 'M' ? '#4a3c5a' : RY_LANE[n.lane].c, yy = Math.round(y) - 3;
+          cx.fillStyle = INK; cx.fillRect(x - 1, yy - 1, 26, 8);
+          cx.fillStyle = col; cx.fillRect(x, yy, 24, 6);
+          cx.fillStyle = n.j === 'M' ? '#5a4c6a' : '#ffffffaa'; cx.fillRect(x + 1, yy, 22, 1);
+          cx.fillStyle = '#00000044'; cx.fillRect(x, yy + 5, 24, 1);
+          if (n.lane === 0 && !n.j) { cx.fillStyle = INK; cx.fillRect(x + 10, yy + 2, 4, 2); }
+        }
+        // ligne de frappe et récepteurs
+        cx.fillStyle = '#fff6e8'; cx.fillRect(80, RY_HIT - 1, 94, 1);
+        for (let l = 0; l < 3; l++) {
+          const x = ryLX(l), p = S.press[l], c = RY_LANE[l].c;
+          cx.fillStyle = INK; cx.fillRect(x, RY_HIT - 5, 28, 11);
+          cx.fillStyle = p > 0 ? c : '#2a2238'; cx.fillRect(x + 1, RY_HIT - 4, 26, 9);
+          cx.fillStyle = c; cx.fillRect(x + 1, RY_HIT - 4, 26, 1); cx.fillRect(x + 1, RY_HIT + 4, 26, 1); cx.fillRect(x + 1, RY_HIT - 4, 1, 9); cx.fillRect(x + 26, RY_HIT - 4, 1, 9);
+          if (p > 0) { cx.globalAlpha = p * 0.35; cx.fillStyle = c; cx.fillRect(x, top, 28, RY_HIT - top); cx.globalAlpha = 1; }
+          sT(RY_LANE[l].n, x + 14, RY_HIT + 10, p > 0 ? C.cream : c);
+        }
+        // décompte
+        if (S.t0 != null && !S.demo && beatF < RY.countIn && beatF > -1) {
+          const n = RY.countIn - Math.floor(beatF);
+          if (n <= 4) K.txtBig(String(n), 128, 40, C.yellow, 3, true); else bT('ECOUTE...', 128, 46, C.cream);
+        }
+        // panneau gauche : score, combo
+        panel(cx, 4, 4, 70, 64);
+        K.txt('SCORE', 9, 8, C.mute, true);
+        bT(S.fmt(S.score), 39, 16, C.cream);
+        K.txt('COMBO', 9, 30, C.mute, true);
+        K.txtBig(String(S.combo), 39, 38, S.combo >= 8 ? C.yellow : C.cream, 2, true);
+        if (S.mult() > 1) { cx.fillStyle = C.pink; cx.fillRect(52, 28, 19, 9); K.txt('X' + S.mult(), 54, 28, INK); }
+        // panneau droit : mesure, section, précision
+        panel(cx, 182, 4, 70, 64);
+        const bar = S.t0 == null ? 0 : Math.max(0, Math.min(RY.bars, Math.floor((beatF - RY.countIn) / 4) + 1));
+        K.txt('MESURE', 187, 8, C.mute, true);
+        bT(`${bar}/${RY.bars}`, 217, 16, C.cream);
+        const sec = RY_SECT[Math.max(0, S.sect)];
+        const words = sec.name.split(' '); let line = '', ly = 30;
+        for (const w of words) { if (txtW(line + ' ' + w, true) > 62 && line) { K.txt(line, 187, ly, C.yellow, true); ly += 7; line = w; } else line = line ? line + ' ' + w : w; }
+        K.txt(line, 187, ly, C.yellow, true);
+        const judged = S.P + S.B + S.M, acc = judged ? Math.round((S.P + 0.6 * S.B) / judged * 100) : 100;
+        K.txt('PRECISION', 187, 50, C.mute, true); K.txt(acc + '%', 187, 57, acc >= 70 ? C.green : C.orange);
+        // progression du morceau
+        const prog = S.t0 == null ? 0 : clamp((beatF - RY.countIn) / (RY.bars * 4), 0, 1);
+        cx.fillStyle = '#2a2238'; cx.fillRect(4, 138, 248, 3); cx.fillStyle = C.pink; cx.fillRect(4, 138, Math.round(248 * prog), 3);
+      }
+    });
+  }, { pitch: 'Un groove house à 124 BPM : touche le kick, le clap et le charley pile quand ils passent la ligne.', how: ['Les notes descendent vers la ligne blanche : touche le pavé de la bonne couleur quand elles l\'atteignent.', 'Parfait à 50 ms près, Bien à 100 ms ; une série (combo) multiplie les points.', '70 % de précision pour réussir. Clavier : F, J, K ou les flèches.'] });
+
+  /* =====================================================================
+     2. BOURSE AUX DISQUES : toucher les pochettes qui collent au critère
+     ===================================================================== */
+  const DG_GEN = [
+    { g: 'HOUSE', lo: 120, hi: 126, c: C.orange }, { g: 'TECHNO', lo: 128, hi: 138, c: C.cyan }, { g: 'DNB', lo: 170, hi: 176, c: C.violet },
+    { g: 'HIP-HOP', lo: 86, hi: 98, c: C.yellow }, { g: 'DISCO', lo: 112, hi: 122, c: C.green }, { g: 'TRANCE', lo: 134, hi: 142, c: C.pink }
+  ];
+  const DG_NAME = { HOUSE: 'la house', TECHNO: 'la techno', DNB: 'la drum and bass', 'HIP-HOP': 'le hip-hop', DISCO: 'le disco', TRANCE: 'la trance' };
+  const CAM_HUE = ['#ff4fc8', '#ff4f6a', '#ff7a45', '#ffb03a', '#ffe14a', '#c6ec4a', '#6fdc5a', '#45d6a0', '#3fc8e0', '#4f9aff', '#7a6bff', '#b05aff'];
+  const camCompat = (a, b) => (a.n === b.n) || (a.l === b.l && (Math.abs(a.n - b.n) === 1 || Math.abs(a.n - b.n) === 11));
+  const keyS = k => k.n + k.l;
+  const DG_ROUNDS = 4, DG_LEN = 11;
+
+  function dgCriterion(r) {
+    if (r === 0) { const g = K.pick(['HOUSE', 'TECHNO', 'DNB', 'HIP-HOP']); return { kind: 'genre', g, head: `PRENDS ${g === 'DNB' ? 'LA DNB' : g === 'HIP-HOP' ? 'LE HIP-HOP' : 'LA ' + g}`, sub: 'LIS LE GENRE EN HAUT DE LA POCHETTE', say: `Prends ${DG_NAME[g]}${g === 'DNB' ? ' (DNB)' : ''}, laisse le reste.`, ok: s => s.g === g }; }
+    if (r === 1 || r === 3) {
+      const R = r === 1 ? K.pick([[120, 126], [128, 134]]) : K.pick([[118, 124], [130, 136], [168, 174]]);
+      return { kind: 'bpm', lo: R[0], hi: R[1], head: `${R[0]} A ${R[1]} BPM`, sub: 'LIS LE TEMPO AU CENTRE', say: `Prends seulement les disques entre ${R[0]} et ${R[1]} BPM.`, ok: s => s.bpm >= R[0] && s.bpm <= R[1] };
+    }
+    const k = { n: 1 + (Math.random() * 12 | 0), l: K.pick(['A', 'B']) };
+    return { kind: 'key', k, head: `COMPATIBLE ${keyS(k)}`, sub: 'MEME NOMBRE, OU VOISIN AVEC LA MEME LETTRE', say: `Le disque qui joue est en ${keyS(k)} (roue de Camelot) : prends les tonalités compatibles.`, ok: s => camCompat(s.k, k) };
+  }
+  function dgSleeve(crit, want) {
+    let s = null;
+    for (let tries = 0; tries < 40; tries++) {
+      let G = K.pick(DG_GEN), k = { n: 1 + (Math.random() * 12 | 0), l: K.pick(['A', 'B']) };
+      if (want && crit.kind === 'genre') G = DG_GEN.find(x => x.g === crit.g);
+      if (want && crit.kind === 'bpm') { const c = DG_GEN.filter(x => x.hi >= crit.lo && x.lo <= crit.hi); G = K.pick(c.length ? c : DG_GEN); }
+      if (want && crit.kind === 'key') k = K.pick([{ n: crit.k.n, l: crit.k.l }, { n: crit.k.n, l: crit.k.l === 'A' ? 'B' : 'A' }, { n: crit.k.n % 12 + 1, l: crit.k.l }, { n: (crit.k.n + 10) % 12 + 1, l: crit.k.l }]);
+      let lo = G.lo, hi = G.hi;
+      if (crit.kind === 'bpm') { if (want) { lo = Math.max(lo, crit.lo); hi = Math.min(hi, crit.hi); } else if (Math.random() < 0.45) { const near = K.pick([crit.lo - 2, crit.lo - 1, crit.hi + 1, crit.hi + 2]); if (near >= G.lo - 2 && near <= G.hi + 2) { lo = hi = near; } } }
+      s = { g: G.g, c: G.c, bpm: Math.round(K.rnd(lo, Math.max(lo, hi) + 0.99)) | 0, k, art: Math.random() * 4 | 0, lab: K.pick(['#fff6e8', '#ffd84f', '#52f2ff', '#ff4fa0']) };
+      if (s.bpm > hi) s.bpm = hi;
+      if (crit.ok(s) === want) return s;
+    }
+    return s;
+  }
+  function drawSleeve(cx, s, x, y, hl) {
+    x = Math.round(x); y = Math.round(y);
+    // disque qui dépasse
+    cx.fillStyle = '#0b0912'; cx.beginPath(); cx.arc(x + 22, y + 2, 17, Math.PI, 0); cx.fill();
+    cx.strokeStyle = '#2a2238'; cx.beginPath(); cx.arc(x + 22, y + 2, 12, Math.PI + 0.3, -0.3); cx.stroke();
+    cx.fillStyle = s.lab; cx.fillRect(x + 19, y - 4, 6, 4);
+    // pochette
+    cx.fillStyle = hl || INK; cx.fillRect(x - 1, y - 1, 46, 46);
+    cx.fillStyle = s.c; cx.fillRect(x, y, 44, 44);
+    cx.fillStyle = '#00000038';
+    if (s.art === 0) { for (let r = 18; r > 4; r -= 5) { cx.beginPath(); cx.arc(x + 22, y + 26, r, 0, 7); cx.fill(); } }
+    else if (s.art === 1) { for (let k = -44; k < 44; k += 8) for (let j = 0; j < 44; j++) { const xx = k + j; if (xx >= 0 && xx < 44) cx.fillRect(x + xx, y + j, 3, 1); } }
+    else if (s.art === 2) { cx.fillRect(x + 4, y + 12, 36, 28); cx.fillStyle = '#ffffff30'; cx.fillRect(x + 8, y + 16, 12, 12); }
+    else { for (let j = 0; j < 44; j += 6) for (let i = (j / 6) % 2 * 6; i < 44; i += 12) cx.fillRect(x + i, y + j, 6, 6); }
+    cx.fillStyle = '#ffffff40'; cx.fillRect(x, y, 44, 1);
+    // bandeau genre
+    cx.fillStyle = '#0b0912e0'; cx.fillRect(x, y + 2, 44, 8);
+    sT(s.g, x + 22, y + 3, C.cream);
+    // tempo
+    cx.fillStyle = INK; cx.fillRect(x + 4, y + 13, 36, 13); cx.fillStyle = C.cream; cx.fillRect(x + 5, y + 14, 34, 11);
+    const bs = String(s.bpm), bw = txtW(bs) + 1 + 11;
+    K.txt(bs, x + 22 - bw / 2, y + 15, INK); K.txt('BPM', x + 22 - bw / 2 + txtW(bs) + 2, y + 18, '#8a3050', true);
+    // tonalité (pastille de la roue de Camelot)
+    const ks = keyS(s.k), kw = txtW(ks) + 6;
+    cx.fillStyle = INK; cx.fillRect(x + 22 - kw / 2 - 1, y + 29, kw + 2, 13);
+    cx.fillStyle = CAM_HUE[s.k.n % 12]; cx.fillRect(x + 22 - kw / 2, y + 30, kw, 11);
+    K.txt(ks, x + 22 - kw / 2 + 3, y + 31, INK);
+  }
+
+  GAMES.def('digging-rush', function (it) {
+    K.arcade(it, {
+      id: 'digging-rush', title: 'Bourse aux disques', col: C.orange, tag: 'touche les bonnes pochettes', readyTip: 'lis la demande en haut',
+      pads: [{ id: 'take', label: 'PRENDRE', sub: 'Espace · disque au centre', keys: [' ', 'Enter', 'ArrowDown'], col: C.orange }],
+      init(S, demo) {
+        S.lives = 3; S.good = 0; S.bad = 0; S.missed = 0; S.round = 0; S.rt = DG_LEN; S.ban = 1.6; S.sl = []; S.gap = 0; S.taken = [];
+        S.crit = dgCriterion(0); S.speed = 44; S.demo = demo;
+        for (let x = 20; x < 260; x += 58) { const s = dgSleeve(S.crit, Math.random() < 0.5); s.x = x; S.sl.push(s); }
+        if (!demo) K.msg(S.crit.say);
+      },
+      input(S, id, on) { if (on) { let best = null, bd = 30; for (const s of S.sl) { if (s.done) continue; const d = Math.abs(s.x + 22 - 128); if (d < bd) { bd = d; best = s; } } if (best) this.take(S, best); else S.pop('RIEN AU CENTRE', 128, 50, C.mute); } },
+      pointer(S, type, x, y) { if (type !== 'down') return; for (const s of S.sl) if (!s.done && x >= s.x - 4 && x <= s.x + 48 && y >= S.rowY - 10 && y <= S.rowY + 48) { this.take(S, s); return; } },
+      take(S, s) {
+        s.done = true;
+        if (S.crit.ok(s)) {
+          S.good++; const p = S.hit(100); s.fly = 0; s.fx0 = s.x; S.pop('+' + p, s.x + 22, S.rowY - 6, C.green); S.burst(s.x + 22, S.rowY + 20, [s.c, C.cream], 12, 70);
+          AUDIO.blip('good'); if (snd()) AUDIO.noteAt(aNow(), 523 * Math.pow(2, Math.min(12, S.combo) / 12), 0.12, 'square', 0.04);
+        } else {
+          S.bad++; S.lives--; S.miss(); s.bad = 0.6; S.shake(4); S.flash(C.red, 0.3); AUDIO.blip('bad');
+          S.pop('PAS CELUI-LA', s.x + 22, S.rowY - 6, C.red);
+          K.msg(`Raté : ${s.g === 'DNB' ? 'drum and bass' : s.g.toLowerCase()} à ${s.bpm} BPM, en ${keyS(s.k)}. ${S.crit.say}`);
+          if (S.lives <= 0) this.over(S);
+        }
+      },
+      over(S) {
+        const pass = S.lives > 0 && S.good >= 12;
+        S.end({
+          pass, score: S.score + Math.max(0, S.lives) * 200, head: S.lives <= 0 ? 'PLUS DE VIES' : pass ? 'BAC REMPLI !' : 'PAS ASSEZ',
+          sub: `${S.good} bons disques · ${S.bad} erreurs · ${S.missed} rates`,
+          msg: pass ? 'Tu lis une pochette en un clin d\'œil : genre, tempo, tonalité.' : S.lives <= 0 ? 'Trois erreurs : prends le temps de lire avant de toucher.' : `${S.good} bons disques : il en faut 12. Lis la demande, puis vise.`,
+          lines: ['Repères courants (pas des règles) : hip-hop 85-100 BPM, house 118-128, techno 125-140, drum and bass vers 170.', 'Roue de Camelot : même nombre (A ↔ B) ou nombre voisin avec la même lettre, ça sonne juste ensemble.']
+        });
+      },
+      step(S, dt) {
+        S.rowY = 66;
+        S.rt -= dt; S.ban = Math.max(0, S.ban - dt);
+        if (S.rt <= 0) {
+          S.round++;
+          if (S.round >= DG_ROUNDS) return this.over(S);
+          S.crit = dgCriterion(S.round); S.rt = DG_LEN; S.ban = 1.6; K.msg(S.crit.say); AUDIO.blip('open');
+        }
+        S.speed = 44 + S.round * 9 + (DG_LEN - S.rt) * 0.8;
+        for (const s of S.sl) {
+          s.x -= S.speed * dt;
+          if (s.fly != null) s.fly += dt * 2.6;
+          if (s.bad) s.bad = Math.max(0, s.bad - dt);
+          if (!s.done && s.x < -46) { s.done = true; if (S.crit.ok(s) && S.ban <= 0) { S.missed++; S.miss(); S.pop('RATE', 22, S.rowY + 10, C.red); } else if (!S.crit.ok(s)) { S.score += 10; } }
+        }
+        S.sl = S.sl.filter(s => s.x > -60 && !(s.fly != null && s.fly >= 1));
+        const lastX = S.sl.length ? Math.max(...S.sl.map(s => s.x)) : 0;
+        if (lastX < 256 - K.rnd(52, 66)) { const s = dgSleeve(S.crit, Math.random() < 0.46); s.x = 262; S.sl.push(s); }
+      },
+      draw(S, T) {
+        const cx = K.cx; S.rowY = 66;
+        // stand de la bourse : mur, affiches, guirlande
+        K.bg('#2a1826', '#160e1c');
+        const post = [C.pink, C.cyan, C.yellow, C.violet, C.green];
+        for (let k = 0; k < 7; k++) { const x = 6 + k * 37, y = 34 + (k % 2) * 4; cx.fillStyle = '#00000055'; cx.fillRect(x + 2, y + 2, 22, 28); cx.fillStyle = post[k % 5] + '55'; cx.fillRect(x, y, 22, 28); cx.fillStyle = '#ffffff22'; cx.fillRect(x + 3, y + 4, 16, 3); cx.fillRect(x + 3, y + 10, 10, 2); }
+        for (let x = 0; x < 256; x += 2) { const y = 30 + Math.round(Math.sin(x / 40 * Math.PI) * 3); cx.fillStyle = '#3a2a3a'; cx.fillRect(x, y, 2, 1); }
+        for (let k = 0; k < 13; k++) { const x = 8 + k * 20, y = 32 + Math.round(Math.sin((x) / 40 * Math.PI) * 3), on = (Math.floor(T * 4) + k) % 3 !== 0; cx.fillStyle = on ? post[k % 5] : '#3a2a3a'; cx.fillRect(x, y, 3, 3); }
+        // table et bac
+        cx.fillStyle = '#4a2c24'; cx.fillRect(0, S.rowY + 40, 256, 40); cx.fillStyle = '#6b3f32'; cx.fillRect(0, S.rowY + 40, 256, 3); cx.fillStyle = '#87553d'; cx.fillRect(0, S.rowY + 43, 256, 1);
+        for (let x = ((-S.t * S.speed) % 32 + 32) % 32 - 32; x < 256; x += 32) { cx.fillStyle = '#3a2219'; cx.fillRect(Math.round(x), S.rowY + 48, 1, 30); }
+        // zone centrale (clavier)
+        cx.fillStyle = '#ffd84f14'; cx.fillRect(102, S.rowY - 22, 52, 66);
+        cx.fillStyle = '#ffd84f66'; for (let y = S.rowY - 22; y < S.rowY + 44; y += 4) { cx.fillRect(102, y, 1, 2); cx.fillRect(153, y, 1, 2); }
+        // pochettes
+        for (const s of S.sl) {
+          if (s.fly != null) { const f = clamp(s.fly, 0, 1), x = lerp(s.fx0, 18, f), y = lerp(S.rowY, 112, f) - Math.sin(f * Math.PI) * 30; cx.save(); cx.globalAlpha = 1 - f * 0.6; drawSleeve(cx, s, x, y); cx.restore(); continue; }
+          const hl = s.bad ? (Math.sin(T * 40) > 0 ? C.red : INK) : null;
+          drawSleeve(cx, s, s.x, S.rowY + (s.done && !s.fly ? 6 : 0), hl);
+          if (s.done && s.bad != null) { cx.fillStyle = '#e25a5a99'; cx.fillRect(Math.round(s.x), S.rowY + 6, 44, 44); }
+        }
+        // ton bac
+        K.box(6, 116, 40, 22, '#6b3f32'); cx.fillStyle = '#87553d'; cx.fillRect(6, 116, 40, 3);
+        K.txt('TON BAC', 10, 124, C.cream, true); K.txt(String(S.good), 10, 130, C.yellow, true);
+        // bannière de la demande
+        const bw = clamp(txtW(S.crit.head) * 2 + 16, 120, 164) | 0, bx = 128 - bw / 2 | 0, pulse = S.ban > 0 ? Math.abs(Math.sin(S.ban * 9)) : 0;
+        cx.fillStyle = INK; cx.fillRect(bx - 2, 2, bw + 4, 26);
+        cx.fillStyle = pulse > 0.5 ? C.yellow : C.cream; cx.fillRect(bx, 4, bw, 22);
+        if (txtW(S.crit.head) * 2 + 8 <= bw) K.txtBig(S.crit.head, 128, 6, INK, 2, true, null); else bT(S.crit.head, 128, 8, INK);
+        // score, vies, temps
+        panel(cx, 2, 2, 40, 22); K.txt('SCORE', 5, 5, C.mute, true); K.txt(S.fmt(S.score), 5, 12, C.cream);
+        panel(cx, 214, 2, 40, 22);
+        for (let k = 0; k < 3; k++) { const x = 220 + k * 12, on = k < S.lives; cx.fillStyle = on ? '#0b0912' : '#3a3050'; cx.beginPath(); cx.arc(x + 4, 13, 5, 0, 7); cx.fill(); cx.fillStyle = on ? C.pink : '#2a2238'; cx.fillRect(x + 3, 12, 3, 3); }
+        cx.fillStyle = '#2a2238'; cx.fillRect(bx, 29, bw, 3); cx.fillStyle = S.rt < 3 ? C.red : C.orange; cx.fillRect(bx, 29, Math.round(bw * S.rt / DG_LEN), 3);
+        sT(S.crit.sub, 128, 34, '#c9b9d9');
+        sT(`DEMANDE ${S.round + 1}/${DG_ROUNDS}`, 128, 136, C.mute);
+        if (S.combo >= 2) { K.txt(`COMBO ${S.combo}`, 180, 128, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 236, 128, C.pink); }
+      }
+    });
+  }, { pitch: 'La bourse aux disques ouvre : les pochettes défilent, touche celles qui collent à la demande (genre, tempo, tonalité).', how: ['Lis la demande en haut : un genre, une plage de BPM ou une tonalité compatible.', 'Touche les bonnes pochettes (ou Espace pour celle du centre) ; une erreur coûte une vie.', '12 bons disques, sans perdre tes 3 vies, pour réussir.'] });
+
+  /* =====================================================================
+     3. SAC A PREPARER : attraper l'obligatoire, laisser tomber l'inutile
+     Liste inspirée d'un règlement de type UTMB pour un trail de 50 km (données du sujet).
+     ===================================================================== */
+  const SAC_MAX = 3500, SAC_TIME = 50;
+  const SAC_ITEMS = [
+    { id: 'survie', s: 'SURVIE', name: 'Couverture de survie', w: 70, need: 'req', tip: 'Couverture de survie : elle limite la perte de chaleur si tu dois t\'arrêter, blessé ou épuisé.' },
+    { id: 'veste', s: 'VESTE', name: 'Veste imperméable à capuche', w: 300, need: 'req', tip: 'Veste imperméable à capuche : pluie et vent refroidissent vite, surtout en montagne.' },
+    { id: 'gobelet', s: 'GOBELET', name: 'Gobelet', w: 20, need: 'req', tip: 'Gobelet : beaucoup de courses ne donnent plus de gobelets jetables aux ravitaillements.' },
+    { id: 'eau', s: 'EAU 1 L', name: 'Réserve d\'eau', w: 1000, need: 'req', tip: 'Réserve d\'eau (souvent 1 litre au moins) : il faut boire entre deux ravitaillements.' },
+    { id: 'frontale', s: 'FRONTALE', name: 'Frontale', w: 130, need: 'req', tip: 'Frontale et piles de rechange : départ à l\'aube, retard possible jusqu\'à la nuit.' },
+    { id: 'bande', s: 'BANDE', name: 'Bande élastique adhésive', w: 60, need: 'req', tip: 'Bande élastique adhésive : pour maintenir un pansement ou soutenir une cheville.' },
+    { id: 'sifflet', s: 'SIFFLET', name: 'Sifflet', w: 10, need: 'req', tip: 'Sifflet : il porte plus loin que la voix pour appeler à l\'aide.' },
+    { id: 'tel', s: 'TELEPHONE', name: 'Téléphone chargé', w: 180, need: 'req', tip: 'Téléphone chargé : pour joindre les secours (112) et l\'organisation.' },
+    { id: 'reserve', s: 'RESERVE', name: 'Réserve alimentaire', w: 250, need: 'req', tip: 'Réserve alimentaire : de quoi tenir si tu ralentis ou si un ravitaillement est loin.' },
+    { id: 'tente', s: 'TENTE', name: 'Tente', w: 2500, need: 'no', tip: 'Tente : inutile sur une course d\'une journée, et 2,5 kg sur le dos.' },
+    { id: 'sac-couchage', s: 'DUVET', name: 'Sac de couchage', w: 1300, need: 'no', tip: 'Sac de couchage : 1,3 kg qui ne servent à rien en course ; la couverture de survie suffit en cas d\'arrêt.' },
+    { id: 'jeux', s: 'CARTES', name: 'Jeu de cartes', w: 100, need: 'no', tip: 'Jeu de cartes : rien à faire dans un sac de course, chaque gramme se porte des heures.' },
+    { id: 'parapluie', s: 'PARAPLUIE', name: 'Parapluie de ville', w: 600, need: 'no', tip: 'Parapluie de ville : impossible à tenir en courant ; c\'est la veste qui protège.' },
+    { id: 'serviette', s: 'SERVIETTE', name: 'Serviette de plage', w: 450, need: 'no', tip: 'Serviette de plage : lourde et inutile en course.' },
+    { id: 'batons', s: 'BATONS', name: 'Bâtons', w: 300, need: 'opt', tip: 'Bâtons : facultatifs ici, utiles dans les longues montées ; le règlement de la course dit s\'ils sont permis.' },
+    { id: 'creme', s: 'CREME', name: 'Crème solaire', w: 100, need: 'opt', tip: 'Crème solaire : facultative, mais utile au soleil et en altitude.' }
+  ];
+  const SAC_REQ = SAC_ITEMS.filter(i => i.need === 'req');
+  const kg = g => (g / 1000).toFixed(1).replace('.', ',') + ' KG';
+
+  function drawPack(cx, x, y, fill, T) {
+    x = Math.round(x); y = Math.round(y);
+    // gilet de trail vu de face : bretelles, poches à flasques, ouverture en haut
+    cx.fillStyle = INK; cx.fillRect(x - 23, y - 1, 46, 24);
+    cx.fillStyle = '#2f6fa8'; cx.fillRect(x - 22, y, 44, 22);
+    cx.fillStyle = '#3f86c4'; cx.fillRect(x - 22, y, 44, 3);
+    cx.fillStyle = '#1d3f66'; cx.fillRect(x - 20, y + 2, 40, 3);
+    cx.fillStyle = '#0b0912'; cx.fillRect(x - 18, y + 1, 36, 2);
+    cx.fillStyle = '#245a8c'; cx.fillRect(x - 21, y + 8, 10, 12); cx.fillRect(x + 11, y + 8, 10, 12);
+    cx.fillStyle = C.cyan; cx.fillRect(x - 19, y + 5, 6, 3); cx.fillRect(x + 13, y + 5, 6, 3);
+    cx.fillStyle = '#ffffff55'; cx.fillRect(x - 18, y + 9, 1, 9); cx.fillRect(x + 14, y + 9, 1, 9);
+    cx.fillStyle = C.orange; cx.fillRect(x - 6, y + 10, 12, 2);
+    cx.fillStyle = '#1d3f66'; cx.fillRect(x - 1, y + 4, 2, 18);
+    // remplissage
+    const f = clamp(fill, 0, 1.2);
+    cx.fillStyle = f > 1 ? C.red : C.green; cx.fillRect(x - 21, y + 21, Math.round(42 * Math.min(1, f)), 1);
+  }
+
+  GAMES.def('sac-chute', function (it) {
+    K.arcade(it, {
+      id: 'sac-chute', title: 'Sac à préparer', col: C.cyan, tag: 'trail de 50 km · materiel obligatoire', readyTip: 'attrape le materiel obligatoire',
+      playMsg: 'Glisse le doigt (ou ← →) pour déplacer le sac sous les objets.',
+      pads: [{ id: 'L', label: '◀', sub: '← · Q', keys: ['ArrowLeft', 'q', 'a'], col: C.cyan }, { id: 'R', label: '▶', sub: '→ · D', keys: ['ArrowRight', 'd'], col: C.cyan }],
+      init(S, demo) {
+        S.bx = 128; S.tx = null; S.items = []; S.got = new Set(); S.w = 0; S.hearts = 3; S.left = SAC_TIME; S.spawnT = 0.4; S.inBag = [];
+        S.bad = 0; S.avoided = 0; S.drops = 0; S.rain = Array.from({ length: 30 }, () => ({ x: Math.random() * 256, y: Math.random() * 144 }));
+        if (demo) { S.items = [{ d: SAC_ITEMS[0], x: 60, y: 40, vy: 0, sw: 0 }, { d: SAC_ITEMS[9], x: 150, y: 20, vy: 0, sw: 1 }, { d: SAC_ITEMS[4], x: 200, y: 60, vy: 0, sw: 2 }]; }
+      },
+      pointer(S, type, x) { if (type === 'up') S.tx = null; else S.tx = x; },
+      spawn(S) {
+        const falling = new Set(S.items.map(i => i.d.id));
+        const need = SAC_REQ.filter(i => !S.got.has(i.id) && !falling.has(i.id));
+        const lastReq = S.items.some(i => i.d.need === 'req');
+        let d;
+        const r = Math.random();
+        if (need.length && (r < 0.46 || (!lastReq && r < 0.62))) d = K.pick(need);
+        else if (r < 0.86) d = K.pick(SAC_ITEMS.filter(i => i.need === 'no'));
+        else d = K.pick(SAC_ITEMS.filter(i => i.need === 'opt'));
+        let x = K.rnd(18, 238);
+        for (let k = 0; k < 6 && S.items.some(i => Math.abs(i.x - x) < 34 && i.y < 40); k++) x = K.rnd(18, 238);
+        const lvl = 1 - S.left / SAC_TIME;
+        S.items.push({ d, x, y: -30, vy: K.rnd(38, 50) + lvl * 34, sw: Math.random() * 6 });
+      },
+      catch_(S, i) {
+        const d = i.d, x = i.x;
+        if (d.need === 'req') {
+          S.got.add(d.id); S.w += d.w; S.inBag.push(d); const p = S.hit(100);
+          S.pop(d.s, x, 92, C.green); S.pop('+' + p, x, 82, C.cream); S.burst(x, 104, [C.green, C.cream, C.cyan], 12, 60); AUDIO.blip('good');
+          if (snd()) AUDIO.noteAt(aNow(), 440 * Math.pow(2, S.got.size / 12), 0.12, 'square', 0.035);
+          K.msg('✓ ' + d.tip);
+          if (S.got.size === SAC_REQ.length) this.over(S, true);
+        } else if (d.need === 'opt') {
+          S.w += d.w; S.inBag.push(d); S.score += 20; S.pop('FACULTATIF', x, 92, C.yellow); AUDIO.blip('open'); K.msg('~ ' + d.tip);
+        } else {
+          S.w += d.w; S.inBag.push(d); S.hearts--; S.bad++; S.miss(); S.score = Math.max(0, S.score - 100); S.shake(5); S.flash(C.red, 0.3); AUDIO.blip('bad');
+          S.pop('INUTILE !', x, 92, C.red); K.msg('✗ ' + d.tip);
+          if (S.hearts <= 0) this.over(S, false, 'Trois objets inutiles dans le sac.');
+        }
+        if (S.w > SAC_MAX && S.phase === 'play') this.over(S, false, `Sac trop lourd : ${kg(S.w).toLowerCase()} pour ${kg(SAC_MAX).toLowerCase()} au plus.`);
+      },
+      over(S, ok, why) {
+        const missing = SAC_REQ.filter(i => !S.got.has(i.id)).map(i => i.name.toLowerCase());
+        const pass = ok && S.w <= SAC_MAX;
+        S.end({
+          pass, score: S.score + (pass ? Math.round(S.left * 20) + S.hearts * 150 : 0), head: pass ? 'SAC BOUCLE !' : 'SAC INCOMPLET',
+          sub: `obligatoire ${S.got.size}/${SAC_REQ.length} · poids ${kg(S.w)}`,
+          msg: pass ? `Tout l'obligatoire est dans le sac, ${kg(S.w).toLowerCase()} sur le dos.` : (why || 'Temps écoulé.') + (missing.length ? ` Il manque : ${missing.join(', ')}.` : ''),
+          lines: ['Liste inspirée d\'un règlement de type UTMB : chaque course publie la sienne, à relire avant le départ (météo, distance, nuit).', 'Sécurité d\'abord (chaleur, lumière, alerte, eau), puis le moins de poids possible.']
+        });
+      },
+      step(S, dt) {
+        S.left -= dt;
+        if (S.left <= 0) return this.over(S, false, 'Temps écoulé.');
+        // déplacement du sac
+        const sp = 190;
+        if (S.tx != null) S.bx += clamp(S.tx - S.bx, -320 * dt, 320 * dt);
+        else S.bx += ((S.down.R ? 1 : 0) - (S.down.L ? 1 : 0)) * sp * dt;
+        S.bx = clamp(S.bx, 24, 232);
+        // apparitions
+        S.spawnT -= dt;
+        if (S.spawnT <= 0) { this.spawn(S); S.spawnT = lerp(1.0, 0.62, 1 - S.left / SAC_TIME) * K.rnd(0.85, 1.15); }
+        for (const i of [...S.items]) {
+          i.y += i.vy * dt; i.sw += dt;
+          const cxi = i.x + Math.sin(i.sw * 2) * 2;
+          if (!i.done && i.y + 26 >= 102 && i.y + 26 <= 116 && Math.abs(cxi - S.bx) < 26) { i.done = true; this.catch_(S, { d: i.d, x: cxi }); if (S.phase !== 'play') return; }
+          if (!i.done && i.y > 146) {
+            i.done = true;
+            if (i.d.need === 'req') { S.miss(); S.pop('OUBLIE : ' + i.d.s, clamp(cxi, 40, 216), 120, C.orange); K.msg(`Tu as laissé passer : ${i.d.name.toLowerCase()}. Il reviendra.`); AUDIO.blip('close'); }
+            else if (i.d.need === 'no') { S.avoided++; S.hit(25); S.pop('BIEN VU', clamp(cxi, 30, 226), 124, C.cyan); }
+          }
+        }
+        S.items = S.items.filter(i => !i.done);
+      },
+      draw(S, T) {
+        const cx = K.cx;
+        // aube en montagne, arche de départ
+        K.bg('#211838', '#7a4a6a');
+        cx.fillStyle = '#ffd84f55'; cx.beginPath(); cx.arc(196, 92, 22, 0, 7); cx.fill();
+        cx.fillStyle = '#3a2a52'; for (let x = 0; x < 256; x++) { const y = 70 - Math.abs(((x + 30) % 90) - 45) * 0.9 + Math.sin(x * 0.2) * 2; cx.fillRect(x, Math.round(y), 1, 144); }
+        cx.fillStyle = '#e8e0f0'; for (let x = 0; x < 256; x++) { const y = 70 - Math.abs(((x + 30) % 90) - 45) * 0.9 + Math.sin(x * 0.2) * 2; if (y < 46) cx.fillRect(x, Math.round(y), 1, Math.round(46 - y)); }
+        cx.fillStyle = '#2c2244'; for (let x = 0; x < 256; x++) { const y = 96 - Math.abs(((x * 1.4 + 10) % 60) - 30) * 0.5; cx.fillRect(x, Math.round(y), 1, 144); }
+        // arche
+        cx.fillStyle = '#1a1426'; cx.fillRect(60, 64, 3, 54); cx.fillRect(193, 64, 3, 54);
+        cx.fillStyle = C.orange; cx.fillRect(58, 58, 140, 10); cx.fillStyle = '#c0602a'; cx.fillRect(58, 66, 140, 2);
+        sT('DEPART · 50 KM', 128, 60, INK);
+        // sol
+        cx.fillStyle = '#3e5a3a'; cx.fillRect(0, 118, 256, 26); cx.fillStyle = '#5a7a4a'; cx.fillRect(0, 118, 256, 2);
+        for (let k = 0; k < 20; k++) { cx.fillStyle = '#4a6a42'; cx.fillRect((k * 53) % 256, 124 + (k * 7) % 16, 3, 1); }
+        // pluie légère (météo changeante)
+        cx.fillStyle = '#9ad8ff55'; for (const r of S.rain) { r.y = (r.y + 2.2) % 144; r.x = (r.x + 0.5) % 256; cx.fillRect(Math.round(r.x), Math.round(r.y), 1, 3); }
+        // objets qui tombent
+        for (const i of S.items) {
+          const x = i.x + Math.sin(i.sw * 2) * 2, y = i.y;
+          cx.fillStyle = '#00000033'; cx.fillRect(Math.round(x - 10), 117, 20, 2);
+          cx.save(); cx.translate(Math.round(x - 14), Math.round(y)); cx.scale(2, 2); drawItem(cx, i.d, 0, 0); cx.restore();
+          const lw = txtW(i.d.s, true) + 4; cx.fillStyle = '#0b0912cc'; cx.fillRect(Math.round(x - lw / 2), Math.round(y) + 29, lw, 7); sT(i.d.s, x, Math.round(y) + 30, C.cream);
+        }
+        // sac
+        drawPack(cx, S.bx, 104, S.w / SAC_MAX, T);
+        // HUD : liste de l'obligatoire
+        panel(cx, 2, 2, 142, 19);
+        SAC_REQ.forEach((d, k) => {
+          const x = 5 + k * 15, y = 4, ok = S.got.has(d.id);
+          cx.save(); cx.globalAlpha = ok ? 1 : 0.28; drawItem(cx, d, x, y); cx.restore();
+          if (ok) { cx.fillStyle = C.green; cx.fillRect(x + 10, y + 11, 4, 4); }
+        });
+        // score, vies, temps
+        panel(cx, 148, 2, 106, 19);
+        K.txt(S.fmt(S.score), 152, 7, C.cream);
+        for (let k = 0; k < 3; k++) { const x = 215 + k * 12, on = k < S.hearts; cx.fillStyle = on ? C.red : '#3a3050'; cx.fillRect(x, 8, 3, 3); cx.fillRect(x + 4, 8, 3, 3); cx.fillRect(x, 10, 7, 3); cx.fillRect(x + 1, 13, 5, 1); cx.fillRect(x + 2, 14, 3, 1); cx.fillRect(x + 3, 15, 1, 1); }
+        cx.fillStyle = '#2a2238'; cx.fillRect(2, 23, 252, 3); cx.fillStyle = S.left < 10 ? C.red : C.cyan; cx.fillRect(2, 23, Math.round(252 * clamp(S.left / SAC_TIME, 0, 1)), 3);
+        // jauge de poids
+        const gx = 246, gy = 32, gh = 80, f = clamp(S.w / (SAC_MAX * 1.15), 0, 1);
+        K.box(gx, gy, 7, gh, '#1a1426');
+        cx.fillStyle = S.w > SAC_MAX ? C.red : S.w > SAC_MAX * 0.85 ? C.orange : C.green; cx.fillRect(gx, gy + gh - Math.round(gh * f), 7, Math.round(gh * f));
+        const my = gy + gh - Math.round(gh / 1.15); cx.fillStyle = C.yellow; cx.fillRect(gx - 3, my, 11, 1);
+        K.txt('MAX', 233, my - 3, C.yellow, true);
+        const ws = kg(S.w); K.txt(ws, 252 - txtW(ws), 114, S.w > SAC_MAX * 0.85 ? C.orange : C.cream);
+        if (S.combo >= 3) { K.txt(`COMBO ${S.combo}`, 6, 30, S.combo >= 8 ? C.yellow : C.cream); if (S.mult() > 1) K.txt('X' + S.mult(), 70, 30, C.pink); }
+      }
+    });
+  }, { pitch: 'Trail de 50 km, départ à l\'aube, météo changeante : attrape le matériel obligatoire, laisse tomber l\'inutile, surveille le poids.', how: ['Glisse le doigt sur la toile (ou ← →, ◀ ▶) pour placer le sac sous les objets.', 'Les 9 objets obligatoires sont en haut ; un objet inutile coûte une vie et du poids.', 'Tout l\'obligatoire, moins de 3,5 kg, en 50 secondes. La liste exacte dépend de chaque course.'] });
+
+  /* =====================================================================
+     4. COURSE DE COTE : gérer son effort sur un profil (vue de profil)
+     ===================================================================== */
+  const CO = { D: 5000, step: 5, k: 48, mpx: 4 };
+  const CO_SEG = [[300, 0.01], [450, 0.07], [350, 0.17], [250, 0.22], [450, -0.1], [450, 0.0], [400, 0.11], [300, 0.2], [350, -0.14], [550, -0.04], [600, 0.03], [550, 0.0]];
+  function coProfile() {
+    const n = CO.D / CO.step + 1, raw = [];
+    let i = 0;
+    for (const [len, g] of CO_SEG) for (let m = 0; m < len; m += CO.step) raw[i++] = g;
+    while (raw.length < n) raw.push(0);
+    const gr = raw.map((_, k) => { let s = 0, c = 0; for (let j = -6; j <= 6; j++) { const v = raw[k + j]; if (v != null) { s += v; c++; } } return s / c; });
+    const z = [200]; for (let k = 1; k < n; k++) z[k] = z[k - 1] + gr[k - 1] * CO.step;
+    let up = 0; for (let k = 1; k < n; k++) up += Math.max(0, z[k] - z[k - 1]);
+    return { z, gr, up: Math.round(up) };
+  }
+  const CO_P = coProfile();
+  const coAt = (arr, m) => { const f = clamp(m / CO.step, 0, arr.length - 1), k = Math.floor(f), t = f - k; return k + 1 < arr.length ? lerp(arr[k], arr[k + 1], t) : arr[k]; };
+  /* vitesse (km/h) et variation du souffle (par seconde réelle) selon la pente et le mode */
+  function coModel(g, mode) {
+    const steep = g > 0.15;
+    const easy = g <= 0 ? 11 + Math.min(3, -g * 25) : steep ? 4.8 - (g - 0.15) * 8 : 11 - g * 42;
+    if (mode === 'red') return { v: 3.2, b: 13 };
+    if (mode === 'push') return { v: easy * (steep ? 1.3 : g < 0 ? 1.25 : 1.4), b: -(g < 0 ? 7 : 11 + 110 * Math.max(0, g)) };
+    return { v: easy, b: g <= 0.03 ? 12 : steep ? 4 : 6 };
+  }
+  /* simulation : stratégie donnée → temps de course (s) et trace (position par seconde de course) */
+  function coSim(policy) {
+    let x = 0, b = 100, red = 0, t = 0, reds = 0; const dt = 1 / 30, trace = [0];
+    let nextS = 1;
+    while (x < CO.D && t < 20000) {
+      const g = coAt(CO_P.gr, x);
+      const mode = red > 0 ? 'red' : policy(g, b) ? 'push' : 'easy';
+      const M = coModel(g, mode);
+      x += M.v / 3.6 * dt * CO.k; t += dt * CO.k;
+      b = clamp(b + M.b * dt, 0, 100);
+      if (red > 0) { red -= dt; if (red <= 0) b = Math.max(b, 30); } else if (b <= 0) { red = 2.2; reds++; }
+      while (t >= nextS) { trace.push(x); nextS++; }
+    }
+    return { t, trace, reds };
+  }
+  const CO_EASY = coSim(() => false);
+  const CO_GOOD = coSim((g, b) => (g <= 0.06 && b > 18) || (g < 0 && b > 8));
+  const CO_TARGET = Math.ceil(Math.min(CO_GOOD.t * 1.03, CO_EASY.t * 0.95) / 15) * 15;
+  const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  GAMES.def('cote-effort', function (it) {
+    K.arcade(it, {
+      id: 'cote-effort', title: 'Course de côte', col: C.orange, tag: `5 km · +${CO_P.up} m · cible ${mmss(CO_TARGET)}`, readyTip: 'maintiens pour relancer - lache pour souffler',
+      playMsg: 'Maintiens RELANCER (ou la toile, ou Espace) pour accélérer ; lâche pour récupérer.',
+      pads: [{ id: 'push', label: 'RELANCER', sub: 'maintenir · Espace · ↑', keys: [' ', 'ArrowUp', 'z', 'w'], col: C.orange }],
+      init(S) { S.x = 0; S.b = 100; S.red = 0; S.ct = 0; S.reds = 0; S.ptr = false; S.stride = 0; S.mode = 'easy'; S.camE = CO_P.z[0]; S.puff = []; S.lastTip = ''; S.pushT = 0; },
+      pointer(S, type) { if (type === 'down') S.ptr = true; else if (type === 'up') S.ptr = false; },
+      tip(S, s) { if (s !== S.lastTip) { S.lastTip = s; K.msg(s); } },
+      step(S, dt) {
+        const g = coAt(CO_P.gr, S.x); S.g = g;
+        const want = !!(S.down.push || S.ptr);
+        S.mode = S.red > 0 ? 'red' : want ? 'push' : 'easy';
+        const M = coModel(g, S.mode);
+        const dx = M.v / 3.6 * dt * CO.k;
+        S.x += dx; S.ct += dt * CO.k; S.stride += dx / (S.mode === 'push' ? 2.6 : g > 0.15 ? 1.2 : 2.1);
+        const b0 = S.b; S.b = clamp(S.b + M.b * dt, 0, 100);
+        if (S.mode === 'push') { S.pushT += dt; if (Math.random() < dt * 8) S.puff.push({ x: 56, y: 0, t: 0 }); }
+        if (S.red > 0) { S.red -= dt; if (S.red <= 0) { S.b = Math.max(S.b, 30); this.tip(S, 'Souffle revenu. Garde la relance pour le plat et les descentes.'); } }
+        else if (S.b <= 0) { S.red = 2.2; S.reds++; S.shake(4); S.flash(C.red, 0.35); AUDIO.blip('bad'); S.pop('DANS LE ROUGE', 70, 40, C.red); this.tip(S, 'Dans le rouge : tu dois marcher pour récupérer. En côte raide, marcher vite coûte moins que courir.'); }
+        if (b0 > 25 && S.b <= 25 && S.mode === 'push') { S.pop('SOUFFLE !', 70, 46, C.orange); if (snd()) AUDIO.tick(aNow(), true); }
+        if (S.red <= 0) {
+          if (g > 0.15) this.tip(S, `Pente de ${Math.round(g * 100)} % : marche active, mains sur les cuisses si besoin. Relancer ici vide vite le souffle.`);
+          else if (g < -0.05) this.tip(S, 'Descente : laisse rouler, tu récupères et tu peux relancer sans trop payer.');
+          else if (g <= 0.05) this.tip(S, 'Plat : c\'est ici que la relance rapporte le plus.');
+          else this.tip(S, 'Montée douce : petite foulée, garde du souffle pour la suite.');
+        }
+        // bornes kilométriques
+        const km = Math.floor(S.x / 1000), km0 = Math.floor((S.x - dx) / 1000);
+        if (km > km0 && km < 5) { S.pop(`${km} KM`, 128, 44, C.cream); if (snd()) AUDIO.noteAt(aNow(), 660, 0.12, 'square', 0.03); }
+        if (S.x >= CO.D) {
+          const t = S.ct, pass = t <= CO_TARGET;
+          const score = Math.max(100, Math.round(3000 + (CO_TARGET - t) * 12 - S.reds * 250));
+          S.end({
+            pass, score, head: pass ? 'SOUS LA CIBLE !' : 'TROP LENT',
+            sub: `temps ${mmss(t)} · cible ${mmss(CO_TARGET)} · ${S.reds} fois dans le rouge`,
+            msg: pass ? `Arrivée en ${mmss(t)}, ${mmss(CO_TARGET - t)} sous la cible : effort bien dosé.` : `Arrivée en ${mmss(t)}, ${mmss(t - CO_TARGET)} au-dessus de la cible. Relance sur le plat et en descente, souffle dans les côtes raides.`,
+            lines: ['En côte raide (au-delà d\'environ 15 %), marcher vite coûte souvent moins que courir pour une vitesse proche.', 'Se mettre dans le rouge se paie : mieux vaut un effort régulier et des relances là où le terrain aide.']
+          });
+        }
+      },
+      draw(S, T) {
+        const cx = K.cx, RX = 60, BY = 100;
+        const eR = coAt(CO_P.z, S.x);
+        S.camE = lerp(S.camE, eR, 0.15);
+        const yOf = m => BY - (coAt(CO_P.z, m) - S.camE) * 1.0;
+        // ciel d'aube, soleil, montagnes lointaines
+        K.bg('#2a1e4a', '#f08a6a');
+        cx.fillStyle = '#ffe08a'; cx.beginPath(); cx.arc(200, 44, 12, 0, 7); cx.fill();
+        cx.fillStyle = '#6a4a7a'; for (let x = 0; x < 256; x++) { const y = 62 - Math.abs(((x + S.x * 0.02) % 110) - 55) * 0.6 + Math.sin((x + S.x * 0.02) * 0.11) * 3; cx.fillRect(x, Math.round(y), 1, 144); }
+        cx.fillStyle = '#4a3a62'; for (let x = 0; x < 256; x++) { const y = 82 - Math.abs(((x * 1.3 + S.x * 0.06) % 70) - 35) * 0.45; cx.fillRect(x, Math.round(y), 1, 144); }
+        // sol du profil
+        for (let sx = 0; sx < 256; sx++) {
+          const m = S.x + (sx - RX) * CO.mpx, y = Math.round(yOf(m)), g = coAt(CO_P.gr, m);
+          if (m > CO.D + 400 || m < -400) continue;
+          const steep = g > 0.15, down = g < -0.05;
+          cx.fillStyle = steep ? '#a8643a' : down ? '#5a8a5a' : '#6a9a4a'; cx.fillRect(sx, y, 1, 2);
+          cx.fillStyle = steep ? '#6a3e2a' : '#3e5a34'; cx.fillRect(sx, y + 2, 1, 144);
+          const mi = Math.floor(m / 4);
+          if (((mi * 7) % 11) === 0) { cx.fillStyle = steep ? '#8a5034' : '#4a6a3e'; cx.fillRect(sx, y + 5 + (mi % 6), 1, 2); }
+          if (m >= 0 && m <= CO.D && ((mi * 13) % 37) === 0 && !steep) { cx.fillStyle = '#26402a'; for (let j = 0; j < 9; j++) cx.fillRect(sx - (j >> 1), y - 14 + j, 1 + (j >> 1) * 2, 1); cx.fillStyle = '#3a2a22'; cx.fillRect(sx, y - 5, 1, 5); }
+        }
+        // bornes et arrivée
+        for (let km = 1; km <= 5; km++) {
+          const sx = Math.round(RX + (km * 1000 - S.x) / CO.mpx); if (sx < -20 || sx > 276) continue;
+          const y = Math.round(yOf(km * 1000));
+          if (km < 5) { cx.fillStyle = C.cream; cx.fillRect(sx, y - 10, 2, 10); cx.fillStyle = C.orange; cx.fillRect(sx - 4, y - 16, 12, 7); K.txt(km + 'K', sx - 3, y - 15, INK, true); }
+          else { cx.fillStyle = INK; cx.fillRect(sx - 18, y - 30, 3, 30); cx.fillRect(sx + 18, y - 30, 3, 30); cx.fillStyle = C.pink; cx.fillRect(sx - 20, y - 36, 44, 9); sT('ARRIVEE', sx + 2, y - 34, INK); }
+        }
+        // lièvre (allure cible)
+        const gi = S.ct / CO_TARGET * CO_GOOD.t, ghost = coAt(CO_GOOD.trace, gi * CO.step);
+        const gsx = RX + (ghost - S.x) / CO.mpx;
+        if (S.phase !== 'title' && gsx > -10 && gsx < 266) { cx.save(); cx.globalAlpha = 0.45; drawRunner(cx, Math.round(gsx), Math.round(yOf(ghost)), Math.floor(gi) % 2, C.cyan); cx.restore(); sT('LIEVRE', gsx, Math.round(yOf(ghost)) - 34, '#9ad8ff'); }
+        // coureur
+        const ry = Math.round(yOf(S.x));
+        for (const p of S.puff) { p.t += 1 / 60; cx.fillStyle = `rgba(255,246,232,${Math.max(0, 0.6 - p.t)})`; cx.fillRect(Math.round(RX - 4 - p.t * 30), Math.round(ry - 22 - p.t * 10), 3, 2); }
+        S.puff = S.puff.filter(p => p.t < 0.6);
+        drawRunner(cx, RX, ry, Math.floor(S.stride) % 2, S.mode === 'red' ? C.red : C.orange);
+        if (S.mode === 'red' && Math.sin(T * 12) > 0) { cx.fillStyle = C.cyan; cx.fillRect(RX + 4, ry - 26, 1, 2); cx.fillRect(RX - 4, ry - 24, 1, 2); }
+        // pente et mode
+        const g = coAt(CO_P.gr, S.x), gs = (g >= 0 ? '+' : '') + Math.round(g * 100) + '%';
+        const gc = g > 0.15 ? C.red : g > 0.05 ? C.orange : g < -0.05 ? C.cyan : C.green;
+        panel(cx, RX + 10, ry - 44, 46, 18);
+        K.txt(gs, RX + 13, ry - 42, gc);
+        sT(S.mode === 'red' ? 'ROUGE' : S.mode === 'push' ? 'RELANCE' : g > 0.15 ? 'MARCHE' : 'FACILE', RX + 33, ry - 32, S.mode === 'push' ? C.yellow : C.cream);
+        // HUD : chrono, cible, souffle, distance
+        panel(cx, 2, 2, 62, 24);
+        K.txt(mmss(S.ct), 6, 5, S.ct > CO_TARGET ? C.red : C.cream);
+        K.txt('CIBLE ' + mmss(CO_TARGET), 6, 17, C.yellow, true);
+        panel(cx, 68, 2, 120, 24);
+        K.txt('SOUFFLE', 72, 5, S.b < 25 && Math.sin(T * 14) > 0 ? C.red : C.mute, true);
+        K.box(72, 13, 112, 8, '#2a2238');
+        const bc = S.b > 55 ? C.green : S.b > 25 ? C.yellow : C.red;
+        cx.fillStyle = bc; cx.fillRect(72, 13, Math.round(112 * S.b / 100), 8); cx.fillStyle = '#ffffff44'; cx.fillRect(72, 13, Math.round(112 * S.b / 100), 2);
+        for (let k = 1; k < 4; k++) { cx.fillStyle = '#1a142680'; cx.fillRect(72 + k * 28, 13, 1, 8); }
+        panel(cx, 192, 2, 62, 24);
+        const kmS = (Math.min(S.x, CO.D) / 1000).toFixed(1).replace('.', ',');
+        K.txt(kmS + ' KM', 196, 5, C.cream); K.txt('SUR 5 KM', 196, 17, C.mute, true);
+        // mini-profil
+        panel(cx, 2, 124, 252, 18);
+        const zmin = Math.min(...CO_P.z), zmax = Math.max(...CO_P.z), py = m => 139 - (coAt(CO_P.z, m) - zmin) / (zmax - zmin) * 12;
+        for (let x = 0; x < 246; x++) { const m = x / 246 * CO.D, y = Math.round(py(m)); cx.fillStyle = m <= S.x ? C.orange : '#5a4a70'; cx.fillRect(5 + x, y, 1, 140 - y); }
+        const mx = 5 + Math.round(clamp(S.x / CO.D, 0, 1) * 246); cx.fillStyle = C.cream; cx.fillRect(mx - 1, Math.round(py(S.x)) - 4, 3, 3);
+        if (S.phase !== 'title') { const gx = 5 + Math.round(clamp(ghost / CO.D, 0, 1) * 246); cx.fillStyle = C.cyan; cx.fillRect(gx, Math.round(py(ghost)) - 3, 1, 2); }
+      }
+    });
+  }, { pitch: 'Une course de 5 km vue de profil : dose ton effort sur les côtes, ne vide pas ton souffle, et bats le temps cible.', how: ['Maintiens RELANCER (pavé, toile ou Espace) pour accélérer ; lâche pour récupérer.', 'Relancer en côte raide vide le souffle très vite ; à zéro, tu marches pour récupérer.', 'Le lièvre bleu court à l\'allure cible : arrive avant lui.'] });
+
+  /* =====================================================================
+     5. CROSSFADER EN TIMING : lancer B pile sur la nouvelle phrase
+     ===================================================================== */
+  const XF_ROUNDS = [
+    { bpm: 124, start: 27, hide: 0, note: 'Le compteur t\'aide : lance B quand la mesure 32 se termine.' },
+    { bpm: 126, start: 26, hide: 29, note: 'Le compteur s\'éteint à la mesure 29 : compte les 4 dernières mesures à l\'oreille.' },
+    { bpm: 128, start: 28, hide: 28.25, note: 'Plus de compteur : la montée (riser) et le roulement de caisse annoncent la fin de la phrase.' }
+  ];
+
+  GAMES.def('crossfade-32', function (it) {
+    K.arcade(it, {
+      id: 'crossfade-32', title: 'Crossfader en timing', col: C.pink, tag: 'lance b sur la nouvelle phrase', countdown: false,
+      playMsg: 'Écoute A, compte les mesures, et pousse MIX pile sur le premier temps après la mesure 32.',
+      pads: [{ id: 'mix', label: 'MIX ▶', sub: 'Espace · Entrée', keys: [' ', 'Enter', 'm'], col: C.pink }],
+      init(S, demo) {
+        S.r = 0; S.res = []; S.state = 'idle'; S.xf = 0; S.streak = 0; S.spin = 0; S.demo = demo;
+        if (demo) this.round(S, true);
+      },
+      begin(S) { this.round(S); },
+      round(S, demo) {
+        const R = XF_ROUNDS[S.r]; S.R = R; S.spb = 60 / R.bpm;
+        const now = S.clock.now();
+        S.t0 = now + 0.4 - (R.start - 1) * 4 * S.spb; // temps 1 de la mesure 1 de la phrase de 32
+        S.target = S.t0 + 32 * 4 * S.spb;
+        S.kA = (R.start - 1) * 16; S.kB = 0; S.mixT = null; S.state = 'run'; S.xf = 0; S.judge = null; S.aEnd = null; S.bStart = null;
+        if (!demo) K.msg(`Manche ${S.r + 1} / 3 · ${R.bpm} BPM · ${R.note}`);
+      },
+      input(S, id, on) { if (on && id === 'mix') this.mix(S); },
+      pointer(S, type) { if (type === 'down') this.mix(S); },
+      mix(S, auto) {
+        if (S.state !== 'run') return;
+        const now = S.clock.now();
+        if (!auto && now < S.t0 + (S.R.start - 1) * 4 * S.spb + 0.8) return;
+        S.state = 'mixed'; S.mixT = auto ? S.target : now; S.bStart = S.mixT; S.aEnd = S.mixT + 0.45; S.kB = 0;
+        const err = auto ? null : S.mixT - S.target, ms = err == null ? null : Math.round(err * 1000), am = ms == null ? 9999 : Math.abs(ms);
+        let pts = 0, word, col;
+        if (ms == null) { word = 'RATE'; col = C.red; }
+        else if (am <= 25) { word = 'PILE !'; col = C.green; }
+        else if (am <= 60) { word = 'PROPRE'; col = C.green; }
+        else if (am <= 120) { word = 'CORRECT'; col = C.yellow; }
+        else if (am <= S.spb * 1000 * 1.5) { word = ms < 0 ? 'TROP TOT' : 'TROP TARD'; col = C.orange; }
+        else { word = 'HORS PHRASE'; col = C.red; }
+        if (am <= 200) pts = Math.round(1000 - am * 5);
+        if (am <= 60) { S.streak++; S.combo = S.streak; S.maxCombo = Math.max(S.maxCombo, S.combo); } else { S.streak = 0; S.combo = 0; }
+        pts = Math.round(pts * (1 + 0.5 * Math.max(0, S.streak - 1)));
+        S.score += pts;
+        S.res.push({ ms, pts, word });
+        S.judge = { word, col, ms, pts, t: 0 };
+        if (ms != null && am <= 60) { S.burst(128, 100, [C.pink, C.cyan, C.cream], 22, 90); S.flash(C.cream, 0.25); AUDIO.blip('good'); }
+        else if (ms != null && am <= 120) AUDIO.blip('good');
+        else { S.shake(4); AUDIO.blip('bad'); }
+        const bar = Math.floor((S.mixT - S.t0) / (4 * S.spb)) + 1, beat = Math.floor((S.mixT - S.t0) / S.spb) % 4 + 1;
+        K.msg(ms == null ? 'La phrase est passée : écoute, B part là où il fallait le lancer.' : am <= 120 ? `${ms > 0 ? '+' : ''}${ms} ms : la nouvelle phrase de B tombe avec la fin de celle de A.` : `${ms > 0 ? '+' : ''}${ms} ms : tu as mixé à la mesure ${bar > 32 ? bar - 32 : bar}${bar > 32 ? ' de la phrase suivante' : ''}, temps ${beat}. Les kicks se chevauchent.`);
+      },
+      step(S) {
+        const now = S.clock.now(), spb = S.spb, s16 = spb / 4;
+        // piste A jusqu'au mix (puis fondu), avec montée sur les mesures 29 à 32
+        while (S.state !== 'done' && (S.aEnd == null || S.t0 + S.kA * s16 < S.aEnd) && S.t0 + S.kA * s16 < now + 0.3) {
+          const k = S.kA++, a = S.clock.audioAt(S.t0 + k * s16); if (a == null || a < aNow() - 0.02) continue;
+          const bar = Math.floor(k / 16) + 1, st = k % 16;
+          if (bar > 32) { if (st % 4 === 0) AUDIO.kickAt(a, 0.4, -0.5); continue; }
+          if (st % 4 === 0) AUDIO.kickAt(a, 0.7, -0.4);
+          if (st % 4 === 2) AUDIO.hatAt(a, -0.4);
+          if (st === 4 || st === 12) AUDIO.clapAt(a);
+          if (st % 2 === 0 && [0, 6, 8, 14].includes(st)) AUDIO.noteAt(a, 55 * Math.pow(2, [0, 0, 3, 7][Math.floor(bar / 2) % 4] / 12), 0.15, 'sawtooth', 0.05);
+          if ((bar === 25 || bar === 29) && st === 0) for (const n of [0, 7, 12]) AUDIO.noteAt(a, 330 * Math.pow(2, n / 12), 0.6, 'triangle', 0.03);
+          if (bar >= 29 && st % 4 === 0) AUDIO.noteAt(a, 220 * Math.pow(2, ((bar - 29) * 4 + st / 4) / 12), spb * 0.9, 'sawtooth', 0.018);
+          if (bar === 31 && st % 2 === 0) AUDIO.clapAt(a);
+          if (bar === 32) AUDIO.clapAt(a);
+        }
+        // piste B à partir du mix
+        if (S.bStart != null) while (S.bStart + S.kB * s16 < now + 0.3 && S.kB < 16 * 3) {
+          const k = S.kB++, a = S.clock.audioAt(S.bStart + k * s16); if (a == null || a < aNow() - 0.02) continue;
+          const st = k % 16;
+          if (k === 0) for (const n of [0, 3, 7, 10, 14]) AUDIO.noteAt(a, 196 * Math.pow(2, n / 12), 1.2, 'triangle', 0.035);
+          if (st % 4 === 0) AUDIO.kickAt(a, 0.8, 0.4);
+          if (st % 2 === 1) AUDIO.hatAt(a, 0.4);
+          if (st === 3 || st === 6 || st === 11) AUDIO.noteAt(a, 98 * (st === 11 ? 1.5 : 1), 0.12, 'square', 0.04);
+        }
+        if (S.state === 'run' && now > S.target + 2 * spb) this.mix(S, true);
+        if (S.state === 'mixed') {
+          S.xf = Math.min(1, (now - S.mixT) / 0.45);
+          if (now > S.bStart + 8 * spb) {
+            S.r++;
+            if (S.r >= XF_ROUNDS.length) return this.over(S);
+            this.round(S);
+          }
+        }
+        if (S.judge) S.judge.t += 1 / 60;
+      },
+      over(S) {
+        const ok = S.res.filter(r => r.ms != null && Math.abs(r.ms) <= 80).length, pass = ok >= 2;
+        const valid = S.res.filter(r => r.ms != null), avg = valid.length ? Math.round(valid.reduce((a, r) => a + Math.abs(r.ms), 0) / valid.length) : null;
+        S.end({
+          pass, head: pass ? 'TRANSITIONS PROPRES' : 'A RETRAVAILLER',
+          sub: S.res.map(r => r.ms == null ? 'rate' : (r.ms > 0 ? '+' : '') + r.ms + ' ms').join(' · '),
+          msg: pass ? `${ok} transitions sur 3 à moins de 80 ms${avg != null ? `, écart moyen ${avg} ms` : ''} : la piste ne sent pas la couture.` : `${ok} transition(s) à moins de 80 ms : il en faut 2. Compte 1-2-3-4 sur chaque mesure et écoute la montée.`,
+          lines: ['En musique de club, les morceaux avancent souvent par blocs de 8, 16 ou 32 mesures de 4 temps.', 'Lancer la transition au premier temps d\'un nouveau bloc fait coïncider les changements des deux morceaux.']
+        });
+      },
+      draw(S, T) {
+        const cx = K.cx, spb = S.spb || 60 / 124;
+        if (S.demo && S.state === 'run' && S.clock.now() > S.target - spb) this.round(S, true);
+        const now = S.clock.now(), beatF = S.t0 != null ? (now - S.t0) / spb : 0, ph = ((beatF % 1) + 1) % 1, pulse = Math.max(0, 1 - ph * 3.5);
+        const bar = Math.floor(beatF / 4) + 1, beat = Math.floor(beatF) % 4;
+        const hidden = S.R && S.R.hide && beatF >= (S.R.hide - 1) * 4 && S.state === 'run';
+        K.bg('#140f22', '#2a1d3f');
+        // bande d'onde : A (rose) et B (cyan) autour de la tête de lecture
+        const PX_B = 11, HX = 128;
+        panel(cx, 2, 2, 252, 44, 'rgba(8,6,14,.92)');
+        for (let x = 4; x < 252; x++) {
+          const b = beatF + (x - HX) / PX_B, k = Math.floor(b * 4), f = (b * 4) % 1;
+          if (b < 0) continue;
+          const aOn = S.mixT == null || S.t0 + b * spb < S.aEnd + 0.2, bOn = S.bStart != null && S.t0 + b * spb >= S.bStart;
+          const env = Math.exp(-f * 3), kick = (k % 4 === 0) ? 1 : 0.35;
+          if (aOn) { const hA = Math.round((3 + 11 * kick * env + (k * 13 % 5)) * (b > 32 * 4 ? 0.5 : 1)); cx.fillStyle = x < HX ? '#ff4fa088' : C.pink; cx.fillRect(x, 16 - hA / 2 | 0, 1, Math.max(1, hA)); }
+          if (bOn) { const bb = (S.t0 + b * spb - S.bStart) / spb, kb = Math.floor(bb * 4), fb = (bb * 4) % 1, hB = Math.round(3 + 11 * ((kb % 4 === 0) ? 1 : 0.4) * Math.exp(-fb * 3) + (kb * 7 % 4)); cx.fillStyle = x < HX ? '#52f2ff88' : C.cyan; cx.fillRect(x, 34 - hB / 2 | 0, 1, Math.max(1, hB)); }
+        }
+        if (S.state === 'run' || S.state === 'idle') sT('B PRET · CUE', 200, 31, '#52f2ff88');
+        // repères de mesure et de phrase (masqués en fin de manche selon la difficulté)
+        if (S.t0 != null) for (let b = Math.floor(beatF - HX / PX_B); b < beatF + (252 - HX) / PX_B; b++) {
+          if (b < 0 || b % 4) continue;
+          const x = Math.round(HX + (b - beatF) * PX_B), bn = b / 4 + 1;
+          if (x < 4 || x > 251) continue;
+          const isEnd = bn === 33, phrase = (bn - 1) % 8 === 0;
+          if (S.R && S.R.hide && b >= (S.R.hide - 1) * 4 && S.state === 'run' && !isEnd) continue;
+          if (isEnd && S.R && S.R.hide && S.state === 'run') continue;
+          cx.fillStyle = isEnd ? C.yellow : phrase ? '#ffd84f88' : '#ffffff30'; cx.fillRect(x, 4, 1, 40);
+          if (isEnd) { cx.fillRect(x, 4, 8, 5); K.txt('1', x + 2, 4, INK, true); }
+          if (phrase && !isEnd && bn <= 32) K.txt(String(bn), x + 2, 4, '#ffd84f', true);
+        }
+        cx.fillStyle = C.cream; cx.fillRect(HX, 3, 1, 42); cx.fillRect(HX - 2, 3, 5, 1); cx.fillRect(HX - 2, 44, 5, 1);
+        // platines
+        S.spin += 1 / 60 * (S.R ? S.R.bpm : 124) / 60 * 1.6;
+        const deck = (x, col, on, lab) => {
+          K.box(x - 30, 52, 60, 62, '#2a2238');
+          cx.fillStyle = '#0b0912'; cx.beginPath(); cx.arc(x, 82, 25, 0, 7); cx.fill();
+          for (let r = 7; r < 25; r += 3) { cx.strokeStyle = r % 6 ? '#1d1729' : '#2a2238'; cx.beginPath(); cx.arc(x, 82, r, 0, 7); cx.stroke(); }
+          cx.fillStyle = col; cx.beginPath(); cx.arc(x, 82, 7, 0, 7); cx.fill();
+          if (on) { const a = S.spin * Math.PI; cx.fillStyle = C.cream; cx.fillRect(Math.round(x + Math.cos(a) * 17) - 1, Math.round(82 + Math.sin(a) * 17) - 1, 2, 2); }
+          K.txt(lab, x - 26, 55, col, true);
+        };
+        const aOnNow = S.state === 'run' || S.state === 'idle' || (S.aEnd && now < S.aEnd), bOnNow = S.bStart != null && now >= S.bStart;
+        deck(36, C.pink, aOnNow, 'A'); deck(220, C.cyan, bOnNow, 'B');
+        sT(`${S.R ? S.R.bpm : 124} BPM`, 36, 106, C.pink); sT(`${S.R ? S.R.bpm : 124} BPM`, 220, 106, C.cyan);
+        // table de mixage
+        K.box(74, 52, 108, 62, '#231a33');
+        for (let k = 0; k < 8; k++) {
+          const la = aOnNow ? (1 - S.xf) * (0.5 + pulse * 0.5) : 0, lb = bOnNow ? S.xf * (0.5 + pulse * 0.5) : 0;
+          for (const [x, l] of [[80, la], [170, lb]]) { cx.fillStyle = k < l * 8 ? (k > 6 ? C.red : k > 4 ? C.yellow : C.green) : '#2a2238'; cx.fillRect(x, 104 - k * 5, 6, 3); }
+        }
+        // compteur de mesures
+        if (S.t0 != null && !S.demo && S.state !== 'idle') {
+          const bShow = S.state === 'mixed' ? 'MIX !' : hidden ? '??' : bar > 32 ? '1' : String(Math.max(1, bar));
+          sT('MESURE', 128, 56, C.mute);
+          K.txtBig(bShow, 128, 63, bar > 32 && !hidden ? C.yellow : C.cream, 2, true);
+          sT(hidden ? 'COMPTE !' : 'SUR 32', 128, 82, hidden ? C.orange : C.mute);
+        } else { sT('MESURE', 128, 56, C.mute); K.txtBig(S.demo ? String(Math.max(1, Math.min(32, bar))) : '--', 128, 63, C.cream, 2, true); }
+        for (let k = 0; k < 4; k++) { const on = k === beat && pulse > 0.2; cx.fillStyle = on ? (k === 0 ? C.yellow : C.pink) : '#3a3050'; cx.fillRect(110 + k * 10, 90, 7, 5); }
+        // crossfader
+        cx.fillStyle = '#0b0912'; cx.fillRect(96, 104, 64, 4);
+        const hx = Math.round(96 + S.xf * 56); cx.fillStyle = INK; cx.fillRect(hx - 1, 99, 10, 14); cx.fillStyle = C.cream; cx.fillRect(hx, 100, 8, 12); cx.fillStyle = C.pink; cx.fillRect(hx + 3, 100, 2, 12);
+        // manches, score, verdict
+        for (let k = 0; k < 3; k++) { const r = S.res[k]; cx.fillStyle = INK; cx.fillRect(5 + k * 9, 120, 7, 7); cx.fillStyle = r ? (r.ms != null && Math.abs(r.ms) <= 80 ? C.green : C.red) : k === S.r ? C.cream : '#3a3050'; cx.fillRect(6 + k * 9, 121, 5, 5); }
+        K.txt(S.fmt(S.score), 36, 119, C.cream);
+        if (S.streak > 1) K.txt('SERIE X' + (1 + 0.5 * (S.streak - 1)).toFixed(1).replace('.0', ''), 190, 119, C.yellow, true);
+        if (S.judge && S.judge.t < 2.4) {
+          const j = S.judge, a = Math.min(1, j.t * 6);
+          cx.globalAlpha = a; panel(cx, 70, 116, 116, 26, 'rgba(11,9,18,.94)', j.col);
+          bT(j.word, 128, 119, j.col);
+          sT(j.ms == null ? 'PHRASE PASSEE' : `${j.ms > 0 ? '+' : ''}${j.ms} MS · +${j.pts}`, 128, 131, C.cream);
+          cx.globalAlpha = 1;
+        }
+      }
+    });
+  }, { pitch: 'Deux platines, une phrase de 32 mesures : pousse le crossfader pile sur le premier temps de la phrase suivante, à la milliseconde.', how: ['A joue : compte les mesures (4 temps chacune) jusqu\'à la fin de la mesure 32.', 'Touche MIX (pavé, toile, Espace) sur le premier temps qui suit : la nouvelle phrase commence.', '3 manches, de plus en plus à l\'oreille ; 2 transitions à moins de 80 ms pour réussir.'] });
+
+  /* =====================================================================
+     BRANCHEMENT : nœud → nouveau jeu d'action (les anciens restent ailleurs)
+     ===================================================================== */
+  const ACTION_TITLES = {
+    rythme: { title: 'Caler les beats', label: 'Borne : jeu de rythme' },
+    'digging-rush': { title: 'Bourse aux disques', label: 'Stand : bourse aux disques' },
+    'sac-chute': { title: 'Sac à préparer', label: 'Défi : sac à préparer' },
+    'cote-effort': { title: 'Course de côte', label: 'Défi : course de côte' },
+    'crossfade-32': { title: 'Crossfader en timing', label: 'Borne : crossfader en timing' }
+  };
+  const ACTION_NODES = {
+    'musique-house': 'rythme', 'musique-beat-rythme': 'rythme',
+    'musique-dj-vinyle': 'digging-rush', 'musique-genres': 'digging-rush',
+    'trail-materiel-obligatoire': 'sac-chute', 'trail-courses-ultra': 'sac-chute',
+    'trail-terrain-cotes': 'cote-effort', 'trail-terrain-montagne': 'cote-effort',
+    'musique-mixer': 'crossfade-32', 'musique-arrangement': 'crossfade-32'
+  };
+  GAMES.actionNodes = ACTION_NODES;
+  if (window.CONTENT && CONTENT.GAMES) {
+    Object.assign(CONTENT.GAMES, ACTION_TITLES);
+    if (CONTENT.GAMES.beatmatch) CONTENT.GAMES.beatmatch.title = 'Caler au pitch';
+  }
+  function applyActionMap(def) {
+    if (!def || !def.games) return;
+    for (const n in ACTION_NODES) if (Object.prototype.hasOwnProperty.call(def.games, n) && GAMES.has(ACTION_NODES[n])) def.games[n] = ACTION_NODES[n];
+  }
+  for (const id in (window.REGIONS || {})) applyActionMap(REGIONS[id]);
+  if (window.CONTENT && CONTENT.bind && !CONTENT.bind.__action) { const bind0 = CONTENT.bind; CONTENT.bind = function (B, def) { applyActionMap(def); return bind0.apply(this, arguments); }; CONTENT.bind.__action = true; }
 })();
