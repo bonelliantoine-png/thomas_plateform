@@ -10,7 +10,7 @@ const SIZES = [['phone844', 390, 844, true], ['phone690', 390, 690, true], ['des
   for (const [name, w, hgt, mob] of SIZES) {
     const p = await b.newPage({ viewport: { width: w, height: hgt }, deviceScaleFactor: 1, hasTouch: mob, isMobile: mob });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '?fresh=1&admin=1&region=trail-courses&hour=12&at=40,30');
+    await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '?fresh=1&admin=1&nocine=1&region=trail-courses&hour=12&at=40,30');
     await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
     await p.evaluate(() => { SAVE.data.welcomed = 1; UI.closeFull(); });
     // échantillonne les rectangles visibles et cherche les recouvrements

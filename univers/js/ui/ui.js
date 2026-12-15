@@ -286,6 +286,7 @@
       if (c.kicker) b.append(h('p', { class: 'kick' }, c.kicker));
       const v = UI.visual(c.visual); if (v) b.append(v);
       if (c.facts && c.facts.length) b.append(h('ul', { class: 'facts' }, c.facts.map(f => h('li', {}, f))));
+      if (UI.hasArticle && UI.hasArticle(it)) a.append(h('button', { class: 'btn more-btn', onclick: () => UI.article(it) }, 'J\'en veux plus !'));
       relatedNodeAction(it, a);
     },
     secret(it, b, a) { b.append(h('p', { class: 'kick' }, it.data.text || '')); relatedNodeAction(it, a); },
@@ -304,13 +305,42 @@
       if (q.date) b.append(h('p', { class: 'note' }, q.date));
       if (q.url) a.append(h('a', { class: 'btn ghost', href: q.url, target: '_blank', rel: 'noopener' }, 'Voir le lieu'));
       const key = 'vecu:' + q.id;
-      const done = SAVE.seen(key);
-      const btn = h('button', { class: 'btn' + (done ? ' done' : ''), onclick: () => {
-        if (SAVE.seen(key)) return; SAVE.markSeen(key);
+      const sim = (SAVE.data.similar || {})[q.id];
+      const status = h('p', { class: 'note' }, sim ? `Expérience similaire : « ${sim} »` : '');
+      const markVecu = () => {
+        if (!SAVE.seen(key)) SAVE.markSeen(key);
         if (SAVE.setNode(it.node, 'vecu')) UI.toast(`<b>Vécu</b> ${esc(CONTENT.node(GAME.R.planet, it.node).name)}`, 'experience');
-        AUDIO.blip('good'); btn.classList.add('done'); btn.textContent = '✓ Vécu'; UI.refresh();
-      } }, done ? '✓ Vécu' : 'Je l\'ai vécu');
-      a.append(btn);
+        AUDIO.blip('good'); UI.refresh();
+        btn.classList.add('done'); btn.textContent = '✓ Vécu';
+      };
+      const btn = h('button', { class: 'btn' + (SAVE.seen(key) ? ' done' : ''), onclick: () => { if (!SAVE.seen(key)) markVecu(); } }, SAVE.seen(key) ? '✓ Vécu' : 'Je l\'ai vécu');
+      // 2. expérience similaire, avec une phrase
+      const simBox = h('div', { class: 'xp-box' });
+      const simBtn = h('button', { class: 'btn ghost', onclick: () => {
+        simBox.innerHTML = '';
+        const inp = h('input', { class: 'inp', type: 'text', maxlength: 120, placeholder: 'Ex. : un trail de 15 km près de chez moi', value: sim || '' });
+        simBox.append(h('label', { class: 'lab' }, 'Qu\'as-tu vécu ?'), inp, h('button', { class: 'btn', onclick: () => {
+          const t = inp.value.trim(); if (!t) { inp.focus(); return; }
+          (SAVE.data.similar = SAVE.data.similar || {})[q.id] = t; SAVE.save();
+          status.textContent = `Expérience similaire : « ${t} »`; simBox.innerHTML = ''; markVecu();
+        } }, 'Valider'));
+        inp.focus();
+      } }, 'J\'ai vécu une expérience similaire');
+      // 3. preuve optionnelle (démonstration : rien n'est conservé)
+      const proofBox = h('div', { class: 'xp-box' });
+      const proofBtn = h('button', { class: 'btn ghost', onclick: () => {
+        proofBox.innerHTML = '';
+        const prev = h('div', { class: 'xp-prev' });
+        const file = h('input', { type: 'file', accept: 'image/*', class: 'inp', onchange: e => { const f = e.target.files[0]; prev.innerHTML = ''; if (!f) return; const img = h('img', { alt: 'Aperçu de la preuve' }); img.src = URL.createObjectURL(f); prev.append(img); } });
+        const bib = h('input', { class: 'inp', type: 'text', inputmode: 'numeric', placeholder: 'N° de dossard (facultatif)' });
+        const link = h('input', { class: 'inp', type: 'url', placeholder: 'Lien : résultats, photo… (facultatif)' });
+        proofBox.append(h('label', { class: 'lab' }, 'Photo ou scan (billet, dossard)'), file, prev, bib, link,
+          h('p', { class: 'note' }, 'Démonstration : la preuve n\'est pas encore conservée.'),
+          h('button', { class: 'btn', onclick: () => { proofBox.innerHTML = ''; UI.toast('<b>Preuve ajoutée</b> (démonstration)', 'experience'); markVecu(); } }, 'Ajouter la preuve'));
+      } }, 'J\'ajoute une preuve');
+      b.append(status);
+      a.append(btn, simBtn, proofBtn);
+      a.after && setTimeout(() => a.after(simBox, proofBox), 0);
     },
     defi(it, b, a) {
       const ch = it.data;

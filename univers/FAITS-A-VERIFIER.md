@@ -30,3 +30,18 @@ Signalés par les rédacteurs du contenu (`content/musique.js`, `content/trail.j
 | Justificatif santé, CQP, rôle du signaleur, 114 par SMS, 112 via un autre réseau, bivouac en parc national (réglementation qui évolue) | Sécurité, Communauté |
 | Plages souvent citées : durée de vie des chaussures 500 à 1 000 km, points ITRA 0 à 6, caféine dès 3 mg/kg, affûtage -40 à -60 % | divers |
 | Barres « moral », « fraîcheur », « vitesse », « risque », « difficulté » : illustratives | divers |
+
+## Articles « J'en veux plus ! » (v3)
+
+| Fait | Où |
+|---|---|
+| Plages de tempo par style (hip-hop 85-100, house 120-128, techno 125-140, drum and bass vers 170) | Mixer · BPM |
+| Repères sonores 85 dB (risque sur la durée), club ≈ 100 dB, douleur ≈ 120 dB | Mixer · casque fort |
+| Inverseur « hamster » et pré-écoute « split » (« certains mixeurs ») | Mixer · crossfader, cue |
+| Antiskating réglé sur la force d'appui (pratique courante) ; échelle d'état M / NM / VG+ / VG | Mixer · cellule, digging |
+| Formule de Tanaka (2001) : 208 − 0,7 × âge | Courir · FC max |
+| Seuil « souvent 80 à 90 % de la VMA » ; Véronique Billat et le 30/30 | Courir · seuil, 30/30 |
+| Couch to 5K ≈ 9 semaines à 3 séances ; repère des 180 pas/min attribué à Jack Daniels | Courir · plan 30 min, cadence |
+| Hausse de cadence de 5 à 10 % et charge sur genou et hanche (« plusieurs études ») ; règle 80/20 | Courir · cadence, 80/20 |
+| Hypothèses du point de côté (péritoine, ligaments, diaphragme) et conseil de se pencher en avant | Courir · point de côté |
+| Courbes « curve » des articles : tendances illustratives, pas des mesures | divers |

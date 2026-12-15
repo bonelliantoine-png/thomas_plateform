@@ -617,7 +617,7 @@ UCONTENT.trail = {
           prop: "escalier de tour" },
         { id: "c-preparer-pourquoi", node: "trail-preparer-ultra", title: "Ton pourquoi", kicker: "Une raison profonde aide à traverser la nuit.",
           facts: ["Écrire pourquoi tu cours cet ultra, bien avant le départ.", "Le relire au moment du doute peut tout changer.", "Abandonner pour préserver sa santé reste une bonne décision."],
-          visual: { type: "none" },
+          visual: {"type":"flow","items":["Écrire son pourquoi","Le relire au doute","Continuer ou abandonner"]},
           prop: "lettre cachetée" }
       ],
       npcs: [

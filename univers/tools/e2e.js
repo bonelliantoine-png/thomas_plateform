@@ -8,7 +8,7 @@ const REGIONS = ['musique-mixer', 'musique-ecouter', 'musique-sortir', 'musique-
   for (const id of REGIONS) {
     const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + `?fresh=1&admin=1&region=${id}&hour=12`);
+    await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + `?fresh=1&admin=1&nocine=1&region=${id}&hour=12`);
     try { await p.waitForFunction(() => window.__ready, null, { timeout: 60000 }); } catch (e) { errs.push('pas prête'); }
     await p.waitForTimeout(800);
     const r = await p.evaluate(() => {
