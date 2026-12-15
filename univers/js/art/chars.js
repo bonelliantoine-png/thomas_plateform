@@ -1316,10 +1316,10 @@ bcccccb
 bbbbbba
 uUUUUUu`, LM),
     // assis, vu de face : cuisse raccourcie vers nous, tibia qui pend
-    dSit: tp(13, 49, `
+    dSit: tp(13, 50, `
 .34443.
+3444443
 3444432
-3444332
 2333322
 .yzyxw.
 .yzyxw.
@@ -1925,7 +1925,7 @@ cdeedc..............bcccb
 
     // ---------- 3. jambes ----------
     if (R.legs.sit) {
-      stamp(b, LEG.dSit, C, {}); stamp(b, LEG.dSit, C, { mirror: true, shift: -1 });
+      /* assis : les cuisses viennent vers nous, posées après le bassin (voir plus bas) */
     } else if (dir === 'r') {
       stamp(b, LEG.r[R.legs.r], C, {});
     } else {
@@ -1946,6 +1946,7 @@ cdeedc..............bcccb
     if (p.bottom === 'skirt') stamp(b, SKIRT[dir], C, { dy: by + (R.legs.sit ? 1 : 0) });
     if (ts >= 5 && dir === 'u') { /* cape couvre le dos plus loin */ }
     stamp(b, TOR[dir], C, { dy: by });
+    if (R.legs.sit) { stamp(b, LEG.dSit, C, { sep: 't' }); stamp(b, LEG.dSit, C, { mirror: true, shift: -1, sep: 'tl' }); }
     // style du haut
     if (st === 'tee' || st === 'stripe') stamp(b, dir === 'd' ? TOPX.teeD : dir === 'u' ? TOPX.teeU : null, C, { dy: by });
     if (st === 'tank') stamp(b, dir === 'd' ? TOPX.tankD : dir === 'u' ? TOPX.tankU : null, C, { dy: by, mirror: false });
