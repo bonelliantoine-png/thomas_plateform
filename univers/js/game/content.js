@@ -74,7 +74,7 @@
     return out;
   }
 
-  const FALLBACK = { concept: ['plaque', ['#3f7a55']], ressource: ['sandwichBoard', ['TUTO']], experience: ['noticeBoard', [9]], defi: ['chalkboard', [6]], jeu: ['arcade', ['#a66bff']], objet: ['chest', ['#e6c06a']], secret: ['plaque', ['#6a5a3a']] };
+  const FALLBACK = { concept: ['plaque', ['#3f7a55']], ressource: ['interpBoard', [3]], experience: ['noticeBoard', [9]], defi: ['chalkboard', [6]], jeu: ['arcade', ['#a66bff']], objet: ['chest', ['#e6c06a']], secret: ['plaque', ['#6a5a3a']] };
 
   CONTENT.bind = function (B, def) {
     const R = B.R, rng = PX.rng(R.seed + 5);
@@ -99,7 +99,7 @@
           const spot = freeSpot(B, z, rng);
           if (!spot) continue;
           const [name, args] = FALLBACK[it.kind] || FALLBACK.concept;
-          ent = B.prop(name, spot[0], spot[1], args, { sw: 12, sh: 6 });
+          ent = B.prop(name, spot[0], spot[1], args, { sw: 12, sh: 6 }); ent.fallback = true;
         }
         B.item(ent, it);
       }
@@ -119,10 +119,19 @@
       });
     }
   };
+  const PATHS = new Set([TER.M.DIRT, TER.M.COBBLE, TER.M.PLAZA, TER.M.GRAVEL, TER.M.ASPHALT, TER.M.WOOD, TER.M.SAND, TER.M.TRACK]);
   function freeSpot(B, z, rng) {
     const R = B.R;
-    for (let k = 0; k < 200; k++) {
-      const x = z.x + 1 + rng() * (z.w - 2), y = z.y + 1 + rng() * (z.h - 2);
+    for (let k = 0; k < 400; k++) {
+      let x, y;
+      if (k < 250) {
+        // d'abord au bord d'un chemin, là où on passe
+        const tx = Math.floor(z.x + 1 + rng() * (z.w - 2)), ty = Math.floor(z.y + 1 + rng() * (z.h - 2));
+        if (PATHS.has(R.mat[ty * R.W + tx])) continue;
+        let near = false; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (PATHS.has(R.mat[(ty + dy) * R.W + tx + dx])) near = true;
+        if (!near) continue;
+        x = tx + 0.5; y = ty + 0.8;
+      } else { x = z.x + 1 + rng() * (z.w - 2); y = z.y + 1 + rng() * (z.h - 2); }
       const m = R.mat[Math.floor(y) * R.W + Math.floor(x)];
       if (m === TER.M.WATER || m === TER.M.CLIFF || m === TER.M.STAIRS || m === TER.M.FOREST) continue;
       const X = x * T, Y = y * T;

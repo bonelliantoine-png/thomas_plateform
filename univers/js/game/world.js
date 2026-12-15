@@ -61,7 +61,7 @@
 
     B.tree = (tx, ty, o = {}) => {
       const r = o.r || rng.int(30, 48);
-      const spr = ART.tree({ r, kind: o.kind || 'leaf', seed: o.seed || rng.int(1, 40), trunkH: o.trunkH || 14 + (r >> 2), flowers: o.flowers || null });
+      const spr = ART.tree({ r, kind: o.kind || 'leaf', seed: o.seed || rng.int(1, 40), trunkH: o.trunkH || 20 + (r >> 1), flowers: o.flowers || null });
       const x = px(tx), y = px(ty);
       B.shadowAt(x + 8, y - 4, r * 0.95, r * 0.36, 0.3);
       B.solid(x - 7, y - 6, 14, 8);

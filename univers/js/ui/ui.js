@@ -50,6 +50,15 @@
     setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
     bindInput();
     UI.refresh();
+    if (!SAVE.data.welcomed && !GAME.Q.get('at')) UI.welcome();
+  };
+  UI.welcome = function () {
+    const body = h('div', { style: 'text-align:center' },
+      h('p', { class: 'kick', style: 'font-size:17px' }, 'Chaque passion est une planète. Chaque région, une branche à explorer.'),
+      h('div', { class: 'v-steps', style: 'margin:12px 0' }, h('div', {}, h('b', {}, '1'), 'Promène-toi'), h('div', {}, h('b', {}, '2'), 'Touche ce qui brille'), h('div', {}, h('b', {}, '3'), 'Comprends, vis, rapporte au village')),
+      h('p', { class: 'note' }, matchMedia('(pointer: coarse)').matches ? 'Glisse le doigt pour marcher, touche un objet pour le découvrir, pince pour voir la planète.' : 'Flèches ou ZQSD pour marcher, E pour découvrir, C carnet, M carte, V village.'),
+      h('div', { class: 'acts', style: 'justify-content:center' }, h('button', { class: 'btn', onclick: () => { SAVE.data.welcomed = 1; SAVE.save(); AUDIO.unlock(); UI.closeFull(); } }, 'Commencer'), h('button', { class: 'btn ghost', onclick: () => { SAVE.data.welcomed = 1; SAVE.save(); UI.closeFull(); VILLAGE.open(); } }, 'Mon personnage')));
+    UI.full('Univers des possibles', body);
   };
 
   /* ---------- progression ---------- */
@@ -348,6 +357,7 @@
     const body = h('div', {},
       h('div', { class: 'row' }, h('div', {}, 'Son', h('small', {}, 'Musique de la scène, oiseaux, petits sons')), tog(S.sound, v => AUDIO.setOn(v))),
       h('div', { class: 'row' }, h('div', {}, 'Mode explorateur libre', h('small', {}, 'Tous les passages ouverts (administration)')), tog(S.admin, v => { S.admin = v; SAVE.save(); CONTENT.refreshGates(GAME.R); })),
+      h('div', { class: 'row' }, h('div', {}, 'Voile d\'écran', h('small', {}, 'Lignes de balayage discrètes, façon écran cathodique')), tog(S.crt !== false, v => { S.crt = v; SAVE.save(); })),
       h('div', { class: 'row' }, h('div', {}, 'Heure du monde', h('small', {}, 'Le jour passe en 16 minutes')), h('input', { type: 'range', min: 0, max: 23.9, step: 0.1, value: GAME.hour.toFixed(1), oninput: e => { GAME.hour = +e.target.value; } })),
       h('div', { class: 'row' }, h('div', {}, 'Commandes', h('small', {}, 'Clavier : flèches ou ZQSD, Maj pour courir, E pour découvrir, C carnet, M carte, V village, + et − zoom. Écran tactile : glisser pour marcher, toucher un objet, pincer pour zoomer.'))),
       h('div', { class: 'row' }, h('div', {}, 'Recommencer', h('small', {}, 'Efface ta progression sur cet appareil')), h('button', { class: 'btn ghost', onclick: e => { const b = e.currentTarget; if (b.dataset.sure) { SAVE.reset(); location.reload(); } else { b.dataset.sure = 1; b.textContent = 'Sûr ? Retoucher'; } } }, 'Effacer'))

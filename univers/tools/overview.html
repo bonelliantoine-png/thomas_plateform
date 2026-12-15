@@ -58,7 +58,7 @@ window.addEventListener('load',()=>{
   for(const it of R.items){c.fillStyle=it.hidden?'rgba(120,120,120,.8)':(UI.KCOL[it.kind]||'#fff');c.fillRect(it.x-3,it.y-it.h-8,7,7);c.strokeStyle='#000';c.strokeRect(it.x-3,it.y-it.h-8,7,7);}
   c.font='bold 22px sans-serif';
   for(const z of R.zones){c.strokeStyle='rgba(255,255,255,.5)';c.strokeRect(z.x*T,z.y*T,z.w*T,z.h*T);c.fillStyle='#fff';c.fillText(z.name,z.x*T+8,z.y*T+26);}
-  window.__stats={items:R.items.length,byKind:R.items.reduce((a,i)=>(a[i.kind]=(a[i.kind]||0)+1,a),{}),ents:R.ents.length,npcs:NPC.actors.length};
+  window.__stats={fallback:R.items.filter(i=>i.ent&&i.ent.fallback).reduce((a,i)=>(a[i.kind]=(a[i.kind]||0)+1,a),{}),items:R.items.length,byKind:R.items.reduce((a,i)=>(a[i.kind]=(a[i.kind]||0)+1,a),{}),ents:R.ents.length,npcs:NPC.actors.length};
   document.title='ok';
 });
 </script></body></html>

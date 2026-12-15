@@ -45,6 +45,49 @@
     }
   }
 
+  /* feuillage façon Eastward : grappes dentelées superposées, posterisées, dessinées du bas vers le haut
+     (les grappes hautes recouvrent les basses et y projettent leur liseré sombre) */
+  function canopy2(b, blobs, ramp, seed, opts = {}) {
+    const { rc = 10, flowers = null, bias = 0 } = opts;
+    const rng = PX.rng(seed * 3 + 11);
+    const n = ramp.length;
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (const bl of blobs) { minX = Math.min(minX, bl.x - bl.r); maxX = Math.max(maxX, bl.x + bl.r); minY = Math.min(minY, bl.y - bl.r * (bl.sy || 1)); maxY = Math.max(maxY, bl.y + bl.r * (bl.sy || 1)); }
+    const ccx = (minX + maxX) / 2, ccy = (minY + maxY) / 2, RR = Math.max(maxX - minX, maxY - minY) / 2;
+    const inside = (x, y) => { let m = -1e9; for (const bl of blobs) { const d = bl.r - Math.hypot(x - bl.x, (y - bl.y) / (bl.sy || 1)); if (d > m) m = d; } return m; };
+    const clumps = [];
+    for (let y = minY; y <= maxY; y += rc * 0.85) for (let x = minX; x <= maxX; x += rc * 1.05) {
+      const cx = x + (rng() - 0.5) * rc * 0.7, cy = y + (rng() - 0.5) * rc * 0.6;
+      if (inside(cx, cy) > -rc * 0.1 && cx > rc && cy > rc && cx < b.w - rc && cy < b.h - rc) clumps.push({ x: cx, y: cy, r: rc * (0.8 + rng() * 0.45), k: rng() * 9 });
+    }
+    clumps.sort((a, b) => b.y - a.y);
+    for (const c of clumps) {
+      // ton de la grappe selon sa place dans le houppier (lumière haut-gauche, bas dans l'ombre)
+      const gx = (c.x - ccx) / RR, gy = (c.y - ccy) / RR;
+      let base = 0.56 - gx * 0.22 - gy * 0.42 + bias + (rng() - 0.5) * 0.08;
+      const bi = Math.max(1, Math.min(n - 2, Math.round(base * (n - 1))));
+      const R0 = c.r;
+      for (let y = Math.floor(c.y - R0 - 2); y <= c.y + R0 + 2; y++) for (let x = Math.floor(c.x - R0 - 2); x <= c.x + R0 + 2; x++) {
+        const dx = x + 0.5 - c.x, dy = y + 0.5 - c.y, d = Math.hypot(dx, dy);
+        const a = Math.atan2(dy, dx);
+        const rad = R0 * (1 + 0.1 * Math.sin(a * 6 + c.k) + 0.07 * Math.sin(a * 11 + c.k * 2)) + (hash2(x, y, seed) - 0.5) * 0.9;
+        if (d > rad) continue;
+        const lit = (dx * 0.55 + dy * 0.85) / rad;
+        let idx = bi;
+        if (lit < -0.62) idx += 2; else if (lit < -0.28) idx += 1;
+        else if (lit > 0.7) idx -= 2; else if (lit > 0.42) idx -= 1;
+        if (d > rad - 1.3 && dy > 0) idx -= 1;
+        // éclats de feuilles côté lumière, feuilles sombres côté ombre
+        const hsh = hash2(x, y, seed + 5);
+        if (lit < -0.2 && hsh < 0.09) idx += 1;
+        else if (lit > 0.3 && hsh < 0.07) idx -= 1;
+        idx = Math.max(0, Math.min(n - 1, idx));
+        b.set(x, y, ramp[idx]);
+        if (flowers && lit < 0.2 && hash2(x >> 1, y >> 1, seed + 9) < flowers.p * 0.25) b.set(x, y, flowers.cols[Math.floor(hash2(x, y, seed + 10) * flowers.cols.length)]);
+      }
+    }
+  }
+
   function trunk(b, cx, top, bottom, w, seed) {
     const WR = RAMPS.wood;
     for (let y = top; y <= bottom; y++) {
@@ -67,8 +110,8 @@
     return PX.cached(key, () => {
       const rng = PX.rng(seed);
       const ramp = RAMPS[kind] || RAMPS.leaf;
-      const w = Math.ceil(r * 2.5 + 8), cx = w / 2;
-      const crownCy = r + 6;
+      const w = Math.ceil(r * 2.5 + 8 + r / 2.1), cx = w / 2;
+      const crownCy = r + 10;
       const h = Math.ceil(crownCy + r * 0.8 + trunkH + 4);
       const ay = h - 3;
       const blobs = [{ x: cx, y: crownCy, r: r * 0.86, sy: 0.92 }];
@@ -86,8 +129,8 @@
       // racines
       tb.set(cx - r * 0.2 - 2, ay, RAMPS.wood[2]); tb.set(cx + r * 0.2 + 2, ay, RAMPS.wood[2]);
       tb.outline(0, { auto: true });
-      const cb = PX.buf(w, Math.ceil(crownCy + r * 0.95 + 4));
-      canopy(cb, blobs, ramp, seed, { flowers, cell: Math.max(6, Math.round(r / 4.6)) });
+      const cb = PX.buf(w, Math.ceil(crownCy + r * 0.95 + 10));
+      canopy2(cb, blobs, ramp, seed, { flowers, rc: Math.max(7, Math.round(r / 4.2)) });
       cb.outline(ramp[0]);
       return { trunk: tb.canvas(), crown: cb.canvas(), w, h, ax: Math.round(cx), ay, r, crownH: cb.h };
     });
@@ -132,12 +175,12 @@
     return PX.cached(key, () => {
       const rng = PX.rng(seed + 99);
       const ramp = RAMPS[kind] || RAMPS.leaf;
-      const w = Math.ceil(r * 2 * wide + 6), h = Math.ceil(r * 1.9 + 4);
+      const w = Math.ceil(r * 2 * wide + 6 + r * 0.9), h = Math.ceil(r * 1.9 + 4 + r * 0.5);
       const b = PX.buf(w, h);
       const blobs = [];
       const n = 3 + Math.floor(rng() * 3);
       for (let i = 0; i < n; i++) blobs.push({ x: 3 + r * 0.9 + (i / (n - 1 || 1)) * (w - 6 - r * 1.8), y: h - r * 0.95 - 2 - rng() * r * 0.25, r: r * (0.75 + rng() * 0.3), z: rng() * 3 });
-      canopy(b, blobs, ramp, seed, { cell: 5, flowers, lightBias: 0.05 });
+      canopy2(b, blobs, ramp, seed, { rc: Math.max(5, Math.round(r / 2.4)), flowers, bias: 0.06 });
       b.outline(ramp[0]);
       return { cv: b.canvas(), w, h, ax: Math.round(w / 2), ay: h - 2 };
     });

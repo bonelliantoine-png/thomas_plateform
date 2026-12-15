@@ -298,10 +298,31 @@
     VILLAGE.sync(R);
     return R;
   };
+  /* totem d'une planète : un étage par tranche de sujets compris, des fanions pour les expériences vécues */
+  function totem(planet, comp, vec) {
+    return PX.cached(`totem:${planet}:${comp}:${vec}`, () => {
+      const lv = Math.min(8, Math.ceil(comp / 3)), col = PX.rampFrom(PLANETS[planet].col, 6), H = 40 + lv * 14 + 20;
+      const b = PX.buf(48, H);
+      ART.box(b, 6, H - 18, 36, 10, 6, PX.RAMPS.stoneW);
+      for (let k = 0; k < lv; k++) { const y = H - 20 - (k + 1) * 14, w = 30 - k * 2; ART.box(b, 24 - w / 2, y, w, 10, 4, col); b.hline(24 - w / 2 + 2, 24 + w / 2 - 3, y + 8, col[5]); }
+      const topY = H - 20 - lv * 14;
+      b.ellipse(24, topY - 6, 6, 6, (x, y, dx, dy) => col[dx < -0.3 || dy < -0.3 ? 5 : 3]);
+      for (let k = 0; k < Math.min(6, vec); k++) { const x = 8 + k * 6; b.vline(x, H - 34, H - 18, PX.RAMPS.wood[3]); b.rect(x + 1, H - 34, 4, 3, PX.hex(['#e8402e', '#ffd84f', '#52f2ff', '#7cc46a', '#ff8fb0', '#a66bff'][k])); }
+      b.outline(PX.INK, { sides: 'lrb' });
+      return { cv: b.canvas(), w: 48, h: H, ax: 24, ay: H - 3 };
+    });
+  }
   /* objets posés : entités du village, déplaçables */
   VILLAGE.sync = function (R) {
     R.ents = R.ents.filter(e => !e.trophy);
     R.items = R.items.filter(i => !i.trophy);
+    [['musique', 15.6], ['trail', 28.4]].forEach(([p, tx]) => {
+      const nodes = UDATA[p].nodes, comp = nodes.filter(n => SAVE.node(n.id).compris).length, vec = nodes.filter(n => SAVE.node(n.id).vecu).length, vu = nodes.filter(n => SAVE.node(n.id).vu).length;
+      const t = totem(p, comp, vec), x = tx * TER.T, y = 17.4 * TER.T;
+      const e = { type: 'sprite', x, y, cv: t.cv, ax: t.ax, ay: t.ay, trophy: true };
+      R.ents.push(e);
+      R.items.push({ id: 'totem-' + p, kind: 'concept', title: PLANETS[p].name, label: 'Totem · ' + PLANETS[p].name, x, y, h: t.h, ent: e, trophy: true, data: { title: PLANETS[p].name, kicker: `Ton totem grandit d'un étage tous les 3 sujets compris, et porte un fanion par expérience vécue.`, facts: [`${nodes.length} sujets sur la planète`], visual: { type: 'bars', items: [{ label: 'Vus', v: Math.round(100 * vu / nodes.length) }, { label: 'Compris', v: Math.round(100 * comp / nodes.length) }, { label: 'Vécus', v: Math.round(100 * vec / nodes.length) }] } } });
+    });
     const all = allCollectibles();
     for (const v of SAVE.data.village) {
       const o = all.find(x => x.id === v.id); if (!o) continue;

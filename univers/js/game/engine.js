@@ -147,6 +147,7 @@
       }
       if (!moved && G.path) { G.path = null; }
       P.ft += dt * (run ? 13 : 9); P.f = Math.floor(P.ft) % 4;
+      if (run && Math.random() < dt * 14) G.emit({ kind: 'dust', x: P.x + (Math.random() - 0.5) * 8, y: P.y - 1, vx: -nx * 10, vy: -6, life: 0.45, max: 0.45 });
       if (Math.floor(P.ft) !== P.lastStep && P.f % 2 === 1) { P.lastStep = Math.floor(P.ft); AUDIO.step && AUDIO.step(TER.matAt(R, P.x, P.y)); }
     } else { P.f = 0; P.ft = 0; }
   }
@@ -271,12 +272,16 @@
   const SPARK = () => ART.sparkle('#fff3b8');
   function drawMarkers(t) {
     const near = G.near;
+    const P = G.player;
     for (const it of G.R.items) {
       if (it.hidden) continue;
+      const dP = Math.hypot(it.x - P.x, it.y - P.y);
+      if (dP > (it.hint && Date.now() - it.hint < 60000 ? 9999 : it.secret ? 70 : 230) && it !== near) continue;
       const x = Math.round(it.x - G.cam.x), y = Math.round(it.y - it.h - G.cam.y - 6 + Math.sin(t * 3 + it.x) * 1.5);
       if (x < -10 || y < -20 || x > G.vw + 10 || y > G.vh + 10) continue;
       const seen = SAVE.seen(it.id);
-      if (!seen) { const f = SPARK()[Math.floor(t * 6 + it.x) % 4]; sctx.drawImage(f, x - 4, y - 4); }
+      if (!seen) { const f = SPARK()[Math.floor(t * 6 + it.x) % 4]; sctx.globalAlpha = Math.min(1, (260 - dP) / 80); sctx.drawImage(f, x - 4, y - 4); sctx.globalAlpha = 1; }
+      if (it.hint && Date.now() - it.hint < 60000 && it !== near) { const a = Math.floor(t * 4) % 2; sctx.fillStyle = '#ff4fa0'; sctx.fillRect(x - 2, y - 14 + a, 5, 2); sctx.fillRect(x - 1, y - 12 + a, 3, 2); sctx.fillRect(x, y - 10 + a, 1, 2); }
       if (it === near) {
         const ic = ART.icon(it.kind);
         const lab = labelSprite(it.label || it.title || '');
@@ -315,6 +320,7 @@
       else if (p.kind === 'leaf') { sctx.fillStyle = p.col; sctx.fillRect(x, y, 2, 1); if (Math.sin(p.life * 6) > 0) sctx.fillRect(x + 1, y + 1, 1, 1); }
       else if (p.kind === 'bfly') { sctx.fillStyle = p.col; const fl = Math.sin(t * 18 + p.seed) > 0; sctx.fillRect(x - (fl ? 2 : 1), y, fl ? 2 : 1, 2); sctx.fillRect(x + 1, y, fl ? 2 : 1, 2); sctx.fillStyle = '#2a1a2a'; sctx.fillRect(x, y, 1, 2); }
       else if (p.kind === 'fly') { sctx.fillStyle = '#c8e060'; sctx.fillRect(x, y, 1, 1); }
+      else if (p.kind === 'dust') { sctx.globalAlpha = a * 0.55; sctx.fillStyle = '#e8dcc0'; const r = 1 + Math.round((1 - p.life / p.max) * 2); sctx.fillRect(x - r, y - r, r * 2, r); }
       sctx.globalAlpha = 1;
     }
   }
@@ -386,6 +392,10 @@
     sctx.drawImage(vign, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(scene, 0, 0, G.vw * G.scale, G.vh * G.scale);
+    if (SAVE.data.settings.crt !== false && G.scale >= 2) {
+      if (!G.crt || G.crt.s !== G.scale) { const c = document.createElement('canvas'); c.width = 1; c.height = G.scale; const x = c.getContext('2d'); x.fillStyle = 'rgba(10,6,24,0.10)'; x.fillRect(0, G.scale - 1, 1, 1); G.crt = { s: G.scale, p: ctx.createPattern(c, 'repeat') }; }
+      ctx.fillStyle = G.crt.p; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
   }
 
   /* ---------- boucle ---------- */

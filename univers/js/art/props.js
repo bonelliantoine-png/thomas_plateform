@@ -731,3 +731,21 @@
     return { cv: b.canvas(), w: 30, h: 104, ax: 15, ay: 101 };
   });
 })();
+
+/* panneau d'interprétation (pupitre illustré) : porteur par défaut des ressources */
+(function () {
+  'use strict';
+  const { RAMPS, hex } = PX; const WD = RAMPS.wood, INK = PX.INK;
+  ART.interpBoard = (seed = 1) => PX.cached('interp:' + seed, () => {
+    const b = PX.buf(34, 34); const rng = PX.rng(seed);
+    for (const x of [7, 25]) { b.rect(x, 14, 3, 18, WD[3]); b.vline(x, 14, 31, WD[5]); }
+    b.poly([[2, 16], [6, 3], [28, 3], [32, 16]], WD[4]); b.hline(6, 27, 3, WD[6]);
+    b.poly([[5, 14], [8, 5], [26, 5], [29, 14]], hex('#f1e6cc'));
+    const C = PX.rampFrom(rng.pick(['#4f9aff', '#7cc46a', '#ff8f3a', '#a66bff', '#e25a5a']), 5);
+    b.rect(10, 6, 7, 5, C[3]); b.rect(11, 7, 2, 2, C[4]);
+    for (let k = 0; k < 3; k++) b.hline(18, 25 - k, 7 + k * 2, hex('#6a5a5a'));
+    b.hline(10, 26, 12, hex('#8a7a7a'));
+    b.outline(INK, { sides: 'lrb' });
+    return { cv: b.canvas(), w: 34, h: 34, ax: 17, ay: 31 };
+  });
+})();

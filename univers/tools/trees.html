@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#a2a955}canvas{image-rendering:pixelated;display:block}</style></head><body><canvas id="c"></canvas>
+<script src="../js/px.js"></script><script src="../js/art/terrain.js"></script><script src="../js/art/flora.js"></script>
+<script>
+const S=3,W=600,H=200;const cv=document.getElementById('c');cv.width=W*S;cv.height=H*S;const g=document.createElement('canvas');g.width=W;g.height=H;const c=g.getContext('2d');c.fillStyle='#a2a955';c.fillRect(0,0,W,H);
+let x=10;for(const [r,k,s] of [[44,'leaf',1],[56,'leaf',2],[38,'leafB',3],[48,'leafP',4]]){const t=ART.tree({r,kind:k,seed:s});c.drawImage(t.trunk,x,H-t.h-4);c.drawImage(t.crown,x,H-t.h-4);x+=t.w+4;}
+for(const s of [5,6]){const b=ART.bush({r:12,seed:s});c.drawImage(b.cv,x,H-b.h-4);x+=b.w+6;}
+const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(g,0,0,W*S,H*S);
+</script></body></html>
