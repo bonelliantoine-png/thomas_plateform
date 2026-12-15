@@ -354,7 +354,7 @@
   /* comptoir : façade en bois, carreaux ou métal, plateau clair */
   ART.inCounter = function (w = 112, style = 'wood', topCol = '#d8c0a0', faceCol = null) {
     return PX.cached(`inCounter:${w}:${style}:${topCol}:${faceCol}`, () => {
-      const hf = 30, dt = 12, H = hf + dt + 3, b = PX.buf(w + 2, H);
+      const hf = 24, dt = 10, H = hf + dt + 3, b = PX.buf(w + 2, H);
       const T = R8(topCol), F = faceCol ? R8(faceCol) : WD;
       for (let j = 0; j < dt; j++) for (let i = 0; i < w; i++) { let v = 0.62 + (fbm(i / 10, j / 3, 4, 2) - 0.5) * 0.12; if (j === 0) v = 0.82; if (j === dt - 1) v = 0.9; b.set(1 + i, 1 + j, rampPick(T, clamp(v), 1 + i, 1 + j)); }
       for (let j = 0; j < hf; j++) for (let i = 0; i < w; i++) {
@@ -366,7 +366,7 @@
         if (j >= hf - 3) c = rampPick(F, 0.12, x, y);
         b.set(x, y, c);
       }
-      if (style === 'wood') for (let i = 0; i < w; i += 28) { for (let q = 0; q < 20; q++) { b.set(1 + i + 4 + q, 1 + dt + 6, F[2]); b.set(1 + i + 4 + q, 1 + dt + 22, F[5]); } for (let q = 0; q < 16; q++) { b.set(1 + i + 4, 1 + dt + 6 + q, F[2]); b.set(1 + i + 24, 1 + dt + 6 + q, F[5]); } }
+      if (style === 'wood') for (let i = 0; i < w; i += 28) { for (let q = 0; q < 20; q++) { b.set(1 + i + 4 + q, 1 + dt + 5, F[2]); b.set(1 + i + 4 + q, 1 + dt + 17, F[5]); } for (let q = 0; q < 12; q++) { b.set(1 + i + 4, 1 + dt + 5 + q, F[2]); b.set(1 + i + 24, 1 + dt + 5 + q, F[5]); } }
       return done(b, null, Math.round(w / 2) + 1, H - 2);
     });
   };
@@ -767,10 +767,12 @@
         b = PX.buf(44, 26); b.rect(0, 1, 44, 2, M[3]);
         for (let k = 0; k < 4; k++) { const x = 5 + k * 11, r = 3 + (k % 2) * 1.5; b.vline(x, 3, 8, M[4]); b.ellipse(x, 10 + r, r + 1, r, (xx, yy, dx, dy) => rampPick(k === 2 ? RAMPS.rust : M, 0.55 - dx * 0.25 - dy * 0.2, xx, yy)); }
       } else if (kind === 'souvenirs') { // le mur des souvenirs : photos, billets, médailles, dossards
-        const n = opts.n || 0, w = 92, h = 52; b = PX.buf(w, h);
-        const pins = Math.min(18, 3 + n);
+        const n = opts.n || 0, w = 92, h = 52; frame(w, h, '#8a5a3a');
+        for (let j = 2; j < h - 2; j++) for (let i = 2; i < w - 2; i++) b.set(i, j, rampPick(R6('#c89a64'), 0.45 + (hash2(i, j, seed) - 0.5) * 0.3, i, j));
+        PX.text3(b, 'SOUVENIRS', 28, h - 8, hex('#5a3a2e'));
+        const pins = Math.min(16, 4 + n);
         for (let k = 0; k < pins; k++) {
-          const t = k % 5, x = 2 + ((k * 23) % (w - 18)), y = 2 + ((k * 13 + (k >> 2) * 7) % (h - 18));
+          const t = k % 5, x = 4 + ((k * 23) % (w - 22)), y = 6 + ((k * 13 + (k >> 2) * 7) % (h - 26));
           if (t === 0) { b.rect(x, y, 14, 16, hex('#f3ead6')); b.rect(x + 1, y + 1, 12, 11, R6(rng.pick(['#6f9a5a', '#7ab8e8', '#c08060', '#a66bff']))[3]); b.ellipse(x + 7, y + 8, 2, 2.5, hex('#e6b48f')); b.rect(x + 5, y + 10, 5, 2, R6(rng.pick(POP))[3]); }
           else if (t === 1) { b.rect(x, y, 16, 8, R6(rng.pick(['#ffd84f', '#ff8fb0', '#52f2ff']))[4]); for (let q = 0; q < 16; q += 3) b.set(x + q, y + 4, hex('#5a4a5a')); b.vline(x + 11, y, y + 7, hex('#5a4a5a')); }
           else if (t === 2) { b.line(x + 2, y, x + 5, y + 8, hex('#4f7fe0')); b.line(x + 8, y, x + 5, y + 8, hex('#e25a5a')); b.ellipse(x + 5, y + 11, 3.5, 3.5, hex('#e6c06a')); b.set(x + 4, y + 10, hex('#fff6c8')); }
@@ -779,7 +781,7 @@
           b.set(x + 3, y + 1, hex('#e25a5a'));
         }
         // ficelle de guirlande photo
-        for (let i = 0; i < w; i++) b.set(i, 1 + Math.round(Math.sin(i / w * Math.PI) * 3), hex('#8a7a6a'));
+        for (let i = 2; i < w - 2; i++) b.set(i, 3 + Math.round(Math.sin(i / w * Math.PI) * 3), hex('#5a4a3a'));
       } else if (kind === 'sconce') {
         b = PX.buf(12, 16); g = PX.buf(12, 16); b.rect(5, 8, 2, 7, M[3]); b.poly([[1, 8], [11, 8], [9, 1], [3, 1]], (x, y) => rampPick(R6('#e8c890'), 0.8 - x / 20, x, y));
         for (let x = 2; x < 10; x++) for (let y = 1; y < 9; y++) g.set(x, y, hex('#ffcf7a'));

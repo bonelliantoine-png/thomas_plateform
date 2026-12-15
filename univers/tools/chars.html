@@ -25,7 +25,20 @@ const labels = [];
 const label = (s, x, y) => { labels.push([s, x, y]); maxX = Math.max(maxX, x + PX.textWidth(s)); maxY = Math.max(maxY, y + 8); };
 let y = 4;
 const DIRS = ['down', 'right', 'up', 'left'];
-if (ONE != null) {
+if (Q.get('idle')) {
+  // gros plan : repos des 8 looks dans les 4 directions, deux looks par ligne
+  LOOKS.forEach((L, i) => { const s = ART.character(L); const x0 = 4 + (i % 2) * (4 * GX + 8); for (let k = 0; k < 4; k++) put(s[DIRS[k]].idle[0], x0 + k * GX, y); if (i % 2) y += GY; });
+} else if (Q.get('stages')) {
+  // gros plan : les 5 stades d'une planète, 4 directions
+  const planet = Q.get('stages');
+  for (let st = 1; st <= 5; st++) {
+    const L = Object.assign({}, LOOKS[planet === 'musique' ? 0 : 6], { gear: { musique: planet === 'musique' ? st : 0, trail: planet === 'trail' ? st : 0 }, wear: planet });
+    if (planet === 'trail') Object.assign(L, { hat: 'none', scarf: null, bottom: 'shorts', topStyle: 'tee' });
+    const s = ART.character(L); const x0 = 4 + ((st - 1) % 3) * (4 * GX + 8);
+    for (let k = 0; k < 4; k++) put(s[DIRS[k]].idle[0], x0 + k * GX, y);
+    if (st % 3 === 0) y += GY;
+  }
+} else if (ONE != null) {
   const L = LOOKS[+ONE] || ART.randomLook(+ONE);
   const s = ART.character(L); let x = 4;
   for (const d of DIRS) { put(s[d].idle[0], x, y); x += GX; for (const f of s[d].walk) { put(f, x, y); x += GX; } x += 4; }

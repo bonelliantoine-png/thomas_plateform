@@ -263,10 +263,10 @@
     const now = c.currentTime;
     G = window.GAME || null;
     const R = G && G.R;
-    if (R !== curR) { curR = R; for (const e of voices) release(e.v, 0.6); if (R && A.onRegion) A.onRegion(R); }
+    if (R !== curR) { curR = R; for (const e of voices) if (!e.pv) release(e.v, 0.6); if (R && A.onRegion) A.onRegion(R); }
     if (now - lastMix > 0.06) {
       lastMix = now;
-      if (A.on && R && G.player) mixRegion(R, G.player, now); else for (const e of voices) release(e.v, 0.3);
+      if (A.on && R && G.player) mixRegion(R, G.player, now); else for (const e of voices) if (!e.pv || !A.on) release(e.v, 0.3);
       // extrait : fin prévue, ou fiche refermée
       if (pv && (now > pv.end || (pv.alive && now - pv.t0 > 1.2 && !pv.alive()))) { release(pv.v, 1.4); pv = null; }
       const pause = G && G.paused ? 0.3 : 1, pvd = pv ? 0.16 : 1;
@@ -319,9 +319,10 @@
     const v = Voice(c, style, c.destination, null, { epoch: 0, seed: o.seed || 1, n: o.n }); v.out.gain.value = 1;
     vtick(v, sec);
     return c.startRendering().then(buf => {
-      const d = buf.getChannelData(0); let s = 0, pk = 0, jump = 0;
-      for (let i = 0; i < d.length; i++) { s += d[i] * d[i]; pk = Math.max(pk, Math.abs(d[i])); if (i) jump = Math.max(jump, Math.abs(d[i] - d[i - 1])); }
-      return { style, rms: Math.sqrt(s / d.length), peak: pk, jump };
+      // rms : énergie brute ; wrms : après un passe-haut à 150 Hz (plus proche de l'oreille et d'un haut-parleur de téléphone)
+      const d = buf.getChannelData(0), a = Math.exp(-2 * Math.PI * 150 / 44100); let s = 0, w = 0, pk = 0, jump = 0, y = 0, x0 = 0;
+      for (let i = 0; i < d.length; i++) { s += d[i] * d[i]; pk = Math.max(pk, Math.abs(d[i])); if (i) jump = Math.max(jump, Math.abs(d[i] - d[i - 1])); y = a * (y + d[i] - x0); x0 = d[i]; w += y * y; }
+      return { style, rms: Math.sqrt(s / d.length), wrms: Math.sqrt(w / d.length), peak: pk, jump };
     });
   };
 

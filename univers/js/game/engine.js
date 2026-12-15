@@ -366,7 +366,7 @@
         if (L.night || L.add) { gctx.globalAlpha = Math.min(1, i * (L.move ? 0.9 : 0.45)); gctx.drawImage(lightSprite(L.col), x - r, y - r, r * 2, r * 2); }
       }
       // le joueur porte une petite lueur la nuit, pour rester lisible
-      if (nf > 0.2) { lctx.globalAlpha = 0.25 * nf; const r = 40; lctx.drawImage(lightSprite('#c8c0ff'), (G.player.x - G.cam.x) / 2 - r, (G.player.y - 16 - G.cam.y) / 2 - r, r * 2, r * 2); }
+      if (nf > 0.2) { lctx.globalAlpha = 0.25 * nf; const r = 40; lctx.drawImage(lightSprite('#c8c0ff'), (G.player.x - G.cam.x) / 2 - r, (G.player.y - 24 - G.cam.y) / 2 - r, r * 2, r * 2); }
       lctx.globalAlpha = 1;
       sctx.globalCompositeOperation = 'multiply';
       sctx.imageSmoothingEnabled = false;
@@ -408,7 +408,7 @@
     emitters(dt); updParts(dt);
     // caméra
     const P = G.player;
-    const tx = P.x - G.vw / 2, ty = P.y - 20 - G.vh / 2;
+    const tx = P.x - G.vw / 2, ty = P.y - 26 - G.vh / 2; // centre du corps (personnage de 64 px)
     G.cam.x += (tx - G.cam.x) * Math.min(1, dt * 6); G.cam.y += (ty - G.cam.y) * Math.min(1, dt * 6);
     clampCam();
     ensureChunks(false); prefetch(G.fps < 40 ? 3 : 5);

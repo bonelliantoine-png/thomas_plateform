@@ -58,7 +58,7 @@
         const sh2 = I.put('inShelf', 10.1, 3.35, [96, 74, 'vinyl', 12], { sh: 10 }); I.concept(sh2, 'c-mixer-vitesses');
         I.wall('neon', 6.5, 8, 1, { txt: 'DIGGERS', col: '#ffd84f' });
         I.wall('poster', 5.5, 30, 1, { col: '#3fa7a0', txt: 'HOUSE' }); I.wall('poster', 7.5, 30, 2, { col: '#c0405a', txt: 'DISCO' });
-        I.put('speaker', 6.5, 3.5, [0], { sw: 22, sh: 6 });
+        I.put('speaker', 6.5, 3.55, [1], { sw: 26, sh: 6 });
         const bin1 = I.put('inCrateBin', 3.2, 6.1, [72, 21, 'HOUSE'], { sw: 66, sh: 10 }); I.concept(bin1, 'c-mixer-digging');
         I.put('inCrateBin', 6.2, 6.1, [72, 22, 'TECHNO'], { sw: 66, sh: 10 });
         I.put('inCrateBin', 3.2, 8.5, [72, 23, 'DISCO'], { sw: 66, sh: 10 });
@@ -72,7 +72,7 @@
           'Bienvenue chez Diggers ! Ici on fouille sans se presser.',
           'Une pochette te plaît ? Passe le disque sur la platine d\'écoute du comptoir.',
           'Et remets-le à sa place, merci pour le suivant.'], 'c-mixer-platine');
-        I.npc('int-disq-nadia', 6.2, 6.55, 'up', 'Nadia', 'Diggeuse du samedi', 'bonnet jaune, veste verte', [
+        I.npc('int-disq-nadia', 6.75, 6.55, 'up', 'Nadia', 'Diggeuse du samedi', 'bonnet jaune, veste verte', [
           'Je viens chaque samedi : il y a toujours une pépite au fond du bac.',
           'Regarde le label et l\'année au dos, ça aide à trier.'], 'c-mixer-digging', 'browse');
         I.light(6.5, 1.0, 110, '#ffd84f', 0.7); I.light(10.3, 4.2, 110, '#ffcf8a', 1.0); I.light(3.2, 5.0, 120, '#ffd9a0', 0.9); I.light(4.5, 8.0, 100, '#ffd9a0', 0.7);
@@ -87,7 +87,6 @@
         I.wall('thermo', 8.0, 30, 1, {}, 'c-terrain-froid-sommet');
         I.wall('hooks', 11.0, 30, 1, {}, 'c-terrain-faisceau');
         I.wall('map', 12.75, 14, 7, {}, 'c-terrain-km-effort');
-        I.wall('pans', 7.0, 2);
         I.put('inStove', 7.0, 3.6, [78], { sw: 30, sh: 10 });
         I.put('inWoodPile', 8.55, 3.75, [], { sw: 28, sh: 8 });
         const bunk = I.put('inBunk', 1.95, 3.6, ['#c0405a', '#2f6a49'], { sh: 10 }); I.concept(bunk, 'c-terrain-acclimatation');
@@ -95,7 +94,7 @@
         const tab = I.put('inTable', 7.0, 6.7, [128, 'long', null, 'bowls cups candle map'], { sh: 12 }); I.concept(tab, 'c-terrain-temps-marche');
         I.put('inBench', 7.0, 5.55, [112], { sh: 6 }); I.put('inBench', 7.0, 7.55, [112], { sh: 6 });
         I.put('inBootRack', 12.4, 9.1, [], { sw: 44, sh: 8 });
-        I.put('inShelf', 12.55, 3.6, [48, 56, 'jars', 3], { sh: 8 });
+        I.put('inShelf', 12.55, 3.55, [48, 46, 'jars', 3], { sh: 8 });
         I.npc('int-refuge-mado', 5.7, 4.5, 'down', 'Mado', 'Gardienne du refuge', 'cheveux gris, foulard rouge, gilet de laine', [
           'Entre, viens te réchauffer près du poêle !',
           'Le baromètre baisse : demain, départ à l\'aube et retour avant l\'orage.',
@@ -112,14 +111,14 @@
       room: { wall: 'paper', wallCol: '#3f6a6a', wall2Col: '#e6c06a', wainscot: 'metro', wainsCol: '#efe8dc', wainsH: 0.42, floor: 'tiles', floorCol: '#e8dcc0', floorCol2: '#a8443a', capCol: '#2e2a3a', plinthCol: '#2f3a3a', matCol: '#8a2a3a', windows: [{ x: 2.0 * 32, w: 36, h: 34, y: 14, view: 'city', curtain: '#c0405a' }] },
       build(I) {
         I.wall('cork', 3.9, 18, 4, { w: 50, h: 36, n: 6 }, 'c-sortir-programmation');
-        I.wall('chalk', 5.75, 14, 2, { w: 54, title: true, lines: ['PETIT MATIN', 'CAFE 1.5', 'CROISSANT 1.2', 'EAU OFFERTE'] });
+        I.wall('chalk', 5.75, 14, 2, { w: 58, title: true, lines: ['PETIT MATIN', 'CAFE 1.5', 'CROISSANT 1', 'EAU OFFERTE'] });
         I.wall('metro', 7.55, 20, 5, {}, 'c-sortir-retour');
         I.wall('neon', 12.85, 10, 1, { txt: 'CAFE', col: '#ff8f3a' });
         I.put('inShelf', 10.6, 3.35, [80, 62, 'cups', 7], { sh: 8 });
-        const cnt = I.put('inCounter', 10.6, 5.05, [112, 'tiles', '#d8c0a0', '#3f6a6a'], { sh: 12 });
-        I.onTop('inEspresso', 11.5, cnt, []);
-        const pa = I.onTop('inPastry', 9.6, cnt, []); I.concept(pa, 'c-sortir-afters');
-        const ear = I.onTop('inEarplugs', 12.5, cnt, []); I.concept(ear, 'c-sortir-bouchons');
+        const cnt = I.put('inCounter', 10.6, 5.05, [128, 'tiles', '#d8c0a0', '#3f6a6a'], { sh: 12 });
+        I.onTop('inEspresso', 11.4, cnt, []);
+        const pa = I.onTop('inPastry', 9.3, cnt, []); I.concept(pa, 'c-sortir-afters');
+        const ear = I.onTop('inEarplugs', 12.3, cnt, []); I.concept(ear, 'c-sortir-bouchons');
         for (const x of [10.6, 11.9]) I.put('inStool', x, 5.85, ['#c0405a'], { sw: 10, sh: 5 });
         const sofa = I.put('inSofa', 2.6, 4.3, ['#8a2a3a', 72], { sh: 10 }); I.concept(sofa, 'c-sortir-groupe');
         I.put('inTable', 2.6, 5.75, [0, 'round', '#d8c0a0', 'cups'], { sw: 22, sh: 6 });
@@ -130,14 +129,14 @@
         I.put('inChair', 2.1, 8.5, ['#3a3a52'], { sw: 10, sh: 5 });
         I.put('inPlant', 13.1, 9.1, ['monstera', 8], { sw: 16, sh: 6 });
         I.put('inPlant', 8.4, 3.6, ['fern', 4], { sw: 14, sh: 6 });
-        I.npc('int-cafe-rosa', 10.3, 4.45, 'down', 'Rosa', 'Barista du petit matin', 'tablier, foulard rouge, chignon', [
+        I.npc('int-cafe-rosa', 10.35, 4.45, 'down', 'Rosa', 'Barista du petit matin', 'tablier, foulard rouge, chignon', [
           'Les premiers clients arrivent vers 6 h, tout droit des clubs.',
           'Un croissant, un grand verre d\'eau, et au lit !',
           'Le plan du métro est au mur : le premier train passe à 5 h 30.'], 'c-sortir-afters');
         I.npc('int-cafe-yanis', 3.55, 5.85, 'left', 'Yanis', 'De retour de soirée', 'veste noire, lunettes', [
           'On s\'est donné rendez-vous ici après la soirée, toute la bande.',
           'On est arrivés ensemble, on repart ensemble : c\'est la règle.'], 'c-sortir-groupe');
-        I.light(10.6, 3.6, 130, '#ffcf8a', 1.1); I.light(2.6, 4.6, 110, '#ffd9a0', 0.9); I.light(6.0, 6.0, 90, '#ffd9a0', 0.8); I.light(12.85, 1.0, 70, '#ff8f3a', 0.7); I.light(2.0, 2.0, 70, '#9fb8ff', 0.4);
+        I.light(10.6, 3.6, 130, '#ffcf8a', 1.1); I.light(2.6, 4.6, 110, '#ffd9a0', 0.9); I.light(3.0, 7.8, 110, '#ffd9a0', 0.8); I.light(9.0, 7.6, 120, '#ffcf8a', 0.6); I.light(6.0, 6.0, 90, '#ffd9a0', 0.8); I.light(12.85, 1.0, 70, '#ff8f3a', 0.7); I.light(2.0, 2.0, 70, '#9fb8ff', 0.4);
       }
     },
     'int-cafe-trail': {
@@ -236,6 +235,13 @@
     B.fill(TER.M.PLAZA);
     const doorX = (Math.floor(W / 2) + 0.5) * T, doorW = 44;
     const room = ART.inRoom(Object.assign({ W, H, seed: R.seed, door: { x: doorX, w: doorW } }, def.room));
+    // le sol est peint par morceaux de 256 px : hors de la pièce, le même fond sombre que le moteur
+    const pw = Math.ceil(W * T / TER.CH) * TER.CH, ph = Math.ceil(H * T / TER.CH) * TER.CH;
+    if (pw > W * T || ph > H * T) {
+      const pad = document.createElement('canvas'); pad.width = pw; pad.height = ph;
+      const x = pad.getContext('2d'); x.fillStyle = '#17293a'; x.fillRect(0, 0, pw, ph); x.clearRect(0, 0, W * T, H * T);
+      B.decal(pad, 0, 0, 1);
+    }
     B.decal(room.cv, 0, 0, 1);
     const fy = room.fy;
     // murs : fond, côtés, façade avec l'ouverture de la porte
@@ -263,7 +269,7 @@
       /* objet posé sur le plateau d'un comptoir ou d'une table */
       onTop(name, tx, base, args = [], elev) {
         const s = ART[name](...args);
-        const up = elev != null ? elev : 34;
+        const up = elev != null ? elev : 28;
         const e = B.ent({ type: 'sprite', x: Math.round(tx * T), y: base.y + 1, cv: s.cv, glow: s.glow, ax: s.ax, ay: s.ay + up });
         return e;
       },

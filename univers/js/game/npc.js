@@ -4,7 +4,12 @@
   'use strict';
   const { T } = TER;
   const NPC = window.NPC = { actors: [] };
-  const SH = () => ART.shadow(8, 3);
+  /* personnages : image ART.CHAR (40 × 64), pieds sur l'ancre (ax, ay) ; ombre large comme les épaules */
+  const CH = ART.CHAR;
+  const SH = () => ART.shadow(10, 3);
+  const drawShadow = (ctx, x, y, a) => { ctx.globalAlpha = a; ctx.drawImage(SH(), x - 11, y - 3); ctx.globalAlpha = 1; };
+  /* haut visible du personnage (cheveux, chapeau, crête) au-dessus des pieds, pour les bulles et les marqueurs */
+  const headTop = (spr) => (spr && spr.top != null ? CH.ay - spr.top : CH.ay - CH.top);
 
   NPC.init = function (R) {
     NPC.actors = [];
@@ -15,7 +20,7 @@
         type: 'actor', id: n.id, x: n.x * T, y: n.y * T, home: { x: n.x * T, y: n.y * T }, dir: n.dir || 'down', pose: n.pose || 'idle', role: n.role || 'stand',
         f: 0, ft: Math.random() * 4, spr: ART.character(look), look, area: n.area, wait: Math.random() * 3, speed: n.speed || 34, bubble: n.bubble || null, bt: Math.random() * 8, def: n
       };
-      if (n.item) { n.item.npc = a; a.item = n.item; n.item.x = a.x; n.item.y = a.y; n.item.h = 48; R.items.push(n.item); }
+      if (n.item) { n.item.npc = a; a.item = n.item; n.item.x = a.x; n.item.y = a.y; n.item.h = headTop(a.spr) - 4; R.items.push(n.item); }
       NPC.actors.push(a);
     }
     for (const an of R.animals) {
@@ -76,7 +81,7 @@
         const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
         if (d < 4) a.ri++;
         else { const sp = (a.def.speed || 95) * dt; a.x += dx / d * Math.min(sp, d); a.y += dy / d * Math.min(sp, d); a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); }
-        a.pose = 'walk'; a.f = Math.floor(a.ft * 12) % 4;
+        a.pose = 'run'; a.f = Math.floor(a.ft * 10) % 4;
       } else if (a.role === 'dancer') { a.pose = 'dance'; a.dir = 'down'; a.f = Math.floor((t * 124 / 60) * 2 + (a.def.phase || 0)) % 4; }
       else if (a.role === 'dj') { a.pose = 'dj'; a.f = Math.floor(t * 124 / 60 * 2) % 2; }
       else if (a.role === 'sit') { a.pose = 'sit'; a.dir = 'down'; }
@@ -119,10 +124,12 @@
   NPC.draw = function (ctx, a, cx, cy, t) {
     if (a.player) {
       const P = GAME.player; const s = P.spr[P.dir];
-      const img = P.moving ? s.walk[P.f] : s.idle[0];
+      // même règle que le moteur pour savoir si l'on court (Maj, joystick à fond, long trajet)
+      const run = P.moving && s.run && (GAME.keys.has('Shift') || (GAME.joy && GAME.joy.mag > 0.92) || (GAME.path && GAME.path.length > 6));
+      const img = P.moving ? (run ? s.run : s.walk)[P.f % 4] : s.idle[0];
       const x = Math.round(P.x - cx), y = Math.round(P.y - cy);
-      ctx.globalAlpha = 0.38; ctx.drawImage(SH(), x - 8, y - 3); ctx.globalAlpha = 1;
-      ctx.drawImage(img, x - 14, y - 47);
+      drawShadow(ctx, x, y, 0.38);
+      ctx.drawImage(img, x - CH.ax, y - CH.ay);
       return;
     }
     const x = Math.round(a.x - cx), y = Math.round(a.y - cy);
@@ -140,10 +147,11 @@
       ctx.drawImage(img, x - Math.round(img.width / 2), y - img.height + 1);
       return;
     }
-    const set = a.spr[a.dir] && a.spr[a.dir][a.pose] ? a.spr[a.dir][a.pose] : (a.spr.down[a.pose] || a.spr[a.dir].idle);
+    const D = a.spr[a.dir] || a.spr.down;
+    const set = D[a.pose] || (a.pose === 'run' && D.walk) || a.spr.down[a.pose] || D.idle;
     const img = set[a.f % set.length];
-    ctx.globalAlpha = 0.33; ctx.drawImage(SH(), x - 8, y - 3); ctx.globalAlpha = 1;
-    ctx.drawImage(img, x - 14, y - 47);
+    drawShadow(ctx, x, y, 0.33);
+    ctx.drawImage(img, x - CH.ax, y - CH.ay);
   };
   const flipCache = new WeakMap();
   function flipped(img) { let f = flipCache.get(img); if (!f) { f = PX.flipCanvas(img); flipCache.set(img, f); } return f; }
@@ -168,7 +176,7 @@
       if (a.item && !SAVE.seen(a.item.id)) kind = 'bang';
       else if (a.bubble && ((t + a.bt) % 7) < 2.2) kind = a.bubble;
       if (!kind) continue;
-      const x = Math.round(a.x - cx), y = Math.round(a.y - cy - 62 + Math.sin(t * 4 + a.bt) * 1);
+      const x = Math.round(a.x - cx), y = Math.round(a.y - cy - headTop(a.spr) - 15 + Math.sin(t * 4 + a.bt) * 1);
       if (x < -20 || y < -20 || x > GAME.vw + 20 || y > GAME.vh + 20) continue;
       if (a.item && GAME.near === a.item) continue;
       ctx.drawImage(bubble(kind), x - 6, y);

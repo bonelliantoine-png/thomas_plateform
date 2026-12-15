@@ -35,6 +35,7 @@
     const L = (PX.r(c) * 0.299 + PX.g(c) * 0.587 + PX.b(c) * 0.114) / 255;
     let sh1, sh2, li;
     if (kind === 'skin') { sh1 = hex('#7a2c48'); sh2 = hex('#4a1c3e'); li = hex('#fff0d8'); }
+    else if (kind === 'hair') { sh1 = hex('#3a2a6a'); sh2 = hex('#1e1638'); li = L < 0.3 ? hex('#c89a8a') : hex('#fff0c0'); }
     else { sh1 = hex('#3a3170'); sh2 = hex('#1e1740'); li = hex('#fff4d0'); }
     // les couleurs très sombres ont besoin de lumières plus franches, les très claires d'ombres plus marquées
     const lt = L < 0.25 ? 0.3 : L > 0.8 ? 0.22 : 0.28;
@@ -285,23 +286,23 @@
 ....2112221222111....
 .....11.111.111......`, HM),
     r: tp(10, 10, `
-.....23444332.......
-...2344444444332....
-..233444444444433...
-.23334444444444433..
-.233334444444444333.
-.2233334444444433332
-.2223333344444433332
-.2222333333444333321
-.22222333333332322.1
-.122222333332211..1.
-.1222222332.21......
-.12222222..2........
-.1122222............
-.112222.............
-..11221.............
-..1121..............
-...11...............`, HM)
+.....2344332........
+...23444444332......
+..234444444444332...
+.23344444444444432..
+.233344444434444332.
+.223334444334444333.
+.222333443333443332.
+.222233333323343332.
+.122223333222332332.
+.1222223321..232.21.
+.12222221.21........
+.1222221..21........
+.122221...1.........
+.112221.............
+.11221..............
+.1121...............
+..111...............`, HM)
   };
   HAIR.bob = {
     d: tp(10, 10, `
@@ -349,26 +350,27 @@
 ..11112222222111111..
 ...11.1111111.1111...`, HM),
     r: tp(10, 10, `
-.....23444332.......
-...234444444332.....
-..23344444444433....
-.2333444444444433...
-.23333444444444333..
-.223333444444443332.
-.222333334444443332.
-.222233333344433332.
-.222223333333333221.
-.122222333333222111.
-.12222223333321.....
-.1222222333332......
-.1222222333332......
-.1222222333332......
-.1222222233332......
-.1122222223332......
-.1122222222322......
-.1112222222221......
+.....2344332........
+...23444444332......
+..234444444444332...
+.23344444444444432..
+.233344444434444332.
+.223334444334444333.
+.222333443333443332.
+.222233333333343332.
+.122223333333333332.
+.122222333332111111.
+.122223333321.......
+.122223332321.......
+.122223333321.......
+.122223323321.......
+.122223333321.......
+.122223332321.......
+.122223333321.......
+.122222333221.......
+.1122222222211......
 ..11122222211.......
-...111111111........`, HM)
+....11111111........`, HM)
   };
   HAIR.long = {
     b: tp(13, 27, `
@@ -447,39 +449,41 @@
 ...12222122222211111...
 ....1112.111221.111....
 .....11...11.11..1.....`, HM),
-    r: tp(8, 10, `
-.......23444332......
-.....2344444444332...
-....233444444444433..
-...23334444444444433.
-...233334444444444333
-...2233334444444433332
-..22223333344444433332
-..22222333333444333321
-.222222233333333232.1
-.2222222223332211..1.
-.22222222332.21......
-.222222222..2........
-.2222222222..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.2222222221..........
-.1222222221..........
-.1222222211..........
-.1222222211..........
-.1122222211..........
-..122222211..........
-..112222111..........
-..11222211...........
-...112221............
-...11221.............
-....111..............`, HM)
+    r: tp(10, 10, `
+.....2344332........
+...23444444332......
+..234444444444332...
+.23344444444444432..
+.233344444434444332.
+.223334444334444333.
+.222333443333443332.
+.222233333323343332.
+.122223333222332332.
+.1222223333..232.21.
+.122223333321.......
+.122223332321.......
+.122223333321.......
+.122223323321.......
+.122223333321.......
+.122223332321.......
+.122223333321.......
+.122222333221.......
+.12222333221........
+.1222333221.........
+.12223332...........
+.12223332...........
+.12223332...........
+.12223232...........
+.12223332...........
+.12223332...........
+.12223232...........
+.12223332...........
+.12223322...........
+.1222322............
+..122321............
+..12221.............
+...1221.............
+....11..............`, HM)
   };
   HAIR.bun = {
     d: tp(10, 3, `
@@ -625,7 +629,7 @@
 .2233343333333222221.
 ..22333433333222211..
 ...222333332222211...
-....122YyyyyY2211....
+....122YooooY2211....
 .....12333332211.....
 .......233322........
 .......234321........
@@ -637,7 +641,7 @@
 ........22221........
 ........2221.........
 .........221.........
-.........11..........`, Object.assign({ Y: '#e25a5a', y: '#9a2a3a' }, HM)),
+.........11..........`, Object.assign({ Y: '#e25a5a', o: '#9a2a3a' }, HM)),
     r: tp(4, 10, `
 ...........23444332.......
 .........2344444444332....
@@ -648,7 +652,7 @@
 .......2223333344443332221
 ......22222333333332211.21
 ...2YY22222333332.........
-..23yy2222222332..........
+..23oo2222222332..........
 ..2332.2222222............
 .23321..2222..............
 .23321..2221..............
@@ -659,7 +663,7 @@
 2331......................
 232.......................
 221.......................
-21........................`, Object.assign({ Y: '#e25a5a', y: '#9a2a3a' }, HM))
+21........................`, Object.assign({ Y: '#e25a5a', o: '#9a2a3a' }, HM))
   };
   HAIR.mohawk = {
     d: tp(12, 2, `
@@ -904,8 +908,12 @@ c.c.c..c............
       band(11, 29, top - 1, 21);
       if (opts.dj) {
         // un écouteur sur l'oreille, l'autre rabattu vers l'arrière
-        if (dir === 'd') { cup(8, 20, 5, 8, true); for (let y = 16; y <= 22; y++) { p(30, y, HP[2]); p(31, y, HP[1]); } p(30, 16, HP[4]); p(31, 23, HP[1]); }
-        else { cup(28, 20, 5, 8, false); for (let y = 16; y <= 22; y++) { p(9, y, HP[3]); p(10, y, HP[2]); } p(9, 16, HP[4]); }
+        const tilted = (x0, y0, flip) => {
+          const rows = ['.33.', '3442', '3PP2', '3P42', '3442', '.22.'];
+          rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === '.') return; const xx = flip ? x0 + 3 - i : x0 + i; p(xx, y0 + j, ch === 'P' ? AC[2] : HP[+ch]); }));
+        };
+        if (dir === 'd') { cup(8, 20, 5, 8, true); tilted(29, 14, false); }
+        else { cup(28, 20, 5, 8, false); tilted(8, 14, true); }
       } else { cup(8, 20, 5, 8, dir === 'd'); cup(28, 20, 5, 8, dir === 'd'); }
     } else {
       // profil : arceau au-dessus, coque sur l'oreille visible
@@ -1002,14 +1010,14 @@ aa2222222aa
 aac.....caa
 ab.......ba
 a.........a`, { d: 'top', a: 'skin' }),
-    hoodD: tp(14, 29, `
-...2333332...
-.23444433332.
-2344.....3332
-23.Wd...dW.21
-.2.W.....W.2.
-...W.....N...
-...N.........`, { d: 'top', a: 'skin' }),
+    hoodD: tp(14, 30, `
+.23.......32.
+23441...13332
+.23441.13332.
+..234W1W332..
+....W...W....
+....W...N....
+....N........`, { d: 'top', a: 'skin' }),
     pocketD: tp(15, 38, `
 1222222221
 2333333332
@@ -1024,14 +1032,13 @@ a.........a`, { d: 'top', a: 'skin' }),
 .23443333322.
 ..233333322..
 ...2222222...`, { d: 'top' }),
-    hoodR: tp(12, 29, `
-..23332..
-.2344432.
-234444332
-234443332
-233333322
-.2333322.
-..22222..`, { d: 'top' }),
+    hoodR: tp(13, 29, `
+..2332.
+.234432
+2344332
+2343322
+.23322.
+..222..`, { d: 'top' }),
     jacketD: tp(17, 31, `
 2.zzz.2
 2yzzzy2
@@ -1178,20 +1185,20 @@ zyyx.
 zyyxx
 .yyxx`, AM),
     r: tp(18, 31, `
-.344.
-34443
-34432
-34432
-34432
-33322
-yzyx.
-yzyx.
-yyxw.
-yyxw.
-xyxw.
+.234.
+23443
+23442
+23442
+23442
+12221
+wyzx.
+wyzx.
+wyyx.
+wyyx.
+wxyx.
 wxxw.
-dedc.
-ddec.
+cedc.
+cdec.
 cddc.
 .cc..`, AM),
     rF: tp(18, 31, `
@@ -1581,6 +1588,7 @@ cdeedc..............bcccb
     return R;
   }
 
+  const raised = (k) => k === 'dUp' || k === 'dUp2';
   /* position de la main pour un gabarit de bras posé (bâtons) */
   function handOf(t, mirror, dx, dy) {
     let best = null;
@@ -1655,26 +1663,34 @@ cdeedc..............bcccb
     const fr = ramp5('#3a3a46'), rail = hex('#c9ccd2'), mods = ['#e9e2cf', '#2a2a32', '#c96a3a', '#3f6a8a', '#e9e2cf'].map(hex);
     const leds = ['#ff4a4a', '#78ff8a', '#52f2ff', '#ffd84f', '#ff4fa0'].map(hex), cab = ['#ff4fa0', '#ffd84f', '#52f2ff', '#ff8f3a'].map(hex);
     if (dir === 'u' && layer === 'front') {
-      const x0 = 11, y0 = 30 + by, w = 19, h = 14;
-      b.rect(x0, y0, w, h, fr[2]); b.hline(x0, x0 + w - 1, y0, fr[4]); b.hline(x0, x0 + w - 1, y0 + h - 1, fr[1]);
+      // panneau complet : cadre, rails vissés, modules (façades alu, noires, crème, bleues), potards, diodes, câbles
+      const x0 = 12, y0 = 28 + by, w = 17, h = 15;
+      const face = ['#c9ccd2', '#2a2a32', '#e9e2cf', '#2f4a6a', '#c9ccd2'].map(hex);
+      b.rect(x0, y0, w, h, fr[1]); b.hline(x0, x0 + w - 1, y0, fr[3]);
       b.hline(x0 + 1, x0 + w - 2, y0 + 1, rail); b.hline(x0 + 1, x0 + w - 2, y0 + h - 2, rail);
-      let x = x0 + 1, i = 0;
-      while (x < x0 + w - 2) {
-        const mw = [3, 4, 2, 3, 4][i % 5]; const c = mods[i % mods.length];
-        b.rect(x, y0 + 2, Math.min(mw, x0 + w - 1 - x), h - 4, c);
-        b.vline(x + Math.min(mw, x0 + w - 1 - x) - 1, y0 + 2, y0 + h - 3, PX.mix(c, INK, 0.35) | 0xff000000);
-        b.set(x + 1, y0 + 3, leds[i % leds.length]);
-        b.set(x, y0 + 6, PX.mix(c, INK, 0.6) | 0xff000000); b.set(x + 1, y0 + 9, PX.mix(c, INK, 0.6) | 0xff000000);
-        x += mw; i++;
-      }
-      b.line(x0 + 2, y0 + 7, x0 + 6, y0 + 10, cab[0]); b.line(x0 + 8, y0 + 5, x0 + 14, y0 + 8, cab[1]); b.line(x0 + 12, y0 + 10, x0 + 17, y0 + 6, cab[2]);
-      // bretelles
-      b.vline(14, 29 + by, 30 + by, fr[1]); b.vline(26, 29 + by, 30 + by, fr[1]);
+      for (const xx of [x0 + 1, x0 + w - 2]) { b.set(xx, y0 + 1, fr[2]); b.set(xx, y0 + h - 2, fr[2]); }
+      const widths = [4, 3, 4, 2, 3]; let x = x0 + 1;
+      widths.forEach((mw, k) => {
+        const c = face[k], dk = PX.mix(c, INK, 0.45) | 0xff000000, lt = PX.mix(c, hex('#ffffff'), 0.35) | 0xff000000;
+        b.rect(x, y0 + 2, mw, h - 4, c); b.vline(x + mw - 1, y0 + 2, y0 + h - 3, dk);
+        b.set(x + (mw > 2 ? 1 : 0), y0 + 3, leds[k]);
+        if (mw > 2) { b.set(x + 1, y0 + 5, dk); b.set(x + 1, y0 + 4, lt); b.set(x + 1, y0 + 8, dk); b.set(x + 1, y0 + 7, lt); }
+        b.set(x, y0 + h - 4, INK); if (mw > 3) b.set(x + 2, y0 + h - 4, INK);
+        x += mw;
+      });
+      b.line(x0 + 1, y0 + h - 4, x0 + 5, y0 + h - 1, cab[0]); b.line(x0 + 5, y0 + h - 1, x0 + 9, y0 + h - 4, cab[0]);
+      b.line(x0 + 7, y0 + 6, x0 + 11, y0 + 9, cab[1]); b.line(x0 + 11, y0 + 9, x0 + 14, y0 + 5, cab[1]);
+      b.line(x0 + 14, y0 + h - 4, x0 + 15, y0 + h, cab[2]);
+      // bretelles au-dessus des épaules
+      b.vline(14, 27 + by, 28 + by, fr[2]); b.vline(26, 27 + by, 28 + by, fr[2]);
     } else if (dir === 'd' && layer === 'back') {
-      const x0 = 10, y0 = 25 + by, w = 21, h = 14;
-      b.rect(x0, y0, w, h, fr[2]); b.hline(x0, x0 + w - 1, y0, fr[4]); b.hline(x0 + 1, x0 + w - 2, y0 + 1, rail);
-      b.set(x0 + 1, y0 + 3, leds[0]); b.set(x0 + 2, y0 + 5, leds[1]); b.set(x0 + w - 2, y0 + 3, leds[2]); b.set(x0 + w - 3, y0 + 5, leds[3]);
-      b.set(x0 + 1, y0 + 7, leds[4]); b.set(x0 + w - 2, y0 + 7, leds[0]);
+      // le boîtier dépasse de part et d'autre de la tête : cadre, rail, diodes, câbles qui pendent
+      const x0 = 7, y0 = 23 + by, w = 27, h = 13;
+      b.rect(x0, y0, w, h, fr[2]); b.hline(x0, x0 + w - 1, y0, fr[4]); b.vline(x0, y0, y0 + h - 1, fr[3]); b.vline(x0 + w - 1, y0, y0 + h - 1, fr[1]);
+      b.hline(x0 + 1, x0 + w - 2, y0 + 1, rail);
+      for (const [xx, k] of [[x0 + 1, 0], [x0 + 3, 1], [x0 + w - 4, 2], [x0 + w - 2, 3]]) { b.set(xx, y0 + 3, leds[k]); b.set(xx, y0 + 6, leds[(k + 2) % 5]); b.set(xx, y0 + 9, mods[0]); }
+      b.set(x0 + 2, y0 + 4, mods[0]); b.set(x0 + w - 3, y0 + 4, mods[0]);
+      b.line(x0 + 1, y0 + h - 1, x0 + 2, y0 + h + 3, cab[0]); b.line(x0 + w - 2, y0 + h - 1, x0 + w - 3, y0 + h + 2, cab[2]);
     } else if (dir === 'd' && layer === 'front') {
       const st = ramp5('#2a2a34');
       b.vline(15, 31 + by, 39 + by, st[2]); b.vline(25, 31 + by, 39 + by, st[1]); b.set(15, 36 + by, rail); b.set(25, 36 + by, rail);
@@ -1755,11 +1771,12 @@ cdeedc..............bcccb
     // poignée au-dessus de la main, tube jusqu'au sol, rondelle près de la pointe
     const ux = (hx0 - fx), uy = (hy0 - fy), L = Math.hypot(ux, uy) || 1;
     const gx = Math.round(hx0 + ux / L * 3), gy = Math.round(hy0 + uy / L * 3);
-    b.line(gx, gy, hx0, hy0, grip);
+    const sx = fx > hx0 ? 1 : -1;
+    b.line(hx0 + sx, hy0 + 1, fx + sx, fy, dark);
     b.line(hx0, hy0, fx, fy, shaft);
-    b.line(hx0 + 1, hy0, fx + 1, fy, far ? dark : PX.mix(shaft, INK, 0.45) | 0xff000000);
+    b.line(gx, gy, hx0, hy0 - 1, grip); b.set(gx, gy - 1, hex('#e25a5a'));
     const bx = Math.round(fx + ux / L * 3), byy = Math.round(fy + uy / L * 3);
-    b.hline(bx - 1, bx + 1, byy, dark); b.set(fx, fy, tip);
+    b.set(bx - 1, byy, dark); b.set(bx + 1, byy, dark); b.set(fx, fy, tip);
   };
   /* cape étoilée : derrière le corps (face, profil) ou couvrant le dos (vue de dos) */
   const STARS = [[2, 3], [6, 9], [11, 4], [4, 15], [9, 13], [13, 18], [3, 21], [7, 22], [12, 10], [15, 6], [1, 9], [10, 20], [14, 14]];
@@ -1857,7 +1874,7 @@ cdeedc..............bcccb
       mat(name) {
         switch (name) {
           case 'skin': return ramp5(p.skin || '#e6b48f', 'skin');
-          case 'hair': return ramp5(hairC);
+          case 'hair': return ramp5(hairC, 'hair');
           case 'top': return ramp5(p.top || '#ff9a4a');
           case 'inner': return ramp5(p.inner || '#f3ead6');
           case 'bot': return ramp5(p.bot || '#2c2c3a');
@@ -1945,7 +1962,7 @@ cdeedc..............bcccb
     if (ts >= 2) G.vest(b, dir, by, ts >= 3);
     if (ts >= 3 && dir !== 'u') G.bib(b, dir, by, ts >= 5);
     if (ts >= 5 && dir === 'u') G.cape(b, dir, by, f, moving);
-    if (ms >= 5) G.rack(b, dir, by, 'front');
+    if (ms >= 5 && dir !== 'u') G.rack(b, dir, by, 'front');
     if (p.backpack) G.backpack(b, C, dir, by, 'front');
     if (ms >= 3) G.synth(b, dir, by);
     if (ms >= 4 && dir === 'r') G.drum(b, dir, by);
@@ -1954,12 +1971,13 @@ cdeedc..............bcccb
     let hands = [];
     if (dir === 'r') {
       const t = ARM[R.arms.near];
-      stamp(b, t, C, { dy: by, dx: hx, sep: 'lb' });
+      stamp(b, t, C, { dy: by, dx: hx, sep: 'lrb' });
       hands = [handOf(t, false, hx, by), handFar];
     } else {
       const tl = ARM[R.arms.L], tr = ARM[R.arms.R];
-      stamp(b, tl, C, { dy: by + (R.arms.Ldy || 0), sep: 'r' });
-      stamp(b, tr, C, { dy: by + (R.arms.Rdy || 0), mirror: true, shift: -1, sep: 'l' });
+      // les bras levés passent devant les cheveux : posés plus tard
+      if (!raised(R.arms.L)) stamp(b, tl, C, { dy: by + (R.arms.Ldy || 0), sep: 'r' });
+      if (!raised(R.arms.R)) stamp(b, tr, C, { dy: by + (R.arms.Rdy || 0), mirror: true, shift: -1, sep: 'l' });
       hands = [handOf(tl, false, 0, by + (R.arms.Ldy || 0)), handOf(tr, true, 0, by + (R.arms.Rdy || 0))];
       if (st === 'stripe') stripes(b, C, by, true);
     }
@@ -1971,6 +1989,7 @@ cdeedc..............bcccb
     stamp(b, NECK[dir], C, { dy: by });
     if (st === 'hoodie') stamp(b, dir === 'd' ? TOPX.hoodD : dir === 'u' ? TOPX.hoodU : TOPX.hoodR, C, { dy: by });
     if (p.scarf) G.scarf(b, C, dir, by);
+    if (ms >= 5 && dir === 'u') G.rack(b, dir, by, 'front');
     stamp(b, HEAD[dir], C, { dy: hy, dx: hx, sep: 'b' });
     face(b, C, dir, hx, hy, ex);
     if (ms === 1) G.earbuds(b, C, dir, hx, hy, by);
@@ -1994,24 +2013,32 @@ cdeedc..............bcccb
     if (hat === 'headphones' || p.phones) headphones(b, C, dir, hx, hy, {});
     if (ms >= 2) headphones(b, C, dir, hx, hy, { dj: true, ramp: ramp5('#f0e8da'), acc: ramp5('#ff4fa0'), top: Math.min(C.hairTop, hat && hat !== 'none' && hat !== 'headphones' ? 9 : C.hairTop) });
     if (ts >= 4) G.headlamp(b, dir, hx, hy);
-
-    // ---------- 10. bâtons ----------
-    if (ts >= 4) {
-      if (dir === 'r') {
-        const [hn, hf] = hands;
-        if (hf) G.pole(b, hf, [hf[0] - 5, 62], true);
-        if (hn) G.pole(b, hn, [hn[0] + (moving ? -4 : 3), 62], false);
-      } else {
-        const [hl, hr] = hands;
-        if (hl) G.pole(b, hl, [hl[0] - 4, 62], false);
-        if (hr) G.pole(b, hr, [hr[0] + 4, 62], true);
-      }
+    if (dir !== 'r') {
+      if (raised(R.arms.L)) stamp(b, ARM[R.arms.L], C, { dy: by, sep: 'lrb' });
+      if (raised(R.arms.R)) stamp(b, ARM[R.arms.R], C, { dy: by, mirror: true, shift: -1, sep: 'lrb' });
     }
 
     // ---------- contour encré ----------
     b.outline(0, { auto: true });
-    for (let i = 0; i < b.d.length; i++) { const c = b.d[i]; if (c && ((c >>> 24) & 255) === 255) { /* rien */ } }
-    return b.canvas();
+
+    // ---------- 10. bâtons (après le contour : tubes fins, sans cerne) ----------
+    if (ts >= 4) {
+      if (dir === 'r') {
+        const [hn, hf] = hands;
+        if (hf) G.pole(b, hf, [hf[0] + (moving ? 5 : -4), 61], true);
+        if (hn) G.pole(b, hn, [hn[0] + (moving ? -6 : 5), 62], false);
+      } else {
+        const [hl, hr] = hands;
+        if (hl) G.pole(b, hl, [hl[0] - 5, 61], dir === 'u');
+        if (hr) G.pole(b, hr, [hr[0] + 5, 61], true);
+      }
+    }
+
+    let top = H;
+    for (let i = 0; i < b.d.length; i++) if (b.d[i]) { top = (i / W) | 0; break; }
+    const cv = b.canvas();
+    cv.top = top;
+    return cv;
   }
 
   /* l'afro dégage le visage : on retire les grappes devant les yeux (vue de face et profil) */
@@ -2099,6 +2126,7 @@ cdeedc..............bcccb
       out.right.dj = [0, 1].map(f => paint(L, 'right', 'dj', f));
       out.left = {};
       for (const k in out.right) out.left[k] = out.right[k].map(cv => PX.flipCanvas(cv));
+      out.top = out.down.idle[0].top;
       return out;
     });
   };
