@@ -2010,7 +2010,8 @@ cdeedc..............bcccb
       const hdy = hairStyle === 'afro' ? -3 : hairStyle === 'curly' ? -1 : 0;
       stamp(b, HAT[hat][dir], C, { dy: hy + hdy, dx: hx, sep: 'b' });
     }
-    if (hat === 'headphones' || p.phones) headphones(b, C, dir, hx, hy, {});
+    // le casque de DJ (objet signature) remplace le casque ordinaire
+    if ((hat === 'headphones' || p.phones) && ms < 2) headphones(b, C, dir, hx, hy, {});
     if (ms >= 2) headphones(b, C, dir, hx, hy, { dj: true, ramp: ramp5('#f0e8da'), acc: ramp5('#ff4fa0'), top: Math.min(C.hairTop, hat && hat !== 'none' && hat !== 'headphones' ? 9 : C.hairTop) });
     if (ts >= 4) G.headlamp(b, dir, hx, hy);
     if (dir !== 'r') {
