@@ -41,7 +41,7 @@
   /* empreintes de pas dans la terre (décalque) */
   ART.footprints = (n = 6, seed = 1) => PX.cached('feet:' + n + ':' + seed, () => {
     const b = PX.buf(30 + n * 14, 28); const C = hex('#5a3e30'), Cl = hex('#93765b');
-    for (let k = 0; k < n; k++) { const x = 6 + k * 14, y = 8 + (k & 1) * 10; b.ellipse(x, y, 2.6, 4, C); b.ellipse(x + 0.5, y + 5, 2, 2, C); b.set(x - 1, y - 3, Cl); }
+    for (let k = 0; k < n; k++) { const x = 6 + k * 14, y = 7 + (k & 1) * 10; b.ellipse(x + 1, y, 2.8, 3.2, C); b.ellipse(x, y + 6, 2, 2.2, C); b.set(x + 1, y - 1, Cl); b.set(x, y + 5, Cl); }
     return b.canvas();
   });
 
@@ -54,7 +54,8 @@
       ART.box(b, 6, 128, 72, 12, 8, ST);
       b.poly([[14, 132], [70, 132], [54, 16], [30, 16]], (x, y) => rampPick(WD, clamp(0.78 - (x - 14) / 56 * 0.55 + (hash2(x >> 1, y >> 3, 4) - 0.5) * 0.08), x, y));
       b.poly([[24, 124], [60, 124], [49, 30], [35, 30]], (x, y) => rampPick(WD, 0.18 + (y - 30) / 94 * 0.08, x, y));
-      for (let y = 38; y < 120; y += 8) { b.hline(40, 44, y, hex('#e6c06a')); PX.text3(b, String(40 + (120 - y) * 2), 47, y - 2, hex('#c9a86a')); }
+      for (let y = 46; y < 120; y += 12) { b.hline(37, 41, y, hex('#e6c06a')); PX.text3(b, String(40 + (120 - y) * 2), 44, y - 2, hex('#c9a86a')); }
+      for (let y = 20; y < 128; y += 9) b.hline(Math.round(30 - (y - 16) / 116 * 16) + 1, Math.round(30 - (y - 16) / 116 * 16) + 3, y, WD[7]);
       b.poly([[28, 10], [56, 10], [52, 18], [32, 18]], WD[6]); b.ellipse(42, 9, 8, 3, WD[7]);
       const px = 42, py = 120, L = 112;
       const tx = px + Math.sin(a) * L, ty = py - Math.cos(a) * L;
@@ -331,6 +332,33 @@
     b.hline(20, w - 17, 33, M[5]);
     for (let x = 22; x < w - 18; x += 6) b.set(x, 32, M[6]);
     return fin(b, null, Math.round(w / 2) + 4, H - 6);
+  });
+
+  /* borne de jeu en bois : totem à écran (porteur des mini-jeux) */
+  ART.trailKiosk = (col = '#7cc46a') => PX.cached('tkiosk:' + col, () => {
+    const W = 34, H = 62; const b = PX.buf(W, H), g = PX.buf(W, H); const C = R5(col);
+    ART.box(b, 5, 8, 24, 48, 5, WD);
+    b.poly([[3, 9], [17, 1], [31, 9]], (x, y) => rampPick(RAMPS.roofR, clamp(0.8 - (x - 3) / 28 * 0.5), x, y));
+    b.rect(8, 16, 18, 14, hex('#1a1426')); b.rect(9, 17, 16, 12, C[2]);
+    for (let k = 0; k < 4; k++) { b.rect(11 + k * 3, 26 - k * 2, 2, 2 + k * 2, C[5]); g.rect(11 + k * 3, 26 - k * 2, 2, 2 + k * 2, C[5]); }
+    b.hline(10, 23, 18, C[5]); g.hline(10, 23, 18, C[4]);
+    b.ellipse(12, 37, 3, 2, hex('#e8402e')); b.ellipse(22, 37, 3, 2, hex('#ffd84f')); g.set(12, 36, N.red); g.set(22, 36, N.yellow);
+    b.rect(9, 44, 16, 6, C[3]); PX.text3(b, 'JEU', 12, 45, hex('#fff6e8'));
+    b.hline(6, 28, 56, WD[1]);
+    return fin(b, g, 17, 59);
+  });
+
+  /* potence et chronomètre suspendu */
+  ART.stopwatchPost = () => PX.cached('swpost', () => {
+    const b = PX.buf(46, 74);
+    post(b, 6, 4, 71); b.rect(6, 4, 34, 4, WD[4]); b.hline(6, 39, 4, WD[6]); b.line(9, 18, 22, 8, WD[3]);
+    b.vline(32, 8, 26, hex('#c9b08a'));
+    b.ellipse(32, 38, 11, 11, (x, y, dx, dy) => { const d = Math.hypot(dx, dy); return d > 0.84 ? M[d > 0.95 ? 2 : 6] : hex('#f6f0e2'); });
+    b.rect(30, 24, 5, 4, M[6]); b.rect(40, 27, 3, 3, M[5]);
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; b.set(Math.round(32 + Math.cos(a) * 8), Math.round(38 + Math.sin(a) * 8), INK); }
+    b.line(32, 38, 36, 32, hex('#e8402e')); b.set(32, 38, INK);
+    b.ellipse(32, 41, 3, 1.5, hex('#e8e2d6'));
+    return fin(b, null, 7, 71);
   });
 
   /* bancs de départ (starting-blocks) */

@@ -59,7 +59,8 @@
   }
   function confetti() {
     const ps = Array.from({ length: 70 }, () => ({ x: W / 2, y: H / 2, vx: rnd(-90, 90), vy: rnd(-110, -20), c: pick(NEON) }));
-    let t = 0; loop(dt => { t += dt; for (const p of ps) { p.vy += 160 * dt; p.x += p.vx * dt; p.y += p.vy * dt; cx.fillStyle = p.c; cx.fillRect(p.x | 0, p.y | 0, 2, 2); } if (t > 2) { cancelAnimationFrame(raf); raf = 0; } });
+    const snap = document.createElement('canvas'); snap.width = W; snap.height = H; snap.getContext('2d').drawImage(cv, 0, 0);
+    let t = 0; loop(dt => { t += dt; cx.drawImage(snap, 0, 0); for (const p of ps) { p.vy += 160 * dt; p.x += p.vx * dt; p.y += p.vy * dt; cx.fillStyle = p.c; cx.fillRect(p.x | 0, p.y | 0, 2, 2); } if (t > 2) { cancelAnimationFrame(raf); raf = 0; } });
   }
   /* texte pixel dans la toile */
   function txt(s, x, y, col = '#fff6e8', small = false) {

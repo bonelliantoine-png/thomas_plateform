@@ -945,9 +945,9 @@
         const gx = 70, gw = 140; K.box(gx, y, gw, 5, '#2a2238');
         if (r) { cx.fillStyle = '#7cc46a55'; cx.fillRect(gx + Math.round(r[0] / mx * gw), y, Math.round((r[1] - r[0]) / mx * gw), 5); }
         const ok = !r || (v >= r[0] && v <= r[1]);
-        cx.fillStyle = ok ? C.green : col; cx.fillRect(gx, y + 1, Math.round(clamp(v / mx, 0, 1) * gw), 3);
+        cx.fillStyle = r ? (ok ? C.green : col) : col; cx.fillRect(gx, y + 1, Math.round(clamp(v / mx, 0, 1) * gw), 3);
         cx.fillStyle = C.cream; cx.fillRect(gx + Math.round(clamp(v / mx, 0, 1) * gw) - 1, y - 2, 2, 9);
-        K.txt(String(Math.round(v)), 216, y, ok ? C.green : C.cream, true);
+        K.txt(String(Math.round(v)), 216, y, r && ok ? C.green : C.cream, true);
       };
       gauge(4, 'GLUCIDES G/H', per.carbs, carbsR, Math.max(120, carbsR[1] * 1.5), C.orange);
       gauge(15, 'BOISSON ML/H', per.water || 0, waterR, Math.max(1000, waterR ? waterR[1] * 1.6 : 0), C.cyan);
@@ -1035,7 +1035,7 @@
         b.style.background = on ? '#ffd84f' : '#fff';
         b.querySelector('b').textContent = (on ? '✓ ' : '') + i.name;
         b.classList.remove('ok', 'ko'); b.style.borderStyle = 'solid';
-        if (checked) { if (i.need === 'wrong' && on) b.classList.add('ko'); if (i.need === 'required' && !on) { b.style.borderStyle = 'dashed'; b.style.borderColor = '#e25a5a'; } else b.style.borderColor = ''; }
+        if (checked) { if (i.need === 'wrong' && on) { b.classList.add('ko'); b.style.background = '#ffc8c8'; } if (i.need === 'required' && !on) { b.style.borderStyle = 'dashed'; b.style.borderColor = '#e25a5a'; } else b.style.borderColor = ''; }
       }
     }
     function toggle(id) { if (picked.has(id)) picked.delete(id); else picked.add(id); AUDIO.blip(picked.has(id) ? 'open' : 'close'); paint(); }
@@ -1044,7 +1044,7 @@
       panel.innerHTML = ''; btns = {};
       if (P.scenario) panel.append(quote(P.scenario));
       const grid = h('div', { class: 'choices', style: 'grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;gap:6px' });
-      order.forEach(i => { const b = h('button', { class: 'choice', style: 'padding:7px 8px;font-size:13px;line-height:1.2', onclick: () => toggle(i.id) }, h('b', {}, i.name), h('br'), h('small', { style: 'color:#7a6a7a' }, `${num(i.weight)} g`)); btns[i.id] = b; grid.append(b); });
+      order.forEach(i => { const b = h('button', { class: 'choice', style: 'padding:5px 7px;font-size:12.5px;line-height:1.2', onclick: () => toggle(i.id) }, h('b', {}, i.name), h('br'), h('small', { style: 'color:#7a6a7a' }, `${num(i.weight)} g`)); btns[i.id] = b; grid.append(b); });
       panel.append(grid, row(K.btn('Valider le sac', validate)));
       paint();
     }
@@ -1070,16 +1070,16 @@
       K.bg('#0f1824', '#14101c');
       // sac
       const bx = 18, by = 24;
-      cx.fillStyle = '#00000044'; cx.fillRect(bx + 4, by + 106, 92, 6);
       K.box(bx + 8, by - 8, 18, 20, '#3a4a6a'); K.box(bx + 74, by - 8, 18, 20, '#3a4a6a');
       K.box(bx, by, 100, 104, '#2c3c5c');
       cx.fillStyle = '#34486c'; cx.fillRect(bx, by, 100, 10); cx.fillStyle = '#22304a'; cx.fillRect(bx + 4, by + 14, 92, 86);
       cx.fillStyle = C.cyan; cx.fillRect(bx, by + 10, 100, 1);
       const inBag = order.filter(i => picked.has(i.id));
+      const z = inBag.length <= 9 ? 2 : 1, per = z === 2 ? 3 : 6, cell = z === 2 ? 30 : 15;
       inBag.forEach((i, k) => {
-        const col = k % 6, rw = Math.floor(k / 6), x = bx + 5 + col * 15, y = by + 84 - rw * 16;
-        drawItem(cx, i, x, y);
-        if (checked && i.need === 'wrong' && Math.sin(T * 8) > 0) { cx.strokeStyle = C.red; cx.strokeRect(x - 0.5, y - 0.5, 15, 15); }
+        const col = k % per, rw = Math.floor(k / per), x = bx + 6 + col * cell, y = by + 98 - (rw + 1) * (cell + 1);
+        cx.save(); cx.translate(x, y); cx.scale(z, z); drawItem(cx, i, 0, 0); cx.restore();
+        if (checked && i.need === 'wrong' && Math.sin(T * 8) > 0) { cx.strokeStyle = C.red; cx.strokeRect(x - 0.5, y - 0.5, cell, cell); }
       });
       if (!inBag.length) txtC('VIDE', bx + 50, by + 50, '#4a5a7a');
       if (cap) K.txt(`${cap} L`, bx + 4, by + 2, C.cream, true);
@@ -1126,21 +1126,21 @@
     const n = rounds.length, need = free(it) && n > 1 ? Math.ceil(n * 2 / 3) : needOf(P0, ch, n);
     const panel = setup('Combien de temps ?', C.yellow);
     const cx = K.cx;
-    let i = 0, res = [], guess = 0, revealed = false, prof = [], sl, out;
+    let i = 0, res = [], guess = 0, revealed = false, prof = [], sl;
     const R = () => rounds[i];
     const expected = r => r.exp != null ? r.exp : (r.km + r.dplus / 100) * r.pace;
     const range = r => r.range || [expected(r) * 0.85, expected(r) * 1.15];
     const axisMax = r => Math.ceil(r.km * r.pace * 2.4 / 60) * 60;
-    function setGuess(v) { guess = clamp(Math.round(v / 5) * 5, 10, axisMax(R())); if (sl) sl.value = guess; if (out) out.textContent = fmtMin(guess); }
+    function setGuess(v) { guess = clamp(Math.round(v / 5) * 5, 10, axisMax(R())); if (sl) sl.value = guess; }
     function show() {
       const r = R(); revealed = false; prof = profileOf(r.km, r.dplus, Math.round(r.km * 7 + r.dplus));
       K.msg(`${n > 1 ? `Course ${i + 1} / ${n} · ` : ''}${r.km} km et ${num(r.dplus)} m de D+${r.level ? ` (niveau ${r.level})` : ''} : ton temps ?`);
       panel.innerHTML = '';
       const big = r.km * r.pace > 600, s1 = big ? 15 : 5, s2 = big ? 60 : 15;
-      out = h('span', { class: 'px', style: 'font-size:18px;min-width:92px;text-align:center' }, '');
       sl = h('input', { type: 'range', min: 10, max: axisMax(r), step: 5, value: 10, class: 'slider', oninput: e => setGuess(+e.target.value) });
       setGuess(r.km * r.pace);
-      panel.append(row(K.btn(`−${s2}`, () => setGuess(guess - s2), 'ghost'), K.btn(`−${s1}`, () => setGuess(guess - s1), 'ghost'), out, K.btn(`+${s1}`, () => setGuess(guess + s1), 'ghost'), K.btn(`+${s2}`, () => setGuess(guess + s2), 'ghost')), row(sl));
+      const sb = (l, d) => { const b = K.btn(l, () => setGuess(guess + d), 'ghost'); b.style.flex = '1'; b.style.justifyContent = 'center'; b.style.padding = '9px 4px'; return b; };
+      panel.append(row(sb(`−${s2} min`, -s2), sb(`−${s1}`, -s1), sb(`+${s1}`, s1), sb(`+${s2} min`, s2)), row(sl));
       const hint = K.btn('Indice', () => { hint.remove(); panel.insertBefore(qx('Raisonne en <b>kilomètres-effort</b> : 100 m de montée coûtent à peu près 1 km à plat. Km-effort × allure à plat, puis une marge si le terrain est technique, de nuit ou en altitude.' + (r.method ? '<br>Méthode : ' + esc(r.method) + '.' : '')), panel.lastChild); }, 'ghost');
       panel.append(row(hint, K.btn('Valider', validate)));
     }
@@ -1148,7 +1148,7 @@
       const r = R(), rg = range(r), ok = guess >= rg[0] && guess <= rg[1];
       res[i] = ok; revealed = true; draw(0, performance.now() / 1000);
       AUDIO.blip(ok ? 'good' : 'bad');
-      const ex = (ok ? '✓ ' : '✗ ') + `Fourchette acceptée : ${fmtMin(rg[0])} à ${fmtMin(rg[1])}. ` + esc(r.explain || `Km-effort : ${r.km} + ${r.dplus / 100} = ${r.km + r.dplus / 100}, × ${fmtPace(r.pace)} par km.`);
+      const ex = (ok ? '✓ ' : '✗ ') + (r.explain ? esc(r.explain) : `Km-effort : ${r.km} + ${r.dplus / 100} = ${r.km + r.dplus / 100}, × ${fmtPace(r.pace)} par km. Fourchette acceptée : ${fmtMin(rg[0])} à ${fmtMin(rg[1])}.`);
       if (i < n - 1) {
         K.msg(ok ? `${fmtMin(guess)} : bien estimé !` : `${fmtMin(guess)} : ${guess < rg[0] ? 'trop optimiste' : 'trop prudent'}.`);
         panel.innerHTML = ''; panel.append(qx(ex), row(K.btn('Course suivante ▶', () => { i++; show(); })));
@@ -1165,7 +1165,7 @@
       K.bg('#141024', '#1d1430');
       if (n > 1) pips(cx, 6, 3, res, n, i);
       // profil
-      const px0 = 26, pw = 222, py0 = 14, ph = 56, mn = Math.min(...prof), mx = Math.max(...prof), span = Math.max(1, mx - mn);
+      const px0 = 26, pw = 222, py0 = 12, ph = 52, mn = Math.min(...prof), mx = Math.max(...prof), span = Math.max(1, mx - mn);
       K.box(px0, py0, pw, ph, '#0b0912');
       const yOf = a => py0 + ph - 4 - (a - mn) / span * (ph - 12);
       let py = null;
@@ -1182,16 +1182,16 @@
       const tr = ((T || 0) * 0.08) % 1, rx = px0 + tr * (pw - 1), rk = tr * (prof.length - 1);
       drawRunner(cx, Math.round(rx), Math.round(yOf(prof[Math.round(rk)])) + 1, Math.sin((T || 0) * 12) > 0 ? 1 : 0, C.pink);
       // fiche
-      const card = (x, v, l, c) => { K.box(x, 84, 72, 20, '#231a33'); K.txt(v, x + 4, 86, c); K.txt(l, x + 4, 96, C.mute, true); };
-      card(8, `${r.km} KM`, 'DISTANCE', C.cream); card(92, `+${num(r.dplus)} M`, 'DENIVELE', C.orange); card(176, `${fmtPace(r.pace)}`, 'MIN/KM A PLAT', C.cyan);
+      const card = (x, v, l, c) => { K.box(x, 77, 76, 19, '#231a33'); K.txt(v, x + 3, 78, c); K.txt(l, x + 3, 89, C.mute, true); };
+      card(6, `${r.km} KM`, 'DISTANCE', C.cream); card(90, `+${num(r.dplus)} M`, 'DENIVELE', C.orange); card(174, `${fmtPace(r.pace)}`, 'MIN/KM A PLAT', C.cyan);
       // axe des temps
-      const ax = 10, aw = 236, ay = 120, am = axisMax(r), tx = v => Math.round(ax + v / am * aw);
+      const ax = 10, aw = 236, ay = 127, am = axisMax(r), tx = v => Math.round(ax + v / am * aw);
       cx.fillStyle = '#3a3050'; cx.fillRect(ax, ay, aw, 2);
       const hs = am > 900 ? 240 : am > 360 ? 60 : 30;
-      for (let v = 0; v <= am; v += hs) { cx.fillRect(tx(v), ay - 2, 1, 6); K.txt(hs >= 60 ? `${v / 60}H` : (v % 60 ? `${v}` : `${v / 60}H`), Math.min(tx(v) - 2, 242), ay + 6, C.mute, true); }
+      for (let v = 0; v <= am; v += hs) { cx.fillStyle = '#3a3050'; cx.fillRect(tx(v), ay - 2, 1, 6); if (v % 60 === 0) K.txt(`${v / 60}H`, Math.min(tx(v) - 2, 242), ay + 6, C.mute, true); }
       if (revealed) { const rg = range(r); cx.fillStyle = '#7cc46a88'; cx.fillRect(tx(rg[0]), ay - 5, Math.max(2, tx(rg[1]) - tx(rg[0])), 12); cx.fillStyle = C.yellow; cx.fillRect(tx(expected(r)), ay - 6, 1, 14); }
       const gxp = tx(guess); cx.fillStyle = C.pink; cx.fillRect(gxp - 1, ay - 8, 3, 10); cx.fillRect(gxp - 3, ay - 10, 7, 3);
-      K.txt(fmtMin(guess).toUpperCase(), clamp(gxp - 20, 2, 200), ay - 20, C.pink);
+      const gl = fmtMin(guess).toUpperCase(); K.txt(gl, clamp(gxp - txtW(gl) / 2, 2, 254 - txtW(gl)), ay - 20, C.pink);
     }
     K.loop(draw);
   }, { pitch: 'Distance, dénivelé, allure : estime ton temps de course avant de partir.', how: ['Lis le profil et la fiche.', '100 m de montée valent environ 1 km à plat.', 'Règle ton estimation et valide.'] });

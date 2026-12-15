@@ -172,7 +172,7 @@
         for (let i = 0; i < dw; i += 4) for (let j = dh - 8; j < dh; j++) if (((i >> 2) + (j >> 2)) & 1) b.set(dx + i + (j & 3), dy + j, hex(['#ff4fa0', '#52f2ff', '#ffd84f'][(i >> 2) % 3]));
         b.ellipse(dx + dw / 2, dy + 8, 4, 4, (x, y, ddx, ddy) => (x + y) & 1 ? hex('#e6eef8') : hex('#8a9ab8')); b.vline(Math.round(dx + dw / 2), dy, dy + 4, MT[3]);
         for (let k = 0; k < 5; k++) { const sx = dx + 6 + k * Math.floor((dw - 12) / 4), sy = dy + dh - 14 - (k % 2) * 2; b.ellipse(sx, sy, 2, 2.4, hex('#2a1830')); b.rect(sx - 2, sy + 2, 5, 9, hex('#2a1830')); if (k % 2) { b.line(sx - 2, sy + 3, sx - 5, sy - 2, hex('#2a1830')); } else b.line(sx + 2, sy + 3, sx + 5, sy - 1, hex('#2a1830')); }
-        g.rect(dx, dy, dw, dh, hex('#ffb86a'));
+        for (let j = 0; j < dh; j++) for (let i = 0; i < dw; i++) if ((j > dh * 0.45 || hash2(i, j, 5) < 0.3) && !(b.get(dx + i, dy + j) === hex('#2a1830'))) g.set(dx + i, dy + j, b.get(dx + i, dy + j));
         // vantaux coulissants repoussés de chaque côté
         for (const sx of [dx - 3 - 14, dx + dw + 3]) { b.rect(sx, dy - 2, 14, dh + 2, MT[3]); for (let i = 0; i < 14; i += 3) b.vline(sx + i, dy - 1, base - 1, MT[2]); b.hline(sx, sx + 13, dy - 2, MT[5]); b.rect(sx + 1, dy + dh / 2, 12, 3, hex('#ffd84f')); for (let i = 0; i < 12; i += 4) b.rect(sx + 1 + i, dy + dh / 2, 2, 3, INK); }
       } else if (kind === 'brokenWindows') {
@@ -892,6 +892,74 @@
       for (let k = 0; k < 90; k++) { const x = 2 + hash2(k, 1, 8) * 36, y = 3 + Math.pow(hash2(k, 2, 8), 1.8) * 36; if (y < 10 || x < 6 || x > 34 || hash2(k, 3, 8) < 0.3) b.set(x, y, LF[3 + (k % 3)]); }
       PX.text3(b, 'SUB', 14, 38, hex('#7cc46a'));
       return fin(b, null, 20, 41);
+    });
+  };
+  /* conteneur de fret ondulé */
+  ART.ecContainer = function (col = '#b0503a', seed = 1) {
+    return PX.cached('ecCont:' + col + seed, () => {
+      const W = 70, H = 46; const b = PX.buf(W, H); const C = R5(col);
+      box(b, 1, 2, 68, 30, 10, C, { tex: (i, j, s) => s === 'front' ? ((i % 4) < 2 ? 0.08 : -0.06) + (hash2(i >> 3, j >> 3, seed) - 0.5) * 0.08 : 0 });
+      b.rect(4, 14, 2, 26, C[1]); b.rect(64, 14, 2, 26, C[1]); b.vline(35, 13, 41, C[1]);
+      for (const y of [18, 34]) { b.hline(30, 33, y, MT[5]); b.hline(37, 40, y, MT[5]); }
+      PX.text3(b, ['SONIC', 'BPM', 'KLANG', 'DUB'][seed % 4], 8, 16, C[5]);
+      for (let k = 0; k < 10; k++) b.set(2 + hash2(k, 1, seed) * 66, 12 + hash2(k, 2, seed) * 28, RU[3]);
+      return fin(b, null, 35, 43);
+    });
+  };
+  ART.ecPallet = function (seed = 1) {
+    return PX.cached('ecPallet:' + seed, () => {
+      const b = PX.buf(34, 30); const r = PX.rng(seed);
+      box(b, 1, 20, 32, 3, 4, WD); for (let x = 2; x < 32; x += 6) b.rect(x, 24, 3, 3, WD[2]);
+      const n = r.int(2, 3);
+      for (let k = 0; k < n; k++) { const x = 2 + k * 10, h = r.int(8, 14); box(b, x, 20 - h - 3, 10, h, 3, R5(r.pick(['#b07a40', '#8a5a32', '#c8a060']))); b.hline(x, x + 9, 20 - h + 2, WD[2]); }
+      b.line(2, 6, 30, 18, hex('#e8e0c8'));
+      return fin(b, null, 17, 28);
+    });
+  };
+  ART.ecForklift = function () {
+    return PX.cached('ecFork', () => {
+      const b = PX.buf(44, 40); const Y = R5('#e0a030');
+      b.rect(30, 4, 3, 30, MT[3]); b.rect(35, 4, 3, 30, MT[2]); b.hline(30, 37, 4, MT[5]);
+      b.rect(36, 30, 8, 2, MT[5]);
+      box(b, 6, 16, 26, 12, 6, Y);
+      b.rect(10, 4, 2, 14, MT[2]); b.rect(24, 4, 2, 14, MT[2]); b.rect(9, 3, 18, 2, MT[3]);
+      b.rect(13, 10, 8, 6, hex('#2c2c3a'));
+      for (const x of [11, 27]) b.ellipse(x, 33, 5, 5, (xx, yy, dx, dy) => Math.hypot(dx, dy) < 0.4 ? MT[5] : hex('#16141c'));
+      b.rect(2, 20, 4, 8, Y[1]); b.set(30, 14, N.orange);
+      return fin(b, null, 22, 37);
+    });
+  };
+  ART.ecBoat = function () {
+    return PX.cached('ecBoat', () => {
+      const fr = [0, 1].map(f => {
+        const b = PX.buf(48, 24); const C = R5('#c8503a');
+        b.ellipse(24, 18 + f * 0.5, 22, 3, hex('#18425d'));
+        b.poly([[2, 8], [46, 8], [40, 17], [8, 17]], (x, y) => rampPick(C, clamp(0.75 - (y - 8) * 0.05), x, y));
+        b.poly([[5, 8], [43, 8], [39, 12], [9, 12]], WD[4]); b.hline(5, 43, 8, hex('#f3ead6'));
+        for (const x of [16, 30]) b.rect(x, 8, 2, 4, WD[2]);
+        b.line(10, 6, 38, 14, WD[5]);
+        return fin(b, null, 24, 18 + f).cv;
+      });
+      return { frames: fr, w: 48, h: 24, ax: 24, ay: 18 };
+    });
+  };
+  /* nénuphars (décalque) */
+  ART.ecLily = function (seed = 1) {
+    return PX.cached('ecLily:' + seed, () => {
+      const b = PX.buf(40, 24); const r = PX.rng(seed);
+      for (let k = 0; k < 6; k++) { const x = 6 + r() * 28, y = 5 + r() * 14, rx = 3.5 + r() * 3; b.ellipse(x, y, rx, rx * 0.6, (xx, yy, dx, dy) => (dx > 0 && Math.abs(dy) < 0.2) ? 0 : rampPick(LF, clamp(0.55 - dy * 0.2), xx, yy)); if (r() < 0.4) { b.set(x - 1, y - 1, hex('#ff8fb0')); b.set(x, y - 1, hex('#ffd0e0')); } }
+      return b.canvas();
+    });
+  };
+  /* piste d'aérodrome (décalque) */
+  ART.ecRunway = function (h = 512) {
+    return PX.cached('ecRun:' + h, () => {
+      const b = PX.buf(64, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < 64; x++) b.set(x, y, rampPick(RAMPS.asphalt, clamp(0.5 + (hash2(x >> 1, y >> 1, 3) - 0.5) * 0.15), x, y));
+      for (let y = 8; y < h - 8; y += 24) b.rect(30, y, 4, 12, hex('#efe8dc'));
+      for (let x = 6; x < 58; x += 6) { b.rect(x, 4, 3, 8, hex('#efe8dc')); b.rect(x, h - 12, 3, 8, hex('#efe8dc')); }
+      b.vline(2, 0, h - 1, hex('#e0c060')); b.vline(61, 0, h - 1, hex('#e0c060'));
+      return b.canvas();
     });
   };
 })();

@@ -51,7 +51,8 @@
         const edge = Math.min(x, y, W - 1 - x, H - 1 - y);
         if (edge < 2 + n * 3.5) B.set(x, y, M.FOREST);
       }
-      B.rect(0, 64, W, 4, M.FOREST);
+      B.rect(0, 66, W, 2, M.FOREST);
+      for (let x = 0; x < W; x++) if (B.get(x, 64) === M.FOREST && x > 3 && x < W - 4) { B.set(x, 64, M.GRASS); B.set(x, 65, PX.hash2(x, 5, 1) < 0.5 ? M.FOREST : M.GRASS); }
       // plateau nord (niveau 2), falaise de 2 tuiles, sommet du mastering (niveau 4)
       const edgeY = [];
       for (let x = 0; x < W; x++) {
@@ -68,7 +69,7 @@
       // ruelles vers les escaliers et le pont du studio
       B.rect(12, 24, 4, 9, M.COBBLE);
       B.rect(59, 26, 4, 7, M.COBBLE);
-      B.rect(30, 24, 10, 9, M.BRICKP);
+      B.rect(30, 24, 10, 9, M.COBBLE);
       // canal : du pied de la cascade jusqu'au sud ; quais pavés
       B.rect(62, 24, 1, 44, M.PLAZA); B.rect(66, 24, 1, 44, M.PLAZA);
       B.rect(63, 24, 3, 44, M.WATER);
@@ -76,15 +77,20 @@
       B.rect(62, 28, 5, 2, M.WOOD); // pont du studio
       B.rect(62, 35, 5, 2, M.WOOD); // pont du conservatoire
       // place du Premier Morceau et quai du tram
-      B.rect(30, 38, 32, 20, M.BRICKP);
-      B.rect(33, 41, 26, 15, M.PLAZA);
+      B.rect(30, 38, 32, 20, M.GRASS);
+      B.rect(30, 37, 32, 2, M.BRICKP);
+      B.rect(34, 40, 24, 16, M.PLAZA);
+      B.rect(30, 56, 33, 2, M.BRICKP);
+      B.rect(44, 39, 4, 19, M.PLAZA);
+      B.rect(30, 46, 3, 3, M.PLAZA);
       B.rect(24, 58, 39, 4, M.PLAZA);
       B.rect(0, 62, W, 2, M.GRAVEL);
       B.rect(0, 58, 24, 3, M.COBBLE); // rue vers le Plateau des Platines
       B.path([[48.5, 58], [48.5, 68]], 3, M.COBBLE); // route du Rivage
       // cour des Grooves
-      B.rect(4, 38, 23, 17, M.BRICKP);
-      B.rect(6, 41, 19, 12, M.COBBLE);
+      B.rect(4, 38, 23, 17, M.GRASS);
+      B.rect(7, 40, 17, 14, M.COBBLE);
+      B.rect(4, 37, 23, 1, M.BRICKP);
       B.path([[14, 38], [14, 41]], 3, M.COBBLE);
       B.blob(5, 56, 3, 2, M.MEADOW, 0.3, [M.GRASS]);
       // conservatoire (est)
@@ -99,6 +105,7 @@
       B.rect(76, 28, 12, 5, M.PLAZA);
       // plateau : entrepôt des machines
       B.rect(2, 11, 25, 10, M.ASPHALT);
+      B.rect(2, 11, 25, 1, M.BRICKP);
       B.rect(12, 20, 4, 2, M.ASPHALT);
       // plateau : allée des sections
       B.rect(33, 11, 29, 3, M.PLAZA);
@@ -108,6 +115,7 @@
       B.rect(45, 11, 5, 3, M.WOOD);
       // plateau : tour du mastering
       B.rect(67, 13, 23, 8, M.GRAVEL);
+      B.blob(70, 20, 3, 1.6, M.MEADOW, 0.3); B.blob(89, 14, 2, 2, M.MEADOW, 0.3);
       B.rect(76, 2, 13, 8, M.PLAZA);
       B.rect(84, 20, 4, 2, M.GRAVEL);
       B.stairs(12, 22, 4, 2); B.stairs(34, 22, 4, 2); B.stairs(85, 22, 3, 2); B.stairs(80, 11, 3, 2);
@@ -115,7 +123,7 @@
       /* ================= DÉCOR ================= */
       // ---- tram et quai ----
       B.decal(ART.rails(W * T), 0, 62 * T - 6, 1);
-      SP(14, 64.3, ART.train('#c0603a'), 200, 30, { shadow: false });
+      SP(14, 64.2, ART.train('#c0603a'), 200, 30, { shadow: false });
       const gare = B.building(25, 58, { w: 192, wallH: 64, roof: 'tile', roofRamp: 'roofR', wall: 'brick', sign: 'ARRÊT DU FAUBOURG', signStyle: 'board', signColor: '#2f4f6f', door: 'double', windows: 3, extras: ['lights', 'plants'], seed: 211, chimney: 1 });
       res(N.root, gare, 'tram', 'atelier');
       for (const [x, y] of [[31, 61.6], [39, 61.6], [57, 61.6], [61.5, 58.4]]) B.lampAt(x, y);
@@ -162,7 +170,6 @@
       for (const [x, y, s] of [[31, 44, 1], [31, 52, 3], [42.8, 47.6, 2], [49.4, 47.6, 4]]) P('pot', x, y, [s], 12, 6);
       P('bench', 42, 53.4, [], 32, 6); P('bench', 50, 53.4, [], 32, 6);
       P('cafeTable', 35.4, 47.4, ['#e25a5a'], 24, 8);
-      B.tree(31.4, 47.8, { r: 34 }); B.tree(31.6, 40.2, { r: 30, kind: 'leafB' });
       B.string(33 * T, 41 * T - 40, 59 * T, 41 * T - 40, { sag: 22 });
       B.string(33 * T, 56.6 * T - 50, 44 * T, 56.8 * T - 50, { sag: 18, cols: ['#ffd84f', '#fff6e8'] });
       npcSlot(N.root, 45.6, 54.2, 'stand', { dir: 'up' });
@@ -488,6 +495,57 @@
         if (rng() < 0.2) B.sprite(x + rng() * 0.6, e + 2.4, ART.rock(rng.int(1, 30), rng.int(5, 8)), { sw: 12, sh: 5, shadow: false });
         if (rng() < 0.22) B.bush(x + 0.5, e - 0.3, { r: rng.int(8, 11), wide: 1.2, kind: rng() < 0.3 ? 'leafB' : 'leaf' });
       }
+
+
+
+      // ---- compléments : marché, véhicules, fontaines ----
+      for (const [x, c] of [[37.2, '#c0405a'], [41.2, '#2f6f9a']]) SP(x, 42.4, ART.stall(c), 52, 12);
+      const ft = SP(40.6, 55.4, ART.foodTruck('#7cc46a', 'CAFÉ'), 88, 14);
+      B.emitter({ kind: 'smoke', x: ft.x - 30, y: ft.y - 62, rate: 1 }); B.light(ft.x - 5, ft.y - 24, 70, '#ffcf7a', 0.6, { night: true });
+      B.npc({ id: 'pq1', x: 41.6, y: 56.6, role: 'stand', dir: 'up', seed: 714 }); B.npc({ id: 'pq2', x: 42.6, y: 56.8, role: 'stand', dir: 'up', seed: 715 });
+      const fnt = SP(51.4, 52, ART.fountain(), 60, 20, { fps: 6 }); B.light(fnt.x, fnt.y - 20, 60, '#9fe8ff', 0.4, { night: true });
+      SP(19.6, 13.4, ART.van('#e25a5a'), 70, 14); SP(25.8, 19.6, ART.van('#3fa7a0'), 70, 14);
+      P('car', 3.6, 20.2, ['#ffd84f', 5], 56, 12);
+      SP(70.4, 21.2, ART.van('#7a5ad8'), 70, 14);
+      SP(22.4, 52.4, ART.stall('#ffb03a'), 52, 12); B.npc({ id: 'gst', x: 22.4, y: 53.4, role: 'stand', dir: 'up', seed: 738 });
+      SP(87.8, 44.2, ART.stall('#5a2a3a'), 52, 12);
+      for (let x = 35; x < 58; x += 4.6) if (x < 43 || x > 49.5) B.tree(x, 39.6, { r: 28, kind: 'leaf' });
+      for (let y = 41; y < 55; y += 3.4) if (y < 45 || y > 49.5) B.tree(31.4, y, { r: 30 });
+      /* ================= MOBILIER D'APPOINT ================= */
+      // petits objets semés sur les sols pavés, loin des allées principales et des objets porteurs
+      const lanes = [[44, 37, 4, 31], [0, 33.6, 63, 3.4], [12, 20, 4, 18], [34, 20, 4, 18], [59, 25, 4, 9], [0, 57.6, 63, 3.2], [33, 11, 29, 3], [84, 20, 4, 6], [79, 9, 5, 5], [66, 35, 13, 2], [77, 35, 2, 12], [13, 37, 2, 5], [46.5, 58, 4, 10]];
+      const big = R.ents.filter(e => e.type === 'sprite' && !e.building && (e.cv || (e.frames && e.frames[0])) && ((e.cv || e.frames[0]).width > 34 || (e.z || 0) < -100));
+      const nearBig = (x, y) => big.some(e => { const c = e.cv || e.frames[0]; const X = x * T, Y = y * T, x0 = e.x - e.ax - 18, x1 = e.x - e.ax + c.width + 18; return X > x0 && X < x1 && Y > e.y - Math.max(30, (e.z || 0) < -100 ? c.height : c.height * 0.5) - 6 && Y < e.y + 44; });
+      const busy = (x, y) => nearBig(x, y) || S.some(s => Math.hypot(s.ent.x / T - x, s.ent.y / T - y) < 1.6) || npcSlots.some(n => Math.hypot(n.x - x, n.y - y) < 1.4) || R.exits.some(e => x > e.x - 2 && x < e.x + e.w + 2 && y > e.y - 2 && y < e.y + e.h + 2);
+      const KIT = [
+        (x, y) => P('pot', x, y, [rng.int(1, 12)], 12, 6),
+        (x, y) => P('bench', x, y, [], 32, 6),
+        (x, y) => P('bike', x, y, [rng.pick(['#e25a5a', '#52f2ff', '#ffd84f', '#7cc46a'])], 26, 6),
+        (x, y) => P('crate', x, y, [rng.int(1, 90)], 22, 6),
+        (x, y) => P('barrel', x, y, [], 14, 6),
+        (x, y) => P('trash', x, y, [], 12, 6),
+        (x, y) => P('flightCase', x, y, [rng.int(1, 9)], 26, 8),
+        (x, y) => P('cafeTable', x, y, [rng.pick(['#e25a5a', '#3fa7a0', '#ffd84f', '#7a5ad8'])], 24, 8),
+        (x, y) => B.bush(x, y, { r: rng.int(9, 12), flowers: rng() < 0.5 ? { p: 0.3, cols: [PX.hex(rng.pick(['#ff8fb0', '#ffd75e', '#fff6e8']))] } : null }),
+        (x, y) => B.tree(x, y, { r: rng.int(26, 34), kind: rng() < 0.25 ? 'leafP' : 'leaf' }),
+        (x, y) => P('cableReel', x, y, [], 14, 6),
+        (x, y) => P('scooter', x, y, [rng.pick(['#ff8fb0', '#52f2ff', '#ffd84f'])], 24, 6)
+      ];
+      const furnish = (x, y, w, h, n, picks, minD = 2.6) => B.scatter(x, y, w, h, n, minD, (tx, ty) => {
+        if (lanes.some(l => tx > l[0] - 0.6 && tx < l[0] + l[2] + 0.6 && ty > l[1] - 0.4 && ty < l[1] + l[3] + 1)) return;
+        if (busy(tx, ty)) return;
+        KIT[rng.pick(picks)](tx, ty);
+      }, [M.PLAZA, M.COBBLE, M.BRICKP, M.GRAVEL, M.ASPHALT, M.GRASS]);
+      furnish(30, 38, 32, 18, 40, [0, 0, 1, 2, 5, 7, 8, 8, 9, 9, 11], 2.1);
+      furnish(4, 38, 23, 16, 30, [0, 1, 2, 3, 8, 9, 9, 11], 2.1);
+      furnish(2, 11, 25, 10, 26, [3, 3, 4, 6, 6, 10, 0], 2.1);
+      furnish(67, 13, 23, 8, 20, [0, 1, 3, 6, 8, 9], 2.1);
+      furnish(67, 24, 24, 10, 8, [0, 6, 10, 8]);
+      furnish(67, 38, 24, 19, 14, [0, 1, 8, 9, 7]);
+      furnish(30, 24, 33, 9, 10, [0, 3, 4, 6, 10, 8]);
+      furnish(24, 58, 39, 4, 8, [0, 1, 2, 5]);
+      furnish(33, 1, 29, 21, 12, [1, 8, 9, 0]);
+      furnish(0, 24, 30, 9, 8, [0, 2, 4, 8, 9]);
 
       /* ================= VÉGÉTATION ================= */
       B.forestFill(0.62, ['leaf', 'leaf', 'leafB', 'leaf']);
