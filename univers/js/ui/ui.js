@@ -141,7 +141,16 @@
     else box.style.bottom = '';
   }
   UI.placeToasts = placeToasts;
+  /* écran plein ouvert : les messages s'affichent dans une barre en bas du cadre, l'un après l'autre */
+  function fullNotes() {
+    const fr = $('#full.on > .frame'); if (!fr || !TQ.q.length) return;
+    let bar = fr.querySelector('.fnote'); if (bar && bar.dataset.busy) return;
+    if (!bar) { bar = h('div', { class: 'fnote' }); fr.append(bar); }
+    const n = TQ.q.shift(); bar.innerHTML = ''; bar.append(h('span', { html: n.html })); bar.dataset.busy = 1; bar.classList.add('on');
+    setTimeout(() => { bar.classList.remove('on'); delete bar.dataset.busy; setTimeout(fullNotes, 250); }, n.dur || 2400);
+  }
   function pumpToasts() {
+    if ($('#full').classList.contains('on')) { fullNotes(); return; }
     placeToasts();
     while (TQ.live.length < toastSlots() && TQ.q.length) {
       let n = TQ.q.shift();
@@ -487,9 +496,10 @@
     const f = $('#full'); f.innerHTML = '';
     const fr = h('div', { class: 'frame' }, h('div', { class: 'fh' }, h('h2', {}, title), opts.tools || null, h('button', { class: 'x', style: 'position:static', onclick: () => UI.closeFull() }, '✕')), h('div', { class: 'fb' }, body));
     f.append(fr); f.classList.add('on'); GAME.paused = true; UI.closeSheet(); UI.clearNotes();
+    for (const t of TQ.live) t.remove(); TQ.live = [];
     return fr;
   };
-  UI.closeFull = function () { $('#full').classList.remove('on'); GAME.paused = false; };
+  UI.closeFull = function () { $('#full').classList.remove('on'); GAME.paused = false; pumpToasts(); };
 
   UI.menu = function () {
     const S = SAVE.data.settings;

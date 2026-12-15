@@ -257,7 +257,7 @@
 
   function avatarEditor() {
     const L = SAVE.data.look;
-    const prev = document.createElement('canvas'); prev.width = 28 * 4; prev.height = 48 * 4; prev.style.imageRendering = 'pixelated'; prev.style.background = '#2a2238'; prev.style.border = '3px solid #1a1426';
+    const prev = document.createElement('canvas'); const CW = (ART.CHAR && ART.CHAR.w) || 28, CHH = (ART.CHAR && ART.CHAR.h) || 48; prev.width = CW * 4; prev.height = CHH * 4; prev.style.imageRendering = 'pixelated'; prev.style.background = '#2a2238'; prev.style.border = '3px solid #1a1426';
     let dir = 0;
     const draw = () => { const spr = ART.character(L); const x = prev.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, prev.width, prev.height); x.drawImage(spr[['down', 'right', 'up', 'left'][dir]].idle[0], 0, 0, prev.width, prev.height); };
     const compris = Object.values(SAVE.data.nodes).filter(n => n.compris).length, vecu = Object.values(SAVE.data.nodes).filter(n => n.vecu).length;
