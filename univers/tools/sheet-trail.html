@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#819248}canvas{image-rendering:pixelated;display:block}</style></head><body><canvas id="c"></canvas>
+<script src="../js/px.js"></script><script src="../js/art/terrain.js"></script><script src="../js/art/flora.js"></script><script src="../js/art/build.js"></script><script src="../js/art/props.js"></script><script src="../js/art/chars.js"></script><script src="../js/art/props-trail.js"></script>
+<script>
+const S=3,W=820,H=420;const cv=document.getElementById('c');cv.width=W*S;cv.height=H*S;const g=document.createElement('canvas');g.width=W;g.height=H;const c=g.getContext('2d');c.fillStyle='#a2a955';c.fillRect(0,0,W,H);
+let x=6,y=110;const put=(o,yy)=>{const im=o.cv||o.frames&&o.frames[0]||o;c.drawImage(im,x,(yy||y)-im.height);x+=im.width+8;};
+put(ART.startArch('DÉPART','wood','#e25a5a',140));put(ART.startArch('ARRIVÉE','gonflable','#4f9aff',140));put(ART.aidTent());put({cv:ART.windsock()[0]});put({cv:ART.bigClock()[0].cv});put(ART.summitCross());
+x=6;y=220;put(ART.trailPost());put(ART.markRock(2));put(ART.cairn(3));put(ART.hikeSign());put(ART.orientTable());put(ART.logPile());put(ART.fallenTree());put(ART.hammock());put(ART.rig());put({cv:ART.waterWheel()[0]});
+x=6;y=330;put(ART.minuteStone(10));put(ART.bell());put(ART.stretcher());put(ART.mannequin());put(ART.bigBoot());put(ART.vestPile());put(ART.tribune(140));put(ART.calendarBoard());put({cv:ART.soupPot()[0].cv});put({cv:ART.fountainStone()[0]});
+for(const k of [1,2,3]){const p=ART.pine({h:90+k*12,seed:k});c.drawImage(p.trunk,560+k*60,420-p.h);c.drawImage(p.crown,560+k*60,420-p.h);}
+c.drawImage(ART.glacier(200),600,130);
+const b=ART.building({w:128,wallH:60,roof:'slate',wall:'stone',sign:'REFUGE',signStyle:'wood',seed:5,chimney:1});c.drawImage(b.cv,620,280-b.h+40);
+const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(g,0,0,W*S,H*S);
+</script></body></html>

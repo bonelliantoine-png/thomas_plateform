@@ -15,8 +15,11 @@
     camelot: { title: 'La roue de Camelot', label: 'Borne : roue de Camelot' },
     digging: { title: 'La bourse aux disques', label: 'Stand : digging' },
     setcurve: { title: 'Lire la piste', label: 'Borne : lire la piste' },
-    'tap-tempo': { title: 'Taper le tempo' }, 'step-sequencer': { title: 'Séquenceur' }
+    'tap-tempo': { title: 'Taper le tempo' }, 'step-sequencer': { title: 'Boîte à rythmes' }, 'genre-match': { title: 'Qui joue quoi ?' },
+    waveform: { title: 'Formes d\'onde' }, 'filter-sweep': { title: 'Ouvrir le filtre' }, 'pace-estimate': { title: 'Estimer son temps' },
+    'pack-bag': { title: 'Préparer son sac' }, 'fuel-plan': { title: 'Plan de ravito' }, 'contour-read': { title: 'Lire les courbes' }, 'plan-builder': { title: 'Bâtir son plan' }
   };
+  const gtitle = g => (GAMES[g] && GAMES[g].title) || g;
   CONTENT.GAMES = GAMES;
 
   function words(s) { return (s || '').toLowerCase(); }
@@ -52,9 +55,9 @@
     const C = CONTENT.region(planet, def.branch);
     const out = [];
     const g = def.games && def.games[nodeId];
-    if (g) out.push({ id: `g-${nodeId}`, kind: 'jeu', node: nodeId, title: GAMES[g].title, label: GAMES[g].title, game: g });
+    if (g) out.push({ id: `g-${nodeId}`, kind: 'jeu', node: nodeId, title: gtitle(g), label: gtitle(g), game: g });
     const ch = node.deepen && node.deepen.challenge;
-    if (ch) out.push({ id: `d-${nodeId}`, kind: 'defi', node: nodeId, title: ch.type === 'quiz' ? 'Défi : ' + node.name : (GAMES[ch.game] ? GAMES[ch.game].title : 'Défi'), label: 'Défi', data: ch });
+    if (ch) out.push({ id: `d-${nodeId}`, kind: 'defi', node: nodeId, title: ch.type === 'quiz' ? 'Défi : ' + node.name : gtitle(ch.game), label: 'Défi', data: ch });
     (node.live && node.live.quests || []).forEach(q => out.push({ id: `q-${q.id}`, kind: 'experience', node: nodeId, title: q.title, label: q.title, data: q }));
     if (node.discover) out.push({ id: `r-${nodeId}-0`, kind: 'ressource', node: nodeId, title: node.discover.title, label: node.discover.type === 'video' ? 'Vidéo' : 'Article', data: node.discover, intro: true });
     (node.deepen && node.deepen.resources || []).forEach((r, i) => out.push({ id: `r-${nodeId}-${i + 1}`, kind: 'ressource', node: nodeId, title: r.title, label: r.type === 'video' ? 'Vidéo' : r.type === 'podcast' ? 'Podcast' : 'Article', data: r }));

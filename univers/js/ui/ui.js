@@ -350,7 +350,7 @@
       h('div', { class: 'row' }, h('div', {}, 'Mode explorateur libre', h('small', {}, 'Tous les passages ouverts (administration)')), tog(S.admin, v => { S.admin = v; SAVE.save(); CONTENT.refreshGates(GAME.R); })),
       h('div', { class: 'row' }, h('div', {}, 'Heure du monde', h('small', {}, 'Le jour passe en 16 minutes')), h('input', { type: 'range', min: 0, max: 23.9, step: 0.1, value: GAME.hour.toFixed(1), oninput: e => { GAME.hour = +e.target.value; } })),
       h('div', { class: 'row' }, h('div', {}, 'Commandes', h('small', {}, 'Clavier : flèches ou ZQSD, Maj pour courir, E pour découvrir, C carnet, M carte, V village, + et − zoom. Écran tactile : glisser pour marcher, toucher un objet, pincer pour zoomer.'))),
-      h('div', { class: 'row' }, h('div', {}, 'Recommencer', h('small', {}, 'Efface ta progression sur cet appareil')), h('button', { class: 'btn ghost', onclick: () => { if (confirm('Effacer ta progression ?')) { SAVE.reset(); location.reload(); } } }, 'Effacer'))
+      h('div', { class: 'row' }, h('div', {}, 'Recommencer', h('small', {}, 'Efface ta progression sur cet appareil')), h('button', { class: 'btn ghost', onclick: e => { const b = e.currentTarget; if (b.dataset.sure) { SAVE.reset(); location.reload(); } else { b.dataset.sure = 1; b.textContent = 'Sûr ? Retoucher'; } } }, 'Effacer'))
     );
     UI.full('Réglages', body);
   };

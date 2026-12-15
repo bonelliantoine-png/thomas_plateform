@@ -75,6 +75,7 @@
       return B.ent({ type: 'sprite', x, y, cv: spr.cv, ax: spr.ax, ay: spr.ay });
     };
     B.sprite = (tx, ty, spr, o = {}) => {
+      if (Array.isArray(spr)) { const f0 = spr[0].cv || spr[0]; spr = { frames: spr.map(f => f.cv || f), glows: spr[0].glow ? spr.map(f => f.glow) : null, w: f0.width, h: f0.height, ax: Math.round(f0.width / 2), ay: f0.height - 2 }; }
       const x = o.px ? tx : px(tx), y = o.px ? ty : px(ty);
       const e = B.ent(Object.assign({ type: 'sprite', x, y, cv: spr.cv, frames: spr.frames, glow: spr.glow, glows: spr.glows, ax: spr.ax, ay: spr.ay, fps: o.fps || 0 }, o.ent || {}));
       if (o.solid !== false) {

@@ -69,6 +69,14 @@
           a.moving = false; a.pose = 'idle'; a.f = 0;
           a.wait -= dt; if (a.wait <= 0) { a.path = wanderTarget(a); a.wait = 2; }
         }
+      } else if (a.role === 'run' && a.def.route) {
+        // coureur : boucle sur un itinéraire, au pas de course
+        const rt = a.def.route; a.ri = a.ri || 0;
+        const wp = rt[a.ri % rt.length]; const tx = wp[0] * TER.T, ty = wp[1] * TER.T;
+        const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
+        if (d < 4) a.ri++;
+        else { const sp = (a.def.speed || 95) * dt; a.x += dx / d * Math.min(sp, d); a.y += dy / d * Math.min(sp, d); a.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); }
+        a.pose = 'walk'; a.f = Math.floor(a.ft * 12) % 4;
       } else if (a.role === 'dancer') { a.pose = 'dance'; a.dir = 'down'; a.f = Math.floor((t * 124 / 60) * 2 + (a.def.phase || 0)) % 4; }
       else if (a.role === 'dj') { a.pose = 'dj'; a.f = Math.floor(t * 124 / 60 * 2) % 2; }
       else if (a.role === 'sit') { a.pose = 'sit'; a.dir = 'down'; }
@@ -95,7 +103,7 @@
       const nx = a.x + (a.vx || 0) * dt, ny = a.y + (a.vy || 0) * dt;
       if (TER.matAt(NPC.R, nx - 8, ny) === TER.M.WATER && TER.matAt(NPC.R, nx + 8, ny) === TER.M.WATER && TER.matAt(NPC.R, nx, ny - 6) === TER.M.WATER && TER.matAt(NPC.R, nx, ny + 4) === TER.M.WATER) { a.x = nx; a.y = ny; if (a.vx) a.dir = a.vx > 0 ? 'right' : 'left'; }
       else { a.vx = -(a.vx || 0); a.vy = -(a.vy || 0); }
-    } else if (a.animal === 'cat') {
+    } else if (a.animal === 'cat' || a.animal === 'cow') {
       // un chat dort, se réveille parfois et fait trois pas
       a.wait -= dt;
       if (a.state === 'walk') {
@@ -124,9 +132,10 @@
       if (a.animal === 'pigeon') { const p = ART.pigeon(); img = a.state === 'fly' ? p.fly[Math.floor(t * 10) % 2] : a.state === 'peck' ? p.peck : p.stand; }
       else if (a.animal === 'duck') img = ART.duck()[Math.floor(t * 2) % 2];
       else if (a.animal === 'cat') { const fr = ART.cat(a.col || '#2c2c3a', a.state === 'walk' ? 'walk' : 'sleep'); img = fr[Math.floor(t * (a.state === 'walk' ? 6 : 0.8)) % 2]; }
+      else if (a.animal === 'cow') { const fr = ART.cow(); img = fr[a.state === 'walk' ? Math.floor(t * 3) % 2 : 0]; if (a.dir === 'left') img = flipped(img); }
       if (!img) return;
       if (a.state !== 'fly' && a.animal !== 'duck') { ctx.globalAlpha = 0.3; ctx.drawImage(ART.shadow(5, 2), x - 6, y - 3); ctx.globalAlpha = 1; }
-      if (a.dir === 'left' && a.animal !== 'cat') img = flipped(img);
+      if (a.dir === 'left' && a.animal !== 'cat' && a.animal !== 'cow') img = flipped(img);
       if (a.dir === 'left' && a.animal === 'cat' && a.state === 'walk') img = flipped(img);
       ctx.drawImage(img, x - Math.round(img.width / 2), y - img.height + 1);
       return;

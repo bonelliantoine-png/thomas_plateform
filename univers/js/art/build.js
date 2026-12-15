@@ -65,7 +65,7 @@
 
   /* murs */
   function wallFill(b, x0, y0, w, h, kind, color, seed) {
-    const ramp = color ? PX.rampFrom(color, 7) : (kind === 'brick' ? RAMPS.brick : kind === 'wood' ? RAMPS.wood : kind === 'concrete' ? RAMPS.stone : RAMPS.plaster);
+    const ramp = color ? PX.rampFrom(color, 7) : (kind === 'stone' ? RAMPS.stoneW : kind === 'brick' ? RAMPS.brick : kind === 'wood' ? RAMPS.wood : kind === 'concrete' ? RAMPS.stone : RAMPS.plaster);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       let v = 0.55;
       if (kind === 'brick') {
@@ -74,6 +74,9 @@
       } else if (kind === 'wood') {
         const lx = x % 8;
         v = lx === 0 ? 0.15 : lx === 1 ? 0.7 : 0.52 + (PX.noise(x / 3, y / 14, seed) - 0.5) * 0.25;
+      } else if (kind === 'stone') {
+        const vo = PX.voronoi(x, y * 1.4, 9, seed + 5);
+        v = vo.d2 - vo.d1 < 1.1 ? 0.2 : 0.5 + (hash2(vo.id, 1, seed) - 0.5) * 0.3 + ((vo.cy / 1.4 - y) * 0.03);
       } else if (kind === 'concrete') {
         v = 0.55 + (PX.fbm(x / 10, y / 10, seed, 2) - 0.5) * 0.22 + (y % 24 === 0 ? -0.2 : 0) + ((x % 48) === 0 ? -0.12 : 0);
       } else {

@@ -241,6 +241,8 @@
         if (x < -4 || y < -4 || x > G.vw + 4 || y > G.vh + 4) continue;
         if (!glowPass) { sctx.fillStyle = '#1a1622'; sctx.fillRect(Math.round(x), Math.round(y), 1, 1); }
         if (s.cable) continue;
+        if (s.tape) { if (!glowPass) { sctx.fillStyle = (i >> 1) & 1 ? '#e8402e' : '#f3ead6'; sctx.fillRect(Math.round(x), Math.round(y), 1, 2); } continue; }
+        if (s.bibs) { if (!glowPass && i % 6 === 3) { sctx.fillStyle = '#f3ead6'; sctx.fillRect(Math.round(x) - 2, Math.round(y) + 1, 5, 5); sctx.fillStyle = s.cols[(i / 6 | 0) % s.cols.length]; sctx.fillRect(Math.round(x) - 2, Math.round(y) + 1, 5, 1); sctx.fillStyle = '#1a1426'; sctx.fillRect(Math.round(x) - 1, Math.round(y) + 3, 3, 1); } continue; }
         if (i % 4 === 2) {
           const col = s.cols[(i / 4 | 0) % s.cols.length];
           const on = (Math.floor(t * 2) + (i / 4 | 0)) % 5 !== 0;

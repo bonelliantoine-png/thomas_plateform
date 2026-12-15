@@ -75,12 +75,14 @@
   GAMES.play = function (it) {
     const id = it.kind === 'jeu' ? it.game : (it.data.type === 'quiz' ? 'quiz' : it.data.game);
     GAMES.active = it;
-    const G = GAMEDEF[id] || GAMEDEF.quiz;
+    const G = GAMEDEF[id] || (it.data && it.data.questions ? GAMEDEF.quiz : GAMEDEF.soon);
     cur = {}; const r = G(it); if (r) Object.assign(cur, r);
   };
   GAMES.key = e => { if (e.key === 'Escape') close(false); else if (cur && cur.key) cur.key(e); };
 
   const GAMEDEF = {};
+
+  GAMEDEF.soon = function (it) { open(it.title, '#a66bff'); cv.style.display = 'none'; msg('Ce mini-jeu arrive bientôt.'); ctrl.append(btn('Retour', () => close(false))); };
 
   /* ======================= QUIZ ======================= */
   GAMEDEF.quiz = function (it) {
@@ -432,6 +434,11 @@
     });
   };
 
-  /* jeux des données non encore portés : repli sur un quiz du même sujet */
+  /* kit pour les jeux écrits ailleurs (js/ui/games-*.js) */
   GAMES.has = id => !!GAMEDEF[id];
+  GAMES.def = (id, fn, info) => { GAMEDEF[id] = fn; if (info) INFO[id] = info; };
+  GAMES.kit = {
+    W, H, INK, NEON, rnd, pick, shuffle, open, close, loop, msg, btn, win, lose, txt, bg, box, h,
+    get cx() { return cx; }, get cv() { return cv; }, get ctrl() { return ctrl; }, set ctrl(v) { ctrl = v; }, get cur() { return cur; }
+  };
 })();

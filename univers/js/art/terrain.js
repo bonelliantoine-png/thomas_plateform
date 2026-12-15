@@ -6,9 +6,10 @@
   const { RAMPS, rampPick, fbm, noise, hash2, voronoi, hex } = PX;
   const M = {
     GRASS: 0, DIRT: 1, COBBLE: 2, PLAZA: 3, WOOD: 4, ASPHALT: 5, WATER: 6, SAND: 7, FOREST: 8, MEADOW: 9,
-    CLIFF: 10, STAIRS: 11, DANCE: 12, GRAVEL: 13, BRICKP: 14, MOSS: 15
+    CLIFF: 10, STAIRS: 11, DANCE: 12, GRAVEL: 13, BRICKP: 14, MOSS: 15,
+    SNOW: 16, SCREE: 17, ROCK: 18, TRACK: 19, MUD: 20
   };
-  const SOFT = new Set([M.GRASS, M.DIRT, M.SAND, M.FOREST, M.MEADOW, M.GRAVEL, M.MOSS]);
+  const SOFT = new Set([M.GRASS, M.DIRT, M.SAND, M.FOREST, M.MEADOW, M.GRAVEL, M.MOSS, M.SNOW, M.SCREE, M.ROCK, M.MUD]);
   const GREEN = new Set([M.GRASS, M.FOREST, M.MEADOW, M.MOSS]);
   const T = 32, CH = 256;
   const TER = { M, SOFT, GREEN, T, CH };
@@ -218,6 +219,40 @@
     return rampPick(WA, Math.max(0, Math.min(0.92, v)), x, y);
   }
   function sand(R, x, y, s) { return dirt(R, x, y, s, SA, 0.1); }
+  const SNOWR = ['#5a6a9a', '#7a8cb8', '#9cadd0', '#bccbe2', '#d8e2ee', '#eef2f6', '#fbfbf8'].map(hex);
+  function snow(R, x, y, s) {
+    let v = 0.74 + (fbm(x / 40, y / 30, s + 140, 2) - 0.5) * 0.25;
+    // congères : ombres bleues sous les bosses
+    const dr = fbm(x / 14, y / 7, s + 141, 2);
+    if (dr > 0.62) v -= 0.2; else if (dr > 0.56) v += 0.08;
+    if (hash2(x, y, s + 142) < 0.01) v += 0.15;
+    const up = visMat(R, x, y - 2, s); if (up !== M.SNOW && up !== M.CLIFF) v -= 0.25;
+    return rampPick(SNOWR, Math.max(0, Math.min(1, v)), x, y, 0.4);
+  }
+  function scree(R, x, y, s) {
+    const vo = voronoi(x, y, 6, s + 150);
+    if (vo.d2 - vo.d1 < 0.9) return RAMPS.stoneW[1];
+    const t = hash2(vo.id, 1, s);
+    let v = 0.45 + t * 0.3 + ((vo.cy - y) * 0.06) + ((vo.cx - x) * 0.02);
+    return rampPick(RAMPS.stoneW, Math.max(0, Math.min(1, v)), x, y, 0.3);
+  }
+  function rock(R, x, y, s) {
+    let v = 0.52 + (fbm(x / 20, y / 14, s + 160, 3) - 0.5) * 0.4;
+    const cr = voronoi(x, y * 0.7, 18, s + 161); if (cr.d2 - cr.d1 < 1.2) v -= 0.25;
+    if (fbm(x / 8, y / 8, s + 162, 1) > 0.72) return G[3];
+    return rampPick(RAMPS.stoneW, Math.max(0, Math.min(1, v)), x, y, 0.35);
+  }
+  const TRACKR = ['#4a2a26', '#6a3a30', '#8a4a38', '#a65a40', '#bf6e4c', '#d48a64'].map(hex);
+  function track(R, x, y, s) {
+    if (y % 40 === 0 || y % 40 === 1) return hex('#efe8dc');
+    const v = 0.55 + (fbm(x / 20, y / 20, s + 170, 2) - 0.5) * 0.2 + (hash2(x, y, s + 171) < 0.05 ? 0.15 : 0);
+    return rampPick(TRACKR, v, x, y, 0.4);
+  }
+  function mud(R, x, y, s) {
+    let v = 0.35 + (fbm(x / 12, y / 12, s + 180, 2) - 0.5) * 0.35;
+    const pd = fbm(x / 18, y / 9, s + 181, 2); if (pd > 0.64) return rampPick(RAMPS.water, 0.35 + (pd - 0.64), x, y, 0.4);
+    return rampPick(RAMPS.dirt, Math.max(0, Math.min(1, v)), x, y, 0.4);
+  }
 
   function shadePixel(R, x, y, s) {
     const m = visMat(R, x, y, s);
@@ -238,6 +273,11 @@
       case M.STAIRS: return stairs(R, x, y, s);
       case M.CLIFF: return cliff(R, x, y, s);
       case M.WATER: return water(R, x, y, s);
+      case M.SNOW: return snow(R, x, y, s);
+      case M.SCREE: return scree(R, x, y, s);
+      case M.ROCK: return rock(R, x, y, s);
+      case M.TRACK: return track(R, x, y, s);
+      case M.MUD: return mud(R, x, y, s);
     }
     return grass(R, x, y, s, 0);
   }
