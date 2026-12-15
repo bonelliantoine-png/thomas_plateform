@@ -1,0 +1,356 @@
+/* Interface : HUD discret, fiches, bannières, notifications, entrées (clavier, souris, doigt, joystick), carnet, réglages. */
+(function () {
+  'use strict';
+  const UI = window.UI = {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] != null) e.setAttribute(k, attrs[k]); }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  UI.h = h;
+  const KCOL = { concept: '#ffd84f', ressource: '#52f2ff', experience: '#ff8f3a', defi: '#a66bff', jeu: '#ff4fa0', pnj: '#f3ead6', objet: '#7cc46a', secret: '#e6c06a', gate: '#e25a5a' };
+  const KLAB = { concept: 'Concept', ressource: 'Ressource', experience: 'Expérience réelle', defi: 'Défi', jeu: 'Mini-jeu', pnj: 'Rencontre', objet: 'Objet', secret: 'Secret', gate: 'Passage gardé' };
+  UI.KCOL = KCOL; UI.KLAB = KLAB;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* icônes pixel des boutons */
+  function pxIcon(rows, cols) {
+    const b = PX.buf(14, 14);
+    rows.forEach((r, y) => [...r].forEach((ch, x) => { if (cols[ch]) b.set(x, y, PX.hex(cols[ch])); }));
+    const c = b.canvas(); return c;
+  }
+  const ICONS = {
+    carnet: pxIcon(['..##########..', '.#oooooooooo#.', '.#o########o#.', '.#o#pppppp#o#.', '.#o#pyyyyp#o#.', '.#o#pppppp#o#.', '.#o#pyyp###o#.', '.#o#pppppp#o#.', '.#o#pyyyyp#o#.', '.#o########o#.', '.#oooooooooo#.', '.##########w#.', '..........w#..', '..............'], { '#': '#1a1426', o: '#c0405a', p: '#fff6e8', y: '#a66bff', w: '#ffd84f' }),
+    carte: pxIcon(['.....####.....', '...##bbgg##...', '..#bbbggggg#..', '.#bbgggbbbbb#.', '.#bgggbbbbgg#.', '#bbbgbbbbgggg#', '#bbbbbbbgggbb#', '#ggbbbbggggbb#', '#gggbbbbggbbb#', '.#ggbbbbbbbb#.', '.#bbbbbggbbb#.', '..#bbbbgggb#..', '...##bbbb##...', '.....####.....'], { '#': '#1a1426', b: '#4f9aff', g: '#7cc46a' }),
+    village: pxIcon(['......#.......', '.....#r#......', '....#rrr#.....', '...#rrrrr#....', '..#rrrrrrr#...', '.#rrrrrrrrr#..', '###########...', '.#ppppppppp#..', '.#pwwpppwwp#..', '.#pwwpppwwp#..', '.#ppp###ppp#..', '.#ppp#d#ppp#..', '.###########..', '..............'], { '#': '#1a1426', r: '#e25a5a', p: '#f1e4cc', w: '#52f2ff', d: '#a06b48' }),
+    menu: pxIcon(['..............', '.############.', '.#wwwwwwwwww#.', '.############.', '..............', '.############.', '.#wwwwwwwwww#.', '.############.', '..............', '.############.', '.#wwwwwwwwww#.', '.############.', '..............', '..............'], { '#': '#1a1426', w: '#fff6e8' })
+  };
+  UI.ICONS = ICONS;
+  function iconBtn(key, title, fn) { const b = h('button', { class: 'ib frame', title, 'aria-label': title, onclick: e => { e.stopPropagation(); AUDIO.unlock(); fn(); } }, h('i', { class: 'dot' })); const c = ICONS[key].cloneNode(); c.getContext('2d').drawImage(ICONS[key], 0, 0); b.prepend(c); return b; }
+
+  UI.init = function () {
+    document.body.append(
+      h('div', { id: 'hud' },
+        h('div', { id: 'plate', class: 'frame' }, h('div', { class: 'r', id: 'pl-r' }, ''), h('div', { class: 'z', id: 'pl-z' }, ''), h('div', { class: 'prog' }, h('span', { id: 'pl-n' }, '0'), h('span', { class: 'bar' }, h('i', { id: 'pl-bar' })))),
+        h('div', { id: 'btns' }, iconBtn('carnet', 'Carnet (C)', () => UI.carnet()), iconBtn('carte', 'Carte (M)', () => UI.map()), iconBtn('village', 'Village (V)', () => UI.village()), iconBtn('menu', 'Réglages', () => UI.menu())),
+        h('button', { id: 'abtn', onclick: e => { e.stopPropagation(); AUDIO.unlock(); if (GAME.near) GAME.interact(GAME.near); } }),
+        h('div', { id: 'joy' }, h('i')),
+        h('div', { id: 'hint' }, '')
+      ),
+      h('div', { id: 'banner', class: 'frame' }),
+      h('div', { id: 'toasts' }),
+      h('div', { id: 'sheet', class: 'frame', role: 'dialog' }, h('div', { class: 'in' })),
+      h('div', { id: 'full', class: 'full', onclick: e => { if (e.target.id === 'full') UI.closeFull(); } }),
+      h('div', { id: 'game-ov', class: 'full' })
+    );
+    const touch = matchMedia('(pointer: coarse)').matches;
+    $('#hint').textContent = touch ? 'Glisse pour marcher · touche un objet pour le découvrir' : 'Flèches ou ZQSD pour marcher · E pour découvrir · Maj pour courir';
+    setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
+    bindInput();
+    UI.refresh();
+  };
+
+  /* ---------- progression ---------- */
+  UI.refresh = function () {
+    const R = GAME.R; if (!R) return;
+    $('#pl-r').textContent = R.name;
+    const items = R.items.filter(i => i.kind !== 'gate');
+    const seen = items.filter(i => SAVE.seen(i.id)).length;
+    $('#pl-n').textContent = `${seen} / ${items.length}`;
+    $('#pl-bar').style.width = (100 * seen / Math.max(1, items.length)) + '%';
+    const z = GAME.lastZone;
+    $('#pl-z').textContent = z ? z.name : '';
+  };
+  function stateChips(nodeId) {
+    const n = SAVE.node(nodeId);
+    return `<span class="st"><span class="${n.vu ? 'on' : ''}">VU</span><span class="${n.compris ? 'on' : ''}">COMPRIS</span><span class="${n.vecu ? 'on' : ''}">VÉCU</span></span>`;
+  }
+  UI.stateChips = stateChips;
+
+  let bannerT = 0;
+  UI.zone = function (z) {
+    UI.refresh();
+    const node = z.node && CONTENT.node(GAME.R.planet, z.node);
+    const b = $('#banner');
+    b.innerHTML = `<div class="k">${esc(GAME.R.name)}</div><div class="n">${esc(z.name)}</div>${node ? `<div class="s"><span>${esc(node.name)}</span> ${stateChips(z.node)}</div>` : ''}`;
+    b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2600);
+    if (z.node) SAVE.setNode(z.node, 'vu') && UI.refresh();
+  };
+  UI.toast = function (html, kind) {
+    const t = h('div', { class: 'toast frame', html });
+    if (kind) { const ic = ART.icon(kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); t.prepend(c); }
+    $('#toasts').append(t); setTimeout(() => t.remove(), 3200);
+  };
+  UI.onNear = function (it) {
+    const a = $('#abtn');
+    if (it && matchMedia('(pointer: coarse)').matches) {
+      a.innerHTML = ''; const ic = ART.icon(it.kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); a.append(c); a.classList.add('on');
+    } else a.classList.remove('on');
+  };
+
+  /* ---------- fiche ---------- */
+  UI.sheetOpen = false;
+  UI.openItem = function (it) {
+    AUDIO.unlock();
+    const first = SAVE.markSeen(it.id);
+    if (it.node && it.kind !== 'gate') { SAVE.setNode(it.node, 'vu'); }
+    if (first && it.kind !== 'gate') { AUDIO.blip('discover'); UI.toast(`<b>Découverte</b> ${esc(it.title.length > 40 ? it.title.slice(0, 38) + '…' : it.title)}`, it.kind); }
+    else AUDIO.blip('open');
+    UI.refresh();
+    const sh = $('#sheet'), inn = $('.in', sh);
+    sh.style.setProperty('--k', KCOL[it.kind] || '#ffd84f');
+    inn.innerHTML = '';
+    inn.append(header(it));
+    const body = h('div', { class: 'sh-b' });
+    const acts = h('div', { class: 'acts' });
+    (RENDER[it.kind] || RENDER.concept)(it, body, acts);
+    inn.append(body, acts);
+    sh.classList.add('on'); UI.sheetOpen = it; GAME.paused = false;
+    inn.scrollTop = 0;
+  };
+  UI.closeSheet = function () { $('#sheet').classList.remove('on'); UI.sheetOpen = false; if (dlgTimer) clearInterval(dlgTimer); };
+  function header(it) {
+    const top = h('div', { class: 'sh-top' });
+    const ill = h('div', { class: 'sh-ill' });
+    const src = it.npc ? (it.npc.spr.down.idle[0]) : it.ent && (it.ent.cv || (it.ent.frames && it.ent.frames[0]) || (it.ent.spr && it.ent.spr.crown));
+    if (src) {
+      const k = Math.max(1, Math.min(4, Math.floor(88 / Math.max(src.width, src.height))));
+      const c = document.createElement('canvas'); c.width = src.width * k; c.height = src.height * k;
+      const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(src, 0, 0, c.width, c.height);
+      ill.append(c);
+    }
+    const ic = ART.icon(it.kind); const icc = document.createElement('canvas'); icc.width = ic.width; icc.height = ic.height; icc.getContext('2d').drawImage(ic, 0, 0);
+    const node = it.node && CONTENT.node(it.planet || GAME.R.planet, it.node);
+    const crumb = h('div', { class: 'crumb', html: node ? `${esc(planetName())} › ${esc(node.name)} ${stateChips(it.node)}` : esc(GAME.R.name) });
+    const hd = h('div', { class: 'sh-h' }, h('span', { class: 'badge' }, icc, KLAB[it.kind] || ''), h('div', { class: 'sh-t' }, it.kind === 'pnj' ? it.data.name : it.title), crumb);
+    top.append(ill, hd, h('button', { class: 'x', 'aria-label': 'Fermer', onclick: () => UI.closeSheet() }, '✕'));
+    return top;
+  }
+  function planetName() { return GAME.R.planet === 'musique' ? 'Musique' : 'Trail'; }
+
+  /* ---------- schémas ---------- */
+  UI.visual = function (v) {
+    if (!v || v.type === 'none') return null;
+    const d = h('div', { class: 'vis' });
+    if (v.type === 'steps') d.append(h('div', { class: 'v-steps' }, v.items.map((s, i) => h('div', {}, h('b', {}, String(i + 1)), s))));
+    else if (v.type === 'scale') {
+      const box = h('div', { class: 'v-scale' }, h('div', { class: 'rail' }));
+      (v.marks || []).forEach((m, i) => { const p = (m.v - v.min) / (v.max - v.min) * 100; box.append(h('div', { class: 'm' + (i % 2 ? ' lo' : ''), style: `left:${Math.max(4, Math.min(96, p))}%` }, `${m.label} · ${m.v}`)); });
+      box.append(h('div', { class: 'ends' }, h('span', {}, `${v.min} ${v.unit || ''}`), h('span', {}, `${v.max} ${v.unit || ''}`)));
+      d.append(box);
+    } else if (v.type === 'compare') d.append(h('div', { class: 'v-cmp' }, [v.a, v.b].map(s => h('div', {}, h('b', {}, s.label), h('ul', {}, (s.items || []).map(x => h('li', {}, x)))))));
+    else if (v.type === 'timeline') d.append(h('div', { class: 'v-tl' }, v.items.map(x => h('div', {}, h('b', {}, x.year), x.label))));
+    else if (v.type === 'bars') d.append(h('div', { class: 'v-bars' }, v.items.map(x => h('div', {}, h('span', {}, x.label), h('i', { style: `width:${Math.max(4, x.v)}%` })))));
+    else if (v.type === 'cycle') {
+      const n = v.items.length, W = 300, H = n > 6 ? 230 : 180, r = n > 6 ? 82 : 60;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'v-cyc'); svg.style.width = '100%'; svg.style.maxWidth = '340px';
+      const hues = ['#ff4f6a', '#ff7a45', '#ffb03a', '#ffe14a', '#c6ec4a', '#6fdc5a', '#45d6a0', '#3fc8e0', '#4f9aff', '#7a6bff', '#b05aff', '#ff4fc8'];
+      svg.innerHTML = `<circle cx="${W / 2}" cy="${H / 2}" r="${r}" fill="none" stroke="#1a1426" stroke-width="3" stroke-dasharray="6 5"/>` + v.items.map((s, i) => {
+        const a = -Math.PI / 2 + i / n * Math.PI * 2, x = W / 2 + Math.cos(a) * r, y = H / 2 + Math.sin(a) * r;
+        const col = hues[Math.floor(i / n * 12) % 12];
+        return `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${col}" stroke="#1a1426" stroke-width="2"/><text x="${x + Math.cos(a) * 18}" y="${y + Math.sin(a) * 18 + 4}" font-size="11" text-anchor="middle" font-family="Inter,system-ui" fill="#1a1426">${esc(s)}</text>`;
+      }).join('');
+      d.append(svg);
+    }
+    return d;
+  };
+
+  /* ---------- contenus des fiches par type ---------- */
+  const fmtRes = r => [r.type === 'video' ? 'Vidéo' : r.type === 'podcast' ? 'Podcast' : r.type === 'course' ? 'Cours' : 'Article', r.minutes ? `${r.minutes} min` : null, r.lang ? r.lang.toUpperCase() : null, r.source].filter(Boolean);
+  let dlgTimer = null;
+  const RENDER = {
+    concept(it, b, a) {
+      const c = it.data;
+      if (c.kicker) b.append(h('p', { class: 'kick' }, c.kicker));
+      const v = UI.visual(c.visual); if (v) b.append(v);
+      if (c.facts && c.facts.length) b.append(h('ul', { class: 'facts' }, c.facts.map(f => h('li', {}, f))));
+      relatedNodeAction(it, a);
+    },
+    secret(it, b, a) { b.append(h('p', { class: 'kick' }, it.data.text || '')); relatedNodeAction(it, a); },
+    ressource(it, b, a) {
+      const r = it.data;
+      b.append(h('div', { class: 'meta' }, fmtRes(r).map(x => h('span', { class: 'chip' }, x))));
+      if (it.intro) b.append(h('p', { class: 'kick' }, 'Pour découvrir le sujet.'));
+      if (r.note) b.append(h('p', { class: 'note' }, r.note));
+      a.append(h('a', { class: 'btn', href: r.url, target: '_blank', rel: 'noopener', onclick: () => AUDIO.blip('good') }, r.type === 'video' ? '▶ Regarder' : 'Lire'));
+    },
+    experience(it, b, a) {
+      const q = it.data;
+      b.append(h('div', { class: 'meta' }, [q.kind, q.where, q.price, q.mode].filter(Boolean).map(x => h('span', { class: 'chip' }, x))));
+      if (q.org) b.append(h('p', { class: 'kick' }, q.org));
+      if (q.note) b.append(h('p', {}, q.note));
+      if (q.date) b.append(h('p', { class: 'note' }, q.date));
+      if (q.url) a.append(h('a', { class: 'btn ghost', href: q.url, target: '_blank', rel: 'noopener' }, 'Voir le lieu'));
+      const key = 'vecu:' + q.id;
+      const done = SAVE.seen(key);
+      const btn = h('button', { class: 'btn' + (done ? ' done' : ''), onclick: () => {
+        if (SAVE.seen(key)) return; SAVE.markSeen(key);
+        if (SAVE.setNode(it.node, 'vecu')) UI.toast(`<b>Vécu</b> ${esc(CONTENT.node(GAME.R.planet, it.node).name)}`, 'experience');
+        AUDIO.blip('good'); btn.classList.add('done'); btn.textContent = '✓ Vécu'; UI.refresh();
+      } }, done ? '✓ Vécu' : 'Je l\'ai vécu');
+      a.append(btn);
+    },
+    defi(it, b, a) {
+      const ch = it.data;
+      b.append(h('p', { class: 'kick' }, ch.intro || (ch.type === 'quiz' ? `${ch.questions.length} questions. 3 bonnes réponses sur 4 pour « Compris ».` : 'Réussis pour obtenir « Compris ».')));
+      const n = SAVE.node(it.node);
+      a.append(h('button', { class: 'btn', onclick: () => { UI.closeSheet(); GAMES.play(it); } }, n.compris ? 'Rejouer' : 'Relever le défi'));
+    },
+    jeu(it, b, a) {
+      const info = GAMES.info(it.game);
+      b.append(h('p', { class: 'kick' }, info.pitch));
+      if (info.how) b.append(h('ul', { class: 'facts' }, info.how.map(x => h('li', {}, x))));
+      a.append(h('button', { class: 'btn', onclick: () => { UI.closeSheet(); GAMES.play(it); } }, '▶ Jouer'));
+    },
+    pnj(it, b, a) {
+      const n = it.data;
+      b.append(h('div', { class: 'dlg-n' }, n.role));
+      const box = h('div', { class: 'dlg' }); b.append(box);
+      let li = 0;
+      const next = h('button', { class: 'btn' }, 'Suite');
+      function show() {
+        const s = n.lines[li] || ''; let k = 0; box.textContent = '';
+        if (dlgTimer) clearInterval(dlgTimer);
+        dlgTimer = setInterval(() => { k += 2; box.textContent = s.slice(0, k); if (k >= s.length) { clearInterval(dlgTimer); dlgTimer = null; } }, 18);
+        next.textContent = li < n.lines.length - 1 ? 'Suite' : 'Merci !';
+      }
+      next.onclick = () => {
+        if (dlgTimer) { clearInterval(dlgTimer); dlgTimer = null; box.textContent = n.lines[li]; return; }
+        if (li < n.lines.length - 1) { li++; show(); AUDIO.blip('open'); }
+        else {
+          UI.closeSheet();
+          if (n.concept) { const c = GAME.R.items.find(i => i.id === n.concept); if (c && !SAVE.seen(c.id)) { UI.toast(`Indice : cherche « ${esc(c.title)} »`, 'concept'); c.hint = Date.now(); } }
+        }
+      };
+      a.append(next);
+      show();
+    },
+    objet(it, b, a) {
+      const o = it.data;
+      b.append(h('p', { class: 'kick' }, o.desc || ''));
+      const has = SAVE.has(it.id);
+      const btn = h('button', { class: 'btn' + (has ? ' done' : ''), onclick: () => { if (SAVE.collect(it.id)) { AUDIO.blip('discover'); UI.toast(`<b>Objet</b> ${esc(o.name)} rangé dans ton village`, 'objet'); btn.classList.add('done'); btn.textContent = '✓ Dans ton village'; } } }, has ? '✓ Dans ton village' : 'Rapporter au village');
+      a.append(btn);
+    },
+    gate(it, b, a) {
+      const g = it.gate; const req = CONTENT.node(GAME.R.planet, g.req), opens = CONTENT.node(GAME.R.planet, g.opens);
+      b.append(h('div', { class: 'dlg-n' }, 'Le videur'));
+      b.append(h('p', { class: 'dlg' }, `Derrière : ${opens ? opens.name : g.label}. Pour passer, montre-moi que tu as compris « ${req.name} ».`));
+      b.append(h('p', { class: 'note' }, 'Réussis un défi ou un mini-jeu de ce sujet (« Compris »).'));
+      a.append(h('button', { class: 'btn', onclick: () => { UI.closeSheet(); UI.carnet(req.id); } }, 'Voir dans le carnet'));
+    }
+  };
+  function relatedNodeAction(it, a) {
+    const n = SAVE.node(it.node);
+    if (!n.compris) {
+      const d = GAME.R.items.find(i => i.node === it.node && (i.kind === 'defi' || i.kind === 'jeu'));
+      if (d) a.append(h('button', { class: 'btn ghost', onclick: () => { UI.closeSheet(); UI.guide(d); } }, 'Où relever le défi ?'));
+    }
+  }
+  /* montre un élément : petite flèche au-dessus dans le monde */
+  UI.guide = function (it) { it.hint = Date.now(); UI.toast(`Cherche ${KLAB[it.kind].toLowerCase()} : « ${esc(it.title)} »`, it.kind); GAME.walkTo(it.x, it.y + 8, it); };
+
+  /* appelé quand un sujet passe « Compris » */
+  UI.compris = function (nodeId) {
+    if (SAVE.setNode(nodeId, 'compris')) {
+      const n = CONTENT.node(GAME.R.planet, nodeId);
+      AUDIO.blip('discover');
+      UI.toast(`<b>Compris</b> ${esc(n.name)}`, 'defi');
+      const before = (GAME.R.gateObjs || []).filter(o => o.open).length;
+      CONTENT.refreshGates(GAME.R);
+      const after = (GAME.R.gateObjs || []).filter(o => o.open).length;
+      if (after > before) setTimeout(() => UI.toast('<b>Un passage s\'ouvre</b> le videur s\'écarte', 'gate'), 700);
+      UI.refresh();
+    }
+  };
+
+  /* ---------- entrées ---------- */
+  function bindInput() {
+    const cv = $('#game');
+    window.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT') return;
+      AUDIO.unlock();
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (GAMES.active) { GAMES.key && GAMES.key(e); return; }
+      if (k === 'Escape') { if (UI.sheetOpen) UI.closeSheet(); else UI.closeFull(); return; }
+      if ($('#full').classList.contains('on')) return;
+      if (k === 'e' || k === ' ' || k === 'Enter') {
+        if (UI.sheetOpen) { const nb = $('#sheet .acts .btn'); if (UI.sheetOpen.kind === 'pnj' && nb) nb.click(); else UI.closeSheet(); }
+        else if (GAME.near) GAME.interact(GAME.near);
+        e.preventDefault(); return;
+      }
+      if (k === 'c') return UI.carnet();
+      if (k === 'm') return UI.map();
+      if (k === 'v') return UI.village();
+      if (k === '+' || k === '=') { GAME.setZoom(GAME.zoom + 1); return; }
+      if (k === '-') { if (!GAME.setZoom(GAME.zoom - 1)) UI.map(); return; }
+      GAME.keys.add(k); if (UI.sheetOpen && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'z', 'q', 's', 'd', 'w', 'a'].includes(k)) UI.closeSheet();
+      if (k.startsWith('Arrow')) e.preventDefault();
+    });
+    window.addEventListener('keyup', e => { GAME.keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); });
+    window.addEventListener('blur', () => GAME.keys.clear());
+    // pointeur : glisser = joystick, toucher = aller / découvrir
+    const ptrs = new Map(); let pinch0 = 0, z0 = 0;
+    const joy = $('#joy'), knob = $('#joy i');
+    cv.addEventListener('pointerdown', e => {
+      AUDIO.unlock();
+      cv.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() });
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); z0 = GAME.zoom; GAME.joy = null; joy.style.display = 'none'; }
+    });
+    cv.addEventListener('pointermove', e => {
+      const p = ptrs.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const dz = Math.round(Math.log2(d / pinch0) * 2); if (z0 + dz < -Math.max(0, GAME.baseScale - 1) - 0 && dz < -1) { ptrs.clear(); UI.map(); return; } GAME.setZoom(z0 + dz); return; }
+      const dx = p.x - p.x0, dy = p.y - p.y0, m = Math.hypot(dx, dy);
+      if (m > 12 && e.pointerType !== 'mouse') {
+        if (UI.sheetOpen) UI.closeSheet();
+        const r = 48; const k = Math.min(1, m / r);
+        GAME.joy = { active: true, dx: dx / m * k, dy: dy / m * k, mag: k };
+        joy.style.display = 'block'; joy.style.left = p.x0 + 'px'; joy.style.top = p.y0 + 'px';
+        knob.style.transform = `translate(${dx / m * Math.min(m, r)}px,${dy / m * Math.min(m, r)}px)`;
+      }
+    });
+    const up = e => {
+      const p = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
+      joy.style.display = 'none';
+      const wasJoy = GAME.joy && GAME.joy.active; GAME.joy = null;
+      if (!p || wasJoy || ptrs.size) return;
+      if (Math.hypot(p.x - p.x0, p.y - p.y0) > 12 || performance.now() - p.t > 600) return;
+      if (UI.sheetOpen) { UI.closeSheet(); return; }
+      const w = GAME.screenToWorld(e.clientX, e.clientY);
+      const it = GAME.itemAt(w.x, w.y);
+      if (it) { const d = Math.hypot(it.x - GAME.player.x, it.y - GAME.player.y); if (d < 52) GAME.interact(it); else GAME.walkTo(it.x, it.y + 10, it); }
+      else GAME.walkTo(w.x, w.y);
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', e => { e.preventDefault(); if (e.deltaY > 0) { if (!GAME.setZoom(GAME.zoom - 1)) UI.map(); } else GAME.setZoom(GAME.zoom + 1); }, { passive: false });
+  }
+
+  /* ---------- écrans plein cadre ---------- */
+  UI.full = function (title, body, opts = {}) {
+    const f = $('#full'); f.innerHTML = '';
+    const fr = h('div', { class: 'frame' }, h('div', { class: 'fh' }, h('h2', {}, title), opts.tools || null, h('button', { class: 'x', style: 'position:static', onclick: () => UI.closeFull() }, '✕')), h('div', { class: 'fb' }, body));
+    f.append(fr); f.classList.add('on'); GAME.paused = true; UI.closeSheet();
+    return fr;
+  };
+  UI.closeFull = function () { $('#full').classList.remove('on'); GAME.paused = false; };
+
+  UI.menu = function () {
+    const S = SAVE.data.settings;
+    const tog = (on, fn) => { const t = h('button', { class: 'tog' + (on ? ' on' : ''), onclick: () => { t.classList.toggle('on'); fn(t.classList.contains('on')); } }, h('i')); return t; };
+    const body = h('div', {},
+      h('div', { class: 'row' }, h('div', {}, 'Son', h('small', {}, 'Musique de la scène, oiseaux, petits sons')), tog(S.sound, v => AUDIO.setOn(v))),
+      h('div', { class: 'row' }, h('div', {}, 'Mode explorateur libre', h('small', {}, 'Tous les passages ouverts (administration)')), tog(S.admin, v => { S.admin = v; SAVE.save(); CONTENT.refreshGates(GAME.R); })),
+      h('div', { class: 'row' }, h('div', {}, 'Heure du monde', h('small', {}, 'Le jour passe en 16 minutes')), h('input', { type: 'range', min: 0, max: 23.9, step: 0.1, value: GAME.hour.toFixed(1), oninput: e => { GAME.hour = +e.target.value; } })),
+      h('div', { class: 'row' }, h('div', {}, 'Commandes', h('small', {}, 'Clavier : flèches ou ZQSD, Maj pour courir, E pour découvrir, C carnet, M carte, V village, + et − zoom. Écran tactile : glisser pour marcher, toucher un objet, pincer pour zoomer.'))),
+      h('div', { class: 'row' }, h('div', {}, 'Recommencer', h('small', {}, 'Efface ta progression sur cet appareil')), h('button', { class: 'btn ghost', onclick: () => { if (confirm('Effacer ta progression ?')) { SAVE.reset(); location.reload(); } } }, 'Effacer'))
+    );
+    UI.full('Réglages', body);
+  };
+  UI.village = function () { if (window.VILLAGE) VILLAGE.open(); };
+  UI.map = function () { if (window.MAP) MAP.open(); };
+  UI.carnet = function (focus) { if (window.CARNET) CARNET.open(focus); };
+})();

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script src="../js/data.js"></script>
+<script src="../content/musique.js" onerror="0"></script>
+<script src="../content/trail.js" onerror="0"></script>
+<script src="../js/px.js"></script>
+<script src="../js/art/terrain.js"></script>
+<script src="../js/art/flora.js"></script>
+<script src="../js/art/build.js"></script>
+<script src="../js/art/props.js"></script>
+<script src="../js/art/chars.js"></script>
+<script src="../js/game/state.js"></script>
+<script src="../js/game/audio.js"></script>
+<script src="../js/game/world.js"></script>
+<script src="../js/game/content.js"></script>
+<script src="../js/game/npc.js"></script>
+<script src="../js/game/engine.js"></script>
+<script src="../js/regions/musique-mixer.js"></script>
+<script src="../js/ui/ui.js"></script>
+<script src="../js/ui/games.js"></script>
+<script src="../js/ui/screens.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  const id=new URLSearchParams(location.search).get('region')||'musique-mixer';
+  const R=CONTENT.buildRegion(id);
+  const T=32,W=R.W*T,H=R.H*T;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;document.body.append(cv);const c=cv.getContext('2d');
+  for(let y=0;y<Math.ceil(H/256);y++)for(let x=0;x<Math.ceil(W/256);x++)c.drawImage(TER.renderChunk(R,x,y),x*256,y*256);
+  NPC.init(R);
+  const list=R.ents.filter(e=>!e.hidden).concat(NPC.actors).sort((a,b)=>a.y-b.y);
+  for(const e of list){
+    if(e.type==='tree'){const s=e.spr;c.drawImage(s.trunk,e.x-s.ax,e.y-s.ay);c.drawImage(s.crown,e.x-s.ax,e.y-s.ay);continue;}
+    if(e.type==='actor'){ if(e.animal) continue; const img=e.spr.down.idle[0]; c.drawImage(img,e.x-12,e.y-39); continue;}
+    const img=e.frameFn?e.frameFn(0):e.cv||(e.frames&&e.frames[0]); if(img) c.drawImage(img,Math.round(e.x-e.ax),Math.round(e.y-e.ay));
+  }
+  c.fillStyle='rgba(255,0,0,.8)';
+  for(const it of R.items){c.fillStyle=it.hidden?'rgba(120,120,120,.8)':(UI.KCOL[it.kind]||'#fff');c.fillRect(it.x-3,it.y-it.h-8,7,7);c.strokeStyle='#000';c.strokeRect(it.x-3,it.y-it.h-8,7,7);}
+  c.font='bold 22px sans-serif';
+  for(const z of R.zones){c.strokeStyle='rgba(255,255,255,.5)';c.strokeRect(z.x*T,z.y*T,z.w*T,z.h*T);c.fillStyle='#fff';c.fillText(z.name,z.x*T+8,z.y*T+26);}
+  window.__stats={items:R.items.length,byKind:R.items.reduce((a,i)=>(a[i.kind]=(a[i.kind]||0)+1,a),{}),ents:R.ents.length,npcs:NPC.actors.length};
+  document.title='ok';
+});
+</script></body></html>
