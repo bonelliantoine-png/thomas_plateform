@@ -278,7 +278,7 @@
   }
   const SPARK = () => ART.sparkle('#fff3b8');
   function drawMarkers(t) {
-    const near = G.near;
+    const near = G.near; let nearXY = null;
     const P = G.player;
     for (const it of G.R.items) {
       if (it.hidden) continue;
@@ -289,17 +289,10 @@
       const seen = SAVE.seen(it.id);
       if (!seen) { const f = SPARK()[Math.floor(t * 6 + it.x) % 4]; sctx.globalAlpha = Math.min(1, (260 - dP) / 80); sctx.drawImage(f, x - 4, y - 4); sctx.globalAlpha = 1; }
       if (it.hint && Date.now() - it.hint < 60000 && it !== near) { const a = Math.floor(t * 4) % 2; sctx.fillStyle = '#ff4fa0'; sctx.fillRect(x - 2, y - 14 + a, 5, 2); sctx.fillRect(x - 1, y - 12 + a, 3, 2); sctx.fillRect(x, y - 10 + a, 1, 2); }
-      if (it === near) {
-        const ic = ART.icon(it.kind);
-        const lab = labelSprite(it.label || it.title || '');
-        const bw = lab.width + ic.width + 8, bx = Math.round(x - bw / 2), by = y - 18;
-        sctx.fillStyle = '#120f17'; sctx.fillRect(bx - 1, by - 1, bw + 2, 15);
-        sctx.fillStyle = '#fff6e8'; sctx.fillRect(bx, by, bw, 13);
-        sctx.fillStyle = '#d8cdb8'; sctx.fillRect(bx, by + 12, bw, 1);
-        sctx.drawImage(ic, bx + 2, by + 1); sctx.drawImage(lab, bx + ic.width + 5, by + 3);
-        sctx.fillStyle = '#120f17'; sctx.fillRect(x - 1, by + 14, 3, 1); sctx.fillRect(x, by + 15, 1, 1);
-      }
+      if (it === near) nearXY = [x, Math.round(it.y - it.h - G.cam.y) - 14];
     }
+    if (near && nearXY) { const k = cv.clientWidth / cv.width; UI.nearLabel && UI.nearLabel(near, nearXY[0] * k, nearXY[1] * k); }
+    else UI.nearLabel && UI.nearLabel(null);
   }
   const labelCache = new Map();
   function labelSprite(s) {

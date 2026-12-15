@@ -41,6 +41,7 @@
       ),
       h('div', { id: 'banner', class: 'frame' }),
       h('div', { id: 'toasts' }),
+      h('div', { id: 'nearlab' }),
       h('div', { id: 'sheet', class: 'frame', role: 'dialog' }, h('div', { class: 'in' })),
       h('div', { id: 'full', class: 'full', onclick: e => { if (e.target.id === 'full') UI.closeFull(); } }),
       h('div', { id: 'game-ov', class: 'full' })
@@ -49,6 +50,8 @@
     $('#hint').textContent = touch ? 'Glisse pour marcher · touche un objet pour le découvrir' : 'Flèches ou ZQSD pour marcher · E pour découvrir · Maj pour courir';
     setTimeout(() => { $('#hint').style.opacity = 0; }, 9000);
     bindInput();
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { placeToasts(); if (NOTE.cur) placeBanner(); }); ['#sheet', '#plate', '#btns'].forEach(q => ro.observe($(q))); }
+    window.addEventListener('resize', () => { placeToasts(); if (NOTE.cur) placeBanner(); });
     UI.refresh();
     if (!SAVE.data.welcomed && !GAME.Q.get('at')) UI.welcome();
   };
@@ -78,28 +81,98 @@
   }
   UI.stateChips = stateChips;
 
-  let bannerT = 0;
+  /* ---------- messages : un seul bandeau à la fois (carton de région puis quartier), sous la rangée du HUD ---------- */
+  const NOTE = { q: [], cur: null, t: 0, zoneT: 0, zoneHist: [] };
+  UI.hudBottom = function () {
+    const a = $('#plate'), b = $('#btns'); let y = 0;
+    for (const e of [a, b]) if (e) y = Math.max(y, e.getBoundingClientRect().bottom);
+    return y;
+  };
+  function placeBanner() { $('#banner').style.top = Math.round(UI.hudBottom() + 8) + 'px'; }
+  function nextNote() {
+    clearTimeout(NOTE.t); NOTE.t = 0;
+    const b = $('#banner');
+    const n = NOTE.q.shift();
+    if (!n || UI.sheetOpen || $('#full').classList.contains('on')) { NOTE.cur = null; NOTE.q.length = 0; b.classList.remove('on'); return; }
+    NOTE.cur = n; b.className = 'frame on' + (n.big ? ' big' : ''); b.innerHTML = n.html; placeBanner();
+    NOTE.t = setTimeout(() => { b.classList.remove('on'); NOTE.cur = null; NOTE.t = setTimeout(nextNote, 320); }, n.dur);
+  }
+  function pushNote(n) {
+    if (n.kind === 'zone') NOTE.q = NOTE.q.filter(x => x.kind !== 'zone');
+    NOTE.q.push(n);
+    if (!NOTE.cur && !NOTE.t) nextNote();
+  }
+  /* efface tout bandeau (changement de région, fiche ou écran ouverts) */
+  UI.clearNotes = function () {
+    clearTimeout(NOTE.t); clearTimeout(NOTE.zoneT); NOTE.t = NOTE.zoneT = 0; NOTE.q.length = 0; NOTE.cur = null;
+    const b = $('#banner'); if (b) b.classList.remove('on');
+  };
   UI.zone = function (z) {
     UI.refresh();
-    const node = z.node && CONTENT.node(GAME.R.planet, z.node);
-    const b = $('#banner');
-    b.innerHTML = `<div class="k">${esc(GAME.R.name)}</div><div class="n">${esc(z.name)}</div>${node ? `<div class="s"><span>${esc(node.name)}</span> ${stateChips(z.node)}</div>` : ''}`;
-    b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2600);
     if (z.node) SAVE.setNode(z.node, 'vu') && UI.refresh();
+    // pas de bandeau si l'on oscille entre deux quartiers (3 changements en moins de 2 s) ; sinon après un court instant stable
+    const now = performance.now(); NOTE.zoneHist = NOTE.zoneHist.filter(t => now - t < 2000); NOTE.zoneHist.push(now);
+    clearTimeout(NOTE.zoneT);
+    if (NOTE.zoneHist.length >= 3) { NOTE.q = NOTE.q.filter(x => x.kind !== 'zone'); if (NOTE.cur && NOTE.cur.kind === 'zone') { NOTE.cur.dur = 0; clearTimeout(NOTE.t); $('#banner').classList.remove('on'); NOTE.cur = null; NOTE.t = setTimeout(nextNote, 320); } return; }
+    NOTE.zoneT = setTimeout(() => {
+      if (GAME.lastZone !== z) return;
+      const node = z.node && CONTENT.node(GAME.R.planet, z.node);
+      pushNote({ kind: 'zone', dur: 2400, html: `<div class="k">${esc(GAME.R.name)}</div><div class="n">${esc(z.name)}</div>${node ? `<div class="s"><span>${esc(node.name)}</span> ${stateChips(z.node)}</div>` : ''}` });
+    }, 700);
   };
-  /* carton d'arrivée dans une région */
+  /* carton d'arrivée dans une région : passe avant le bandeau de quartier */
   UI.title = function (R) {
     const pl = window.PLANETS && PLANETS[R.planet];
-    const t = h('div', { class: 'frame', style: 'position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:12;padding:14px 22px;text-align:center;pointer-events:none;transition:opacity .8s;max-width:calc(100vw - 30px)' },
-      h('div', { style: 'font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)' }, pl ? pl.name : ''),
-      h('div', { class: 'px', style: 'font-size:28px;line-height:1.05;margin-top:4px' }, R.name),
-      R.def && CONTENT.region(R.planet, R.branch) ? h('div', { style: 'font-size:13px;margin-top:4px' }, CONTENT.region(R.planet, R.branch).tagline || '') : null);
-    document.body.append(t); setTimeout(() => t.style.opacity = 0, 2400); setTimeout(() => t.remove(), 3300);
+    const C = R.planet && CONTENT.region(R.planet, R.branch);
+    NOTE.q = NOTE.q.filter(x => x.kind !== 'title');
+    NOTE.q.unshift({ kind: 'title', big: true, dur: 2600, html: `<div class="k">${esc(pl ? pl.name : 'Mon village')}</div><div class="n">${esc(R.name)}</div>${C && C.tagline ? `<div class="s">${esc(C.tagline)}</div>` : ''}` });
+    if (NOTE.cur && NOTE.cur.kind === 'zone') { clearTimeout(NOTE.t); $('#banner').classList.remove('on'); NOTE.cur = null; NOTE.t = setTimeout(nextNote, 200); }
+    else if (!NOTE.cur && !NOTE.t) nextNote();
   };
-  UI.toast = function (html, kind) {
-    const t = h('div', { class: 'toast frame', html });
-    if (kind) { const ic = ART.icon(kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); t.prepend(c); }
-    $('#toasts').append(t); setTimeout(() => t.remove(), 3200);
+
+  /* ---------- notifications : file d'attente, 2 visibles au plus (1 si la fiche est ouverte sur téléphone), rafales regroupées ---------- */
+  const TQ = { q: [], live: [] };
+  const phone = () => window.innerWidth < 760;
+  function toastSlots() { return UI.sheetOpen && phone() ? 1 : 2; }
+  function placeToasts() {
+    const box = $('#toasts'); if (!box) return;
+    const sh = $('#sheet');
+    if (UI.sheetOpen && phone()) box.style.bottom = Math.round(sh.offsetHeight + 8 + 8) + 'px';
+    else box.style.bottom = '';
+  }
+  UI.placeToasts = placeToasts;
+  function pumpToasts() {
+    placeToasts();
+    while (TQ.live.length < toastSlots() && TQ.q.length) {
+      let n = TQ.q.shift();
+      // rafale : les découvertes en attente sont regroupées en une seule notification
+      if (n.group) { const same = TQ.q.filter(x => x.group === n.group); if (same.length) { TQ.q = TQ.q.filter(x => x.group !== n.group); const last = same[same.length - 1]; n = { kind: n.kind, group: n.group, html: `<b>${same.length + 1} ${n.group}</b> dont ${last.short}` }; } }
+      const t = h('div', { class: 'toast frame' }, h('span', { html: n.html }));
+      if (n.kind) { const ic = ART.icon(n.kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0); t.prepend(c); }
+      $('#toasts').append(t); TQ.live.push(t);
+      setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); TQ.live = TQ.live.filter(x => x !== t); pumpToasts(); }, 350); }, n.dur || 2600);
+    }
+    // trop de notifications visibles pour la place : la plus ancienne s'efface
+    while (TQ.live.length > toastSlots()) { const t = TQ.live.shift(); t.remove(); }
+  }
+  UI.toast = function (html, kind, opts = {}) {
+    const n = Object.assign({ html, kind }, opts);
+    TQ.q.push(n); if (TQ.q.length > 8) TQ.q.splice(0, TQ.q.length - 8);
+    pumpToasts();
+  };
+  UI.pumpToasts = pumpToasts;
+  /* étiquette HTML de l'objet proche (lisible, nette) ; appelée à chaque image par le moteur */
+  let labIt = null;
+  UI.nearLabel = function (it, sx, sy) {
+    const el = $('#nearlab'); if (!el) return;
+    if (!it || UI.sheetOpen || GAME.paused) { if (labIt) { el.classList.remove('on'); labIt = null; } return; }
+    if (it !== labIt) {
+      labIt = it; el.innerHTML = '';
+      const ic = ART.icon(it.kind); const c = document.createElement('canvas'); c.width = ic.width; c.height = ic.height; c.getContext('2d').drawImage(ic, 0, 0);
+      const s = it.label || it.title || ''; el.append(c, h('span', {}, s.length > 34 ? s.slice(0, 33) + '…' : s));
+      el.classList.add('on');
+    }
+    el.style.left = Math.round(Math.max(60, Math.min(window.innerWidth - 60, sx))) + 'px'; el.style.top = Math.round(sy) + 'px';
   };
   UI.onNear = function (it) {
     const a = $('#abtn');
@@ -114,7 +187,7 @@
     AUDIO.unlock();
     const first = SAVE.markSeen(it.id);
     if (it.node && it.kind !== 'gate') { SAVE.setNode(it.node, 'vu'); }
-    if (first && it.kind !== 'gate') { AUDIO.blip('discover'); UI.toast(`<b>Découverte</b> ${esc(it.title.length > 40 ? it.title.slice(0, 38) + '…' : it.title)}`, it.kind); }
+    if (first && it.kind !== 'gate') { const short = esc(it.title.length > 40 ? it.title.slice(0, 38) + '…' : it.title); AUDIO.blip('discover'); UI.toast(`<b>Découverte</b> ${short}`, it.kind, { group: 'découvertes', short: `« ${short} »` }); }
     else AUDIO.blip('open');
     UI.refresh();
     const sh = $('#sheet'), inn = $('.in', sh);
@@ -127,8 +200,9 @@
     inn.append(body, acts);
     sh.classList.add('on'); UI.sheetOpen = it; GAME.paused = false;
     inn.scrollTop = 0;
+    UI.clearNotes(); pumpToasts();
   };
-  UI.closeSheet = function () { $('#sheet').classList.remove('on'); UI.sheetOpen = false; if (dlgTimer) clearInterval(dlgTimer); };
+  UI.closeSheet = function () { $('#sheet').classList.remove('on'); UI.sheetOpen = false; if (dlgTimer) clearInterval(dlgTimer); pumpToasts(); };
   function header(it) {
     const top = h('div', { class: 'sh-top' });
     const ill = h('div', { class: 'sh-ill' });
@@ -149,14 +223,41 @@
   function planetName() { return GAME.R.planet === 'musique' ? 'Musique' : GAME.R.planet === 'trail' ? 'Trail' : 'Village'; }
 
   /* ---------- schémas ---------- */
+  /* échelle : étiquettes réparties en rangées au-dessus et au-dessous du rail, sans jamais se chevaucher */
+  function layoutScale(box, labs, ends, tries = 0) {
+    const W = box.clientWidth;
+    if (!W) { if (tries < 30) requestAnimationFrame(() => layoutScale(box, labs, ends, tries + 1)); return; }
+    const RH = 16, GAP = 8, rows = [], ticks = [];
+    const put = (x0, w, allowed, x) => { for (const r of allowed) { const L = rows[r] || (rows[r] = []); if (!L.every(([a, b]) => x0 + w + GAP <= a || x0 >= b + GAP)) continue; if (ticks.some(t => t.r > r && t.r % 2 === r % 2 && t.x >= x0 - 3 && t.x <= x0 + w + 3)) continue; if (x != null && rows.some((R2, k) => R2 && k < r && k % 2 === r % 2 && R2.some(([a, b]) => x >= a - 3 && x <= b + 3))) continue; L.push([x0, x0 + w]); if (x != null) ticks.push({ x, r }); return r; } return null; };
+    const order = []; for (let k = 0; k < 12; k++) order.push(k);           // pair = au-dessus (k/2), impair = au-dessous
+    const below = order.filter(k => k % 2);
+    const lw = ends.map(e => e.offsetWidth);
+    const eRow = [put(0, lw[0], below), put(W - lw[1], lw[1], below)];
+    const pl = labs.map(l => { const w = l.el.offsetWidth, x = l.p / 100 * W; const x0 = Math.max(0, Math.min(W - w, x - w / 2)); let r = put(x0, w, order, x); if (r == null) r = put(x0, w, order, null); if (r == null) r = 0; return { l, x, x0, r }; });
+    const nA = Math.max(0, ...pl.filter(o => o.r % 2 === 0).map(o => o.r / 2 + 1)), nB = Math.max(1, ...pl.concat(eRow.map(r => ({ r }))).filter(o => o.r % 2 === 1).map(o => (o.r - 1) / 2 + 1));
+    const railT = nA * RH + (nA ? 6 : 2), belowT = railT + 12 + 6;
+    box.style.height = (belowT + nB * RH) + 'px';
+    box.querySelector('.rail').style.top = railT + 'px';
+    for (const o of pl) {
+      const top = o.r % 2 === 0 ? (nA - 1 - o.r / 2) * RH : belowT + (o.r - 1) / 2 * RH;
+      Object.assign(o.l.el.style, { left: o.x0 + 'px', top: top + 'px' });
+      const t0 = o.r % 2 === 0 ? top + RH - 2 : railT + 12, t1 = o.r % 2 === 0 ? railT : top + 1;
+      Object.assign(o.l.tk.style, { left: Math.round(o.x) + 'px', top: Math.min(t0, t1) + 'px', height: Math.max(4, Math.abs(t1 - t0)) + 'px' });
+    }
+    ends[0].style.left = '0px'; ends[1].style.left = (W - lw[1]) + 'px';
+    ends.forEach((e, i) => { e.style.top = (belowT + (eRow[i] - 1) / 2 * RH) + 'px'; });
+  }
   UI.visual = function (v) {
     if (!v || v.type === 'none') return null;
     const d = h('div', { class: 'vis' });
     if (v.type === 'steps') d.append(h('div', { class: 'v-steps' }, v.items.map((s, i) => h('div', {}, h('b', {}, String(i + 1)), s))));
     else if (v.type === 'scale') {
       const box = h('div', { class: 'v-scale' }, h('div', { class: 'rail' }));
-      (v.marks || []).forEach((m, i) => { const p = (m.v - v.min) / (v.max - v.min) * 100; box.append(h('div', { class: 'm' + (i % 2 ? ' lo' : ''), style: `left:${Math.max(4, Math.min(96, p))}%` }, `${m.label} · ${m.v}`)); });
-      box.append(h('div', { class: 'ends' }, h('span', {}, `${v.min} ${v.unit || ''}`), h('span', {}, `${v.max} ${v.unit || ''}`)));
+      const lg = v.min > 0 && v.max / v.min >= 100, pos = x => lg ? Math.log(x / v.min) / Math.log(v.max / v.min) : (x - v.min) / (v.max - v.min);
+      const labs = (v.marks || []).map(m => { const p = Math.max(0, Math.min(100, pos(m.v) * 100)); const el = h('div', { class: 'm' }, `${m.label} · ${m.v}`); const tk = h('i', { class: 'tk' }); box.append(el, tk); return { el, tk, p }; });
+      const ends = [h('span', { class: 'm', style: 'color:var(--mute)' }, `${v.min} ${v.unit || ''}`), h('span', { class: 'm', style: 'color:var(--mute)' }, `${v.max} ${v.unit || ''}`)];
+      box.append(...ends);
+      layoutScale(box, labs, ends);
       d.append(box);
     } else if (v.type === 'compare') d.append(h('div', { class: 'v-cmp' }, [v.a, v.b].map(s => h('div', {}, h('b', {}, s.label), h('ul', {}, (s.items || []).map(x => h('li', {}, x)))))));
     else if (v.type === 'timeline') d.append(h('div', { class: 'v-tl' }, v.items.map(x => h('div', {}, h('b', {}, x.year), x.label))));
@@ -355,7 +456,7 @@
   UI.full = function (title, body, opts = {}) {
     const f = $('#full'); f.innerHTML = '';
     const fr = h('div', { class: 'frame' }, h('div', { class: 'fh' }, h('h2', {}, title), opts.tools || null, h('button', { class: 'x', style: 'position:static', onclick: () => UI.closeFull() }, '✕')), h('div', { class: 'fb' }, body));
-    f.append(fr); f.classList.add('on'); GAME.paused = true; UI.closeSheet();
+    f.append(fr); f.classList.add('on'); GAME.paused = true; UI.closeSheet(); UI.clearNotes();
     return fr;
   };
   UI.closeFull = function () { $('#full').classList.remove('on'); GAME.paused = false; };
@@ -365,6 +466,7 @@
     const tog = (on, fn) => { const t = h('button', { class: 'tog' + (on ? ' on' : ''), onclick: () => { t.classList.toggle('on'); fn(t.classList.contains('on')); } }, h('i')); return t; };
     const body = h('div', {},
       h('div', { class: 'row' }, h('div', {}, 'Son', h('small', {}, 'Musique de la scène, oiseaux, petits sons')), tog(S.sound, v => AUDIO.setOn(v))),
+      h('div', { class: 'row' }, h('div', {}, 'Bruits de pas', h('small', {}, 'Petits pas discrets en marchant')), tog(S.steps !== false, v => { S.steps = v; SAVE.save(); })),
       h('div', { class: 'row' }, h('div', {}, 'Mode explorateur libre', h('small', {}, 'Tous les passages ouverts (administration)')), tog(S.admin, v => { S.admin = v; SAVE.save(); CONTENT.refreshGates(GAME.R); })),
       h('div', { class: 'row' }, h('div', {}, 'Voile d\'écran', h('small', {}, 'Lignes de balayage discrètes, façon écran cathodique')), tog(S.crt !== false, v => { S.crt = v; SAVE.save(); })),
       h('div', { class: 'row' }, h('div', {}, 'Heure du monde', h('small', {}, 'Le jour passe en 16 minutes')), h('input', { type: 'range', min: 0, max: 23.9, step: 0.1, value: GAME.hour.toFixed(1), oninput: e => { GAME.hour = +e.target.value; } })),

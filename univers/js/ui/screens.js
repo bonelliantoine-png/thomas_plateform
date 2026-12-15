@@ -186,6 +186,7 @@
   /* voyage : fondu, construction de la région, arrivée au quartier demandé */
   const cache = new Map();
   MAP.travel = function (id, nodeId) {
+    UI.clearNotes();
     const veil = h('div', { class: 'loader' }, h('div', {}, 'En route…'));
     document.body.append(veil);
     setTimeout(() => {

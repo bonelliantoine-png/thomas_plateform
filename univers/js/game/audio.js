@@ -63,14 +63,19 @@
     seq.forEach((f, i) => { const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * 0.07); g.gain.linearRampToValueAtTime(0.05, t + i * 0.07 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.07 + 0.09); o.connect(g); g.connect(master); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.1); });
   };
   A.flap = () => { if (!A.ctx || !A.on) return; const t = A.ctx.currentTime; const s = A.ctx.createBufferSource(); s.buffer = noiseBuf(); const f = A.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; const g = A.ctx.createGain(); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.3); };
-  let lastStep = 0;
+  /* pas : discrets, un sur deux, hauteur et timbre variés ; réglage « bruits de pas » */
+  let lastStep = 0, stepN = 0;
   A.step = (m) => {
-    if (!A.ctx || !A.on) return; const t = A.ctx.currentTime; if (t - lastStep < 0.12) return; lastStep = t;
+    if (!A.ctx || !A.on || SAVE.data.settings.steps === false) return; const t = A.ctx.currentTime; if (t - lastStep < 0.12) return; lastStep = t;
+    if (++stepN % 2) return;
     const M = TER.M; const soft = m === M.GRASS || m === M.MEADOW || m === M.FOREST || m === M.SNOW || m === M.MUD;
-    const s = A.ctx.createBufferSource(); s.buffer = noiseBuf(); const f = A.ctx.createBiquadFilter(); f.type = 'bandpass';
-    f.frequency.value = m === M.WOOD ? 500 : m === M.SNOW ? 2400 : soft ? 1200 : 3000; f.Q.value = 1.2;
-    const g = A.ctx.createGain(); g.gain.setValueAtTime(soft ? 0.035 : 0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.3); s.stop(t + 0.08);
+    const r = () => 0.8 + Math.random() * 0.4;
+    const s = A.ctx.createBufferSource(); s.buffer = noiseBuf(); s.playbackRate.value = r();
+    const f = A.ctx.createBiquadFilter(); f.type = Math.random() < 0.5 ? 'bandpass' : 'lowpass';
+    f.frequency.value = (m === M.WOOD ? 480 : m === M.SNOW ? 2200 : soft ? 900 : 2400) * r(); f.Q.value = 0.7 + Math.random();
+    const g = A.ctx.createGain(); const d = 0.05 + Math.random() * 0.04;
+    g.gain.setValueAtTime((soft ? 0.012 : 0.017) * r(), t); g.gain.exponentialRampToValueAtTime(0.0005, t + d);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.4); s.stop(t + d + 0.01);
   };
   /* sons de mini-jeux : métronome et deux platines */
   A.tick = (t, hi, out) => { if (!A.ctx) return; const o = A.ctx.createOscillator(), g = A.ctx.createGain(); o.frequency.value = hi ? 1760 : 1320; g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04); o.connect(g); g.connect(out || master); o.start(t); o.stop(t + 0.05); };
