@@ -223,7 +223,7 @@
   A.Voice = Voice; A.vtick = vtick;
 
   /* ---------- mixage de la région ---------- */
-  let voices = [], curR = null, pv = null, lastMix = 0, G = null;
+  let voices = [], curR = null, pv = null, lastMix = 0, G = null, busW = 1;
   const cutFor = (near, open) => Math.max(open ? 1800 : 0, 200 * Math.pow(95, Math.pow(near, 1.25)));
   function sourcesOf(R) {
     if (R.sounds) return R.sounds;
@@ -248,11 +248,15 @@
       want.add(x.i);
       let e = playing.get(x.i);
       if (!e) { const v = Voice(c, x.s.style, world, worldSend, { seed: x.i * 7919 + (R.seed || 1), n: x.s.n }); if (!v) continue; e = { i: x.i, R, v }; voices.push(e); }
-      const v = e.v, open = v.S.open;
-      v.out.gain.setTargetAtTime(x.a * 0.9, now, 0.15);
-      v.lp.frequency.setTargetAtTime(cutFor(x.near, open), now, 0.15);
-      if (v.pan) v.pan.pan.setTargetAtTime(x.pan, now, 0.2);
-      if (v.send) v.send.gain.setTargetAtTime((v.S.rev || 0) * (0.7 + 0.9 * (1 - x.near)), now, 0.3);
+      // n'écrit l'automation que si quelque chose a bougé (le joueur immobile ne coûte rien)
+      const v = e.v, key = Math.round(x.a * 400) + ':' + Math.round(x.near * 200) + ':' + Math.round(x.pan * 50);
+      if (key !== e.key) {
+        e.key = key;
+        v.out.gain.setTargetAtTime(x.a * 0.9, now, 0.15);
+        v.lp.frequency.setTargetAtTime(cutFor(x.near, v.S.open), now, 0.15);
+        if (v.pan) v.pan.pan.setTargetAtTime(x.pan, now, 0.2);
+        if (v.send) v.send.gain.setTargetAtTime((v.S.rev || 0) * (0.7 + 0.9 * (1 - x.near)), now, 0.3);
+      }
       e.a = x.a;
     }
     for (const e of voices) if (!e.v.dying && e.R === R && !want.has(e.i)) release(e.v, 0.5);
@@ -269,11 +273,14 @@
       if (A.on && R && G.player) mixRegion(R, G.player, now); else for (const e of voices) if (!e.pv || !A.on) release(e.v, 0.3);
       // extrait : fin prévue, ou fiche refermée
       if (pv && (now > pv.end || (pv.alive && now - pv.t0 > 1.2 && !pv.alive()))) { release(pv.v, 1.4); pv = null; }
-      const pause = G && G.paused ? 0.3 : 1, pvd = pv ? 0.16 : 1;
-      world.gain.setTargetAtTime(pause * pvd, now, pv ? 0.12 : 0.35);
-      worldSend.gain.setTargetAtTime(pause * pvd, now, 0.3);
-      ambBus.gain.setTargetAtTime(0.25 * pause * pvd, now, 0.3);
-      mix.gain.setTargetAtTime(duckV, now, 0.08);
+      // pause : le monde s'atténue ; extrait : le monde se baisse pour le laisser passer
+      const w = (G && G.paused ? 0.3 : 1) * (pv ? 0.16 : 1);
+      if (w !== busW) {
+        busW = w;
+        world.gain.setTargetAtTime(w, now, pv ? 0.12 : 0.35);
+        worldSend.gain.setTargetAtTime(w, now, 0.3);
+        ambBus.gain.setTargetAtTime(0.25 * w, now, 0.3);
+      }
     }
     const until = now + 0.2;
     for (const e of voices) { if (e.v.dying && now > e.v.endAt) kill(e.v); else vtick(e.v, until); }

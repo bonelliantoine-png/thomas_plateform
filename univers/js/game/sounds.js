@@ -117,7 +117,7 @@
       if (DNB_G[b2].includes(s)) I.snare(v, t, 0.08, { tone: 210, d: 0.06 });
       if (s % 2 === 0) I.hat(v, t, s % 4 === 2 ? 0.06 : 0.035, false); else I.hat(v, t, 0.015, false);
       const sub = (n, steps, glide) => {
-        const f = mf(n - 12), u = v.sub, legato = glide && t < u.end;
+        const f = mf(n - 12), u = v.sub, legato = glide && t < u.end + 0.01;
         if (legato) { u.o1.frequency.setTargetAtTime(f, t, 0.04); u.o2.frequency.setTargetAtTime(f * 2, t, 0.04); }
         else { u.vca.gain.setTargetAtTime(0, t - 0.01, 0.003); u.o1.frequency.setValueAtTime(f, t); u.o2.frequency.setValueAtTime(f * 2, t); u.vca.gain.setTargetAtTime(0.38, t, 0.006); }
         u.vca.gain.setTargetAtTime(0, t + steps * v.spb - 0.03, 0.02); u.end = t + steps * v.spb;
@@ -619,9 +619,10 @@
     if (!it) return null;
     const planet = it.planet || (window.GAME && GAME.R && GAME.R.planet);
     if (planet === 'trail') return null;                      // « acide lactique » et autres faux amis
-    const d = it.data || {};
-    const words = [it.title, it.label, d.title, d.kicker, d.prop, d.name].concat(d.tags || [], d.keywords || [], it.tags || []).filter(x => typeof x === 'string').join(' · ');
-    for (const [g, re] of GENRES) if (re.test(words)) return g;
+    const d = it.data || {}, str = a => a.filter(x => typeof x === 'string').join(' · ');
+    const title = str([it.title, d.title, d.name]), words = str([it.label, d.kicker, d.prop].concat(d.tags || [], d.keywords || [], it.tags || []));
+    for (const [g, re] of GENRES) if (re.test(title)) return g;                    // le titre d'abord
+    for (const [g, re] of GENRES) if (g !== 'guinguette' && re.test(words)) return g;
     return it.kind === 'concept' && NODE_GENRE[it.node] || null;
   }
   const alive = () => !!((window.UI && UI.sheetOpen) || document.querySelector('#full.on'));

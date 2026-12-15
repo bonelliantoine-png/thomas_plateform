@@ -182,6 +182,8 @@
         if (ex.eyes === 'closed') { p(x0, 23, FIX.I); p(x0 + 1, 23, FIX.I); p(x0 - 1, 24, FIX.I); p(x0 + 2, 24, FIX.I); continue; }
         if (ex.eyes === 'focus') { p(x0, 23, FIX.I); p(x0 + 1, 23, FIX.I); p(x0, 24, FIX.J); p(x0 + 1, 24, FIX.J); p(x0, 22, S[1]); p(x0 + 1, 22, S[1]); continue; }
         p(x0, 22, FIX.I); p(x0 + 1, 22, FIX.I); p(x0, 23, FIX.I); p(x0 + 1, 23, FIX.I); p(x0, 24, FIX.J); p(x0 + 1, 24, FIX.J);
+        // blanc de l'œil côté extérieur : lisible sur toutes les peaux
+        const wx = x0 === 16 ? 15 : 25; p(wx, 23, C.white); p(wx, 24, C.white2);
         p(gx, 22, FIX.G);
         if (ex.lash) p(x0 === 16 ? 15 : 25, 22, FIX.I);
       }
@@ -197,10 +199,10 @@
       p(14, 25, C.blush); p(15, 25, C.blush); p(25, 25, C.blush); p(26, 25, C.blush);
       // bouche
       const M = ex.mouth;
-      if (M === 'smile') { p(18, 27, S[1]); p(19, 28, FIX.M); p(20, 28, FIX.M); p(21, 28, FIX.M); p(22, 27, S[1]); }
-      else if (M === 'open') { p(19, 27, FIX.M); p(20, 27, FIX.M); p(21, 27, FIX.M); p(19, 28, FIX.M); p(20, 28, FIX.T); p(21, 28, FIX.M); p(20, 29, S[2]); }
-      else if (M === 'flat') { p(19, 28, S[1]); p(20, 28, FIX.M); p(21, 28, S[1]); }
-      else if (M === 'o') { p(20, 28, FIX.M); }
+      if (M === 'smile') { p(18, 27, S[1]); p(19, 28, C.mouth); p(20, 28, C.mouth); p(21, 28, C.mouth); p(22, 27, S[1]); }
+      else if (M === 'open') { p(19, 27, C.mouth); p(20, 27, C.mouth); p(21, 27, C.mouth); p(19, 28, C.mouth); p(20, 28, FIX.T); p(21, 28, C.mouth); p(20, 29, S[2]); }
+      else if (M === 'flat') { p(19, 28, S[1]); p(20, 28, C.mouth); p(21, 28, S[1]); }
+      else if (M === 'o') { p(20, 28, C.mouth); }
       if (C.look.beard) {
         const BR = HR;
         for (let y = 26; y <= 31; y++) for (let x = 12; x <= 28; x++) {
@@ -210,7 +212,7 @@
           if (y === 31 && (x < 15 || x > 25)) continue;
           p(x, y, BR[(x + y) % 4 === 0 ? 2 : x > 22 ? 2 : 3]);
         }
-        p(19, 28, FIX.M); p(20, 28, FIX.M); p(21, 28, FIX.M);
+        p(19, 28, C.mouth); p(20, 28, C.mouth); p(21, 28, C.mouth);
       }
       if (C.look.glasses) {
         const g = hex('#1a1622'), l1 = hex('#9fc0d4'), l2 = hex('#5a7894');
@@ -221,7 +223,7 @@
       // profil (vers la droite)
       if (ex.eyes === 'closed') { p(24, 23, FIX.I); p(25, 23, FIX.I); p(26, 24, FIX.I); }
       else if (ex.eyes === 'focus') { p(24, 23, FIX.I); p(25, 23, FIX.I); p(25, 24, FIX.J); p(24, 22, S[1]); p(25, 22, S[1]); }
-      else { p(24, 22, FIX.I); p(25, 22, FIX.I); p(24, 23, FIX.I); p(25, 23, FIX.I); p(25, 24, FIX.J); p(24, 24, FIX.J); p(25, 22, FIX.G); if (ex.lash) p(23, 22, FIX.I); }
+      else { p(24, 22, FIX.I); p(25, 22, FIX.I); p(24, 23, FIX.I); p(25, 23, FIX.I); p(25, 24, FIX.J); p(24, 24, FIX.J); p(25, 22, FIX.G); p(23, 23, C.white); p(23, 24, C.white2); if (ex.lash) p(23, 22, FIX.I); }
       const B = ex.brow;
       if (B === 'stern') { p(23, 20, brow); p(24, 20, brow); p(25, 21, brow); }
       else if (B === 'arch') { p(23, 21, brow); p(24, 20, brow); p(25, 20, brow); }
@@ -231,12 +233,12 @@
       // oreille
       p(18, 23, S[3]); p(19, 23, S[2]); p(17, 24, S[2]); p(18, 24, S[1]); p(19, 24, S[2]); p(18, 25, S[2]); p(19, 25, S[1]);
       const M = ex.mouth;
-      if (M === 'smile') { p(25, 27, S[1]); p(26, 28, FIX.M); p(27, 28, FIX.M); }
-      else if (M === 'open') { p(26, 27, FIX.M); p(27, 27, FIX.M); p(26, 28, FIX.T); p(27, 28, FIX.M); }
-      else if (M === 'flat' || M === 'o') { p(26, 28, FIX.M); p(27, 28, S[1]); }
+      if (M === 'smile') { p(25, 27, S[1]); p(26, 28, C.mouth); p(27, 28, C.mouth); }
+      else if (M === 'open') { p(26, 27, C.mouth); p(27, 27, C.mouth); p(26, 28, FIX.T); p(27, 28, C.mouth); }
+      else if (M === 'flat' || M === 'o') { p(26, 28, C.mouth); p(27, 28, S[1]); }
       if (C.look.beard) {
         for (let y = 26; y <= 31; y++) for (let x = 17; x <= 28; x++) { const c = b.get(x + hx, y + hy); if (!c) continue; if (y < 27 && x > 21) continue; if (y <= 28 && x >= 26) continue; p(x, y, HR[(x + y) % 4 === 0 ? 2 : 3]); }
-        p(26, 28, FIX.M);
+        p(26, 28, C.mouth);
       }
       if (C.look.glasses) {
         const g = hex('#1a1622'), l1 = hex('#9fc0d4');
@@ -1891,6 +1893,9 @@ cdeedc..............bcccb
     };
     const HR = C.mat('hair');
     C.browCol = PX.mix(HR[1], INK, 0.25) | 0xff000000;
+    const SK = C.mat('skin');
+    C.mouth = PX.mix(SK[0], hex('#9a2a3e'), 0.5) | 0xff000000;
+    C.white = hex('#f2eadc'); C.white2 = PX.mix(hex('#f2eadc'), SK[2], 0.45) | 0xff000000;
     return C;
   }
 
@@ -1904,16 +1909,14 @@ cdeedc..............bcccb
     const hairStyle = HAIR[p.hair] ? p.hair : (p.hair === 'afro' || p.hair === 'curly') ? p.hair : 'short';
     const moving = pose === 'walk' || pose === 'run';
     const ms = C.ms, ts = C.ts;
-    const lift = (n) => n;
     const ex = Object.assign({ eyes: 'open', mouth: p.mouth || 'smile', brow: C.look.brow || ['flat', 'arch', 'soft', 'flat'][(PX.strSeed((p.skin || '') + (p.hairC || '') + (p.hair || '')) >>> 3) % 4], lash: !!p.lash || (p.hair === 'long' || p.hair === 'bun' || p.hair === 'ponytail' || p.bottom === 'skirt') }, R.ex);
-    const sitDy = R.legs && R.legs.sit ? 0 : 0;
 
     // ---------- 1. ce qui est derrière tout ----------
     if (ts >= 5) { if (dir === 'd' || dir === 'r') G.cape(b, dir, by, f, moving); }
     if (ms >= 5 && dir !== 'u') G.rack(b, dir, by, 'back');
     if (p.backpack && dir !== 'u') G.backpack(b, C, dir, by, 'back');
     if (dir === 'd' && HAIR[hairStyle] && HAIR[hairStyle].b) stamp(b, HAIR[hairStyle].b, C, { dy: hy });
-    if (dir === 'r' && hairStyle === 'ponytail') stamp(b, HAIR.ponytail.r, C, { dy: hy, only: (x) => x < 14 });
+    if (dir === 'r' && hairStyle === 'ponytail') stamp(b, HAIR.ponytail.r, C, { dy: hy + (moving ? [0, 1, 0, -1][f % 4] : 0), only: (x) => x < 14 });
 
     // ---------- 2. bras lointain (profil) ----------
     let handFar = null;
@@ -1937,25 +1940,21 @@ cdeedc..............bcccb
     if (ts >= 1) trailShoes(b, dir, R, ts);
 
     // ---------- 4. bassin, jupe, torse ----------
-    if (!R.legs.sit || true) stamp(b, HIPS[dir], C, { dy: by });
+    stamp(b, HIPS[dir], C, { dy: by });
     if (p.bottom === 'cargo') {
       const c = C.mat('bot');
       if (dir === 'r') { b.rect(18, 48, 4, 4, c[2]); b.hline(18, 21, 48, c[1]); b.set(19, 49, c[4]); }
       else { for (const [x0, s] of [[13, 1], [25, 0]]) { b.rect(x0, 48 - (s ? R.legs.L : R.legs.Rr), 2, 4, c[s ? 2 : 1]); b.set(x0, 48 - (s ? R.legs.L : R.legs.Rr), c[s ? 4 : 2]); } }
     }
     if (p.bottom === 'skirt') stamp(b, SKIRT[dir], C, { dy: by + (R.legs.sit ? 1 : 0) });
-    if (ts >= 5 && dir === 'u') { /* cape couvre le dos plus loin */ }
     stamp(b, TOR[dir], C, { dy: by });
     if (R.legs.sit) { stamp(b, LEG.dSit, C, { sep: 't' }); stamp(b, LEG.dSit, C, { mirror: true, shift: -1, sep: 'tl' }); }
     // style du haut
     if (st === 'tee' || st === 'stripe') stamp(b, dir === 'd' ? TOPX.teeD : dir === 'u' ? TOPX.teeU : null, C, { dy: by });
-    if (st === 'tank') stamp(b, dir === 'd' ? TOPX.tankD : dir === 'u' ? TOPX.tankU : null, C, { dy: by, mirror: false });
+    if (st === 'tank') stamp(b, dir === 'd' ? TOPX.tankD : dir === 'u' ? TOPX.tankU : null, C, { dy: by });
     if (st === 'tank' && dir === 'd') stamp(b, TOPX.tankD, C, { dy: by, mirror: true, only: (x) => x > 20 });
     if (st === 'tank' && dir === 'r') { const S = C.mat('skin'); for (let y = 31; y <= 34; y++) for (let x = 17; x <= 22; x++) if (!(y === 31 && x === 17)) b.set(x, y + by, S[y === 31 ? 3 : 2]); }
-    if (st === 'stripe') stripes(b, C, by);
-    if (st === 'hoodie') {
-      if (dir === 'd') { stamp(b, TOPX.pocketD, C, { dy: by }); }
-    }
+    if (st === 'hoodie' && dir === 'd') stamp(b, TOPX.pocketD, C, { dy: by });
     if (st === 'jacket') stamp(b, dir === 'd' ? TOPX.jacketD : dir === 'u' ? TOPX.jacketU : TOPX.jacketR, C, { dy: by });
     if (p.necklace) G.necklace(b, dir, by);
 
@@ -1980,8 +1979,8 @@ cdeedc..............bcccb
       if (!raised(R.arms.L)) stamp(b, tl, C, { dy: by + (R.arms.Ldy || 0), sep: 'r' });
       if (!raised(R.arms.R)) stamp(b, tr, C, { dy: by + (R.arms.Rdy || 0), mirror: true, shift: -1, sep: 'l' });
       hands = [handOf(tl, false, 0, by + (R.arms.Ldy || 0)), handOf(tr, true, 0, by + (R.arms.Rdy || 0))];
-      if (st === 'stripe') stripes(b, C, by, true);
     }
+    if (st === 'stripe') stripes(b, C, by);
     if (ms >= 4 && dir !== 'r') G.drum(b, dir, by);
     if (ts >= 5) G.clasp(b, dir, by);
     if (ts >= 5) G.medal(b, dir, by);
@@ -1996,12 +1995,12 @@ cdeedc..............bcccb
     if (ms === 1) G.earbuds(b, C, dir, hx, hy, by);
 
     // ---------- 8. cheveux ----------
-    if (hairStyle === 'afro') clumps(b, C, afroCut(AFRO[dir], dir), { dx: hx, dy: hy });
+    if (hairStyle === 'afro') clumps(b, C, AFRO[dir], { dx: hx, dy: hy });
     else if (hairStyle === 'curly') clumps(b, C, CURLY[dir], { dx: hx, dy: hy });
     else {
       const HS = HAIR[hairStyle];
       if (dir === 'r' && hairStyle === 'ponytail') stamp(b, HS.r, C, { dy: hy, dx: hx, sep: 'b', only: (x) => x >= 14 });
-      else stamp(b, HS[dir], C, { dy: hy, dx: hx, sep: dir === 'u' ? 'b' : 'b' });
+      else stamp(b, HS[dir], C, { dy: hy, dx: hx, sep: 'b' });
       if (dir === 'd' && hairStyle === 'ponytail') stamp(b, HAIR.ponytail.t, C, { dy: hy + (moving ? [0, 1, 0, -1][f % 4] : 0) });
     }
     if (hairStyle === 'afro' || hairStyle === 'curly') redoFace(b, C, dir, hx, hy, ex, hairStyle);
@@ -2042,14 +2041,13 @@ cdeedc..............bcccb
     return cv;
   }
 
-  /* l'afro dégage le visage : on retire les grappes devant les yeux (vue de face et profil) */
-  function afroCut(list, dir) { return list; }
+  /* afro et boucles : on rouvre le visage sous la ligne des cheveux, puis on redessine les traits */
   function redoFace(b, C, dir, hx, hy, ex, style) {
     if (dir === 'u') return;
     // rouvrir le visage : la peau sous la ligne des cheveux, puis le visage par-dessus
     const S = C.mat('skin');
     const HD = HEAD[dir];
-    const hairline = style === 'afro' ? 19 : 19;
+    const hairline = 19;
     for (let j = 0; j < HD.h; j++) for (let i = 0; i < HD.w; i++) {
       const ch = HD.rows[j][i]; if (ch === '.') continue;
       const x = HD.x + i + hx, y = HD.y + j + hy;
@@ -2064,7 +2062,8 @@ cdeedc..............bcccb
     face(b, C, dir, hx, hy, ex);
   }
 
-  function stripes(b, C, by, armsOnly) {
+  /* marinière : une rangée sur trois éclaircie vers le crème, sur le torse et les manches */
+  function stripes(b, C, by) {
     const T = C.mat('top'), cream = hex('#f3ead6');
     const set = new Set(T);
     for (let y = 31 + by; y <= 44 + by; y++) {
@@ -2106,28 +2105,27 @@ cdeedc..............bcccb
   }
   ART.lookKey = keyOf;
 
-  /* planche complète d'un personnage */
+  /* planche complète d'un personnage : { down, up, left, right } → { idle, walk, run, (dance, dj, sit, wave) } → images.
+     Les états sont peints à la première lecture (une région compte une centaine d'habitants), puis gardés. */
+  const STATES = {
+    down: { idle: 1, walk: 4, run: 4, dance: 4, dj: 2, sit: 1, wave: 2 },
+    up: { idle: 1, walk: 4, run: 4, dj: 2 },
+    right: { idle: 1, walk: 4, run: 4, dj: 2 }
+  };
+  function lazy(obj, k, make) {
+    Object.defineProperty(obj, k, { enumerable: true, configurable: true, get() { const v = make(); Object.defineProperty(obj, k, { value: v, enumerable: true, writable: true }); return v; } });
+  }
   ART.character = function (p) {
     const key = 'chr2:' + keyOf(p);
     return PX.cached(key, () => {
       const L = JSON.parse(JSON.stringify(p));
-      const out = {};
-      for (const dir of ['down', 'up', 'right']) {
-        out[dir] = {
-          walk: [0, 1, 2, 3].map(f => paint(L, dir, 'walk', f)),
-          run: [0, 1, 2, 3].map(f => paint(L, dir, 'run', f)),
-          idle: [paint(L, dir, 'idle', 0)]
-        };
+      const out = { down: {}, up: {}, right: {}, left: {} };
+      for (const dir in STATES) for (const st in STATES[dir]) {
+        const n = STATES[dir][st];
+        lazy(out[dir], st, () => Array.from({ length: n }, (_, f) => paint(L, dir, st, f)));
+        if (dir === 'right') lazy(out.left, st, () => out.right[st].map(cv => PX.flipCanvas(cv)));
       }
-      out.down.dance = [0, 1, 2, 3].map(f => paint(L, 'down', 'dance', f));
-      out.up.dj = [0, 1].map(f => paint(L, 'up', 'dj', f));
-      out.down.dj = [0, 1].map(f => paint(L, 'down', 'dj', f));
-      out.down.sit = [paint(L, 'down', 'sit', 0)];
-      out.down.wave = [0, 1].map(f => paint(L, 'down', 'wave', f));
-      out.right.dj = [0, 1].map(f => paint(L, 'right', 'dj', f));
-      out.left = {};
-      for (const k in out.right) out.left[k] = out.right[k].map(cv => PX.flipCanvas(cv));
-      out.top = out.down.idle[0].top;
+      lazy(out, 'top', () => out.down.idle[0].top);
       return out;
     });
   };
