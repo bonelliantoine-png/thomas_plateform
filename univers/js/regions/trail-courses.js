@@ -73,9 +73,9 @@
       B.path([[56, -1], [56, 14], [54, 17], [54, 24], [53, 27], [53, 31], [52, 33], [52, 40], [48.6, 44], [46, 48], [46, 57], [43, 60], [43, 75]], 3.2, M.WATER);
       B.blob(86, 26.4, 3.6, 2.2, M.WATER, 0.25);
       for (let y = 0; y < H; y++) for (let x = 38; x < 60; x++) { const m = B.get(x, y); if ([M.GRASS, M.MEADOW, M.MOSS].includes(m) && (B.get(x - 1, y) === M.WATER || B.get(x + 1, y) === M.WATER) && rng() < 0.7) B.set(x, y, M.SAND); }
-      B.rect(50, 25, 6, 7, M.WATER); B.rect(50, 27, 6, 3, M.WOOD);   // pont des refuges (gardé)
+      B.blob(53, 28.5, 5, 4, M.WATER, 0.08); B.rect(50, 27, 6, 3, M.WOOD);   // pont des refuges (gardé)
       B.rect(45, 43, 7, 3, M.WOOD);                                // passerelle de la boucle
-      B.rect(40, 61, 6, 7, M.WATER); B.rect(40, 63, 6, 3, M.WOOD);   // pont du village (gardé)
+      B.blob(43, 64.5, 5, 4, M.WATER, 0.08); B.rect(40, 63, 6, 3, M.WOOD);   // pont du village (gardé)
 
       /* sentiers */
       // place et village
@@ -242,7 +242,7 @@
       for (let k = 0; k < 3; k++) B.npc({ id: 'mf' + k, x: 55.6 + k * 1.2, y: 48.6, role: 'stand', dir: 'up', seed: 1300 + k, bubble: k === 2 ? 'heart' : null });
       for (let k = 0; k < 2; k++) B.npc({ id: 'mg' + k, x: 19.6 + k * 1.2, y: 45, role: 'stand', dir: 'up', seed: 1305 + k });
       B.animal({ kind: 'cow', x: 30, y: 37.8 }); B.animal({ kind: 'cow', x: 76, y: 40.4, col: '#f3ead6' }); B.animal({ kind: 'cow', x: 8, y: 47 });
-      B.prop('picnic', 92, 45.6, [], { sw: 40, sh: 10 }); B.npc({ id: 'mpic', x: 92, y: 45.8, role: 'sit', seed: 1308 });
+      B.prop('picnic', 69.2, 45.4, [], { sw: 40, sh: 10 }); B.npc({ id: 'mpic', x: 69.2, y: 45.6, role: 'sit', seed: 1308 });
       B.gates.push({ req: N.k10, opens: N.mid, x: 66.5, y: E2[66] + 2.7, kind: 'h', len: 96, label: 'La Route des Ravitos' });
       B.zone({ x: 0, y: 34, w: 96, h: 20, name: 'La Route des Ravitos', node: N.mid });
 

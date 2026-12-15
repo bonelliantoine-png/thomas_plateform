@@ -127,7 +127,7 @@
   ART.saltBlock = () => PX.cached('saltblock', () => { const b = PX.buf(36, 34); ART.box(b, 4, 6, 28, 16, 8, ['#8a9aa4', '#a8b8c0', '#c8d4d8', '#dfe6e8', '#f2f6f6', '#ffffff'].map(hex)); for (let k = 0; k < 8; k++) b.set(8 + hash2(k, 1, 3) * 20, 16 + hash2(k, 2, 3) * 12, hex('#e8a0a0')); PX.text3(b, 'NACL', 10, 20, hex('#6a7a84')); return fin(b, null, 18, 31); });
 
   /* grande fontaine de pierre : vasque, mascarons, quatre jets */
-  ART.bigFountain = () => PX.cached('bfount', () => [0, 1, 2].map(f => {
+  ART.saltFountain = () => PX.cached('saltfount', () => [0, 1, 2].map(f => {
     const W = 120, H = 104; const b = PX.buf(W, H);
     b.ellipse(60, 80, 56, 20, (x, y, dx, dy) => rampPick(ST, clamp(0.76 - dy * 0.3 - dx * 0.12), x, y));
     b.ellipse(60, 79, 50, 16, (x, y, dx, dy) => rampPick(WA, clamp(0.55 + (PX.noise(x / 5 + f, y / 2, 3) - 0.5) * 0.4 - dy * 0.15), x, y));

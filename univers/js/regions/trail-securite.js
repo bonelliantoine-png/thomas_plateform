@@ -73,7 +73,7 @@
       B.path([[47.5, 8.4], [47.6, 12], [47.6, 18], [49.4, 21.6], [46.6, 26], [45.8, 29], [47, 32.4], [47.6, 36], [47.6, 42], [49.6, 45.6], [46.4, 50.4], [47.6, 54], [47.6, 60], [49.4, 62]], 3.2, M.WATER);
       B.blob(51.5, 63.4, 6.4, 4, M.MEADOW, 0.2, [M.GRASS]); B.blob(51.5, 63.4, 4.8, 2.6, M.WATER, 0.25);
       for (let y = 9; y < 62; y++) for (let x = 43; x < 53; x++) { const m = B.get(x, y); if ((m === M.GRASS || m === M.MEADOW || m === M.MOSS) && (B.get(x - 1, y) === M.WATER || B.get(x + 1, y) === M.WATER) && rng() < 0.7) B.set(x, y, M.SAND); }
-      B.rect(43, 29, 8, 7, M.WATER); B.rect(43, 31, 8, 3, M.WOOD);          // pont du Col des Nuages (gardé)
+      B.blob(46.6, 32.5, 5.6, 4, M.WATER, 0.08); B.rect(43, 31, 8, 3, M.WOOD);          // pont du Col des Nuages (gardé)
       B.rect(45, 10, 5, 2, M.WOOD);           // passerelle du glacier
 
       /* sols du bas : parking, place du refuge, sentiers */

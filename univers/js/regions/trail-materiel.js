@@ -313,6 +313,11 @@
       R.spawn = { x: 57 * T, y: 68.6 * T };
 
       /* ================= VÉGÉTATION ================= */
+      // aucun arbre ne pousse juste devant un objet à découvrir
+      const _tree = B.tree, _pine = B.pine;
+      const hides = (tx, ty) => S.some(s => Math.abs(tx * T - s.ent.x) < 40 && ty * T - s.ent.y > 0 && ty * T - s.ent.y < 84);
+      B.tree = (x, y, o) => hides(x, y) ? null : _tree(x, y, o);
+      B.pine = (x, y, o) => hides(x, y) ? null : _pine(x, y, o);
       for (let x = 1; x < W - 1; x++) {
         if (x >= 31 && x <= 34) continue;
         if (rng() < 0.3 && !(x >= 11 && x <= 16) && !(x >= 61 && x <= 66)) B.bush(x + rng() * 0.6, e2[x] + 2.5, { r: rng.int(8, 11), wide: 1.2 });
@@ -337,6 +342,7 @@
         if (rng() < 0.8) { const tf = ART.tuft(rng.int(1, 30), rng() < 0.4); B.ent({ type: 'sprite', x: x * T, y: y * T, frames: tf.frames, fps: 0.7 + rng() * 0.6, ax: 5, ay: tf.h - 1, z: -6 }); }
         else { const fp = ART.flowerPatch(rng.int(1, 30), rng.pick(['#ff8fb0', '#ffd75e', '#fff6e8', '#9fb8ff', '#c8a0ff'])); B.decal(fp.cv, x * T, y * T, 1); }
       }
+      B.tree = _tree; B.pine = _pine;
       return B;
     }
   };

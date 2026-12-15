@@ -248,7 +248,7 @@
   });
 
   /* statue de mollet sur socle */
-  ART.calfStatue = () => PX.cached('calf', () => {
+  ART.calfMonument = () => PX.cached('calfmon', () => {
     const b = PX.buf(44, 76);
     ART.box(b, 6, 54, 32, 14, 6, ST);
     PX.text3(b, 'SOLEUS', 10, 62, ST[1]);

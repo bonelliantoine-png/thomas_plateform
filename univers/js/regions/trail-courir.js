@@ -106,7 +106,6 @@
       B.prop('car', 36, 64.6, ['#4f7fe0', 3], { sw: 56, sh: 12 }); B.prop('car', 39.4, 64.6, ['#e8a040', 8], { sw: 56, sh: 12 });
       B.sprite(56.4, 65.2, ART.van('#3f7a55'), { sw: 70, sh: 14 });
       B.sprite(52.4, 65.2, ART.van('#e8a040'), { sw: 70, sh: 14 });
-      B.prop('car', 33.6, 63.4, ['#7cc46a', 5], { sw: 56, sh: 12 });
       B.prop('bike', 43, 61.4, ['#e25a5a'], { sw: 26, sh: 6 }); B.prop('bike', 43.2, 62.6, ['#52f2ff'], { sw: 26, sh: 6 });
       B.animal({ kind: 'pigeon', x: 48, y: 61, n: 5, spread: 50 });
       B.lampAt(32.6, 62); B.lampAt(59.6, 62); B.lampAt(45, 67); B.lampAt(49.2, 67);
@@ -174,7 +173,6 @@
       B.npc({ id: 'cr-r2', x: 60, y: 47.5, role: 'run', speed: 100, seed: 909, look: look(909, { top: '#4f7fe0', bottom: 'shorts', hat: 'cap' }), route: [[50, 47.6], [88, 47.4], [50, 47.6], [20, 47.4]] });
       B.npc({ id: 'cr-r3', x: 36, y: 55, role: 'run', speed: 70, seed: 910, look: look(910, { top: '#ff8fb0', hairC: '#c8c8c8' }), route: [[47, 55], [36, 55], [27.5, 57.2], [36, 55], [58, 55], [65, 57.2], [58, 55]] });
       B.animal({ kind: 'cat', x: 21.6, y: 57.8, col: '#e8a050' }); B.animal({ kind: 'cat', x: 76, y: 59.4, col: '#2c2c3a' });
-      B.gates; // racine sans passage
 
       /* ============ LE SENTIER DES 30 MINUTES ============ */
       // bornes minute le long de la boucle (repère du quartier)
@@ -353,6 +351,11 @@
       R.spawn = { x: 47 * T, y: 62.6 * T };
 
       /* ================= VÉGÉTATION ================= */
+      // aucun arbre ne pousse juste devant un objet à découvrir
+      const _tree = B.tree, _pine = B.pine;
+      const hides = (tx, ty) => S.some(s => Math.abs(tx * T - s.ent.x) < 40 && ty * T - s.ent.y > 0 && ty * T - s.ent.y < 84);
+      B.tree = (x, y, o) => hides(x, y) ? null : _tree(x, y, o);
+      B.pine = (x, y, o) => hides(x, y) ? null : _pine(x, y, o);
       // pied et haut des terrasses
       for (let x = 30; x < W - 1; x++) {
         if ((x >= 43 && x <= 48) || (x >= 75 && x <= 80)) continue;
@@ -381,6 +384,7 @@
         if (rng() < 0.8) { const tf = ART.tuft(rng.int(1, 30), rng() < 0.4); B.ent({ type: 'sprite', x: x * T, y: y * T, frames: tf.frames, fps: 0.7 + rng() * 0.6, ax: 5, ay: tf.h - 1, z: -6 }); }
         else { const fp = ART.flowerPatch(rng.int(1, 30), rng.pick(['#ff8fb0', '#ffd75e', '#fff6e8', '#9fb8ff', '#c8a0ff'])); B.decal(fp.cv, x * T, y * T, 1); }
       }
+      B.tree = _tree; B.pine = _pine;
       return B;
     }
   };

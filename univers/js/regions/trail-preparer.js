@@ -46,7 +46,7 @@
       B.blob(16, 10, 16, 12, M.FOREST, 0.25); B.blob(34, 8, 8, 9, M.FOREST, 0.25);
       B.blob(45, 62, 18, 7, M.MEADOW, 0.3);
       B.blob(12, 44, 6, 4, M.MEADOW, 0.3); B.blob(76, 40, 9, 6, M.MEADOW, 0.3); B.blob(68, 4, 10, 4, M.MEADOW, 0.3);
-      B.blob(6, 62, 5, 5, M.FOREST, 0.3); B.blob(84, 70, 6, 3, M.FOREST, 0.3); B.blob(34, 34, 3, 3, M.FOREST, 0.3);
+      B.rect(8, 63, 70, 10, M.GRASS); B.blob(3, 66, 4, 5, M.FOREST, 0.3); B.blob(86, 70, 4, 3, M.FOREST, 0.3); B.blob(34, 34, 3, 3, M.FOREST, 0.3);
       // camp de base : place d'appel, allées, parking
       B.disc(45, 61, 6, M.GRAVEL);
       B.path([[45, 74], [45, 67]], 3, M.ASPHALT); B.rect(34, 68, 22, 4, M.ASPHALT);
@@ -131,7 +131,7 @@
       chest(N.root, 12.6, 63.4, '#e6c06a');
       // arrivée : parking et navette
       const bus = B.prop('busStop', 51.6, 68.2, [], { sw: 66, sh: 8 }); B.light(bus.x + 10, bus.y - 30, 50, '#ffe7a8', 0.6, { night: true });
-      B.prop('car', 36, 70.8, ['#e25a5a', 4], { sw: 56, sh: 12 }); B.sprite(40, 71.2, ART.van('#2f6f9a'), { sw: 70, sh: 14 }); B.prop('car', 55, 71, ['#ffd84f', 7], { sw: 56, sh: 12 });
+      B.prop('car', 36, 69.8, ['#e25a5a', 4], { sw: 56, sh: 12 }); B.sprite(39.6, 70.2, ART.van('#2f6f9a'), { sw: 70, sh: 14 }); B.prop('car', 55.4, 70, ['#ffd84f', 7], { sw: 56, sh: 12 });
       HIKE(42.4, 67, [['CAMP DE BASE', '0H01'], ['CABANE DU PLAN', '0H10'], ['BIVOUAC', '1H05']]);
       for (const [x, y] of [[33, 66.6], [57.6, 66.6], [39, 56], [51, 56], [12, 62.4], [76, 62.4], [45, 52.6]]) B.lampAt(x, y);
       B.string(39 * T, 56 * T - 44, 51 * T, 56 * T - 44, { bibs: true, sag: 16, cols: ['#e25a5a', '#ffd84f', '#4f7fe0', '#7cc46a', '#f3ead6'] });
@@ -217,7 +217,7 @@
       const mat = B.prop('rolledMat', 14.6, 48.8, ['#a66bff'], { sw: 30, sh: 6 });
       slot(N.renfo, ['concept'], mat, ['tapis', 'quand faire']);
       B.prop('rolledMat', 17.2, 48.6, ['#3fa7a0'], { sw: 30, sh: 6 });
-      const calf = B.prop('calfStatue', 4.6, 43.6, [], { sw: 28, sh: 10 });
+      const calf = B.prop('calfMonument', 4.6, 43.6, [], { sw: 28, sh: 10 });
       slot(N.renfo, ['secret'], calf, ['statue', 'mollet']);
       const atelier = chalet(4.6, 31, { w: 160, wallH: 56, sign: 'ATELIER DES GAINÉS', signStyle: 'board', signColor: '#7a2a20', door: 'double', seed: 87, roofRamp: 'roofS', roof: 'slate' });
       slot(N.renfo, ['experience', 'ressource'], atelier, ['club', 'séances']);
@@ -334,6 +334,11 @@
       R.spawn = { x: 45 * T, y: 69.4 * T };
 
       /* ================= VÉGÉTATION ================= */
+      // aucun arbre ne pousse juste devant un objet à découvrir
+      const _tree = B.tree, _pine = B.pine;
+      const hides = (tx, ty) => S.some(s => Math.abs(tx * T - s.ent.x) < 40 && ty * T - s.ent.y > 0 && ty * T - s.ent.y < 84);
+      B.tree = (x, y, o) => hides(x, y) ? null : _tree(x, y, o);
+      B.pine = (x, y, o) => hides(x, y) ? null : _pine(x, y, o);
       for (let x = 1; x < W - 1; x++) {
         if ((x >= 42 && x <= 47) || (x >= 68 && x <= 72)) continue;
         if (rng() < 0.3) B.bush(x + rng() * 0.6, e2[x] + 2.5, { r: rng.int(8, 11), wide: 1.2 });
@@ -341,8 +346,9 @@
         if (x >= 40 && !(x >= 56 && x <= 66) && rng() < 0.3) B.bush(x + 0.5, e4[x] + 2.5, { r: rng.int(8, 10), wide: 1.2, kind: 'leafB' });
         if (x >= 52 && !(x >= 74 && x <= 79) && rng() < 0.3) B.bush(x + 0.5, e6[x] + 2.5, { r: rng.int(8, 10), wide: 1.2, kind: 'leafB' });
       }
+      for (let x = 8.6; x < 78; x += 1.5) { if (x > 41 && x < 49) continue; B.bush(x, 72.6 + rng() * 0.3, { r: rng.int(9, 11), wide: 1.1, kind: rng() < 0.5 ? 'leafB' : 'leaf' }); }
       B.forestFill(0.7, ['leaf', 'leafB', 'leafB'], 0.45);
-      const keep = [[30, 54, 32, 14], [3, 30, 22, 20], [28, 36, 30, 14], [38, 14, 50, 14], [52, 1, 37, 11]];
+      const keep = [[8, 54, 70, 19], [3, 30, 22, 20], [28, 36, 30, 14], [38, 14, 50, 14], [52, 1, 37, 11]];
       B.scatter(2, 2, 86, 70, 150, 2.8, (x, y) => {
         if (keep.some(k => x > k[0] && x < k[0] + k[2] && y > k[1] && y < k[1] + k[3]) && rng() < 0.85) return;
         const h = WORLD.heightAt(R, x * T, y * T); const r = rng();
@@ -358,6 +364,7 @@
         if (rng() < 0.8) { const tf = ART.tuft(rng.int(1, 30), rng() < 0.4); B.ent({ type: 'sprite', x: x * T, y: y * T, frames: tf.frames, fps: 0.7 + rng() * 0.6, ax: 5, ay: tf.h - 1, z: -6 }); }
         else { const fp = ART.flowerPatch(rng.int(1, 30), rng.pick(['#ff8fb0', '#ffd75e', '#fff6e8', '#9fb8ff', '#c8a0ff'])); B.decal(fp.cv, x * T, y * T, 1); }
       }
+      B.tree = _tree; B.pine = _pine;
       return B;
     }
   };
