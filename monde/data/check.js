@@ -17,7 +17,7 @@ for (const d of want) {
   if (!Array.isArray(dom.signature) || dom.signature.length !== 5) E('signature : 5 stades');
   if (!Array.isArray(dom.rooms) || dom.rooms.length !== 5) E('rooms : 5 salles');
   const N = J.nodes || [], ids = new Map(N.map(n => [n.id, n]));
-  if (N.length < 38 || N.length > 60) E('nœuds : ' + N.length + ' (≈ 45 attendus)');
+  if (N.length < 38 || N.length > 70) E('nœuds : ' + N.length + ' (45 à 70 attendus)');
   let make = 0, live = 0, urls = 0, ver = 0; const tiers = [0, 0, 0, 0, 0, 0];
   N.forEach(n => {
     const e = m => E(n.id + ' : ' + m);

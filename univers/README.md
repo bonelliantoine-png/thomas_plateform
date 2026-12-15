@@ -6,7 +6,7 @@ Jeu d'exploration en pixel art (vue 3/4 façon Eastward), navigateur et mobile. 
 
 Ouvrir `univers/index.html` (double-clic, `file://` suffit). Aucune dépendance hors Google Fonts.
 
-Paramètres d'adresse utiles : `?admin=1` (tous les passages ouverts), `?region=trail-terrain`, `?hour=22` (heure fixe), `?at=44,40` (position en tuiles), `?fresh=1` (partie neuve).
+Paramètres d'adresse utiles : `?admin=1` (tous les passages ouverts), `?region=trail-terrain`, `?hour=22` (heure fixe), `?at=44,40` (position en tuiles), `?fresh=1` (partie neuve), `?nocine=1` (voyage sans cinématique, pour les tests).
 
 ## Jouer
 
@@ -29,9 +29,11 @@ univers/
   js/art/               peintres : sol par morceaux (terrain), végétation (flora), bâtiments 3/4 (build), accessoires (props*), personnages et animaux (chars)
   js/game/              moteur (engine), constructeur de régions et collisions (world), liaison contenu ↔ décor et passages gardés (content), habitants (npc), son procédural (audio), sauvegarde (state)
   js/regions/           une région par branche : <planète>-<branche>.js
-  js/ui/                interface (ui), mini-jeux (games, games-data), écrans carnet, carte, village (screens)
+  js/ui/                interface (ui), visuels animés des fiches (visuals), articles « J'en veux plus ! » (articles),
+                        mini-jeux (games, games-data), carnet et village (screens), vues Univers et Planète et cinématique (maps),
+                        progression : objets signature, village qui grandit, coffre, journal, office du tourisme (progress)
   js/data.js            sujets, ressources et quêtes réelles (généré depuis monde/data par tools/build-data.js)
-  content/              concepts, habitants, objets, secrets rédigés par région
+  content/              concepts, habitants, objets, secrets rédigés par région ; content/articles/ : articles par région (format : FORMAT.md)
   tools/                atelier : planches de sprites, vue d'ensemble d'une carte, captures, test de bout en bout
 ```
 
@@ -41,6 +43,14 @@ univers/
 
 ```bash
 node univers/tools/e2e.js
+```
+
+```bash
+node univers/tools/layout.js
+```
+
+```bash
+node univers/tools/articles.js
 ```
 
 ```bash
