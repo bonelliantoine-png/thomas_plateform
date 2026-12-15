@@ -115,18 +115,15 @@
     return rampPick(SW, v, x, y);
   }
   function cobble(R, x, y, s) {
-    const vo = voronoi(x, y, 10, s + 70);
+    const vo = voronoi(x, y * 1.25, 12, s + 70);
     const e = vo.d2 - vo.d1;
-    if (e < 1.15) {
-      if (hash2(vo.id, 3, s) < 0.18) return G[3];
-      return S[1];
-    }
+    const st = fbm(x / 60, y / 60, s + 72, 2);
+    if (e < 1.0) return hash2(vo.id, 3, s) < 0.12 ? G[3] : SW[2];
     const t = hash2(vo.id, 2, s);
-    let v = 0.42 + t * 0.22 + ((vo.cy - y) + (vo.cx - x)) * 0.025;
-    if (e < 2.2 && y > vo.cy) v -= 0.12;
-    if (e < 2.2 && y < vo.cy) v += 0.08;
-    v += (hash2(x, y, s + 71) - 0.5) * 0.06;
-    return rampPick(S, Math.max(0, Math.min(1, v)), x, y);
+    let v = 0.56 + (t - 0.5) * 0.12 + (st - 0.5) * 0.25;
+    if (e < 2.2 && y > vo.cy / 1.25) v -= 0.08;
+    if (e < 2.2 && y < vo.cy / 1.25) v += 0.07;
+    return rampPick(SW, Math.max(0, Math.min(1, v)), x, y, 0.3);
   }
   function plaza(R, x, y, s, ramp = RAMPS.stoneW) {
     const row = Math.floor(y / 16), off = (row & 1) * 16;

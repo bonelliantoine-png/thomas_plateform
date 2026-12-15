@@ -231,6 +231,10 @@
     objet(it, b, a) {
       const o = it.data;
       b.append(h('p', { class: 'kick' }, o.desc || ''));
+      if (it.village) {
+        a.append(h('button', { class: 'btn', onclick: () => { UI.closeSheet(); VILLAGE.place(o); } }, 'Déplacer devant moi'), h('button', { class: 'btn ghost', onclick: () => { UI.closeSheet(); VILLAGE.pickup(o); } }, 'Ranger'));
+        return;
+      }
       const has = SAVE.has(it.id);
       const btn = h('button', { class: 'btn' + (has ? ' done' : ''), onclick: () => { if (SAVE.collect(it.id)) { AUDIO.blip('discover'); UI.toast(`<b>Objet</b> ${esc(o.name)} rangé dans ton village`, 'objet'); btn.classList.add('done'); btn.textContent = '✓ Dans ton village'; } } }, has ? '✓ Dans ton village' : 'Rapporter au village');
       a.append(btn);
@@ -350,7 +354,16 @@
     );
     UI.full('Réglages', body);
   };
-  UI.village = function () { if (window.VILLAGE) VILLAGE.open(); };
+  UI.village = function () { if (GAME.R.village) VILLAGE.inventory(); else VILLAGE.open(); };
+  UI.exit = function (ex) {
+    GAME.keys.clear(); GAME.path = null;
+    if (ex.to === 'planete') { MAP.open(GAME.R.planet); return; }
+    if (window.REGIONS && REGIONS[ex.to]) { UI.toast(`Direction : <b>${esc(ex.label)}</b>`); MAP.travel(ex.to); }
+    else { UI.toast(`${esc(ex.label)} : bientôt accessible`); MAP.open(GAME.R.planet); }
+    // recule d'un pas pour ne pas rester sur la sortie
+    const P = GAME.player; const cx = (ex.x + ex.w / 2) * TER.T, cy = (ex.y + ex.h / 2) * TER.T; const dx = P.x - cx, dy = P.y - cy;
+    if (Math.abs(dx) > Math.abs(dy)) P.x += Math.sign(cx < GAME.R.W * 16 ? 1 : -1) * 48; else P.y += (cy < GAME.R.H * 16 ? 48 : -48);
+  };
   UI.map = function () { if (window.MAP) MAP.open(); };
   UI.carnet = function (focus) { if (window.CARNET) CARNET.open(focus); };
 })();

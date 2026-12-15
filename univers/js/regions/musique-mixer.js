@@ -57,8 +57,8 @@
       B.rect(38, 35, 13, 5, M.DANCE);
       B.path([[44.5, 47], [44.5, 50]], 4, M.PLAZA);
       // allées
-      B.path([[31, 39], [3, 39]], 3, M.COBBLE);
-      B.path([[57, 39], [62, 40], [86, 40]], 3, M.DIRT);
+      B.path([[31, 39], [0, 39]], 3, M.COBBLE);
+      B.path([[57, 39], [62, 40], [88, 40]], 3, M.DIRT);
       B.path([[44, 30], [44, 24]], 4, M.PLAZA);
       /* --- quartier du Tempo (ouest) --- */
       B.path([[14.5, 25], [14.5, 52]], 3, M.COBBLE);
@@ -93,7 +93,7 @@
       B.decal(ART.rails(88 * T), 0, 60 * T - 6, 1);
       const train = B.sprite(10, 62.2, ART.train('#3f7a55'), { sw: 200, sh: 30, shadow: false });
       // gare
-      const gare = B.building(38, 57, { w: 224, roof: 'tile', wall: 'plaster', wallColor: '#b9a487', sign: 'GARE DU PLATEAU', signStyle: 'board', signColor: '#2f4f6f', door: 'double', doorW: 26, windows: 4, extras: ['plants', 'lights'], seed: 11, chimney: 1, flowerbox: 1 });
+      const gare = B.building(38, 57, { w: 224, wallH: 70, roof: 'tile', wall: 'plaster', wallColor: '#b9a487', sign: 'GARE DU PLATEAU', signStyle: 'board', signColor: '#2f4f6f', door: 'double', doorW: 26, windows: 4, extras: ['plants', 'lights'], seed: 11, chimney: 1, flowerbox: 1 });
       B.prop('bench', 33, 58.8, [], { sw: 32, sh: 6 });
       B.prop('bench', 55, 58.8, [], { sw: 32, sh: 6 });
       B.lampAt(31, 59.6); B.lampAt(58, 59.6); B.lampAt(37, 59.6); B.lampAt(52, 59.6);
@@ -107,7 +107,7 @@
 
       // ----- PLACE DU MIXER -----
       const ecole = B.building(28, 30, { w: 160, roof: 'metal', wall: 'concrete', wallColor: '#6f8aa0', sign: 'ÉCOLE DE DJ', signStyle: 'neon', signColor: '#ff4fa0', door: 'glass', doorW: 22, extras: ['banner', 'skylight', 'posters'], seed: 9, dish: 1, windows: 2 });
-      const cafe = B.building(52, 30, { w: 160, roof: 'tile', roofRamp: 'roofB', wall: 'brick', sign: 'CAFÉ CROSSFADE', signStyle: 'wood', awning: '#3fa7a0', awningW: 60, shop: true, door: 'glass', extras: ['plants', 'ac', 'lights'], seed: 21, windows: 2 });
+      const cafe = B.building(52, 30, { w: 160, wallH: 84, roof: 'tile', roofRamp: 'roofB', wall: 'brick', sign: 'CAFÉ CROSSFADE', signStyle: 'wood', awning: '#3fa7a0', awningW: 60, shop: true, door: 'glass', extras: ['plants', 'ac', 'lights'], seed: 21, windows: 2 });
       slot(N.root, ['experience', 'ressource'], ecole, ['école', 'cours', 'stage']);
       slot(N.root, ['concept', 'experience'], cafe, ['café', 'rencontre']);
       // scène
@@ -176,11 +176,11 @@
       B.npc({ id: 'walks0', x: 44, y: 52, role: 'wander', area: [40, 48, 10, 10], seed: 70 });
 
       // ----- QUARTIER DU TEMPO -----
-      const repet = B.building(4, 37.6, { w: 192, roof: 'tile', wall: 'brick', sign: 'SALLE DE RÉPÉT', signStyle: 'neon', signColor: '#52f2ff', door: 'double', windows: 3, extras: ['posters', 'graffiti', 'ac'], seed: 31, chimney: 1 });
-      const matos = B.building(17.6, 37.6, { w: 160, roof: 'slate', wall: 'plaster', wallColor: '#d9c9a8', sign: 'MATOS DJ', signStyle: 'wood', shop: true, door: 'glass', awning: '#e25a5a', awningW: 56, extras: ['plants'], seed: 33 });
+      const repet = B.building(4, 37.6, { w: 192, wallH: 84, roof: 'tile', wall: 'brick', sign: 'SALLE DE RÉPÉT', signStyle: 'neon', signColor: '#52f2ff', door: 'double', windows: 3, extras: ['posters', 'graffiti', 'ac'], seed: 31, chimney: 1 });
+      const matos = B.building(17.6, 37.6, { w: 160, wallH: 84, roof: 'slate', wall: 'plaster', wallColor: '#d9c9a8', sign: 'MATOS DJ', signStyle: 'wood', shop: true, door: 'glass', awning: '#e25a5a', awningW: 56, extras: ['plants'], seed: 33 });
       slot(N.bases, ['experience', 'ressource'], repet, ['cours', 'studio', 'répétition', 'salle']);
       slot(N.bases, ['concept'], matos, ['pitch', 'matériel', 'platine', 'contrôleur', 'fader']);
-      B.building(4, 30.6, { w: 128, roof: 'tile', wall: 'plaster', wallColor: '#c9b8d8', windows: 2, flowerbox: 1, seed: 35, extras: ['plants'] });
+      B.building(4, 30.6, { w: 128, wallH: 84, roof: 'tile', wall: 'plaster', wallColor: '#c9b8d8', windows: 2, flowerbox: 1, seed: 35, extras: ['plants'] });
       B.building(19.4, 30.6, { w: 128, roof: 'slate', wall: 'wood', windows: 2, seed: 37, chimney: 1, extras: ['pipes'] });
       const metro = B.sprite(14.5, 32.2, ART.metronome(), { fps: 0, sw: 30, sh: 10, ent: { frameFn: null } });
       metro.frameFn = t => { const ph = (t * 124 / 60) * Math.PI; return ART.metronome().frames[Math.round((Math.sin(ph) + 1) * 4)]; };
@@ -278,8 +278,8 @@
       B.animal({ kind: 'cat', x: 10.4, y: 20, col: '#efe6d6' });
 
       // ----- RUE DES DISQUAIRES -----
-      const d1 = B.building(57, 12, { w: 160, roof: 'tile', wall: 'plaster', wallColor: '#e0c8a0', sign: 'DIGGERS', signStyle: 'neon', signColor: '#ffd84f', shop: true, door: 'glass', awning: '#7a5ad8', awningW: 60, extras: ['posters', 'plants'], seed: 41 });
-      const d2 = B.building(63, 12, { w: 160, roof: 'slate', wall: 'brick', sign: 'VINYL BAR', signStyle: 'neon', signColor: '#ff4fa0', door: 'double', windows: 2, extras: ['lights', 'ac'], seed: 43, chimney: 1 });
+      const d1 = B.building(57, 12, { w: 160, wallH: 84, roof: 'tile', wall: 'plaster', wallColor: '#e0c8a0', sign: 'DIGGERS', signStyle: 'neon', signColor: '#ffd84f', shop: true, door: 'glass', awning: '#7a5ad8', awningW: 60, extras: ['posters', 'plants'], seed: 41 });
+      const d2 = B.building(63, 12, { w: 160, wallH: 84, roof: 'slate', wall: 'brick', sign: 'VINYL BAR', signStyle: 'neon', signColor: '#ff4fa0', door: 'double', windows: 2, extras: ['lights', 'ac'], seed: 43, chimney: 1 });
       const d3 = B.building(69, 12, { w: 128, roof: 'tile', roofRamp: 'roofG', wall: 'wood', sign: 'RÉPARATION', signStyle: 'board', signColor: '#c0405a', shop: true, door: 'glass', windows: 1, seed: 45, extras: ['pipes'] });
       const d4 = B.building(74, 12, { w: 256, roof: 'metal', wall: 'concrete', wallColor: '#8a7f9a', sign: 'PRESSAGE', signStyle: 'neon', signColor: '#52f2ff', door: 'shutter', doorW: 30, windows: 3, extras: ['vents', 'pipes', 'graffiti', 'skylight'], seed: 47, antenna: 1 });
       slot(N.vinyle, ['experience', 'ressource'], d1, ['disquaire', 'acheter', 'diguer', 'chercher']);
@@ -425,6 +425,12 @@
       B.house(60, 30.8, { seed: 9, w: 128 }); B.house(60.6, 52.6, { seed: 10, w: 128, b: { sign: 'LIBRAIRIE', signStyle: 'wood', shop: true, door: 'glass', awning: '#2f6f9a' } });
       B.decal(ART.puddle(5), 47 * T, 49.4 * T, 0.8);
       B.decal(ART.manhole(), 42 * T, 49.6 * T, 1);
+      // poteaux et câbles le long des rues
+      B.poles([[3.2, 42.2], [12.4, 42.4], [25.6, 42.2]]);
+      B.poles([[16.8, 26], [16.8, 36.8]]);
+      B.poles([[59.6, 43.6], [68, 43], [78, 43.2]]);
+      B.poles([[57.4, 16], [66.6, 16.2], [75.4, 16.2], [86.2, 16]]);
+      B.poles([[29.8, 52.6], [42.6, 52.8]]);
       // projecteurs de piste (nuit)
       const dfx = 44.5 * T, dfy = 37.5 * T;
       for (const [k, col] of [[0, '#ff4fa0'], [1, '#52f2ff'], [2, '#a66bff'], [3, '#ffd84f']]) B.light(dfx, dfy, 70, col, 1.1, { night: true, move: t => ({ x: dfx + Math.sin(t * 0.9 + k * 1.7) * 160, y: dfy + Math.cos(t * 1.3 + k * 2.1) * 56 }) });

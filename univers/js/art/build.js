@@ -6,6 +6,7 @@
   const ART = window.ART = window.ART || {};
   const INK = PX.INK;
   const WARM = ['#ffcf7a', '#ffb45c', '#ffe3a3'].map(hex);
+  const M5 = RAMPS.metal;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
@@ -86,6 +87,27 @@
       b.set(x0 + x, y0 + y, rampPick(ramp, clamp(v), x0 + x, y0 + y));
     }
     return ramp;
+  }
+
+  /* patine : coulures, taches, réparations, pied de mur sale et herbes folles */
+  function weather(b, x0, y0, w, h, seed) {
+    const rng = PX.rng(seed * 13 + 1);
+    const dark = PX.hex('#1d1830'), light = PX.hex('#fff2d8');
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const X = x0 + x, Y = y0 + y; const c = b.get(X, Y); if (!c) continue;
+      const st = PX.fbm(x / 22, y / 16, seed + 31, 2);
+      let k = 0;
+      if (st > 0.64) k = 0.12; else if (st < 0.3) k = -0.08;
+      k += Math.max(0, (y - (h - 9)) / 9) * 0.22;
+      if (k > 0) b.set(X, Y, PX.mix(c, dark, k) | 0xff000000); else if (k < 0) b.set(X, Y, PX.mix(c, light, -k) | 0xff000000);
+    }
+    // coulures verticales depuis l'avant-toit
+    for (let n = 0; n < Math.floor(w / 9); n++) {
+      const x = x0 + rng.int(2, w - 3), len = rng.int(4, Math.max(5, h * 0.6));
+      for (let y = y0 + 3; y < y0 + 3 + len; y++) { const c = b.get(x, y); if (c) b.set(x, y, PX.mix(c, dark, 0.22 * (1 - (y - y0) / (len + 3))) | 0xff000000); }
+    }
+    // herbes folles au pied
+    for (let x = x0; x < x0 + w; x++) if (hash2(x, seed, 7) < 0.35) { const hh = 1 + Math.floor(hash2(x, seed, 8) * 4); for (let k = 0; k < hh; k++) b.set(x, y0 + h - 1 - k + 4, RAMPS.grass[3 + (k === hh - 1 ? 2 : 0)]); }
   }
 
   /* fenêtre : cadre, vitre avec reflet diagonal, intérieur chaud émissif */
@@ -191,6 +213,7 @@
       const ry = top, wy = top + roofD + eave;
       // mur
       wallFill(b, X, wy, w, wallH, o.wall || 'plaster', o.wallColor, seed);
+      if (o.weather !== false) weather(b, X, wy, w, wallH, seed);
       // soubassement
       for (let i = 0; i < w; i++) for (let j = 0; j < 5; j++) b.set(X + i, wy + wallH + j, rampPick(RAMPS.stone, j === 0 ? 0.7 : 0.35 - j * 0.04 + (hash2(i >> 2, j, seed) - 0.5) * 0.1, i, j));
       // toit
@@ -225,15 +248,21 @@
         slots.push(best);
       }
       const frame = o.frame ? PX.rampFrom(o.frame, 7) : RAMPS.wood;
+      // étage : une rangée de fenêtres au-dessus quand le mur est haut
+      if (wallH >= 76) {
+        const n2 = Math.max(2, Math.floor((w - 16) / (14 + 16)));
+        for (let k = 0; k < n2; k++) { const x = X + 10 + Math.round(k * (w - 34) / Math.max(1, n2 - 1)); windowAt(b, g, x, wy + 10, 14, 16, { frame, lit: lit && rng() < 0.7, curtain: rng() < 0.4 ? '#c05a6a' : null, seed: x }); if (o.flowerbox || rng() < 0.3) { const fy = wy + 29; b.rect(x - 1, fy, 16, 3, RAMPS.wood[3]); for (let i = 0; i < 14; i += 2) { b.set(x + i, fy - 1, RAMPS.grass[4]); b.set(x + i + 1, fy - 2, hex(rng() < 0.5 ? '#ff8fb0' : '#ffd75e')); } } }
+        b.hline(X, X + w - 1, wy + 36, RAMPS.stone[5]); b.hline(X, X + w - 1, wy + 37, RAMPS.stone[2]);
+      }
       for (const sx of slots) {
-        windowAt(b, g, sx, o.shop ? wy + wallH - winH - 6 : winY, winW, winH, { frame, shop: !!o.shop, lit: lit && rng() < 0.85, curtain: o.curtain || (rng() < 0.3 ? '#c05a6a' : null), seed: (sx | 0) });
+        windowAt(b, g, sx, o.shop ? wy + wallH - winH - 6 : (wallH >= 76 ? wy + 44 : winY), winW, winH, { frame, shop: !!o.shop, lit: lit && rng() < 0.85, curtain: o.curtain || (rng() < 0.3 ? '#c05a6a' : null), seed: (sx | 0) });
         if (o.flowerbox && !o.shop) { const fy = winY + winH + 3; b.rect(sx - 1, fy, winW + 2, 4, RAMPS.wood[3]); for (let i = 0; i < winW; i += 2) { b.set(sx + i, fy - 1, RAMPS.grass[4]); b.set(sx + i + 1, fy - 2, hex(rng() < 0.5 ? '#ff8fb0' : '#ffd75e')); } }
       }
       doorAt(b, g, doorX, doorY, doorW, doorH, { kind: o.door || 'single', ramp: o.doorColor ? PX.rampFrom(o.doorColor, 7) : RAMPS.wood, lit });
       // auvent
       if (o.awning) awningAt(b, doorX - 6 - (o.awningW ? (o.awningW - doorW - 12) / 2 : 0), wy + wallH - doorH - 12, o.awningW || doorW + 12, o.awning, o.awning2);
       // enseigne
-      let signY = o.signY != null ? wy + o.signY : wy + 3;
+      let signY = o.signY != null ? wy + o.signY : (wallH >= 76 ? wy + 39 : wy + 3);
       if (o.sign) signAt(b, g, o.signX != null ? X + o.signX : doorX + doorW / 2, signY, o.sign, o.signStyle || 'wood', o.signColor);
       // extras
       const ex = o.extras || [];
@@ -246,6 +275,28 @@
       if (ex.includes('vents')) { for (let i = 0; i < 2; i++) { const vx = X + 10 + i * 24, vy = ry + 8; b.rect(vx, vy, 8, 6, RAMPS.metal[4]); b.hline(vx, vx + 7, vy, RAMPS.metal[6]); b.hline(vx, vx + 7, vy + 5, RAMPS.metal[1]); } }
       if (ex.includes('skylight')) { const sx = X + w / 2 - 10, sy = ry + roofD / 2 - 6; b.rect(sx, sy, 20, 12, RAMPS.metal[2]); b.rect(sx + 1, sy + 1, 18, 10, hex('#3f5a7a')); b.line(sx + 3, sy + 9, sx + 9, sy + 2, hex('#9cc0d0')); g.rect(sx + 1, sy + 1, 18, 10, WARM[2]); }
       if (ex.includes('banner')) { const bx = X + 6, by = wy + 6; b.vline(bx, by - 2, by + 24, RAMPS.metal[3]); b.rect(bx + 1, by, 8, 20, hex(o.bannerColor || '#c0405a')); b.rect(bx + 2, by + 2, 6, 3, hex('#ffd84f')); b.vline(bx + 9, by, by + 19, hex('#6a1f33')); }
+      // gouttière et descente
+      if (o.roof !== 'flat') { for (let i = -2; i < w + 2; i++) { b.set(X + i, wy + 1, M5[5]); b.set(X + i, wy + 2, M5[2]); } const dx = X + (seed % 2 ? w - 3 : 1); b.vline(dx, wy + 2, wy + wallH + 3, M5[4]); b.vline(dx + 1, wy + 2, wy + wallH + 3, M5[2]); b.hline(dx - 1, dx + 2, wy + wallH + 3, M5[3]); }
+      // bric-à-brac de façade, choisi par la graine
+      if (o.clutter !== false) {
+        const r2 = PX.rng(seed * 7 + 3);
+        const pool = ['meter', 'lantern', 'vbanner', 'wires', 'crates', 'roofTank', 'roofAC', 'plantpot', 'bikeRack'];
+        const picks = new Set(); const n = 2 + (w > 140 ? 2 : 1);
+        while (picks.size < n) picks.add(r2.pick(pool));
+        const leftOfDoor = doorX - X > 30, rightOfDoor = X + w - (doorX + doorW) > 30;
+        const sideX = rightOfDoor ? doorX + doorW + 6 : leftOfDoor ? doorX - 16 : X + 4;
+        for (const k of picks) {
+          if (k === 'meter') { const mx = sideX, my = wy + wallH - 26; b.rect(mx, my, 9, 11, M5[5]); b.rect(mx + 1, my + 1, 7, 9, M5[3]); b.ellipse(mx + 4.5, my + 4, 2.4, 2.4, PX.hex('#e8e2d6')); b.set(mx + 4, my + 4, INK); b.vline(mx + 4, my + 11, wy + wallH, M5[2]); }
+          if (k === 'lantern' && lit) { const lx = doorX - 6, ly = doorY - 10; b.hline(lx - 2, lx + 2, ly - 2, M5[2]); b.rect(lx - 2, ly, 5, 6, M5[2]); b.rect(lx - 1, ly + 1, 3, 4, PX.hex('#ffe7a8')); g.rect(lx - 1, ly + 1, 3, 4, PX.hex('#ffcf7a')); }
+          if (k === 'vbanner') { const bx = X + w - 14, by = wy + 8; const C = PX.rampFrom(r2.pick(['#c0405a', '#2f6f9a', '#e6a040', '#3f7a55']), 5); b.hline(bx - 1, bx + 9, by - 1, M5[4]); b.rect(bx, by, 9, 26, C[2]); b.vline(bx, by, by + 25, C[3]); b.vline(bx + 8, by, by + 25, C[1]); for (let q = 0; q < 3; q++) b.rect(bx + 2, by + 4 + q * 7, 5, 4, PX.hex('#f3ead6')); b.set(bx + 2, by + 26, C[1]); b.set(bx + 6, by + 26, C[1]); }
+          if (k === 'wires') { const ax = X + 6 + r2.int(0, w - 20); for (let q = 0; q < 2; q++) { for (let y = wy + 3; y < wy + wallH - 4; y++) b.set(ax + q * 2 + Math.round(Math.sin(y / 6 + q) * 0.6), y, M5[1]); } b.rect(ax - 1, wy + wallH - 8, 6, 5, M5[3]); }
+          if (k === 'crates') { const cx0 = X + w - 20; for (let q = 0; q < 2; q++) { const cy0 = wy + wallH - 9 - q * 7; b.rect(cx0 + q * 3, cy0, 11, 8, RAMPS.wood[4]); b.hline(cx0 + q * 3, cx0 + q * 3 + 10, cy0, RAMPS.wood[6]); b.vline(cx0 + q * 3 + 5, cy0, cy0 + 7, RAMPS.wood[2]); } }
+          if (k === 'roofTank' && o.roof !== 'flat') { const tx = X + Math.round(w * 0.3), ty = ry + 4; b.rect(tx, ty, 14, 12, M5[5]); b.vline(tx, ty, ty + 11, M5[7]); b.vline(tx + 13, ty, ty + 11, M5[2]); b.ellipse(tx + 7, ty, 7, 2.5, M5[6]); b.hline(tx, tx + 13, ty + 6, M5[3]); }
+          if (k === 'roofAC') { const ax = X + Math.round(w * 0.62), ay = ry + 6; b.rect(ax, ay, 16, 10, M5[6]); b.rect(ax + 2, ay + 2, 8, 6, M5[3]); b.ellipse(ax + 6, ay + 5, 3, 3, M5[2]); b.hline(ax, ax + 15, ay, M5[7]); b.hline(ax, ax + 15, ay + 9, M5[2]); }
+          if (k === 'plantpot') { const px0 = sideX + 2, py0 = wy + wallH - 8; b.rect(px0, py0, 8, 8, RAMPS.brick[4]); b.hline(px0, px0 + 7, py0, RAMPS.brick[5]); b.ellipse(px0 + 4, py0 - 5, 6, 6, (x, y, dx, dy) => rampPick(RAMPS.leaf, clamp(0.62 - dx * 0.35 - dy * 0.4), x, y)); }
+          if (k === 'bikeRack') { const bx = X + 4, by = wy + wallH - 2; for (let q = 0; q < 3; q++) b.ellipse(bx + 4 + q * 7, by - 5, 3.2, 4, (x, y, dx, dy) => Math.hypot(dx, dy) > 0.7 ? M5[4] : 0); }
+        }
+      }
       b.outline(INK, { sides: 'lrb' });
       return { cv: b.canvas(), glow: g.canvas(), w: w + 8, h: h + 2, X, wallTop: wy, base: wy + wallH + 5, doorX: doorX + doorW / 2, doorY: wy + wallH };
     });

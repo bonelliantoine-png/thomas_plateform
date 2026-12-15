@@ -240,6 +240,7 @@
         const u = i / n; const x = s.x0 + (s.x1 - s.x0) * u - G.cam.x, y = s.y0 + (s.y1 - s.y0) * u + Math.sin(u * Math.PI) * s.sag - G.cam.y;
         if (x < -4 || y < -4 || x > G.vw + 4 || y > G.vh + 4) continue;
         if (!glowPass) { sctx.fillStyle = '#1a1622'; sctx.fillRect(Math.round(x), Math.round(y), 1, 1); }
+        if (s.cable) continue;
         if (i % 4 === 2) {
           const col = s.cols[(i / 4 | 0) % s.cols.length];
           const on = (Math.floor(t * 2) + (i / 4 | 0)) % 5 !== 0;
@@ -411,6 +412,8 @@
     // quartier
     const z = G.R.zones.find(z => P.x >= z.x * T && P.x < (z.x + z.w) * T && P.y >= z.y * T && P.y < (z.y + z.h) * T);
     if (z !== G.lastZone) { G.lastZone = z; if (z) UI.zone(z); }
+    const ex = G.R.exits.find(e => P.x >= e.x * T && P.x < (e.x + e.w) * T && P.y >= e.y * T && P.y < (e.y + e.h) * T);
+    if (ex && ex !== G.lastExit && G.t > 1) { G.lastExit = ex; UI.exit(ex); } else if (!ex) G.lastExit = null;
     AUDIO.update && AUDIO.update(G);
     SAVE.tick && SAVE.tick(dt);
     render(G.t);

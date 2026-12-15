@@ -4,6 +4,7 @@
   'use strict';
   const { RAMPS, rampPick, hash2, voronoi, hex } = PX;
   const ART = window.ART = window.ART || {};
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
 
   /* feuillage : union de bulles, chacune ombrée comme une sphère, texturée de grappes */
   function canopy(b, blobs, ramp, seed, opts = {}) {
@@ -92,6 +93,39 @@
     });
   };
 
+  /* conifère : étages triangulaires, ombres indigo, pointes claires */
+  ART.pine = function (opts = {}) {
+    const { h = 96, seed = 1, kind = 'leafB' } = opts;
+    return PX.cached(`pine:${h}:${seed}:${kind}`, () => {
+      const ramp = RAMPS[kind] || RAMPS.leafB;
+      const rng = PX.rng(seed);
+      const w = Math.round(h * 0.62), cx = w / 2;
+      const trunkH = Math.round(h * 0.16);
+      const tb = PX.buf(w, h);
+      trunk(tb, cx, h - trunkH - 6, h - 3, 6, seed);
+      tb.outline(0, { auto: true });
+      const cb = PX.buf(w, h - trunkH + 2);
+      const tiers = 5 + Math.floor(rng() * 2);
+      for (let k = tiers - 1; k >= 0; k--) {
+        const ty = 4 + (k / tiers) * (h - trunkH - 16), bh = (h - trunkH) / tiers * 1.55;
+        const half = (w / 2 - 3) * (0.35 + 0.65 * (k + 1) / tiers);
+        for (let y = Math.floor(ty); y < ty + bh && y < cb.h; y++) {
+          const t = (y - ty) / bh;
+          const hw = half * Math.pow(t, 0.8) + (PX.hash2(y, k, seed) - 0.5) * 2;
+          for (let x = Math.floor(cx - hw); x <= cx + hw; x++) {
+            const u = (x - (cx - hw)) / (2 * hw + 0.01);
+            let v = 0.75 - u * 0.55 - t * 0.32 + (PX.hash2(x >> 1, y, seed + k) - 0.5) * 0.16;
+            // franges de branches en dents de scie
+            if (t > 0.82 && ((x + k * 3) % 5) < 2) continue;
+            if (Math.abs(x - cx) < 1 && t < 0.15) v += 0.1;
+            cb.set(x, y, rampPick(ramp, clamp(v), x, y, 0.5));
+          }
+        }
+      }
+      cb.outline(ramp[0]);
+      return { trunk: tb.canvas(), crown: cb.canvas(), w, h, ax: Math.round(cx), ay: h - 3, r: w / 2, crownH: cb.h };
+    });
+  };
   ART.bush = function (opts = {}) {
     const { r = 11, kind = 'leaf', seed = 1, flowers = null, wide = 1.4 } = opts;
     const key = `bush:${r}:${kind}:${seed}:${flowers ? flowers.cols.join() : 0}:${wide}`;

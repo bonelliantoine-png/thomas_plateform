@@ -91,7 +91,7 @@
       const left = x - spr.X;
       const e = B.ent({ type: 'sprite', x: left + spr.w / 2, y: y, cv: spr.cv, glow: spr.glow, ax: spr.w / 2, ay: spr.base, building: true });
       // collision : toute l'emprise, toit compris (on ne passe pas derrière un bâtiment)
-      B.solid(x - 3, y - spr.base + spr.wallTop - (o.roofD || 44) + 6, spr.w - 10, spr.base - spr.wallTop + (o.roofD || 44) - 6);
+      B.solid(x - 3, y - spr.base + spr.wallTop - (o.roofD == null ? 44 : o.roofD) + 6, spr.w - 10, spr.base - spr.wallTop + (o.roofD == null ? 44 : o.roofD) - 6);
       // ombre portée à droite
       B.decal(ART.shadowRect(14, spr.base - spr.wallTop + 6, 0), x + spr.w - 12, y - (spr.base - spr.wallTop) + 2, 0.28);
       B.decal(ART.shadowRect(spr.w - 8, 6, 0), x, y, 0.22);
@@ -106,7 +106,7 @@
       const walls = [['plaster', '#d9c9a8'], ['plaster', '#c9b8d8'], ['plaster', '#b8d0c0'], ['brick', null], ['wood', null], ['plaster', '#e8c8a8'], ['plaster', '#a8c0d8']];
       const [wall, wallColor] = o.wall ? [o.wall, o.wallColor] : r.pick(walls);
       const w = o.w || r.pick([96, 128, 128, 160]);
-      const e = B.building(tx, ty, Object.assign({ w, roof: r.pick(['tile', 'tile', 'slate']), roofRamp: r.pick(['roofR', 'roofS', 'roofB', 'roofG', 'roofR']), wall, wallColor, windows: Math.max(1, Math.floor(w / 48)), flowerbox: r() < 0.6, chimney: r() < 0.5, extras: r() < 0.5 ? ['plants'] : [], seed: o.seed || 1, curtain: r.pick(['#c05a6a', '#4f7fe0', '#ffd84f', null]) }, o.b || {}));
+      const e = B.building(tx, ty, Object.assign({ w, wallH: o.wallH || (r() < 0.45 ? 84 : 56), roof: r.pick(['tile', 'tile', 'slate']), roofRamp: r.pick(['roofR', 'roofS', 'roofB', 'roofG', 'roofR']), wall, wallColor, windows: Math.max(1, Math.floor(w / 48)), flowerbox: r() < 0.6, chimney: r() < 0.5, extras: r() < 0.5 ? ['plants'] : [], seed: o.seed || 1, curtain: r.pick(['#c05a6a', '#4f7fe0', '#ffd84f', null]) }, o.b || {}));
       if (o.garden !== false) {
         const gy = ty + 0.2;
         const cx = e.door.x / T;
@@ -132,6 +132,15 @@
     };
     /* guirlande lumineuse entre deux points (px) */
     B.string = (x0, y0, x1, y1, o = {}) => R.strings.push(Object.assign({ x0, y0, x1, y1, sag: 10, cols: ['#ffd84f', '#ff4fa0', '#52f2ff', '#ff8f3a'] }, o));
+    /* poteaux reliés par des câbles (motif de rue) */
+    B.poles = (pts) => {
+      let prev = null;
+      for (const [tx, ty] of pts) {
+        const e = B.prop('pole', tx, ty, [], { sw: 6, sh: 5, shadowW: 6 });
+        if (prev) for (const [dy, dx0, dx1] of [[-91, -11, -11], [-91, 11, 11], [-81, -11, -11]]) R.strings.push({ x0: prev.x + dx0, y0: prev.y + dy, x1: e.x + dx1, y1: e.y + dy, sag: 9, cable: true, cols: [] });
+        prev = e;
+      }
+    };
     B.npc = (n) => { R.npcs.push(n); return n; };
     B.zone = (z) => { R.zones.push(z); return z; };
     B.emitter = (e) => { R.emitters.push(e); return e; };
@@ -154,14 +163,21 @@
       return pts;
     };
     /* bordure de forêt dense le long d'un masque (tuiles FOREST) */
-    B.forestFill = (density = 0.55, kinds = ['leaf', 'leaf', 'leafB']) => {
+    B.pine = (tx, ty, o = {}) => {
+      const spr = ART.pine({ h: o.h || rng.int(80, 124), seed: o.seed || rng.int(1, 30), kind: o.kind || (rng() < 0.6 ? 'leafB' : 'leaf') });
+      const x = px(tx), y = px(ty);
+      B.shadowAt(x + 10, y - 3, spr.w * 0.42, 9, 0.3);
+      B.solid(x - 6, y - 6, 12, 8);
+      return B.ent({ type: 'tree', x, y, spr, sway: rng() * 6.28 });
+    };
+    B.forestFill = (density = 0.55, kinds = ['leaf', 'leaf', 'leafB'], pineRatio = 0.3) => {
       for (let ty = 0; ty < H; ty += 1.6) for (let tx = 0; tx < W; tx += 1.8) {
         const jx = tx + (rng() - 0.5) * 1.4, jy = ty + (rng() - 0.5) * 1.2;
         const m = B.get(Math.floor(jx), Math.floor(jy));
         if (m !== M.FOREST || rng() > density) continue;
         const X = jx * T, Y = jy * T;
         if (R.solids.some(s => X > s.x - 10 && X < s.x + s.w + 10 && Y > s.y - 6 && Y < s.y + s.h + 10)) continue;
-        B.tree(jx, jy, { kind: rng.pick(kinds), r: rng.int(34, 54) });
+        if (rng() < pineRatio) B.pine(jx, jy); else B.tree(jx, jy, { kind: rng.pick(kinds), r: rng.int(34, 54) });
       }
     };
 
@@ -174,6 +190,17 @@
     return B;
   };
 
+  /* case libre au hasard dans un quartier (px) */
+  WORLD.findFree = function (R, z) {
+    for (let k = 0; k < 300; k++) {
+      const x = (z.x + 1 + Math.random() * (z.w - 2)) * TER.T, y = (z.y + 1 + Math.random() * (z.h - 2)) * TER.T;
+      const tx = Math.floor(x / TER.T), ty = Math.floor(y / TER.T);
+      if (R.nav[ty * R.W + tx]) continue;
+      if (R.mat[ty * R.W + tx] === TER.M.FOREST) continue;
+      if (WORLD.free(R, x, y)) return { x, y };
+    }
+    return null;
+  };
   /* ---------- collisions ---------- */
   const BLOCK = new Set([M.WATER, M.CLIFF]);
   WORLD.tileBlocked = (R, tx, ty) => {

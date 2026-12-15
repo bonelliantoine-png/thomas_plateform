@@ -715,3 +715,19 @@
   ART.puddle = (seed = 1) => PX.cached('puddle:' + seed, () => { const b = PX.buf(30, 14); PX.shadeBlob(b, 15, 7, 13, 5, RAMPS.water.slice(3, 9), { amb: 0.2 }); b.hline(8, 14, 5, RAMPS.water[9]); return b.canvas(); });
   ART.lightTruss = null;
 })();
+
+/* --- poteau électrique (les câbles sont tirés par le moteur) --- */
+(function () {
+  'use strict';
+  const { RAMPS, hex } = PX; const WD = RAMPS.wood, M = RAMPS.metal, INK = PX.INK;
+  ART.pole = () => PX.cached('pole', () => {
+    const b = PX.buf(30, 104);
+    b.rect(13, 6, 4, 96, WD[3]); b.vline(13, 6, 101, WD[5]); b.vline(16, 6, 101, WD[1]);
+    for (const y of [10, 20]) { b.rect(3, y, 24, 3, WD[4]); b.hline(3, 26, y, WD[6]); for (const x of [4, 10, 20, 26]) { b.rect(x - 1, y - 3, 3, 3, hex('#e8e2d6')); } }
+    b.rect(18, 30, 8, 10, M[4]); b.hline(18, 25, 30, M[6]); b.rect(19, 32, 6, 6, M[2]);
+    for (let y = 50; y < 96; y += 7) b.hline(12, 17, y, WD[2]);
+    b.rect(11, 70, 8, 12, hex('#e8d8a0')); b.rect(12, 72, 6, 2, hex('#c0405a')); b.rect(12, 76, 6, 1, INK);
+    b.outline(INK, { sides: 'lrb' });
+    return { cv: b.canvas(), w: 30, h: 104, ax: 15, ay: 101 };
+  });
+})();

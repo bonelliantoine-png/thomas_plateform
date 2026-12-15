@@ -7,7 +7,7 @@
     const id = GAME.Q.get('region') || SAVE.data.region || 'musique-mixer';
     bar.style.width = '30%';
     setTimeout(() => {
-      const R = CONTENT.buildRegion(REGIONS[id] ? id : 'musique-mixer');
+      const R = id === 'village' ? VILLAGE.build() : CONTENT.buildRegion(REGIONS[id] ? id : 'musique-mixer');
       bar.style.width = '70%';
       let at = SAVE.data.pos[R.id];
       const q = GAME.Q.get('at'); if (q) { const [x, y] = q.split(',').map(Number); at = { x: x * TER.T, y: y * TER.T }; }
