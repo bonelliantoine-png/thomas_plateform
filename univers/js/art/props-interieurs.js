@@ -521,7 +521,7 @@
     return PX.cached(`inSofa:${col}:${w}`, () => {
       const H = 42, b = PX.buf(w + 2, H), C = R8(col);
       box(b, 4, 2, w - 6, 16, 4, C, { tex: (i, j) => (hash2(i, j, 3) - 0.5) * 0.05 });
-      for (let k = 0; k < 2; k++) { const x0 = 9 + k * Math.round((w - 18) / 2), cw = Math.round((w - 18) / 2) - 1; PX.shadeBlob(b, x0 + cw / 2, 12, cw / 2, 7, C, { amb: 0.25 }); }
+      for (let k = 0; k < 2; k++) { const x0 = 9 + k * Math.round((w - 18) / 2), cw = Math.round((w - 18) / 2) - 2; for (let j = 0; j < 13; j++) for (let i = 0; i < cw; i++) { const cx = Math.min(i, cw - 1 - i), cy = Math.min(j, 12 - j); if (cx + cy < 2) continue; let v = 0.5 + (j < 3 ? 0.18 : 0) - j / 50 + (i < 2 ? 0.08 : 0) - (i > cw - 3 ? 0.12 : 0); if (j === 12) v = 0.2; b.set(x0 + i, 6 + j, rampPick(C, clamp(v), x0 + i, 6 + j)); } b.set(x0 + (cw >> 1), 11, C[3]); }
       box(b, 6, 18, w - 10, 12, 8, C);
       for (let k = 1; k < 2; k++) b.vline(6 + Math.round((w - 10) / 2), 19, 25, C[2]);
       for (const x of [1, w - 8]) { box(b, x, 10, 9, 22, 5, C); }
