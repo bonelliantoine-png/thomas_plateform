@@ -227,7 +227,13 @@
     const arrive = skipped => {
       build();
       let at = SAVE.data.pos[id] || null;
-      if (nodeId) { const z = R.zones.find(z => z.node === nodeId); if (z) { const spot = WORLD.findFree(R, z); if (spot) at = spot; } }
+      if (nodeId) {
+        // quartier encore fermé : arriver dans le quartier ouvert le plus proche en remontant l'arbre (devant le cordon)
+        let nid = nodeId, guard = 0; const find = id => { for (const q in UDATA) { const x = UDATA[q].nodes.find(n => n.id === id); if (x) return x; } return null; };
+        while (nid && guard++ < 8) { const nd = find(nid); if (!nd || SAVE.unlocked(nd)) break; nid = nd.parent; }
+        const z = R.zones.find(z => z.node === nid) || R.zones.find(z => z.node === nodeId); if (z) { const spot = WORLD.findFree(R, z); if (spot) at = spot; }
+        if (nid !== nodeId) setTimeout(() => UI.toast('Ce quartier est encore fermé : te voici juste à côté, le videur t\'attend'), 1200);
+      }
       GAME.load(R, at); CONTENT.refreshGates(R);
       SAVE.data.region = id; if (PLANETS[R.planet]) SAVE.data.lastPlanet = R.planet; SAVE.save();
       UI.refresh(); if (skipped) UI.title(R);

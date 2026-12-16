@@ -319,7 +319,7 @@
     board(N.jungle, 31.6, 16.2, 17, ['amen', 'article', 'flyers', 'histoire']);
     sandw(N.jungle, 11, 9.2, 'AMEN', ['amen', 'analysis', 'vidéo']);
     slot(N.jungle, ['ressource'], B.sprite(27.4, 4, ART.posterWall(17, 64), { sw: 64, sh: 8 }), ['amen', 'explained', 'article']);
-    chest(N.jungle, 40.6, 3.6, '#7cc46a');
+    chest(N.jungle, 40.6, 5.6, '#7cc46a');
     chest(N.jungle, 2.4, 16.2, '#c0405a');
     const fireJ = B.sprite(22.6, 13.6, { frames: ART.campfire().map(o => o.cv), glows: ART.campfire().map(o => o.glow), w: 24, h: 26, ax: 12, ay: 24 }, { fps: 8, sw: 18, sh: 8 });
     B.light(fireJ.x, fireJ.y - 10, 110, '#ff9a4a', 0.85, { flicker: 0.12 }); B.emitter({ kind: 'fire', x: fireJ.x, y: fireJ.y - 12, rate: 4 });
@@ -727,7 +727,7 @@
         ped(84.6, 15.6, O('threebtn', 84.6, 15.6, '', '', { sw: 30, sh: 8 }), ['trois boutons', 'presque nu']);
         ped(76.2, 15.6, P('uxPedestal', 76.2, 15.6, ['loupe', '#8a8f9a'], { sw: 18, sh: 6 }), ['loupe', 'micro-variations']);
         ped(73.6, 19.0, O('figurine', 73.6, 19.0, '', '', { sw: 16, sh: 6 }), ['figurine', 'plastikman']);
-        ped(80.5, 19.6, P('uxEasel', 80.5, 19.6, ['map', { w: 30, h: 20, legs: 'post', seed: 9 }], { sw: 28, sh: 6 }), ['carte d', 'europe punaisée', 'cologne']);
+        ped(76.6, 19.6, P('uxEasel', 76.6, 19.6, ['map', { w: 30, h: 20, legs: 'post', seed: 9 }], { sw: 28, sh: 6 }), ['carte d', 'europe punaisée', 'cologne']);
         ped(86.8, 19.4, O('score', 86.8, 19.4, '', 'rep', { sw: 20, sh: 6 }), ['partition aux motifs', 'cousins répétitifs']);
         RS(n, P('crate', 89.8, 16.6, [61], { sw: 22, sh: 6 }), ['bacs', 'fouiller', 'disquaire']);
         K.sandw(n, 83.0, 9.8, 'MIN', ['techno minimale', 'article']);
@@ -739,6 +739,9 @@
         K.chest(n, 86.8, 8.6, '#e8e4dc');
         K.npc(n, 79.4, 16.6, 'stand', { dir: 'up' }); K.npc(n, 83.2, 13.0, 'stand', { dir: 'left' });
         B.npc({ id: 'mnw', x: 78, y: 18, role: 'wander', area: [72, 16, 16, 4], seed: 930 });
+        // second passage : escalier vers la Fonderie (cordon en haut, dans la galerie)
+        B.rect(79, 21, 3, 1, M.PLAZA); B.stairs(79, 22, 3, 2); B.rect(79, 24, 3, 2, M.DIRT);
+        B.gates.push({ req: N.techno, opens: n, x: 80.5, y: 21.6, kind: 'h', len: 104, label: zn(n) });
         B.zone({ x: 70, y: 0, w: 22, h: 22, name: zn(n), node: n });
       }
       /* ================= CARREAU DE LA MINE (Souterrains) et BASSIN DES ÉCHOS ================= */

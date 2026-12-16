@@ -172,15 +172,54 @@
       if (open) { WORLD.removeSolid(R, o.solid); }
       else if (!R.solids.includes(o.solid)) WORLD.addSolid(R, o.solid);
       // bloquer ou libérer la navigation sous le cordon
-      const s = o.solid;
-      for (let ty = Math.floor(s.y / T); ty <= Math.floor((s.y + s.h) / T); ty++) for (let tx = Math.floor(s.x / T); tx <= Math.floor((s.x + s.w) / T); tx++) {
-        const cx = tx * T + 16, cy = ty * T + 16;
-        if (cx > s.x - 4 && cx < s.x + s.w + 4 && cy > s.y - 4 && cy < s.y + s.h + 4) R.nav[ty * R.W + tx] = open ? (WORLD.tileBlocked(R, tx, ty) ? 1 : 0) : 1;
-      }
+      o.solid.pass = false; gateNav(R, o, open);
       // le videur s'écarte
       const a = window.NPC && NPC.actors.find(x => x.id === o.bouncer.id);
       if (a) { if (open) { a.x = a.home.x + (o.g.kind === 'v' ? 0 : 20); a.y = a.home.y + (o.g.kind === 'v' ? 40 : 0); a.dir = 'down'; } else { a.x = a.home.x; a.y = a.home.y; } }
     }
+  };
+
+  function gateNav(R, o, free) {
+    const s = o.solid;
+    for (let ty = Math.floor(s.y / T); ty <= Math.floor((s.y + s.h) / T); ty++) for (let tx = Math.floor(s.x / T); tx <= Math.floor((s.x + s.w) / T); tx++) {
+      const cx = tx * T + 16, cy = ty * T + 16;
+      if (cx > s.x - 4 && cx < s.x + s.w + 4 && cy > s.y - 4 && cy < s.y + s.h + 4) R.nav[ty * R.W + tx] = free ? (WORLD.tileBlocked(R, tx, ty) ? 1 : 0) : 1;
+    }
+  }
+  /* cordons à sens unique : on ressort toujours d'un quartier fermé (arrivé par le carnet, la carte ou une sauvegarde).
+     Un cordon fermé laisse passer le joueur qui se trouve dans le quartier qu'il garde, ou qui vient d'en sortir (il est encore dessus). */
+  CONTENT.gatePass = function (R, P, zoneNode) {
+    for (const o of R.gateObjs || []) {
+      const s = o.solid;
+      if (o.open) { s.pass = false; continue; }
+      // côté intérieur du cordon : celui du centre du quartier gardé
+      if (o.inner == null) { const z = R.zones.find(z => z.node === o.g.opens); const gx = s.x + s.w / 2, gy = s.y + s.h / 2; o.inner = !z ? 0 : o.g.kind === 'v' ? Math.sign((z.x + z.w / 2) * TER.T - gx) : Math.sign((z.y + z.h / 2) * TER.T - gy); o.gc = o.g.kind === 'v' ? gx : gy; }
+      const side = o.g.kind === 'v' ? Math.sign(P.x - o.gc) : Math.sign(P.y - o.gc);
+      const inside = zoneNode === o.g.opens && (!o.inner || side === o.inner);
+      const near = P.x + 6 > s.x && P.x - 6 < s.x + s.w && P.y + 1 > s.y && P.y - 5 < s.y + s.h;   // pieds encore sur le cordon
+      const pass = inside || (near && o.wasInside);
+      if (!near) o.wasInside = inside; else if (inside) o.wasInside = true;
+      if (pass !== !!s.pass) { s.pass = pass; gateNav(R, o, pass); }
+    }
+  };
+
+  /* chemin du joueur (toucher pour marcher) : les cordons fermés qui bordent la zone où il se trouve et la protègent
+     sont franchissables vers l'extérieur, de proche en proche */
+  CONTENT.withExits = function (R, P, fn) {
+    const closed = (R.gateObjs || []).filter(o => !o.open && !o.solid.pass);
+    if (!closed.length) return fn();
+    const { W, H, nav } = R, T2 = TER.T, freed = [];
+    const zoneAt = (x, y) => { const z = R.zones.find(z => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h); return z && z.node; };
+    for (let round = 0; round < 6; round++) {
+      const seen = new Uint8Array(W * H), q = [Math.floor(P.y / T2) * W + Math.floor(P.x / T2)], nodes = new Set();
+      seen[q[0]] = 1;
+      while (q.length) { const k = q.pop(), x = k % W, y = (k / W) | 0; const zn = zoneAt(x, y); if (zn) nodes.add(zn);
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const j = ny * W + nx; if (!nav[j] && !seen[j]) { seen[j] = 1; q.push(j); } } }
+      const add = closed.filter(o => !freed.includes(o) && nodes.has(o.g.opens));
+      if (!add.length) break;
+      for (const o of add) { gateNav(R, o, true); freed.push(o); }
+    }
+    try { return fn(); } finally { for (const o of freed) gateNav(R, o, false); }
   };
 
   /* construit une région prête à jouer */

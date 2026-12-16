@@ -250,7 +250,7 @@
     const gx0 = Math.floor(bx / 64), gx1 = Math.floor((bx + bw) / 64), gy0 = Math.floor(by / 64), gy1 = Math.floor((by + bh) / 64);
     for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) {
       const a = R.sgrid.get(gx + gy * 4096); if (!a) continue;
-      for (const s of a) if (bx < s.x + s.w && bx + bw > s.x && by < s.y + s.h && by + bh > s.y) return false;
+      for (const s of a) if (bx < s.x + s.w && bx + bw > s.x && by < s.y + s.h && by + bh > s.y && !(s.pass && R.playerMove)) return false;
     }
     return true;
   };

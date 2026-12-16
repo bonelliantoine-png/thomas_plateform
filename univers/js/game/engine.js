@@ -141,6 +141,8 @@
     if (P.moving) {
       const nx = vx / Math.max(1, m), ny = vy / Math.max(1, m);
       if (Math.abs(nx) > Math.abs(ny) * 1.1) P.dir = nx > 0 ? 'right' : 'left'; else P.dir = ny > 0 ? 'down' : 'up';
+      if (R.gateObjs && R.gateObjs.length) CONTENT.gatePass(R, P, G.lastZone && G.lastZone.node);
+      R.playerMove = true;
       const h0 = WORLD.onStairs(R, P.x, P.y) ? null : WORLD.heightAt(R, P.x, P.y);
       const tx = P.x + nx * sp, ty = P.y + ny * sp;
       let moved = false;
@@ -152,6 +154,7 @@
       else if (Math.abs(ny) > 0.3) {
         for (const s of [3, -3]) if (WORLD.free(R, P.x + s, ty, h0) && WORLD.free(R, P.x + s, P.y, h0)) { P.x += s * 0.5; break; }
       }
+      R.playerMove = false;
       if (!moved && G.path) { G.path = null; }
       P.ft += dt * (run ? 13 : 9); P.f = Math.floor(P.ft) % 4;
       if (run && Math.random() < dt * 14) G.emit({ kind: 'dust', x: P.x + (Math.random() - 0.5) * 8, y: P.y - 1, vx: -nx * 10, vy: -6, life: 0.45, max: 0.45 });
@@ -168,7 +171,7 @@
     UI.openItem(it);
   };
   G.walkTo = function (x, y, item) {
-    const p = WORLD.path(G.R, G.player.x, G.player.y, x, y);
+    const p = CONTENT.withExits ? CONTENT.withExits(G.R, G.player, () => WORLD.path(G.R, G.player.x, G.player.y, x, y)) : WORLD.path(G.R, G.player.x, G.player.y, x, y);
     if (p && p.length) { p[p.length - 1] = item ? p[p.length - 1] : { x, y }; G.path = p.slice(1).length ? p.slice(1) : [{ x, y }]; G.pendingItem = item || null; }
     else if (item && dist(item) < 60) G.interact(item);
   };
