@@ -583,6 +583,12 @@
     ]
   };
   A.SOUNDS = SOUNDS;
+  /* Vallée des Échos v3 : l'ancienne vallée est décalée de (22, 22) tuiles dans la carte agrandie ;
+     chaque quartier de sous-genre reçoit une source de son genre au pied de son repère (R.soundSpots) */
+  SOUNDS['musique-ecouter'] = SOUNDS['musique-ecouter'].map(s => Object.assign({}, s, { x: s.x + 22, y: s.y + 22 }));
+  const SPOT_STYLE = { 'musique-deep-house': ['house', 0.8], 'musique-acid-house': ['acid', 1], 'musique-afro-house': ['house', 0.9], 'musique-amapiano': ['house', 0.8], 'musique-footwork': ['dnb', 0.8],
+    'musique-minimal': ['techno', 0.8], 'musique-dub-techno': ['dubtechno', 1], 'musique-hardcore': ['techno', 1], 'musique-idm': ['modulaire', 1], 'musique-breakbeat': ['dnb', 0.9],
+    'musique-uk-garage': ['house', 0.85], 'musique-dubstep': ['dubtechno', 0.9], 'musique-disco': ['disco', 1], 'musique-synthwave': ['trance', 0.75], 'musique-trance': ['trance', 1], 'musique-electro': ['acid', 0.8] };
 
   /* applique les sources d'une région (R.sounds en px) ; garde R.music comme source house s'il n'y a pas déjà
      une source au même endroit, et ajoute le vent en nappe de fond sur la planète Trail */
@@ -592,6 +598,7 @@
     if (!Array.isArray(R.sounds) || !R.sounds.length) {
       const out = (SOUNDS[R.id] || []).map(s => ({ x: s.x * T, y: s.y * T, r: (s.r || 8) * T, style: s.style, lvl: s.lvl == null ? 1 : s.lvl, n: s.n }));
       if (R.music && !out.some(s => Math.hypot(s.x - R.music.x, s.y - R.music.y) < 3 * T)) out.push({ x: R.music.x, y: R.music.y, r: R.music.r || 700, style: R.music.style || 'house', lvl: 1 });
+      for (const sp of R.soundSpots || []) { const st = SPOT_STYLE[sp.node] || ['house', 0.8]; out.push({ x: sp.x, y: sp.y, r: 9 * T, style: st[0], lvl: st[1] }); }
       R.sounds = out;
     }
     if (R.planet === 'trail' && !R.sounds.some(s => s.bed)) R.sounds.push({ bed: true, style: 'vent', lvl: 0.9, alt: 8 });
